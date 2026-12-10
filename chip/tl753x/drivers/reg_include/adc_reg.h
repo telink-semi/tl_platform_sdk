@@ -28,13 +28,19 @@
 /**********************************************************************************************************************
  *                                         Analog  registers are as follows                                           *
  **********************************************************************************************************************/
-
+#define areg_adc_vref_vcm_ctrl 0x16a
+enum
+{
+    FLD_EN_PAD_VREF_VCM   = BIT(0),
+    FLD_EN_VDDIO_VREF_VCM = BIT(1),
+};
 #define areg_adc_res_m 0x16c
 
 enum
 {
     FLD_ADC_RES_M         = BIT_RNG(0, 1),
     FLD_ADC_EN_DIFF_CHN_M = BIT(6),
+    FLD_CALIB_FIX         = BIT(7),
 };
 
 #define areg_adc_data_transfer_control  0x172
@@ -73,8 +79,8 @@ enum
 #define areg_adc_misc_h 0x178
 
 
+/* ADC preamp/vrefbuf/vcmbuf bias current trim. */
 #define areg_ain_scale  0x17a
-
 enum
 {
     FLD_ADC_ITRIM_PREAMP  = BIT_RNG(0, 1),
@@ -89,20 +95,34 @@ enum
     FLD_SAR_ADC_POWER_DOWN = BIT(5),
 };
 
-#define areg_temp_sensor_ctrl 0x06
+#define areg_temp_sensor_ctrl 0x0b
 
 enum
 {
-    FLD_TEMP_SENSOR_POWER_DOWN = BIT(2),
+    FLD_TEMP_SENSOR_POWER_DOWN = BIT(7),
 };
 
+#define areg_adc_cal_en         0x17e
+enum
+{
+    FLD_CAL_MODE_EN = BIT(0),
+};
+#define areg_adc_calib_state    0x19f
+enum
+{ 
+    FLD_CALIB_DONE = BIT(0),
+    FLD_CAL_L_NEG_ERROR = BIT(1),
+    FLD_CAL_M_NEG_ERROR = BIT(2),
+    FLD_CAL_L_POS_ERROR = BIT(3),
+    FLD_CAL_M_POS_ERROR = BIT(4),
+};
 /**********************************************************************************************************************
  *                                         Digital registers are as follow                                            *
  **********************************************************************************************************************/
 
-#define ADC_BASE_ADDR    0x80240100
+#define ADC_BASE_ADDR    0x80100800
 
-#define reg_adc_r_mux(i) REG_ADDR8(ADC_BASE_ADDR + (i))
+#define reg_adc_r_mux(i) REG_ADDR8(ADC_BASE_ADDR + 0x34 + (i))
 
 enum
 {
@@ -123,7 +143,6 @@ enum
 enum
 {
     FLD_R_TSAMP = BIT_RNG(0, 3),
-    FLD_RX_FIFO_CLR = BIT(4),
 };
 
 #define reg_adc_vabt_div REG_ADDR8(ADC_BASE_ADDR + 0x05)
@@ -159,7 +178,6 @@ enum
 
 enum
 {
-    FLD_M_CH_TRANS_EN =  BIT(2),
     FLD_SCANT_MAX = BIT_RNG(4, 6),
 };
 
@@ -188,9 +206,8 @@ enum
 
 enum
 {
-    FLD_BUF_CNT = BIT_RNG(0, 3),
-    FLD_RXFIFO_TRIG_NUM = BIT_RNG(4, 6),
-    FLD_SOFT_START = BIT(7),
+    FLD_RXFIFO_TRIG_NUM = BIT_RNG(0, 2),
+    FLD_BUF_CNT = BIT_RNG(4, 7),
 };
 
 #define reg_adc_rxfifo_dat REG_ADDR32(ADC_BASE_ADDR + 0x2c)
@@ -202,7 +219,9 @@ enum
 enum
 {
     FLD_SAR_IRQ_RX_STATUS = BIT(0),
+    FLD_RX_FIFO_CLR = BIT(1),
     FLD_TRIG_START        = BIT(2),
+    FLD_SOFT_START = BIT(7),
 
 };
 

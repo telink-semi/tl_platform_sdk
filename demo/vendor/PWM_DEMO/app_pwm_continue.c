@@ -38,9 +38,13 @@
         #define PWM_ID   PWM0_ID
         #define PWM_PIN  GPIO_FC_PB5
         #define PWM_FUNC PWM0
-    #elif defined(MCU_CORE_TL322X) || defined(MCU_CORE_TL522X)
+    #elif defined(MCU_CORE_TL322X) || defined(MCU_CORE_TL522X) || defined(MCU_CORE_TL523X)
         #define PWM_ID   PWM0_ID
         #define PWM_PIN  GPIO_FC_PB3
+        #define PWM_FUNC PWM0
+    #elif defined(MCU_CORE_TL781X)
+        #define PWM_ID   PWM0_ID
+        #define PWM_PIN  GPIO_FC_PA0
         #define PWM_FUNC PWM0
     #endif
     /*
@@ -63,7 +67,7 @@ _attribute_ram_code_sec_ void pwm_irq_handler(void)
         gpio_toggle(LED2);
     }
 }
-PLIC_ISR_REGISTER(pwm_irq_handler, IRQ_PWM)
+PWM_ISR_REGISTER(pwm_irq_handler, IRQ_PWM)
 
 void user_init(void)
 {
@@ -92,9 +96,11 @@ void user_init(void)
 #endif
     
 
+    PWM_IRQ_INIT();
+
     core_interrupt_enable();
 
-    plic_interrupt_enable(IRQ_PWM);
+    PWM_IRQ_ENABLE(IRQ_PWM);
     #endif
 
     pwm_set_pwm0_mode(PWM_NORMAL_MODE);

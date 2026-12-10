@@ -19,9 +19,7 @@
         "common/usb_dbg",
         "demo/vendor/ADC_Demo/ADC_V1.2/ADC_Demo",
         "demo/vendor/common/common",
-        "demo/vendor/common/tl322x/calibration",
-        "demo/vendor/common/tl322x/exception.c",
-        "demo/vendor/common/tl322x/exception_n22.c"
+        "demo/vendor/common/tl322x/calibration"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -97,7 +95,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl322x/drivers/lib"
@@ -116,17 +115,18 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ADC_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ADC_Demo   TL_PLATFORM_SDK_322X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -158,9 +158,7 @@
         "common/usb_dbg",
         "demo/vendor/ALG_REG_Demo",
         "demo/vendor/common/common",
-        "demo/vendor/common/tl322x/calibration",
-        "demo/vendor/common/tl322x/exception.c",
-        "demo/vendor/common/tl322x/exception_n22.c"
+        "demo/vendor/common/tl322x/calibration"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -236,7 +234,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl322x/drivers/lib"
@@ -255,17 +254,18 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ALG_REG_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ALG_REG_Demo   TL_PLATFORM_SDK_322X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -301,9 +301,7 @@
         "demo/vendor/AUDIO_Demo/AUDIO_V1.3/AUDIO_Demo/audio_common.c",
         "demo/vendor/AUDIO_Demo/AUDIO_V1.3/AUDIO_Demo/main.c",
         "demo/vendor/common/common",
-        "demo/vendor/common/tl322x/calibration",
-        "demo/vendor/common/tl322x/exception.c",
-        "demo/vendor/common/tl322x/exception_n22.c"
+        "demo/vendor/common/tl322x/calibration"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -379,7 +377,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl322x/drivers/lib"
@@ -398,17 +397,18 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   AUDIO_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   AUDIO_Demo   TL_PLATFORM_SDK_322X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -441,9 +441,7 @@
         "demo/vendor/RF_Certification/BQB_Demo",
         "demo/vendor/RF_Certification/common",
         "demo/vendor/common/common",
-        "demo/vendor/common/tl322x/calibration",
-        "demo/vendor/common/tl322x/exception.c",
-        "demo/vendor/common/tl322x/exception_n22.c"
+        "demo/vendor/common/tl322x/calibration"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -521,7 +519,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl322x/drivers/lib"
@@ -540,17 +539,18 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   BQB_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   BQB_Demo   TL_PLATFORM_SDK_322X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -582,9 +582,7 @@
         "common/usb_dbg",
         "demo/aiot_dk1/Camera_Demo",
         "demo/vendor/common/common",
-        "demo/vendor/common/tl322x/calibration",
-        "demo/vendor/common/tl322x/exception.c",
-        "demo/vendor/common/tl322x/exception_n22.c"
+        "demo/vendor/common/tl322x/calibration"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -661,7 +659,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl322x/drivers/lib"
@@ -680,17 +679,18 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   Camera_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   Camera_Demo   TL_PLATFORM_SDK_322X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -722,9 +722,7 @@
         "common/usb_dbg",
         "demo/vendor/CAN_Demo",
         "demo/vendor/common/common",
-        "demo/vendor/common/tl322x/calibration",
-        "demo/vendor/common/tl322x/exception.c",
-        "demo/vendor/common/tl322x/exception_n22.c"
+        "demo/vendor/common/tl322x/calibration"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -800,7 +798,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl322x/drivers/lib"
@@ -819,17 +818,18 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   CAN_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   CAN_Demo   TL_PLATFORM_SDK_322X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -859,9 +859,7 @@
         "common",
         "demo/aiot_dk1/Codec_Demo",
         "demo/vendor/common/common",
-        "demo/vendor/common/tl322x/calibration",
-        "demo/vendor/common/tl322x/exception.c",
-        "demo/vendor/common/tl322x/exception_n22.c"
+        "demo/vendor/common/tl322x/calibration"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -938,7 +936,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl322x/drivers/lib"
@@ -957,17 +956,18 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   Codec_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   Codec_Demo   TL_PLATFORM_SDK_322X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -999,9 +999,7 @@
         "common/usb_dbg",
         "demo/vendor/CTB_Demo/CTB_V1.1/CTB_Demo",
         "demo/vendor/common/common",
-        "demo/vendor/common/tl322x/calibration",
-        "demo/vendor/common/tl322x/exception.c",
-        "demo/vendor/common/tl322x/exception_n22.c"
+        "demo/vendor/common/tl322x/calibration"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -1077,7 +1075,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl322x/drivers/lib"
@@ -1096,17 +1095,18 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   CTB_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   CTB_Demo   TL_PLATFORM_SDK_322X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -1138,9 +1138,7 @@
         "common/usb_dbg",
         "demo/vendor/Coremark_demo",
         "demo/vendor/common/common",
-        "demo/vendor/common/tl322x/calibration",
-        "demo/vendor/common/tl322x/exception.c",
-        "demo/vendor/common/tl322x/exception_n22.c"
+        "demo/vendor/common/tl322x/calibration"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -1193,7 +1191,8 @@
         "-nostartfiles",
         "-mcpu=d25f",
         "-mext-dsp",
-        "-mabi=ilp32f"
+        "-mabi=ilp32f",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl322x/drivers/lib"
@@ -1212,17 +1211,18 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   D25F_COREMARK"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   D25F_COREMARK   TL_PLATFORM_SDK_322X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -1254,9 +1254,7 @@
         "common/usb_dbg",
         "demo/vendor/Dhrystone_Demo",
         "demo/vendor/common/common",
-        "demo/vendor/common/tl322x/calibration",
-        "demo/vendor/common/tl322x/exception.c",
-        "demo/vendor/common/tl322x/exception_n22.c"
+        "demo/vendor/common/tl322x/calibration"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -1299,7 +1297,8 @@
         "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl322x/link/D25F/flash_boot_ramcode.link",
         "-nostartfiles",
         "-mext-dsp",
-        "-mabi=ilp32f"
+        "-mabi=ilp32f",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl322x/drivers/lib"
@@ -1318,17 +1317,18 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   D25F_DHRYSTONE"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   D25F_DHRYSTONE   TL_PLATFORM_SDK_322X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -1360,9 +1360,7 @@
         "common/usb_dbg",
         "demo/vendor/RF_DEMO",
         "demo/vendor/common/common",
-        "demo/vendor/common/tl322x/calibration",
-        "demo/vendor/common/tl322x/exception.c",
-        "demo/vendor/common/tl322x/exception_n22.c"
+        "demo/vendor/common/tl322x/calibration"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -1438,7 +1436,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl322x/drivers/lib"
@@ -1457,17 +1456,18 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   D25F_RF_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   D25F_RF_Demo   TL_PLATFORM_SDK_322X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -1499,9 +1499,7 @@
         "common/usb_dbg",
         "demo/vendor/Debug_Demo",
         "demo/vendor/common/common",
-        "demo/vendor/common/tl322x/calibration",
-        "demo/vendor/common/tl322x/exception.c",
-        "demo/vendor/common/tl322x/exception_n22.c"
+        "demo/vendor/common/tl322x/calibration"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -1577,7 +1575,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl322x/drivers/lib"
@@ -1596,17 +1595,18 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   Debug_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   Debug_Demo   TL_PLATFORM_SDK_322X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -1639,9 +1639,7 @@
         "demo/vendor/RF_Certification/EMI_Demo",
         "demo/vendor/RF_Certification/common",
         "demo/vendor/common/common",
-        "demo/vendor/common/tl322x/calibration",
-        "demo/vendor/common/tl322x/exception.c",
-        "demo/vendor/common/tl322x/exception_n22.c"
+        "demo/vendor/common/tl322x/calibration"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -1719,7 +1717,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl322x/drivers/lib"
@@ -1738,17 +1737,18 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   EMI_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   EMI_Demo   TL_PLATFORM_SDK_322X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -1780,9 +1780,7 @@
         "common/usb_dbg",
         "demo/vendor/Flash_Demo",
         "demo/vendor/common/common",
-        "demo/vendor/common/tl322x/calibration",
-        "demo/vendor/common/tl322x/exception.c",
-        "demo/vendor/common/tl322x/exception_n22.c"
+        "demo/vendor/common/tl322x/calibration"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -1858,7 +1856,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl322x/drivers/lib"
@@ -1877,17 +1876,18 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   Flash_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   Flash_Demo   TL_PLATFORM_SDK_322X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -1919,9 +1919,7 @@
         "common/usb_dbg",
         "demo/vendor/Flash_NVM_Demo",
         "demo/vendor/common/common",
-        "demo/vendor/common/tl322x/calibration",
-        "demo/vendor/common/tl322x/exception.c",
-        "demo/vendor/common/tl322x/exception_n22.c"
+        "demo/vendor/common/tl322x/calibration"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -1997,7 +1995,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl322x/drivers/lib"
@@ -2016,18 +2015,19 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   Flash_NVM_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   Flash_NVM_Demo   TL_PLATFORM_SDK_322X",
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_split_fw_tool/tl_split_fw.sh Flash_NVM_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}",
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_split_fw_tool/tl_split_fw.sh ${TARGET_NAME}"
       ],
       "print_size": [
         "-t"
@@ -2063,9 +2063,7 @@
         "common/usb_dbg",
         "demo/vendor/GPIO_Demo",
         "demo/vendor/common/common",
-        "demo/vendor/common/tl322x/calibration",
-        "demo/vendor/common/tl322x/exception.c",
-        "demo/vendor/common/tl322x/exception_n22.c"
+        "demo/vendor/common/tl322x/calibration"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -2141,7 +2139,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl322x/drivers/lib"
@@ -2160,17 +2159,18 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   GPIO_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   GPIO_Demo   TL_PLATFORM_SDK_322X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -2202,9 +2202,7 @@
         "common/usb_dbg",
         "demo/vendor/HASH_Demo/HASH_Demo_Telink_2024Q3-v1.0.3-a/HASH_Demo",
         "demo/vendor/common/common",
-        "demo/vendor/common/tl322x/calibration",
-        "demo/vendor/common/tl322x/exception.c",
-        "demo/vendor/common/tl322x/exception_n22.c"
+        "demo/vendor/common/tl322x/calibration"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -2280,7 +2278,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl322x/drivers/lib"
@@ -2299,17 +2298,18 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   HASH_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   HASH_Demo   TL_PLATFORM_SDK_322X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -2341,9 +2341,7 @@
         "common/usb_dbg",
         "demo/vendor/I2C_Demo/I2C_V1.1",
         "demo/vendor/common/common",
-        "demo/vendor/common/tl322x/calibration",
-        "demo/vendor/common/tl322x/exception.c",
-        "demo/vendor/common/tl322x/exception_n22.c"
+        "demo/vendor/common/tl322x/calibration"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -2419,7 +2417,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl322x/drivers/lib"
@@ -2438,17 +2437,18 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   I2C_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   I2C_Demo   TL_PLATFORM_SDK_322X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -2480,9 +2480,7 @@
         "common/usb_dbg",
         "demo/vendor/IR_LEARN_Demo",
         "demo/vendor/common/common",
-        "demo/vendor/common/tl322x/calibration",
-        "demo/vendor/common/tl322x/exception.c",
-        "demo/vendor/common/tl322x/exception_n22.c"
+        "demo/vendor/common/tl322x/calibration"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -2558,7 +2556,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl322x/drivers/lib"
@@ -2577,17 +2576,18 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   IR_LEARN_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   IR_LEARN_Demo   TL_PLATFORM_SDK_322X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -2619,9 +2619,7 @@
         "common/usb_dbg",
         "demo/vendor/Keyscan_Ana_Demo",
         "demo/vendor/common/common",
-        "demo/vendor/common/tl322x/calibration",
-        "demo/vendor/common/tl322x/exception.c",
-        "demo/vendor/common/tl322x/exception_n22.c"
+        "demo/vendor/common/tl322x/calibration"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -2697,7 +2695,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl322x/drivers/lib"
@@ -2716,17 +2715,18 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   Keyscan_Ana_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   Keyscan_Ana_Demo   TL_PLATFORM_SDK_322X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -2758,9 +2758,7 @@
         "common/usb_dbg",
         "demo/vendor/Keyscan_Demo",
         "demo/vendor/common/common",
-        "demo/vendor/common/tl322x/calibration",
-        "demo/vendor/common/tl322x/exception.c",
-        "demo/vendor/common/tl322x/exception_n22.c"
+        "demo/vendor/common/tl322x/calibration"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -2836,7 +2834,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl322x/drivers/lib"
@@ -2855,17 +2854,18 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   Keyscan_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   Keyscan_Demo   TL_PLATFORM_SDK_322X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -2897,9 +2897,7 @@
         "common/usb_dbg",
         "demo/vendor/LIN_Demo",
         "demo/vendor/common/common",
-        "demo/vendor/common/tl322x/calibration",
-        "demo/vendor/common/tl322x/exception.c",
-        "demo/vendor/common/tl322x/exception_n22.c"
+        "demo/vendor/common/tl322x/calibration"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -2975,7 +2973,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl322x/drivers/lib"
@@ -2994,17 +2993,18 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   LIN_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   LIN_Demo   TL_PLATFORM_SDK_322X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -3036,9 +3036,7 @@
         "common/usb_dbg",
         "demo/vendor/MULTI_CORE_Demo",
         "demo/vendor/common/common",
-        "demo/vendor/common/tl322x/calibration",
-        "demo/vendor/common/tl322x/exception.c",
-        "demo/vendor/common/tl322x/exception_n22.c"
+        "demo/vendor/common/tl322x/calibration"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -3114,7 +3112,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl322x/drivers/lib"
@@ -3133,17 +3132,18 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   MULTI_CORE_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   MULTI_CORE_Demo   TL_PLATFORM_SDK_322X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -3175,9 +3175,7 @@
         "common/usb_dbg",
         "demo/vendor/Coremark_demo",
         "demo/vendor/common/common",
-        "demo/vendor/common/tl322x/calibration",
-        "demo/vendor/common/tl322x/exception.c",
-        "demo/vendor/common/tl322x/exception_n22.c"
+        "demo/vendor/common/tl322x/calibration"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -3229,7 +3227,8 @@
         "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl322x/link/N22/ram_boot.link",
         "-nostartfiles",
         "-mcpu=n22",
-        "-mabi=ilp32"
+        "-mabi=ilp32",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl322x/drivers/lib"
@@ -3248,17 +3247,18 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   N22_COREMARK"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   N22_COREMARK   TL_PLATFORM_SDK_322X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -3290,9 +3290,7 @@
         "common/usb_dbg",
         "demo/vendor/Dhrystone_Demo",
         "demo/vendor/common/common",
-        "demo/vendor/common/tl322x/calibration",
-        "demo/vendor/common/tl322x/exception.c",
-        "demo/vendor/common/tl322x/exception_n22.c"
+        "demo/vendor/common/tl322x/calibration"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -3336,7 +3334,8 @@
         "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl322x/link/N22/ram_boot.link",
         "-nostartfiles",
         "-mcpu=n22",
-        "-mabi=ilp32"
+        "-mabi=ilp32",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl322x/drivers/lib"
@@ -3355,17 +3354,18 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   N22_DHRYSTONE"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   N22_DHRYSTONE   TL_PLATFORM_SDK_322X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -3397,9 +3397,7 @@
         "common/usb_dbg",
         "demo/vendor/N22_NVM_Demo",
         "demo/vendor/common/common",
-        "demo/vendor/common/tl322x/calibration",
-        "demo/vendor/common/tl322x/exception.c",
-        "demo/vendor/common/tl322x/exception_n22.c"
+        "demo/vendor/common/tl322x/calibration"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -3477,7 +3475,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl322x/drivers/lib"
@@ -3496,17 +3495,18 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   N22_NVM_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   N22_NVM_Demo   TL_PLATFORM_SDK_322X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -3538,9 +3538,7 @@
         "common/usb_dbg",
         "demo/vendor/RF_DEMO",
         "demo/vendor/common/common",
-        "demo/vendor/common/tl322x/calibration",
-        "demo/vendor/common/tl322x/exception.c",
-        "demo/vendor/common/tl322x/exception_n22.c"
+        "demo/vendor/common/tl322x/calibration"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -3618,7 +3616,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl322x/drivers/lib"
@@ -3637,17 +3636,18 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   N22_RF_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   N22_RF_Demo   TL_PLATFORM_SDK_322X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -3679,9 +3679,7 @@
         "common/usb_dbg",
         "demo/vendor/N22_STimer_Demo",
         "demo/vendor/common/common",
-        "demo/vendor/common/tl322x/calibration",
-        "demo/vendor/common/tl322x/exception.c",
-        "demo/vendor/common/tl322x/exception_n22.c"
+        "demo/vendor/common/tl322x/calibration"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -3759,7 +3757,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl322x/drivers/lib"
@@ -3778,17 +3777,18 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   N22_STimer_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   N22_STimer_Demo   TL_PLATFORM_SDK_322X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -3820,9 +3820,7 @@
         "common/usb_dbg",
         "demo/vendor/N22_Test_Demo",
         "demo/vendor/common/common",
-        "demo/vendor/common/tl322x/calibration",
-        "demo/vendor/common/tl322x/exception.c",
-        "demo/vendor/common/tl322x/exception_n22.c"
+        "demo/vendor/common/tl322x/calibration"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -3900,7 +3898,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl322x/drivers/lib"
@@ -3919,17 +3918,18 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   N22_Test_Demo_Booloader_By_DMA"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   N22_Test_Demo_Booloader_By_DMA   TL_PLATFORM_SDK_322X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -3961,9 +3961,7 @@
         "common/usb_dbg",
         "demo/vendor/N22_Test_Demo",
         "demo/vendor/common/common",
-        "demo/vendor/common/tl322x/calibration",
-        "demo/vendor/common/tl322x/exception.c",
-        "demo/vendor/common/tl322x/exception_n22.c"
+        "demo/vendor/common/tl322x/calibration"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -4041,7 +4039,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl322x/drivers/lib"
@@ -4060,17 +4059,18 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   N22_Test_Demo_Booloader_By_N22_MCU"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   N22_Test_Demo_Booloader_By_N22_MCU   TL_PLATFORM_SDK_322X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -4102,9 +4102,7 @@
         "common/usb_dbg",
         "demo/vendor/Timer_BB_Demo",
         "demo/vendor/common/common",
-        "demo/vendor/common/tl322x/calibration",
-        "demo/vendor/common/tl322x/exception.c",
-        "demo/vendor/common/tl322x/exception_n22.c"
+        "demo/vendor/common/tl322x/calibration"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -4182,7 +4180,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl322x/drivers/lib"
@@ -4201,17 +4200,18 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   N22_Timer_BB_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   N22_Timer_BB_Demo   TL_PLATFORM_SDK_322X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -4243,9 +4243,7 @@
         "common/usb_dbg",
         "demo/vendor/N22_TRAP_Demo",
         "demo/vendor/common/common",
-        "demo/vendor/common/tl322x/calibration",
-        "demo/vendor/common/tl322x/exception.c",
-        "demo/vendor/common/tl322x/exception_n22.c"
+        "demo/vendor/common/tl322x/calibration"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -4323,7 +4321,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl322x/drivers/lib"
@@ -4342,17 +4341,18 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   N22_TRAP_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   N22_TRAP_Demo   TL_PLATFORM_SDK_322X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -4384,9 +4384,7 @@
         "common/usb_dbg",
         "demo/vendor/NVM_Demo",
         "demo/vendor/common/common",
-        "demo/vendor/common/tl322x/calibration",
-        "demo/vendor/common/tl322x/exception.c",
-        "demo/vendor/common/tl322x/exception_n22.c"
+        "demo/vendor/common/tl322x/calibration"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -4462,7 +4460,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl322x/drivers/lib"
@@ -4481,17 +4480,18 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   NVM_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   NVM_Demo   TL_PLATFORM_SDK_322X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -4523,9 +4523,7 @@
         "common/usb_dbg",
         "demo/vendor/PEM_Demo",
         "demo/vendor/common/common",
-        "demo/vendor/common/tl322x/calibration",
-        "demo/vendor/common/tl322x/exception.c",
-        "demo/vendor/common/tl322x/exception_n22.c"
+        "demo/vendor/common/tl322x/calibration"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -4601,7 +4599,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl322x/drivers/lib"
@@ -4620,17 +4619,18 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   PEM_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   PEM_Demo   TL_PLATFORM_SDK_322X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -4662,9 +4662,7 @@
         "common/usb_dbg",
         "demo/vendor/PKE_Demo/PKE_Demo_Telink_2024Q3-v1.0.3-a/PKE_Demo",
         "demo/vendor/common/common",
-        "demo/vendor/common/tl322x/calibration",
-        "demo/vendor/common/tl322x/exception.c",
-        "demo/vendor/common/tl322x/exception_n22.c"
+        "demo/vendor/common/tl322x/calibration"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -4740,7 +4738,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl322x/drivers/lib"
@@ -4759,17 +4758,18 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   PKE_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   PKE_Demo   TL_PLATFORM_SDK_322X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -4801,9 +4801,7 @@
         "common/usb_dbg",
         "demo/vendor/PM_DEMO",
         "demo/vendor/common/common",
-        "demo/vendor/common/tl322x/calibration",
-        "demo/vendor/common/tl322x/exception.c",
-        "demo/vendor/common/tl322x/exception_n22.c"
+        "demo/vendor/common/tl322x/calibration"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -4879,7 +4877,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl322x/drivers/lib"
@@ -4898,17 +4897,18 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   PM_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   PM_Demo   TL_PLATFORM_SDK_322X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -4940,9 +4940,7 @@
         "common/usb_dbg",
         "demo/vendor/PMP_Demo",
         "demo/vendor/common/common",
-        "demo/vendor/common/tl322x/calibration",
-        "demo/vendor/common/tl322x/exception.c",
-        "demo/vendor/common/tl322x/exception_n22.c"
+        "demo/vendor/common/tl322x/calibration"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -5018,7 +5016,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl322x/drivers/lib"
@@ -5037,17 +5036,18 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   PMP_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   PMP_Demo   TL_PLATFORM_SDK_322X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -5079,9 +5079,7 @@
         "common/usb_dbg",
         "demo/vendor/PWM_DEMO",
         "demo/vendor/common/common",
-        "demo/vendor/common/tl322x/calibration",
-        "demo/vendor/common/tl322x/exception.c",
-        "demo/vendor/common/tl322x/exception_n22.c"
+        "demo/vendor/common/tl322x/calibration"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -5157,7 +5155,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl322x/drivers/lib"
@@ -5176,17 +5175,157 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   PWM_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   PWM_Demo   TL_PLATFORM_SDK_322X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
+      ],
+      "print_size": [
+        "-t"
+      ],
+      "obj_copy": [
+        "-O binary"
+      ],
+      "obj_dump": [
+        "--source",
+        "--all-headers",
+        "--demangle",
+        "--line-numbers",
+        "--wide"
+      ],
+      "sub_directories": [],
+      "compiler": "gcc"
+    },
+    {
+      "name": "QDEC_Demo",
+      "path": "./",
+      "toolchain": "RISC-V Cross GCC",
+      "toolchainVersionName": "TL32 ELF MCULIB V5F GCC12.2",
+      "directories": [
+        "chip/tl322x/boot",
+        "chip/tl322x/drivers",
+        "chip/tl322x/link",
+        "common/bt_debug",
+        "common/sdk_version.c",
+        "common/usb_dbg",
+        "demo/vendor/QDEC_Demo",
+        "demo/vendor/common/common",
+        "demo/vendor/common/tl322x/calibration"
+      ],
+      "global_options": [
+        "-mcmodel=medium",
+        "-O2",
+        "-fmessage-length=0",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-flto",
+        "-g3",
+        "-Werror",
+        "-Wall",
+        "-Wextra",
+        "-Wshadow",
+        "-Wimplicit-fallthrough",
+        "-Wpointer-arith",
+        "-Wredundant-decls",
+        "-Wcast-qual",
+        "-Wsign-compare",
+        "-Wunused-parameter",
+        "-Wunused-variable",
+        "-Wswitch",
+        "-Wstrict-prototypes",
+        "-Wmissing-field-initializers",
+        "-Wdeprecated-declarations",
+        "-Wenum-conversion",
+        "-Wpacked-not-aligned",
+        "-Waddress-of-packed-member",
+        "-Wundef"
+      ],
+      "asm_compile_options": [
+        "-x assembler-with-cpp",
+        "-DMCU_STARTUP_FLASH=1",
+        "-DMCU_CORE_TL322X=1",
+        "-mcpu=d25f",
+        "-mext-dsp",
+        "-fomit-frame-pointer",
+        "-fno-strict-aliasing",
+        "-std=c99",
+        "-fno-jump-tables",
+        "-fno-fat-lto-objects",
+        "-fuse-ld=bfd",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl322x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl322x/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common"
+      ],
+      "cpp_compile_options": [],
+      "c_compile_options": [
+        "-DMCU_STARTUP_FLASH=1",
+        "-DMCU_CORE_TL322X=1",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl322x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl322x/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common",
+        "-mcpu=d25f",
+        "-mext-dsp",
+        "-fomit-frame-pointer",
+        "-fno-strict-aliasing",
+        "-std=c99",
+        "-fno-jump-tables",
+        "-fno-fat-lto-objects",
+        "-fuse-ld=bfd"
+      ],
+      "linker_script": "",
+      "linker_options": [
+        "-Xlinker --gc-sections",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl322x/link/D25F/flash_boot.link",
+        "-nostartfiles",
+        "-mcpu=d25f",
+        "-mext-dsp",
+        "-fomit-frame-pointer",
+        "-fno-strict-aliasing",
+        "-std=c99",
+        "-fno-jump-tables",
+        "-fno-fat-lto-objects",
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
+      ],
+      "linker_directories": [
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl322x/drivers/lib"
+      ],
+      "linker_libraries": [
+        "driver_d25f"
+      ],
+      "cpp_linker_script": "",
+      "cpp_linker_options": [
+        "-Xlinker --gc-sections",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl322x/link/D25F/flash_boot.link",
+        "-mcpu=d25f",
+        "-mext-dsp",
+        "-fomit-frame-pointer",
+        "-fno-strict-aliasing",
+        "-std=c99",
+        "-fno-jump-tables",
+        "-fno-fat-lto-objects",
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
+      ],
+      "cpp_linker_directories": [],
+      "cpp_linker_libraries": [
+        "driver"
+      ],
+      "pre_build": [
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
+      ],
+      "post_build": [
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -5218,9 +5357,7 @@
         "common/usb_dbg",
         "demo/vendor/RZ_DEMO",
         "demo/vendor/common/common",
-        "demo/vendor/common/tl322x/calibration",
-        "demo/vendor/common/tl322x/exception.c",
-        "demo/vendor/common/tl322x/exception_n22.c"
+        "demo/vendor/common/tl322x/calibration"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -5296,7 +5433,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl322x/drivers/lib"
@@ -5315,17 +5453,18 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   RZ_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   RZ_Demo   TL_PLATFORM_SDK_322X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -5357,9 +5496,7 @@
         "common/usb_dbg",
         "demo/vendor/SD_ADC_Demo",
         "demo/vendor/common/common",
-        "demo/vendor/common/tl322x/calibration",
-        "demo/vendor/common/tl322x/exception.c",
-        "demo/vendor/common/tl322x/exception_n22.c"
+        "demo/vendor/common/tl322x/calibration"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -5435,7 +5572,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl322x/drivers/lib"
@@ -5454,17 +5592,18 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   SD_ADC_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   SD_ADC_Demo   TL_PLATFORM_SDK_322X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -5496,9 +5635,7 @@
         "common/usb_dbg",
         "demo/aiot_dk1/Sensor_Lcd_Demo",
         "demo/vendor/common/common",
-        "demo/vendor/common/tl322x/calibration",
-        "demo/vendor/common/tl322x/exception.c",
-        "demo/vendor/common/tl322x/exception_n22.c"
+        "demo/vendor/common/tl322x/calibration"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -5575,7 +5712,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl322x/drivers/lib"
@@ -5594,17 +5732,18 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   Sensor_Lcd_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   Sensor_Lcd_Demo   TL_PLATFORM_SDK_322X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -5636,9 +5775,7 @@
         "common/usb_dbg",
         "demo/vendor/SKE_Demo/SKE_Demo_Telink_2024Q3-v1.0.3-a/SKE_Demo",
         "demo/vendor/common/common",
-        "demo/vendor/common/tl322x/calibration",
-        "demo/vendor/common/tl322x/exception.c",
-        "demo/vendor/common/tl322x/exception_n22.c"
+        "demo/vendor/common/tl322x/calibration"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -5714,7 +5851,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl322x/drivers/lib"
@@ -5733,17 +5871,18 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   SKE_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   SKE_Demo   TL_PLATFORM_SDK_322X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -5775,9 +5914,7 @@
         "common/usb_dbg",
         "demo/vendor/SPI_Demo/SPI_V1.1/SPI_Demo",
         "demo/vendor/common/common",
-        "demo/vendor/common/tl322x/calibration",
-        "demo/vendor/common/tl322x/exception.c",
-        "demo/vendor/common/tl322x/exception_n22.c"
+        "demo/vendor/common/tl322x/calibration"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -5853,7 +5990,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl322x/drivers/lib"
@@ -5872,17 +6010,18 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   SPI_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   SPI_Demo   TL_PLATFORM_SDK_322X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -5914,9 +6053,7 @@
         "common/usb_dbg",
         "demo/aiot_dk1/SpiFlash_Demo",
         "demo/vendor/common/common",
-        "demo/vendor/common/tl322x/calibration",
-        "demo/vendor/common/tl322x/exception.c",
-        "demo/vendor/common/tl322x/exception_n22.c"
+        "demo/vendor/common/tl322x/calibration"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -5993,7 +6130,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl322x/drivers/lib"
@@ -6012,17 +6150,18 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   SpiFlash_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   SpiFlash_Demo   TL_PLATFORM_SDK_322X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -6054,9 +6193,7 @@
         "common/usb_dbg",
         "demo/vendor/STimer_Demo",
         "demo/vendor/common/common",
-        "demo/vendor/common/tl322x/calibration",
-        "demo/vendor/common/tl322x/exception.c",
-        "demo/vendor/common/tl322x/exception_n22.c"
+        "demo/vendor/common/tl322x/calibration"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -6132,7 +6269,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl322x/drivers/lib"
@@ -6151,17 +6289,18 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   STIMER_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   STIMER_Demo   TL_PLATFORM_SDK_322X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -6193,9 +6332,7 @@
         "common/usb_dbg",
         "demo/vendor/Timer_Demo",
         "demo/vendor/common/common",
-        "demo/vendor/common/tl322x/calibration",
-        "demo/vendor/common/tl322x/exception.c",
-        "demo/vendor/common/tl322x/exception_n22.c"
+        "demo/vendor/common/tl322x/calibration"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -6271,7 +6408,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl322x/drivers/lib"
@@ -6290,17 +6428,18 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   TIMER_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   TIMER_Demo   TL_PLATFORM_SDK_322X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -6332,9 +6471,7 @@
         "common/usb_dbg",
         "demo/vendor/TRAP_Demo",
         "demo/vendor/common/common",
-        "demo/vendor/common/tl322x/calibration",
-        "demo/vendor/common/tl322x/exception.c",
-        "demo/vendor/common/tl322x/exception_n22.c"
+        "demo/vendor/common/tl322x/calibration"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -6410,7 +6547,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl322x/drivers/lib"
@@ -6429,17 +6567,18 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   TRAP_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   TRAP_Demo   TL_PLATFORM_SDK_322X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -6471,9 +6610,7 @@
         "common/usb_dbg",
         "demo/vendor/TRNG_Demo",
         "demo/vendor/common/common",
-        "demo/vendor/common/tl322x/calibration",
-        "demo/vendor/common/tl322x/exception.c",
-        "demo/vendor/common/tl322x/exception_n22.c"
+        "demo/vendor/common/tl322x/calibration"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -6549,7 +6686,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl322x/drivers/lib"
@@ -6568,17 +6706,18 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   TRNG_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   TRNG_Demo   TL_PLATFORM_SDK_322X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -6610,9 +6749,7 @@
         "common/usb_dbg",
         "demo/vendor/UART_DEMO/UART_V1.0",
         "demo/vendor/common/common",
-        "demo/vendor/common/tl322x/calibration",
-        "demo/vendor/common/tl322x/exception.c",
-        "demo/vendor/common/tl322x/exception_n22.c"
+        "demo/vendor/common/tl322x/calibration"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -6688,7 +6825,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl322x/drivers/lib"
@@ -6707,17 +6845,18 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   UART_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   UART_Demo   TL_PLATFORM_SDK_322X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -6747,9 +6886,7 @@
         "common",
         "demo/vendor/USB0_Demo",
         "demo/vendor/common/common",
-        "demo/vendor/common/tl322x/calibration",
-        "demo/vendor/common/tl322x/exception.c",
-        "demo/vendor/common/tl322x/exception_n22.c"
+        "demo/vendor/common/tl322x/calibration"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -6825,7 +6962,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl322x/drivers/lib"
@@ -6844,17 +6982,18 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   USB0_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   USB0_Demo   TL_PLATFORM_SDK_322X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl322x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"

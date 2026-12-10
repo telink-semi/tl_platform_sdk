@@ -141,15 +141,13 @@ _attribute_ram_code_sec_noinline_ void analog_write_buff(unsigned char addr, uns
  * @brief      This function serves to judge whether analog Tx buffer is empty.
  * @return     0:not empty      1: empty
  */
-_attribute_ram_code_sec_optimize_o2_noinline_  bool analog_txbuf_no_empty(void);
-
+_attribute_ram_code_sec_optimize_o2_noinline_ bool analog_txbuf_no_empty(void);
 
 /**
  * @brief      This function serves to judge whether analog is busy.
  * @return     0: not busy  1:busy
  */
-_attribute_ram_code_sec_optimize_o2_noinline_  bool analog_busy(void);
-
+_attribute_ram_code_sec_optimize_o2_noinline_ bool analog_busy(void);
 
     /**
  * @brief      This function serves to judge whether analog write/read is busy .

@@ -17,7 +17,6 @@
         "common",
         "demo/vendor/ADC_Demo/ADC_V1.0/ADC_Demo",
         "demo/vendor/common/B91/calibration",
-        "demo/vendor/common/B91/exception.c",
         "demo/vendor/common/B91/flash_internal_private_func",
         "demo/vendor/common/common"
       ],
@@ -105,7 +104,8 @@
         "-fno-strict-aliasing",
         "-fuse-ld=bfd",
         "-Wno-gnu-zero-variadic-macro-arguments",
-        "-O2"
+        "-O2",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers/lib"
@@ -131,7 +131,8 @@
         "-fno-strict-aliasing",
         "-fuse-ld=bfd",
         "-Wno-gnu-zero-variadic-macro-arguments",
-        "-O2"
+        "-O2",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers/lib"
@@ -141,10 +142,10 @@
         "axon_driver_lib"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ADC_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ADC_Demo   TL_PLATFORM_SDK_B91"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -174,7 +175,6 @@
         "common",
         "demo/vendor/AES_Demo",
         "demo/vendor/common/B91/calibration",
-        "demo/vendor/common/B91/exception.c",
         "demo/vendor/common/B91/flash_internal_private_func",
         "demo/vendor/common/common"
       ],
@@ -262,7 +262,8 @@
         "-fno-strict-aliasing",
         "-fuse-ld=bfd",
         "-Wno-gnu-zero-variadic-macro-arguments",
-        "-O2"
+        "-O2",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers/lib"
@@ -288,7 +289,8 @@
         "-fno-strict-aliasing",
         "-fuse-ld=bfd",
         "-Wno-gnu-zero-variadic-macro-arguments",
-        "-O2"
+        "-O2",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers/lib"
@@ -298,10 +300,10 @@
         "axon_driver_lib"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   AES_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_check_fw_tool/tl_check_fw.sh   AES_Demo   TL_PLATFORM_SDK_B91"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -331,7 +333,6 @@
         "common",
         "demo/vendor/ALG_REG_Demo",
         "demo/vendor/common/B91/calibration",
-        "demo/vendor/common/B91/exception.c",
         "demo/vendor/common/B91/flash_internal_private_func",
         "demo/vendor/common/common"
       ],
@@ -419,7 +420,8 @@
         "-fno-strict-aliasing",
         "-fuse-ld=bfd",
         "-Wno-gnu-zero-variadic-macro-arguments",
-        "-O2"
+        "-O2",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers/lib"
@@ -445,7 +447,8 @@
         "-fno-strict-aliasing",
         "-fuse-ld=bfd",
         "-Wno-gnu-zero-variadic-macro-arguments",
-        "-O2"
+        "-O2",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers/lib"
@@ -455,10 +458,10 @@
         "axon_driver_lib"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ALG_REG_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ALG_REG_Demo   TL_PLATFORM_SDK_B91"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -488,7 +491,6 @@
         "common",
         "demo/vendor/AUDIO_Demo/AUDIO_V1.0/AUDIO_Demo",
         "demo/vendor/common/B91/calibration",
-        "demo/vendor/common/B91/exception.c",
         "demo/vendor/common/B91/flash_internal_private_func",
         "demo/vendor/common/common"
       ],
@@ -576,7 +578,8 @@
         "-fno-strict-aliasing",
         "-fuse-ld=bfd",
         "-Wno-gnu-zero-variadic-macro-arguments",
-        "-O2"
+        "-O2",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers/lib"
@@ -602,7 +605,8 @@
         "-fno-strict-aliasing",
         "-fuse-ld=bfd",
         "-Wno-gnu-zero-variadic-macro-arguments",
-        "-O2"
+        "-O2",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers/lib"
@@ -612,10 +616,10 @@
         "axon_driver_lib"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   AUDIO_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_check_fw_tool/tl_check_fw.sh   AUDIO_Demo   TL_PLATFORM_SDK_B91"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -645,7 +649,6 @@
         "common",
         "demo/vendor/Coremark_demo",
         "demo/vendor/common/B91/calibration",
-        "demo/vendor/common/B91/exception.c",
         "demo/vendor/common/B91/flash_internal_private_func",
         "demo/vendor/common/common"
       ],
@@ -709,7 +712,8 @@
         "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/link/flash_boot_ramcode.link",
         "-nostartfiles",
         "-mcpu=d25f",
-        "-mext-dsp"
+        "-mext-dsp",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers/lib"
@@ -735,7 +739,8 @@
         "-fno-strict-aliasing",
         "-fuse-ld=bfd",
         "-Wno-gnu-zero-variadic-macro-arguments",
-        "-O2"
+        "-O2",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers/lib"
@@ -745,10 +750,10 @@
         "axon_driver_lib"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   COREMARK"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_check_fw_tool/tl_check_fw.sh   COREMARK   TL_PLATFORM_SDK_B91"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -778,7 +783,6 @@
         "common",
         "demo/vendor/Debug_Demo",
         "demo/vendor/common/B91/calibration",
-        "demo/vendor/common/B91/exception.c",
         "demo/vendor/common/B91/flash_internal_private_func",
         "demo/vendor/common/common"
       ],
@@ -866,7 +870,8 @@
         "-fno-strict-aliasing",
         "-fuse-ld=bfd",
         "-Wno-gnu-zero-variadic-macro-arguments",
-        "-O2"
+        "-O2",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers/lib"
@@ -892,7 +897,8 @@
         "-fno-strict-aliasing",
         "-fuse-ld=bfd",
         "-Wno-gnu-zero-variadic-macro-arguments",
-        "-O2"
+        "-O2",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers/lib"
@@ -902,10 +908,10 @@
         "axon_driver_lib"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   Debug_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_check_fw_tool/tl_check_fw.sh   Debug_Demo   TL_PLATFORM_SDK_B91"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -935,7 +941,6 @@
         "common",
         "demo/vendor/Dhrystone_Demo",
         "demo/vendor/common/B91/calibration",
-        "demo/vendor/common/B91/exception.c",
         "demo/vendor/common/B91/flash_internal_private_func",
         "demo/vendor/common/common"
       ],
@@ -994,7 +999,8 @@
         "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/link/flash_boot_ramcode.link",
         "-nostartfiles",
         "-mcpu=d25f",
-        "-mext-dsp"
+        "-mext-dsp",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers/lib"
@@ -1020,7 +1026,8 @@
         "-fno-strict-aliasing",
         "-fuse-ld=bfd",
         "-Wno-gnu-zero-variadic-macro-arguments",
-        "-O2"
+        "-O2",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers/lib"
@@ -1030,10 +1037,10 @@
         "axon_driver_lib"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   DHRYSTONE"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_check_fw_tool/tl_check_fw.sh   DHRYSTONE   TL_PLATFORM_SDK_B91"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -1063,7 +1070,6 @@
         "common",
         "demo/vendor/DUT_Demo",
         "demo/vendor/common/B91/calibration",
-        "demo/vendor/common/B91/exception.c",
         "demo/vendor/common/B91/flash_internal_private_func",
         "demo/vendor/common/common"
       ],
@@ -1155,7 +1161,8 @@
         "-fno-strict-aliasing",
         "-fuse-ld=bfd",
         "-Wno-gnu-zero-variadic-macro-arguments",
-        "-O2"
+        "-O2",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers/lib"
@@ -1181,7 +1188,8 @@
         "-fno-strict-aliasing",
         "-fuse-ld=bfd",
         "-Wno-gnu-zero-variadic-macro-arguments",
-        "-O2"
+        "-O2",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers/lib"
@@ -1191,10 +1199,10 @@
         "axon_driver_lib"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   DUT_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_check_fw_tool/tl_check_fw.sh   DUT_Demo   TL_PLATFORM_SDK_B91"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -1224,7 +1232,6 @@
         "common",
         "demo/vendor/EMI_BQB_Demo",
         "demo/vendor/common/B91/calibration",
-        "demo/vendor/common/B91/exception.c",
         "demo/vendor/common/B91/flash_internal_private_func",
         "demo/vendor/common/common"
       ],
@@ -1312,7 +1319,8 @@
         "-fno-strict-aliasing",
         "-fuse-ld=bfd",
         "-Wno-gnu-zero-variadic-macro-arguments",
-        "-O2"
+        "-O2",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers/lib"
@@ -1338,7 +1346,8 @@
         "-fno-strict-aliasing",
         "-fuse-ld=bfd",
         "-Wno-gnu-zero-variadic-macro-arguments",
-        "-O2"
+        "-O2",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers/lib"
@@ -1348,10 +1357,10 @@
         "axon_driver_lib"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   EMI_BQB_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_check_fw_tool/tl_check_fw.sh   EMI_BQB_Demo   TL_PLATFORM_SDK_B91"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -1381,7 +1390,6 @@
         "common",
         "demo/vendor/Flash_Demo",
         "demo/vendor/common/B91/calibration",
-        "demo/vendor/common/B91/exception.c",
         "demo/vendor/common/B91/flash_internal_private_func",
         "demo/vendor/common/common"
       ],
@@ -1469,7 +1477,8 @@
         "-fno-strict-aliasing",
         "-fuse-ld=bfd",
         "-Wno-gnu-zero-variadic-macro-arguments",
-        "-O2"
+        "-O2",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers/lib"
@@ -1495,7 +1504,8 @@
         "-fno-strict-aliasing",
         "-fuse-ld=bfd",
         "-Wno-gnu-zero-variadic-macro-arguments",
-        "-O2"
+        "-O2",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers/lib"
@@ -1505,10 +1515,10 @@
         "axon_driver_lib"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   Flash_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_check_fw_tool/tl_check_fw.sh   Flash_Demo   TL_PLATFORM_SDK_B91"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -1535,7 +1545,30 @@
         "3rd-party/freertos-V5",
         "3rd-party/tiny_usb",
         "chip/B91/boot",
-        "chip/B91/drivers",
+        "chip/B91/drivers/adc.c",
+        "chip/B91/drivers/aes.c",
+        "chip/B91/drivers/analog.c",
+        "chip/B91/drivers/audio.c",
+        "chip/B91/drivers/clock.c",
+        "chip/B91/drivers/compatibility_pack",
+        "chip/B91/drivers/core.c",
+        "chip/B91/drivers/error_handler",
+        "chip/B91/drivers/flash",
+        "chip/B91/drivers/flash.c",
+        "chip/B91/drivers/gpio.c",
+        "chip/B91/drivers/i2c.c",
+        "chip/B91/drivers/lib",
+        "chip/B91/drivers/lpc.c",
+        "chip/B91/drivers/mdec.c",
+        "chip/B91/drivers/plmt.c",
+        "chip/B91/drivers/pwm.c",
+        "chip/B91/drivers/reg_include",
+        "chip/B91/drivers/s7816.c",
+        "chip/B91/drivers/spi.c",
+        "chip/B91/drivers/stimer.c",
+        "chip/B91/drivers/timer.c",
+        "chip/B91/drivers/uart.c",
+        "chip/B91/drivers/usbhw.c",
         "chip/B91/link",
         "common",
         "demo/vendor/Freertos_Demo",
@@ -1629,7 +1662,8 @@
         "-fno-strict-aliasing",
         "-fuse-ld=bfd",
         "-Wno-gnu-zero-variadic-macro-arguments",
-        "-O2"
+        "-O2",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers/lib"
@@ -1655,7 +1689,8 @@
         "-fno-strict-aliasing",
         "-fuse-ld=bfd",
         "-Wno-gnu-zero-variadic-macro-arguments",
-        "-O2"
+        "-O2",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers/lib"
@@ -1665,10 +1700,10 @@
         "axon_driver_lib"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   Freertos_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_check_fw_tool/tl_check_fw.sh   Freertos_Demo   TL_PLATFORM_SDK_B91"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -1698,7 +1733,6 @@
         "common",
         "demo/vendor/GPIO_Demo",
         "demo/vendor/common/B91/calibration",
-        "demo/vendor/common/B91/exception.c",
         "demo/vendor/common/B91/flash_internal_private_func",
         "demo/vendor/common/common"
       ],
@@ -1786,7 +1820,8 @@
         "-fno-strict-aliasing",
         "-fuse-ld=bfd",
         "-Wno-gnu-zero-variadic-macro-arguments",
-        "-O2"
+        "-O2",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers/lib"
@@ -1812,7 +1847,8 @@
         "-fno-strict-aliasing",
         "-fuse-ld=bfd",
         "-Wno-gnu-zero-variadic-macro-arguments",
-        "-O2"
+        "-O2",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers/lib"
@@ -1822,10 +1858,10 @@
         "axon_driver_lib"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   GPIO_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_check_fw_tool/tl_check_fw.sh   GPIO_Demo   TL_PLATFORM_SDK_B91"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -1855,7 +1891,6 @@
         "common",
         "demo/vendor/I2C_Demo/I2C_V1.0",
         "demo/vendor/common/B91/calibration",
-        "demo/vendor/common/B91/exception.c",
         "demo/vendor/common/B91/flash_internal_private_func",
         "demo/vendor/common/common"
       ],
@@ -1943,7 +1978,8 @@
         "-fno-strict-aliasing",
         "-fuse-ld=bfd",
         "-Wno-gnu-zero-variadic-macro-arguments",
-        "-O2"
+        "-O2",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers/lib"
@@ -1969,7 +2005,8 @@
         "-fno-strict-aliasing",
         "-fuse-ld=bfd",
         "-Wno-gnu-zero-variadic-macro-arguments",
-        "-O2"
+        "-O2",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers/lib"
@@ -1979,10 +2016,10 @@
         "axon_driver_lib"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   I2C_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_check_fw_tool/tl_check_fw.sh   I2C_Demo   TL_PLATFORM_SDK_B91"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -2012,7 +2049,6 @@
         "common",
         "demo/vendor/LPC_Demo",
         "demo/vendor/common/B91/calibration",
-        "demo/vendor/common/B91/exception.c",
         "demo/vendor/common/B91/flash_internal_private_func",
         "demo/vendor/common/common"
       ],
@@ -2100,7 +2136,8 @@
         "-fno-strict-aliasing",
         "-fuse-ld=bfd",
         "-Wno-gnu-zero-variadic-macro-arguments",
-        "-O2"
+        "-O2",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers/lib"
@@ -2126,7 +2163,8 @@
         "-fno-strict-aliasing",
         "-fuse-ld=bfd",
         "-Wno-gnu-zero-variadic-macro-arguments",
-        "-O2"
+        "-O2",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers/lib"
@@ -2136,10 +2174,10 @@
         "axon_driver_lib"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   LPC_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_check_fw_tool/tl_check_fw.sh   LPC_Demo   TL_PLATFORM_SDK_B91"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -2169,7 +2207,6 @@
         "common",
         "demo/vendor/MDEC_Demo",
         "demo/vendor/common/B91/calibration",
-        "demo/vendor/common/B91/exception.c",
         "demo/vendor/common/B91/flash_internal_private_func",
         "demo/vendor/common/common"
       ],
@@ -2257,7 +2294,8 @@
         "-fno-strict-aliasing",
         "-fuse-ld=bfd",
         "-Wno-gnu-zero-variadic-macro-arguments",
-        "-O2"
+        "-O2",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers/lib"
@@ -2283,7 +2321,8 @@
         "-fno-strict-aliasing",
         "-fuse-ld=bfd",
         "-Wno-gnu-zero-variadic-macro-arguments",
-        "-O2"
+        "-O2",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers/lib"
@@ -2293,10 +2332,10 @@
         "axon_driver_lib"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   MDEC_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_check_fw_tool/tl_check_fw.sh   MDEC_Demo   TL_PLATFORM_SDK_B91"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -2326,7 +2365,6 @@
         "common",
         "demo/vendor/PKE_Demo/B91_B92_PKE_Demo_v1.0.1/PKE_Demo",
         "demo/vendor/common/B91/calibration",
-        "demo/vendor/common/B91/exception.c",
         "demo/vendor/common/B91/flash_internal_private_func",
         "demo/vendor/common/common"
       ],
@@ -2414,7 +2452,8 @@
         "-fno-strict-aliasing",
         "-fuse-ld=bfd",
         "-Wno-gnu-zero-variadic-macro-arguments",
-        "-O2"
+        "-O2",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers/lib"
@@ -2440,7 +2479,8 @@
         "-fno-strict-aliasing",
         "-fuse-ld=bfd",
         "-Wno-gnu-zero-variadic-macro-arguments",
-        "-O2"
+        "-O2",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers/lib"
@@ -2450,10 +2490,10 @@
         "axon_driver_lib"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   PKE_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_check_fw_tool/tl_check_fw.sh   PKE_Demo   TL_PLATFORM_SDK_B91"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -2483,7 +2523,6 @@
         "common",
         "demo/vendor/PM_DEMO",
         "demo/vendor/common/B91/calibration",
-        "demo/vendor/common/B91/exception.c",
         "demo/vendor/common/B91/flash_internal_private_func",
         "demo/vendor/common/common"
       ],
@@ -2571,7 +2610,8 @@
         "-fno-strict-aliasing",
         "-fuse-ld=bfd",
         "-Wno-gnu-zero-variadic-macro-arguments",
-        "-O2"
+        "-O2",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers/lib"
@@ -2597,7 +2637,8 @@
         "-fno-strict-aliasing",
         "-fuse-ld=bfd",
         "-Wno-gnu-zero-variadic-macro-arguments",
-        "-O2"
+        "-O2",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers/lib"
@@ -2607,10 +2648,10 @@
         "axon_driver_lib"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   PM_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_check_fw_tool/tl_check_fw.sh   PM_Demo   TL_PLATFORM_SDK_B91"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -2640,7 +2681,6 @@
         "common",
         "demo/vendor/PMP_Demo",
         "demo/vendor/common/B91/calibration",
-        "demo/vendor/common/B91/exception.c",
         "demo/vendor/common/B91/flash_internal_private_func",
         "demo/vendor/common/common"
       ],
@@ -2728,7 +2768,8 @@
         "-fno-strict-aliasing",
         "-fuse-ld=bfd",
         "-Wno-gnu-zero-variadic-macro-arguments",
-        "-O2"
+        "-O2",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers/lib"
@@ -2754,7 +2795,8 @@
         "-fno-strict-aliasing",
         "-fuse-ld=bfd",
         "-Wno-gnu-zero-variadic-macro-arguments",
-        "-O2"
+        "-O2",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers/lib"
@@ -2764,10 +2806,10 @@
         "axon_driver_lib"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   PMP_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_check_fw_tool/tl_check_fw.sh   PMP_Demo   TL_PLATFORM_SDK_B91"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -2797,7 +2839,6 @@
         "common",
         "demo/vendor/PWM_DEMO",
         "demo/vendor/common/B91/calibration",
-        "demo/vendor/common/B91/exception.c",
         "demo/vendor/common/B91/flash_internal_private_func",
         "demo/vendor/common/common"
       ],
@@ -2885,7 +2926,8 @@
         "-fno-strict-aliasing",
         "-fuse-ld=bfd",
         "-Wno-gnu-zero-variadic-macro-arguments",
-        "-O2"
+        "-O2",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers/lib"
@@ -2911,7 +2953,8 @@
         "-fno-strict-aliasing",
         "-fuse-ld=bfd",
         "-Wno-gnu-zero-variadic-macro-arguments",
-        "-O2"
+        "-O2",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers/lib"
@@ -2921,10 +2964,10 @@
         "axon_driver_lib"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   PWM_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_check_fw_tool/tl_check_fw.sh   PWM_Demo   TL_PLATFORM_SDK_B91"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -2954,7 +2997,6 @@
         "common",
         "demo/vendor/RF_DEMO",
         "demo/vendor/common/B91/calibration",
-        "demo/vendor/common/B91/exception.c",
         "demo/vendor/common/B91/flash_internal_private_func",
         "demo/vendor/common/common"
       ],
@@ -3042,7 +3084,8 @@
         "-fno-strict-aliasing",
         "-fuse-ld=bfd",
         "-Wno-gnu-zero-variadic-macro-arguments",
-        "-O2"
+        "-O2",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers/lib"
@@ -3068,7 +3111,8 @@
         "-fno-strict-aliasing",
         "-fuse-ld=bfd",
         "-Wno-gnu-zero-variadic-macro-arguments",
-        "-O2"
+        "-O2",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers/lib"
@@ -3078,10 +3122,10 @@
         "axon_driver_lib"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   RF_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_check_fw_tool/tl_check_fw.sh   RF_Demo   TL_PLATFORM_SDK_B91"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -3110,10 +3154,9 @@
         "chip/B91/link",
         "common",
         "demo/vendor/common/B91/calibration",
-        "demo/vendor/common/B91/exception.c",
         "demo/vendor/common/B91/flash_internal_private_func",
         "demo/vendor/common/common",
-        "demo/vendor/s7816_Demo"
+        "demo/vendor/s7816_Demo/s7816_V1.0"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -3199,7 +3242,8 @@
         "-fno-strict-aliasing",
         "-fuse-ld=bfd",
         "-Wno-gnu-zero-variadic-macro-arguments",
-        "-O2"
+        "-O2",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers/lib"
@@ -3225,7 +3269,8 @@
         "-fno-strict-aliasing",
         "-fuse-ld=bfd",
         "-Wno-gnu-zero-variadic-macro-arguments",
-        "-O2"
+        "-O2",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers/lib"
@@ -3235,10 +3280,10 @@
         "axon_driver_lib"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   s7816_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_check_fw_tool/tl_check_fw.sh   s7816_Demo   TL_PLATFORM_SDK_B91"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -3268,7 +3313,6 @@
         "common",
         "demo/vendor/SPI_Demo/SPI_V1.0/SPI_Demo",
         "demo/vendor/common/B91/calibration",
-        "demo/vendor/common/B91/exception.c",
         "demo/vendor/common/B91/flash_internal_private_func",
         "demo/vendor/common/common"
       ],
@@ -3356,7 +3400,8 @@
         "-fno-strict-aliasing",
         "-fuse-ld=bfd",
         "-Wno-gnu-zero-variadic-macro-arguments",
-        "-O2"
+        "-O2",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers/lib"
@@ -3382,7 +3427,8 @@
         "-fno-strict-aliasing",
         "-fuse-ld=bfd",
         "-Wno-gnu-zero-variadic-macro-arguments",
-        "-O2"
+        "-O2",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers/lib"
@@ -3392,10 +3438,10 @@
         "axon_driver_lib"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   SPI_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_check_fw_tool/tl_check_fw.sh   SPI_Demo   TL_PLATFORM_SDK_B91"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -3425,7 +3471,6 @@
         "common",
         "demo/vendor/STimer_Demo",
         "demo/vendor/common/B91/calibration",
-        "demo/vendor/common/B91/exception.c",
         "demo/vendor/common/B91/flash_internal_private_func",
         "demo/vendor/common/common"
       ],
@@ -3513,7 +3558,8 @@
         "-fno-strict-aliasing",
         "-fuse-ld=bfd",
         "-Wno-gnu-zero-variadic-macro-arguments",
-        "-O2"
+        "-O2",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers/lib"
@@ -3539,7 +3585,8 @@
         "-fno-strict-aliasing",
         "-fuse-ld=bfd",
         "-Wno-gnu-zero-variadic-macro-arguments",
-        "-O2"
+        "-O2",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers/lib"
@@ -3549,10 +3596,10 @@
         "axon_driver_lib"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   STIMER_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_check_fw_tool/tl_check_fw.sh   STIMER_Demo   TL_PLATFORM_SDK_B91"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -3582,7 +3629,6 @@
         "common",
         "demo/vendor/Timer_Demo",
         "demo/vendor/common/B91/calibration",
-        "demo/vendor/common/B91/exception.c",
         "demo/vendor/common/B91/flash_internal_private_func",
         "demo/vendor/common/common"
       ],
@@ -3670,7 +3716,8 @@
         "-fno-strict-aliasing",
         "-fuse-ld=bfd",
         "-Wno-gnu-zero-variadic-macro-arguments",
-        "-O2"
+        "-O2",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers/lib"
@@ -3696,7 +3743,8 @@
         "-fno-strict-aliasing",
         "-fuse-ld=bfd",
         "-Wno-gnu-zero-variadic-macro-arguments",
-        "-O2"
+        "-O2",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers/lib"
@@ -3706,10 +3754,10 @@
         "axon_driver_lib"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   TIMER_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_check_fw_tool/tl_check_fw.sh   TIMER_Demo   TL_PLATFORM_SDK_B91"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -3739,7 +3787,6 @@
         "common",
         "demo/vendor/TRAP_Demo",
         "demo/vendor/common/B91/calibration",
-        "demo/vendor/common/B91/exception.c",
         "demo/vendor/common/B91/flash_internal_private_func",
         "demo/vendor/common/common"
       ],
@@ -3827,7 +3874,8 @@
         "-fno-strict-aliasing",
         "-fuse-ld=bfd",
         "-Wno-gnu-zero-variadic-macro-arguments",
-        "-O2"
+        "-O2",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers/lib"
@@ -3853,7 +3901,8 @@
         "-fno-strict-aliasing",
         "-fuse-ld=bfd",
         "-Wno-gnu-zero-variadic-macro-arguments",
-        "-O2"
+        "-O2",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers/lib"
@@ -3863,10 +3912,10 @@
         "axon_driver_lib"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   TRAP_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_check_fw_tool/tl_check_fw.sh   TRAP_Demo   TL_PLATFORM_SDK_B91"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -3896,7 +3945,6 @@
         "common",
         "demo/vendor/TRNG_Demo",
         "demo/vendor/common/B91/calibration",
-        "demo/vendor/common/B91/exception.c",
         "demo/vendor/common/B91/flash_internal_private_func",
         "demo/vendor/common/common"
       ],
@@ -3984,7 +4032,8 @@
         "-fno-strict-aliasing",
         "-fuse-ld=bfd",
         "-Wno-gnu-zero-variadic-macro-arguments",
-        "-O2"
+        "-O2",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers/lib"
@@ -4010,7 +4059,8 @@
         "-fno-strict-aliasing",
         "-fuse-ld=bfd",
         "-Wno-gnu-zero-variadic-macro-arguments",
-        "-O2"
+        "-O2",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers/lib"
@@ -4020,10 +4070,10 @@
         "axon_driver_lib"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   TRNG_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_check_fw_tool/tl_check_fw.sh   TRNG_Demo   TL_PLATFORM_SDK_B91"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -4053,7 +4103,6 @@
         "common",
         "demo/vendor/UART_DEMO/UART_V1.0",
         "demo/vendor/common/B91/calibration",
-        "demo/vendor/common/B91/exception.c",
         "demo/vendor/common/B91/flash_internal_private_func",
         "demo/vendor/common/common"
       ],
@@ -4141,7 +4190,8 @@
         "-fno-strict-aliasing",
         "-fuse-ld=bfd",
         "-Wno-gnu-zero-variadic-macro-arguments",
-        "-O2"
+        "-O2",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers/lib"
@@ -4167,7 +4217,8 @@
         "-fno-strict-aliasing",
         "-fuse-ld=bfd",
         "-Wno-gnu-zero-variadic-macro-arguments",
-        "-O2"
+        "-O2",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers/lib"
@@ -4177,10 +4228,10 @@
         "axon_driver_lib"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   UART_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_check_fw_tool/tl_check_fw.sh   UART_Demo   TL_PLATFORM_SDK_B91"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -4212,7 +4263,6 @@
         "common",
         "demo/vendor/USB_Demo",
         "demo/vendor/common/B91/calibration",
-        "demo/vendor/common/B91/exception.c",
         "demo/vendor/common/B91/flash_internal_private_func",
         "demo/vendor/common/common"
       ],
@@ -4300,7 +4350,8 @@
         "-fno-strict-aliasing",
         "-fuse-ld=bfd",
         "-Wno-gnu-zero-variadic-macro-arguments",
-        "-O2"
+        "-O2",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers/lib"
@@ -4326,7 +4377,8 @@
         "-fno-strict-aliasing",
         "-fuse-ld=bfd",
         "-Wno-gnu-zero-variadic-macro-arguments",
-        "-O2"
+        "-O2",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers/lib"
@@ -4336,10 +4388,10 @@
         "axon_driver_lib"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   USB_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_check_fw_tool/tl_check_fw.sh   USB_Demo   TL_PLATFORM_SDK_B91"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"

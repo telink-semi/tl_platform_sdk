@@ -262,6 +262,38 @@ void otp_initial_margin_read(unsigned int addr, unsigned int word_len, unsigned 
 void otp_get_chip_id(unsigned int *chip_id_buff);
 
 /**
+ * @brief      This function serves to read the gpio calibration parameter from the OTP FT block.
+ * @param[out] gain   - ADC vref value in mV.
+ * @param[out] offset - ADC vref offset in mV.
+ * @return     none
+ */
+void otp_get_gpio_calib_ft(unsigned short *gain, signed char *offset);
+
+/**
+ * @brief      This function serves to read the gpio calibration parameter from the OTP CP block.
+ * @param[out] gain   - ADC vref value in mV.
+ * @param[out] offset - ADC vref offset in mV.
+ * @return     none
+ */
+void otp_get_gpio_calib_cp(unsigned short *gain, signed char *offset);
+
+/**
+ * @brief      This function serves to read the vbat calibration parameter from the OTP FT block.
+ * @param[out] gain   - ADC vref value in mV.
+ * @param[out] offset - ADC vref offset in mV.
+ * @return     none
+ */
+void otp_get_vbat_calib_ft(unsigned short *gain, signed char *offset);
+
+/**
+ * @brief      This function serves to read the vbat calibration parameter from the OTP CP block.
+ * @param[out] gain   - ADC vref value in mV.
+ * @param[out] offset - ADC vref offset in mV.
+ * @return     none
+ */
+void otp_get_vbat_calib_cp(unsigned short *gain, signed char *offset);
+
+/**
  * @}
  */
 

@@ -32,9 +32,21 @@ extern "C"
 #define N22_TEST 0
 #define DSP_TEST 0
 
-#if defined(MCU_CORE_TL721X) || defined(MCU_CORE_TL321X) || defined(MCU_CORE_TL322X) || defined(MCU_CORE_TL323X) || defined(MCU_CORE_TL521X)
-    #define PWM0_PIN        GPIO_FC_PA1
+#if defined(MCU_CORE_TL781X)
+    #define PWM0_PIN        GPIO_FC_PA0
+    #define PWM0_FUNC       PA0_PWM0
+    #define INPUT_CAPT_PIN  GPIO_PA1
+#elif defined(MCU_CORE_TL322X)
+    #define PWM0_PIN        GPIO_FC_PB3
+    #define PWM0_FUNC       PWM0
     #define INPUT_CAPT_PIN  GPIO_PD5
+#elif defined(MCU_CORE_TL721X) || defined(MCU_CORE_TL321X) || defined(MCU_CORE_TL323X) || defined(MCU_CORE_TL521X) || defined(MCU_CORE_TL325X)
+    #define PWM0_PIN        GPIO_FC_PA1
+    #define PWM0_FUNC       PWM0
+    #define INPUT_CAPT_PIN  GPIO_PD5
+#endif
+
+#if defined(MCU_CORE_TL721X) || defined(MCU_CORE_TL321X) || defined(MCU_CORE_TL322X) || defined(MCU_CORE_TL323X) || defined(MCU_CORE_TL521X) || defined(MCU_CORE_TL325X) || defined(MCU_CORE_TL781X)
     #define CAPT_DMA_CHN    DMA0
     #define CAPT_DMA_STATUS BIT(CAPT_DMA_CHN)
 #endif
@@ -42,9 +54,9 @@ extern "C"
 
 #define STIMER_DELAY                          1
 
-#if defined(MCU_CORE_B91) || defined(MCU_CORE_B92) || defined(MCU_CORE_TL721X) || defined(MCU_CORE_TL321X) || defined(MCU_CORE_TL323X) || defined(MCU_CORE_TL521X) || defined(MCU_CORE_TL523X)
+#if defined(MCU_CORE_B91) || defined(MCU_CORE_B92) || defined(MCU_CORE_TL721X) || defined(MCU_CORE_TL321X) || defined(MCU_CORE_TL323X) || defined(MCU_CORE_TL521X) || defined(MCU_CORE_TL523X) || defined(MCU_CORE_TL325X) || defined(MCU_CORE_TL781X)
     #define STIMER_IRQ                        2
-#elif defined(MCU_CORE_TL7518) || defined(MCU_CORE_TL751X) || defined(MCU_CORE_TL322X) || defined(MCU_CORE_TL753X) || defined(MCU_CORE_TL752X) || defined(MCU_CORE_TL522X)
+#elif defined(MCU_CORE_TL7518) || defined(MCU_CORE_TL751X) || defined(MCU_CORE_TL322X) || defined(MCU_CORE_TL753X) || defined(MCU_CORE_TL752X) || defined(MCU_CORE_TL522X) || defined(MCU_CORE_TL652X) || defined(MCU_CORE_TL652XT)
     #define STIMER_IRQ_D25                    3
     #define STIMER_IRQ_D25_N22_DSP            4
 #endif
@@ -61,7 +73,7 @@ extern "C"
 #define STIMER_TRACK_32K_TICK                 8
 #define STIMER_GET_TICK                       9
 
-#if defined(MCU_CORE_TL721X) || defined(MCU_CORE_TL321X) || defined(MCU_CORE_TL322X)|| defined(MCU_CORE_TL323X)  || defined(MCU_CORE_TL521X)
+#if defined(MCU_CORE_TL721X) || defined(MCU_CORE_TL321X) || defined(MCU_CORE_TL322X)|| defined(MCU_CORE_TL323X)  || defined(MCU_CORE_TL521X) || defined(MCU_CORE_TL325X) || defined(MCU_CORE_TL781X)
     #define STIMER_INPUT_CAPTURE              10
     #define STIMER_INPUT_CAPTURE_DMA          11
     #define STIMER_INPUT_CAPTURE_DMA_LLP_MODE 12

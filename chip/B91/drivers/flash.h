@@ -37,6 +37,8 @@
  *      - It is not necessary to add the base address 0x20000000, which ranges from 0 to the size of the flash storage space.
  *  -# by default,the flash functions that call sub-functions(flash_mspi_read_ram/flash_mspi_write_ram) cannot be interrupted by interrupts,
  *     if the function needs to be interrupted by a high priority interrupt during execution refer to flash_plic_preempt_config().
+ *  -# The erase/write endurance of both the flash data area and the status registers is 100,000 cycles, and read operations do not affect the endurance.
+ *     For applications that frequently update data, please adopt a wear-leveling strategy to avoid a single area exceeding the endurance limit.
  * 
  */
 #pragma once
@@ -166,6 +168,8 @@ typedef struct
 typedef void (*flash_handler_t)(unsigned long, unsigned long, unsigned char *);
 extern _attribute_data_retention_sec_ flash_handler_t flash_read_page;
 extern _attribute_data_retention_sec_ flash_handler_t flash_write_page;
+typedef void (*flash_erase_handler_t)(unsigned long);
+extern _attribute_data_retention_sec_ flash_erase_handler_t flash_erase_by_sector;
 
 /*******************************************************************************************************************
  *                                              Primary interface
@@ -199,6 +203,9 @@ static inline void flash_change_rw_func(flash_handler_t read, flash_handler_t wr
  *              Risk description: When the chip power supply voltage is relatively low, due to the unstable power supply,
  *              there may be a risk of error in the operation of the flash (especially for the write and erase operations.
  *              If an abnormality occurs, the firmware and user data may be rewritten, resulting in the final Product failure)
+ *
+ *              Attention: The erase/write endurance of the flash data area is 100,000 cycles, and read operations do not affect the endurance.
+ *              For applications that frequently update data, please adopt a wear-leveling strategy to avoid a single area exceeding the endurance limit.
  */
 _attribute_text_sec_ void flash_erase_sector(unsigned long addr);
 
@@ -218,6 +225,9 @@ _attribute_text_sec_ void flash_erase_sector(unsigned long addr);
  *              Risk description: When the chip power supply voltage is relatively low, due to the unstable power supply,
  *              there may be a risk of error in the operation of the flash (especially for the write and erase operations.
  *              If an abnormality occurs, the firmware and user data may be rewritten, resulting in the final Product failure)
+ *
+ *              Attention: The erase/write endurance of the flash data area is 100,000 cycles, and read operations do not affect the endurance.
+ *              For applications that frequently update data, please adopt a wear-leveling strategy to avoid a single area exceeding the endurance limit.
  */
 _attribute_text_sec_ void flash_erase_block_32k(unsigned long addr);
 
@@ -237,6 +247,9 @@ _attribute_text_sec_ void flash_erase_block_32k(unsigned long addr);
  *              Risk description: When the chip power supply voltage is relatively low, due to the unstable power supply,
  *              there may be a risk of error in the operation of the flash (especially for the write and erase operations.
  *              If an abnormality occurs, the firmware and user data may be rewritten, resulting in the final Product failure)
+ *
+ *              Attention: The erase/write endurance of the flash data area is 100,000 cycles, and read operations do not affect the endurance.
+ *              For applications that frequently update data, please adopt a wear-leveling strategy to avoid a single area exceeding the endurance limit.
  */
 _attribute_text_sec_ void flash_erase_block_64k(unsigned long addr);
 
@@ -299,6 +312,9 @@ _attribute_text_sec_ void flash_4read(unsigned long addr, unsigned long len, uns
  *              Risk description: When the chip power supply voltage is relatively low, due to the unstable power supply,
  *              there may be a risk of error in the operation of the flash (especially for the write and erase operations.
  *              If an abnormality occurs, the firmware and user data may be rewritten, resulting in the final Product failure)
+ *
+ *              Attention: The erase/write endurance of the flash data area is 100,000 cycles, and read operations do not affect the endurance.
+ *              For applications that frequently update data, please adopt a wear-leveling strategy to avoid a single area exceeding the endurance limit.
  */
 _attribute_text_sec_ void flash_page_program(unsigned long addr, unsigned long len, unsigned char *buf);
 
@@ -323,6 +339,9 @@ _attribute_text_sec_ void flash_page_program(unsigned long addr, unsigned long l
  *              Risk description: When the chip power supply voltage is relatively low, due to the unstable power supply,
  *              there may be a risk of error in the operation of the flash (especially for the write and erase operations.
  *              If an abnormality occurs, the firmware and user data may be rewritten, resulting in the final Product failure)
+ *
+ *              Attention: The erase/write endurance of the flash data area is 100,000 cycles, and read operations do not affect the endurance.
+ *              For applications that frequently update data, please adopt a wear-leveling strategy to avoid a single area exceeding the endurance limit.
  */
 _attribute_text_sec_ void flash_quad_page_program(unsigned long addr, unsigned long len, unsigned char *buf);
 

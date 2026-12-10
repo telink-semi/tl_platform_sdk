@@ -44,7 +44,9 @@ unsigned int rxmb_individual_mask[4]={
          CAN_RX_MB_STD_MASK(0xff, 0, 0),
          CAN_RX_MB_STD_MASK(0xff, 0, 0),
 };
-can_timing_config_t can_timing_cfg;
+can_timing_config_t timing_cfg={
+        .nsjw =1,
+};
 can_mb_cfg_t can_mb_cfg;
 
 can_frame_t rx_frame[4];
@@ -76,7 +78,12 @@ can_pn_config_t pn_cfg={
     .upper_word1    = 0xffffffff,
 };
 
-#define CAN_BIT_RATE            1000000
+can_baud_rate_t  rate_cfg={
+    .nominal_bit_rate = 1000000,
+    .nominal_sampling_rate = 0.8,
+    .nominal_sampling_rate_min=0.78,
+    .nominal_sampling_rate_max=0.82,
+};
 void user_init(void)
 {
     //io
@@ -101,10 +108,10 @@ void user_init(void)
     can_enter_freeze_mode(CAN_MODULE_SEL);
 
     //init
-    can_cal_timing_config(CAN_MODULE_SEL,CAN_BIT_RATE,sys_clk.pclk *1000000,&can_timing_cfg,0.75);
+    can_cal_timing_config(CAN_MODULE_SEL,&rate_cfg,sys_clk.pclk *1000000,&timing_cfg);
     can_mb_cfg.mb_max         =  16;
     can_mb_cfg.mb_data_size   =  CAN_8BYTE_PERMB;
-    can_init(CAN_MODULE_SEL,&can_timing_cfg,&can_mb_cfg,1,0);
+    can_init(CAN_MODULE_SEL,&timing_cfg,&can_mb_cfg,1,0);
 
     //rxmb id filter/active
     for(unsigned char i=0;i< sizeof(rxmb_cfg)/sizeof(can_rx_mb_config_t);i++){
@@ -126,7 +133,12 @@ void user_init(void)
     can_set_pn_config(CAN_MODULE_SEL,&pn_cfg);
     can_set_pn_irq_mask(CAN_MODULE_SEL,CAN_PN_MATCH_IRQ|CAN_PN_TIMEOUT_IRQ);
 #endif
+#if defined(MCU_CORE_TL325X)
+    clic_init();
+    clic_interrupt_enable(IRQ_CAN0);
+#else
     plic_interrupt_enable(IRQ_CAN0);
+#endif
     core_interrupt_enable();
     can_exit_freeze_mode(CAN_MODULE_SEL);
 
@@ -212,5 +224,9 @@ _attribute_ram_code_sec_ void can0_irq_handler(void){
      }
 }
 
+#if defined(MCU_CORE_TL325X)
+CLIC_ISR_REGISTER(can0_irq_handler, IRQ_CAN0)
+#else
 PLIC_ISR_REGISTER(can0_irq_handler, IRQ_CAN0)
+#endif
 #endif

@@ -27,11 +27,11 @@
 
 #define SD_ADC_VBAT_4P_250MV_INTERVAL        250
 
-volatile unsigned char g_sd_adc_divider=1;
-volatile unsigned short g_sd_adc_downsample_rate=128;
+_attribute_data_retention_sec_ volatile unsigned char g_sd_adc_divider=1;
+_attribute_data_retention_sec_ volatile unsigned short g_sd_adc_downsample_rate=128;
 
 /* The variable "g_sd_adc_vbat_mode" is used to determine whether the current mode is VBAT measurement mode during voltage conversion. */
-static unsigned char g_sd_adc_vbat_mode = 0;
+_attribute_data_retention_sec_ static unsigned char g_sd_adc_vbat_mode = 0;
 
 /**
  * @brief Structure to store raw ADC voltage readings at four calibrated VBAT points.
@@ -83,9 +83,13 @@ _attribute_data_retention_sec_ volatile double vbat_gain_a = 1;
 _attribute_data_retention_sec_ volatile double vbat_gain_b = 1;
 _attribute_data_retention_sec_ volatile double vbat_offset_c = 0;
 
-extern unsigned char g_sd_adc_vbat_2v2_calib_flag;
-extern unsigned char g_sd_adc_gpio_div_off_flag;
-extern unsigned char g_sd_adc_vbat_4p_calib_flag;  /*4p calib logic flag*/
+_attribute_data_retention_sec_ volatile signed short g_sd_adc_temp_sensor_ideal_val = 250;
+_attribute_data_retention_sec_ volatile signed short g_sd_adc_temp_sensor_sample_val = 250;
+_attribute_data_retention_sec_ static volatile unsigned char g_sd_adc_temp_sensor_calib_flag = 0; /*set when valid temp sensor calibration values are loaded*/
+
+extern _attribute_data_retention_sec_ unsigned char g_sd_adc_vbat_2v2_calib_flag;
+extern _attribute_data_retention_sec_ unsigned char g_sd_adc_gpio_div_off_flag;
+extern _attribute_data_retention_sec_ unsigned char g_sd_adc_vbat_4p_calib_flag;  /*4p calib logic flag*/
 typedef struct {
     unsigned char areg_06;             
     unsigned char areg_14;             
@@ -192,6 +196,21 @@ void sd_adc_set_vbat_4p_calib_vref(signed short vol2v2, signed short vol2v225, s
     g_sd_adc_4p_gain.vbat_2v225_to_2v25_gain = (double)SD_ADC_VBAT_4P_250MV_INTERVAL / (g_sd_adc_4p_voltage.vbat_2v25_vol_10000x - g_sd_adc_4p_voltage.vbat_2v225_vol_10000x);
     g_sd_adc_4p_gain.vbat_2v25_to_2v275_gain = (double)SD_ADC_VBAT_4P_250MV_INTERVAL / (g_sd_adc_4p_voltage.vbat_2v275_vol_10000x - g_sd_adc_4p_voltage.vbat_2v25_vol_10000x);
 }
+
+/**
+ * @brief This function is used to calibrate the temperature sensor.
+ * @param[in] ideal_val - temperature sensor ideal calibration value.
+ * @param[in] sample_val - temperature sensor sample calibration value.
+ * @return none
+ * @note If you perform the calibration yourself, remember to check the range of the input parameters before calling this interface.
+ */
+void sd_adc_set_temp_sensor_calib(signed short ideal_val, signed short sample_val)
+{
+    g_sd_adc_temp_sensor_ideal_val = ideal_val;
+    g_sd_adc_temp_sensor_sample_val = sample_val;
+    g_sd_adc_temp_sensor_calib_flag = 1;
+}
+
 /**
  * @brief     This function servers to set the sample mode.
  * @param[in] mode -sd_adc_mux_mode_e
@@ -252,28 +271,22 @@ void sd_adc_power_on(sd_adc_mode_e mode)
     }
 
     if (CHIP_VERSION_A0 == g_chip_version) { /*chip version A0*/
-        /* save areg 0x06, 0x101, 0x14 value before modify */
-        sd_adc_pll_lpd_config.areg_101 = analog_read_reg8(areg_0x101);
-        sd_adc_pll_lpd_config.areg_14 = analog_read_reg8(0x14);
         /*lpc power on, pll on*/
-#if (PM_POWER_OPTIMIZATION)
         sd_adc_pll_lpd_config.areg_06 = g_areg_aon_06;
-        if (g_areg_aon_06 & (FLD_PD_LC_COMP_3V | FLD_PD_BBPLL_LDO)) {
+        if (sd_adc_pll_lpd_config.areg_06 & (FLD_PD_LC_COMP_3V | FLD_PD_BBPLL_LDO)) {
             g_areg_aon_06 &= ~(FLD_PD_LC_COMP_3V | FLD_PD_BBPLL_LDO);
             analog_write_reg8(areg_aon_0x06, g_areg_aon_06);
         }
-#else
-        sd_adc_pll_lpd_config.areg_06 = analog_read_reg8(areg_aon_0x06);
-        if (sd_adc_pll_lpd_config.areg_06 & (FLD_PD_LC_COMP_3V | FLD_PD_BBPLL_LDO)) {
-            analog_write_reg8(areg_aon_0x06, sd_adc_pll_lpd_config.areg_06 & (~(FLD_PD_LC_COMP_3V | FLD_PD_BBPLL_LDO)));
-        }
-#endif
         /*lpd power on*/
+        sd_adc_pll_lpd_config.areg_14 = g_areg_aon_14;
         if (sd_adc_pll_lpd_config.areg_14 & BIT(4)) {
-            analog_write_reg8(0x14, sd_adc_pll_lpd_config.areg_14 & (~BIT(4)));//lpd analog configuration must be set before lpd digital configuration, otherwise lpd may be triggered abnormally.
+            g_areg_aon_14 &= (~BIT(4));
+            analog_write_reg8(0x14, g_areg_aon_14);//lpd analog configuration must be set before lpd digital configuration, otherwise lpd may be triggered abnormally.
         }
+        sd_adc_pll_lpd_config.areg_101 = g_areg_0x101;
         if (sd_adc_pll_lpd_config.areg_101 & FLD_POWER_ON_BBPLL_SUPPLY_SWITCH) {
-            analog_write_reg8(areg_0x101, sd_adc_pll_lpd_config.areg_101 & (~FLD_POWER_ON_BBPLL_SUPPLY_SWITCH));
+            g_areg_0x101 &= (~FLD_POWER_ON_BBPLL_SUPPLY_SWITCH);
+            analog_write_reg8(areg_0x101, g_areg_0x101);
         }
     }
 
@@ -296,16 +309,16 @@ void sd_adc_power_off(sd_adc_mode_e mode)
     if (CHIP_VERSION_A0 == g_chip_version) {
         /*restore areg 0x06, 0x101, 0x14 value from the value before sd_adc_power_on*/
         if (sd_adc_pll_lpd_config.areg_06 & (FLD_PD_LC_COMP_3V | FLD_PD_BBPLL_LDO)) {
-#if (PM_POWER_OPTIMIZATION)
             g_areg_aon_06 = sd_adc_pll_lpd_config.areg_06;
-#endif
-            analog_write_reg8(areg_aon_0x06, sd_adc_pll_lpd_config.areg_06); //ana_reg_0x06[0]=1'0, pll ldo power on
+            analog_write_reg8(areg_aon_0x06, g_areg_aon_06); //ana_reg_0x06[0]=1'0, pll ldo power on
         }
         if (sd_adc_pll_lpd_config.areg_101 & FLD_POWER_ON_BBPLL_SUPPLY_SWITCH) {
-            analog_write_reg8(areg_0x101, sd_adc_pll_lpd_config.areg_101); //ana_reg_0x101[5]=1'0, pll supply switch power on
+            g_areg_0x101 = sd_adc_pll_lpd_config.areg_101;
+            analog_write_reg8(areg_0x101, g_areg_0x101); //ana_reg_0x101[5]=1'0, pll supply switch power on
         }
         if (sd_adc_pll_lpd_config.areg_14 & BIT(4)) {
-            analog_write_reg8(0x14, sd_adc_pll_lpd_config.areg_14);
+            g_areg_aon_14 = sd_adc_pll_lpd_config.areg_14;
+            analog_write_reg8(areg_aon_0x14, g_areg_aon_14);
         }
     }
     if (g_sd_adc_vbat_2v2_calib_flag == 1 && CHIP_VERSION_A0 == g_chip_version && g_sd_adc_vbat_4p_calib_flag == 0 && g_sd_adc_vbat_mode == 1) { 
@@ -544,6 +557,9 @@ void sd_adc_temp_init(unsigned char clk_freq, sd_adc_downsample_rate_e downsampl
 {
     sd_adc_set_mux_control(SD_ADC_TEMP_MODE);
     sd_adc_set_clk_freq(clk_freq);
+    /**
+     * Note: The areg_sel_ana_input_div register has no effect on temp sensor mode, so no configuration is required.
+     */
     sd_adc_set_diff_input(SD_ADC_DC0,SD_ADC_TEMP_SENSOR_P, SD_ADC_GNDN);//DC0 only supply for temperature sensor sampling
     sd_adc_set_downsample_rate(downsample_rate);
     sd_adc_temp_sensor_power_on();
@@ -663,15 +679,66 @@ signed int sd_adc_calculate_voltage(signed int sd_adc_code,sd_adc_result_type_e 
         }
     }
 }
+
+/**
+ * @brief       Convert a float temperature value to signed short safely:
+ *              - rounding: add 0.5 for positive values / subtract 0.5 for negative values before the cast,
+ *                so the result is rounded to the nearest integer instead of truncated toward zero;
+ *              - clamping: limit the result to [-32768, 32767], so that abnormal sample codes
+ *                (e.g. filter reset / DMA misalignment) never cause an out-of-range float-to-short
+ *                conversion (undefined behavior); the worst case returns a bounded extreme value.
+ * @param[in]   val - the float temperature value (0.1 Celsius unit for TEMP_VALUE_10X, Celsius unit for TEMP_VALUE).
+ * @return      the rounded and clamped signed short value.
+ */
+static signed short sd_adc_temp_round_clamp(float val)
+{
+    float rounded = (val >= 0.0f) ? (val + 0.5f) : (val - 0.5f);
+    if (rounded > 32767.0f) {
+        return 32767;
+    }
+    if (rounded < -32768.0f) {
+        return -32768;
+    }
+    return (signed short)rounded;
+}
+
 /**
  * @brief       This function is used to convert SD_ADC sample code to celsius value.
  * @param[in]   sd_adc_code    - the adc sample code.
- * @return      Celsius value.
+ * @param[in]   type       - sd_adc_result_type_e.
+ * @return      Celsius value(TEMP_VALUE: unit Celsius, TEMP_VALUE_10X: unit 0.1 Celsius). Unsupported type returns 0.
+ * @note        The areg_sel_ana_input_div register has no effect on temp sensor.
  */
-signed short sd_adc_calculate_temperature(signed int sd_adc_code)
+signed short sd_adc_calculate_temperature(signed int sd_adc_code, sd_adc_result_type_e type)
 {
-//  sd_adc sample voltage convert to temperature: T = ((884 - V) / 1.4286) - 40 (unit:Celsius)
-     return ((signed long long)(((float)884 - ((float)sd_adc_code*(float)10/(float)g_sd_adc_downsample_rate*(float)10/(float)g_sd_adc_downsample_rate*(float)10/(float)g_sd_adc_downsample_rate/(float)2)) * (float)10000/(float)14286 ) - 40 );
+//  sd_adc sample voltage convert to temperature: T = ((884 - mv) / 1.4286) - 40 (unit:Celsius)
+//  Calibration: T_calib = (T_sample - g_sd_adc_temp_sensor_sample_val / 10) * 0.8 + g_sd_adc_temp_sensor_ideal_val / 10;
+//  Note: The computation is carried in 0.1 Celsius(10x) units internally to avoid intermediate truncation,
+//        so the TEMP_VALUE result is always consistent with TEMP_VALUE_10X / 10.
+    float temp_val = 0.0f;
+    float calib_temp_val = 0.0f;
+    signed int downsample_cubic = (signed int)g_sd_adc_downsample_rate * g_sd_adc_downsample_rate * g_sd_adc_downsample_rate;
+
+    if (type == TEMP_VALUE_10X || type == TEMP_VALUE)
+    {
+        temp_val = (8840.0f - (float)sd_adc_code * 5000.0f / downsample_cubic) / 1.4286f - 400.0f;
+        if (g_sd_adc_temp_sensor_calib_flag) {
+            /* valid calibration data loaded: apply the two-point calibration formula */
+            calib_temp_val = (temp_val - (float)g_sd_adc_temp_sensor_sample_val) * 0.8f + (float)g_sd_adc_temp_sensor_ideal_val;
+        } else {
+            /* no valid calibration data: bypass the calibration (the default 250/250 values must not apply the 0.8 slope) */
+            calib_temp_val = temp_val;
+        }
+        if (type == TEMP_VALUE)
+        {
+            calib_temp_val = calib_temp_val / 10.0f;
+        }
+        return sd_adc_temp_round_clamp(calib_temp_val);
+    }
+    else
+    {
+        return 0;
+    }
 }
 
 /**

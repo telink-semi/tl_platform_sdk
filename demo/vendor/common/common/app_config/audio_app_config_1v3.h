@@ -51,6 +51,9 @@ extern "C"
  *  codec support   input: line_in(mono only)/amic_in(mono only) /dmic_in
  *                  output: support SDM out
  *   I2S support 1 I2S (I2S2), supports TDM mode.
+ *  TL325X
+ *  codec support   output: support SDM out
+ *   I2S support 1 I2S (I2S0), not supports TDM mode.
  */
 /* audio codec case */
 #define LINE_INPUT_TO_BUF_TO_LINEOUT 1 //line_in->buff->SDM out
@@ -75,7 +78,7 @@ extern "C"
 #define DMIC_INPUT_TO_BUF_TO_I2S 15 //dmic_in->buff->I2S out
 #define LINE_INPUT_TO_BUF_TO_I2S 16 //line_in->buff->I2S out
 
-#define AUDIO_MODE               AMIC_INPUT_TO_BUF_TO_LINEOUT
+#define AUDIO_MODE               BUFFER_TO_LINEOUT
 
 #if ((AUDIO_MODE == LINE_INPUT_TO_BUF_TO_LINEOUT) || (AUDIO_MODE == AMIC_INPUT_TO_BUF_TO_LINEOUT) || (AUDIO_MODE == DMIC_INPUT_TO_BUF_TO_LINEOUT))
 /* Comment this macro if not used. */

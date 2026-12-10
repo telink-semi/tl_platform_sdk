@@ -28,14 +28,14 @@
                         ##### how to test demo #####
    ===============================================================================
    master and slave end hardware connection:scl <-> scl,sda <-> sda,gnd <-> gnd,during the test, power on the slave and then the master.
-   (+) I2C_DEVICE == I2C_MASTER_DEVICE(B91/B92/TL7518/TL721X)
+   (+) I2C_DEVICE == I2C_MASTER_DEVICE(B91/B92/TL7518/TL721X/TL753X)
        the bin is burned into the master, and the data flow situation:
        the master writes the data to the slave end, and then reads back to determine whether the written data is consistent with the read data;
-   (+) I2C_DEVICE == I2C_SLAVE_DEVICE(B91/B92/TL7518/TL721X)
-      (+) I2C_STRETCH_MODE == I2C_STRETCH_DIS(B91/B92/TL7518/TL721X)
+   (+) I2C_DEVICE == I2C_SLAVE_DEVICE(B91/B92/TL7518/TL721X/TL753X)
+      (+) I2C_STRETCH_MODE == I2C_STRETCH_DIS(B91/B92/TL7518/TL721X/TL753X)
            the bin is burned into the slave. data flow condition:
            the slave receives data from the master and then writes the received data back to the master.
-      (+) I2C_STRETCH_MODE == I2C_STRETCH_EN(B92/TL7518/TL721X)
+      (+) I2C_STRETCH_MODE == I2C_STRETCH_EN(B92/TL7518/TL721X/TL753X)
           (+)Another mechanism for communicating with the master,the bin is burned into the slave. data flow condition:
              the slave receives data from the master and then writes the received data back to the master.
    @endverbatim
@@ -229,15 +229,16 @@ void i2c_irq_handler(void)
     #if (I2C_DEVICE == I2C_MASTER_DEVICE)
         #if !defined(MCU_CORE_B91)
     if (i2c_get_irq_status(I2C_MASTER_NAK_STATUS)) {
+        i2c_master_wr_e wr_status = i2c_get_master_wr_status();
         i2c_clr_irq_status(I2C_MASTER_NAK_STATUS);
-        reg_i2c_sct1 = (FLD_I2C_LS_STOP);
+        i2c_master_trigger_stop();
         while (i2c_master_busy())
             ; //wait for the STOP signal to finish sending.
-        dma_chn_dis(I2C_TX_DMA_CHN);
-        /* In B92, TL7518, and TL721X, when sending data in the master, whether in the ID stage or data stage, if NACK signal is received,
+        /* In B92, TL7518, TL721X and TL753X, when sending data in the master, whether in the ID stage or data stage, if NACK signal is received,
          * the processing in the interrupt is disable TX_DMA, clear FIFO, stop the transmission of data, record the number of exceptions,
          * after interrupt, and process the following operations.*/
-        if (I2C_MASTER_WRITE == i2c_get_master_wr_status()) {
+        if (I2C_MASTER_WRITE == wr_status) {
+            dma_chn_dis(I2C_TX_DMA_CHN);
             i2c_clr_irq_status(I2C_TX_BUF_STATUS);
             i2c_master_write_nack_cnt++;
         }
@@ -245,7 +246,8 @@ void i2c_irq_handler(void)
          * After receiving nack, the rx_dma shall be disable to stop the data receiving and record the abnormal count,
          * If it is in the data stage the slave is abnormal, the master will not reply nack and detect abnormal problems,
          * so it continues to receive the data 0xFF.When an exception occurs, the data sent in the main_loop does not match the data received.*/
-        if (I2C_MASTER_READ == i2c_get_master_wr_status()) {
+        if (I2C_MASTER_READ == wr_status) {
+            dma_chn_dis(I2C_RX_DMA_CHN);
             i2c_master_read_nack_cnt++;
         }
     }

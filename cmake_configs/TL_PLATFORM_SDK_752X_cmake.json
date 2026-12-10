@@ -20,11 +20,10 @@
         "demo/vendor/common/common/common.c",
         "demo/vendor/common/common/hal_driver/flash",
         "demo/vendor/common/common/soc_printf.c",
+        "demo/vendor/common/common/stubs.c",
         "demo/vendor/common/common/tl_log.c",
         "demo/vendor/common/common/tl_log_transport_uart.c",
-        "demo/vendor/common/tl752x/calibration",
-        "demo/vendor/common/tl752x/exception.c",
-        "demo/vendor/common/tl752x/exception_n22.c"
+        "demo/vendor/common/tl752x/calibration"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -106,7 +105,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl752x/driver/lib"
@@ -125,16 +125,17 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl752x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   32K_Watchdog_Demo",
-        "rm -f ./32K_Watchdog_Demo.bin"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl752x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}",
+        "rm -f ./${TARGET_NAME}.bin"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl752x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   32K_Watchdog_Demo   TL_PLATFORM_SDK_752X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl752x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -167,11 +168,10 @@
         "demo/vendor/common/common/common.c",
         "demo/vendor/common/common/hal_driver/flash",
         "demo/vendor/common/common/soc_printf.c",
+        "demo/vendor/common/common/stubs.c",
         "demo/vendor/common/common/tl_log.c",
         "demo/vendor/common/common/tl_log_transport_uart.c",
-        "demo/vendor/common/tl752x/calibration",
-        "demo/vendor/common/tl752x/exception.c",
-        "demo/vendor/common/tl752x/exception_n22.c"
+        "demo/vendor/common/tl752x/calibration"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -251,7 +251,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl752x/driver/lib"
@@ -270,16 +271,17 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl752x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ADC_Demo",
-        "rm -f ./ADC_Demo.bin"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl752x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}",
+        "rm -f ./${TARGET_NAME}.bin"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl752x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ADC_Demo   TL_PLATFORM_SDK_752X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl752x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -312,11 +314,10 @@
         "demo/vendor/common/common/common.c",
         "demo/vendor/common/common/hal_driver/flash",
         "demo/vendor/common/common/soc_printf.c",
+        "demo/vendor/common/common/stubs.c",
         "demo/vendor/common/common/tl_log.c",
         "demo/vendor/common/common/tl_log_transport_uart.c",
-        "demo/vendor/common/tl752x/calibration",
-        "demo/vendor/common/tl752x/exception.c",
-        "demo/vendor/common/tl752x/exception_n22.c"
+        "demo/vendor/common/tl752x/calibration"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -398,7 +399,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl752x/driver/lib"
@@ -417,16 +419,17 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl752x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   AES_Demo",
-        "rm -f ./AES_Demo.bin"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl752x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}",
+        "rm -f ./${TARGET_NAME}.bin"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl752x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   AES_Demo   TL_PLATFORM_SDK_752X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl752x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -459,11 +462,10 @@
         "demo/vendor/common/common/common.c",
         "demo/vendor/common/common/hal_driver/flash",
         "demo/vendor/common/common/soc_printf.c",
+        "demo/vendor/common/common/stubs.c",
         "demo/vendor/common/common/tl_log.c",
         "demo/vendor/common/common/tl_log_transport_uart.c",
-        "demo/vendor/common/tl752x/calibration",
-        "demo/vendor/common/tl752x/exception.c",
-        "demo/vendor/common/tl752x/exception_n22.c"
+        "demo/vendor/common/tl752x/calibration"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -545,7 +547,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl752x/driver/lib"
@@ -564,16 +567,17 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl752x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   AUDIO_Demo",
-        "rm -f ./AUDIO_Demo.bin"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl752x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}",
+        "rm -f ./${TARGET_NAME}.bin"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl752x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   AUDIO_Demo   TL_PLATFORM_SDK_752X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl752x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -606,11 +610,10 @@
         "demo/vendor/common/common/common.c",
         "demo/vendor/common/common/hal_driver/flash",
         "demo/vendor/common/common/soc_printf.c",
+        "demo/vendor/common/common/stubs.c",
         "demo/vendor/common/common/tl_log.c",
         "demo/vendor/common/common/tl_log_transport_uart.c",
-        "demo/vendor/common/tl752x/calibration",
-        "demo/vendor/common/tl752x/exception.c",
-        "demo/vendor/common/tl752x/exception_n22.c"
+        "demo/vendor/common/tl752x/calibration"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -692,7 +695,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl752x/driver/lib"
@@ -711,18 +715,19 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl752x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   Bootloader_Demo",
-        "rm -f ./Bootloader_Demo.bin"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl752x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}",
+        "rm -f ./${TARGET_NAME}.bin"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl752x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   Bootloader_Demo   TL_PLATFORM_SDK_752X",
-        "../../../../tools/add_header/bin_pack.exe add_head ./Bootloader_Demo.bin ./Bootloader_Demo.bin  0x59485857 0x50060000 auto_len",
-        "cp ./Bootloader_Demo.bin ${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl752x/../../../demo/vendor/0_demo_v2.0/bootloader_demo/bootloader/Bootloader.bin"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl752x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}",
+        "${CMAKE_CURRENT_SOURCE_DIR}/tools/add_header/bin_pack.exe add_head ./${TARGET_NAME}.bin ./${TARGET_NAME}.bin  0x59485857 0x50060000 auto_len",
+        "cp ./${TARGET_NAME}.bin ${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl752x/../../../demo/vendor/0_demo_v2.0/bootloader_demo/bootloader/Bootloader.bin"
       ],
       "print_size": [
         "-t"
@@ -755,11 +760,10 @@
         "demo/vendor/common/common/common.c",
         "demo/vendor/common/common/hal_driver/flash",
         "demo/vendor/common/common/soc_printf.c",
+        "demo/vendor/common/common/stubs.c",
         "demo/vendor/common/common/tl_log.c",
         "demo/vendor/common/common/tl_log_transport_uart.c",
-        "demo/vendor/common/tl752x/calibration",
-        "demo/vendor/common/tl752x/exception.c",
-        "demo/vendor/common/tl752x/exception_n22.c"
+        "demo/vendor/common/tl752x/calibration"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -839,7 +843,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl752x/driver/lib"
@@ -858,16 +863,17 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl752x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   Charger_Demo",
-        "rm -f ./Charger_Demo.bin"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl752x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}",
+        "rm -f ./${TARGET_NAME}.bin"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl752x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   Charger_Demo   TL_PLATFORM_SDK_752X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl752x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -900,11 +906,10 @@
         "demo/vendor/common/common/common.c",
         "demo/vendor/common/common/hal_driver/flash",
         "demo/vendor/common/common/soc_printf.c",
+        "demo/vendor/common/common/stubs.c",
         "demo/vendor/common/common/tl_log.c",
         "demo/vendor/common/common/tl_log_transport_uart.c",
-        "demo/vendor/common/tl752x/calibration",
-        "demo/vendor/common/tl752x/exception.c",
-        "demo/vendor/common/tl752x/exception_n22.c"
+        "demo/vendor/common/tl752x/calibration"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -986,7 +991,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl752x/driver/lib"
@@ -1005,16 +1011,17 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl752x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   D25F_RF_Demo",
-        "rm -f ./D25F_RF_Demo.bin"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl752x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}",
+        "rm -f ./${TARGET_NAME}.bin"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl752x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   D25F_RF_Demo   TL_PLATFORM_SDK_752X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl752x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -1047,11 +1054,10 @@
         "demo/vendor/common/common/common.c",
         "demo/vendor/common/common/hal_driver/flash",
         "demo/vendor/common/common/soc_printf.c",
+        "demo/vendor/common/common/stubs.c",
         "demo/vendor/common/common/tl_log.c",
         "demo/vendor/common/common/tl_log_transport_uart.c",
-        "demo/vendor/common/tl752x/calibration",
-        "demo/vendor/common/tl752x/exception.c",
-        "demo/vendor/common/tl752x/exception_n22.c"
+        "demo/vendor/common/tl752x/calibration"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -1135,7 +1141,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl752x/driver/lib"
@@ -1154,16 +1161,17 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl752x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   Debug_Demo",
-        "rm -f ./Debug_Demo.bin"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl752x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}",
+        "rm -f ./${TARGET_NAME}.bin"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl752x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   Debug_Demo   TL_PLATFORM_SDK_752X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl752x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -1196,11 +1204,10 @@
         "demo/vendor/common/common/common.c",
         "demo/vendor/common/common/hal_driver/flash",
         "demo/vendor/common/common/soc_printf.c",
+        "demo/vendor/common/common/stubs.c",
         "demo/vendor/common/common/tl_log.c",
         "demo/vendor/common/common/tl_log_transport_uart.c",
-        "demo/vendor/common/tl752x/calibration",
-        "demo/vendor/common/tl752x/exception.c",
-        "demo/vendor/common/tl752x/exception_n22.c"
+        "demo/vendor/common/tl752x/calibration"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -1284,7 +1291,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl752x/driver/lib"
@@ -1303,16 +1311,17 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl752x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   Debug_RAM_Demo",
-        "rm -f ./Debug_RAM_Demo.bin"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl752x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}",
+        "rm -f ./${TARGET_NAME}.bin"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl752x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   Debug_RAM_Demo   TL_PLATFORM_SDK_752X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl752x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -1345,11 +1354,10 @@
         "demo/vendor/common/common/common.c",
         "demo/vendor/common/common/hal_driver/flash",
         "demo/vendor/common/common/soc_printf.c",
+        "demo/vendor/common/common/stubs.c",
         "demo/vendor/common/common/tl_log.c",
         "demo/vendor/common/common/tl_log_transport_uart.c",
-        "demo/vendor/common/tl752x/calibration",
-        "demo/vendor/common/tl752x/exception.c",
-        "demo/vendor/common/tl752x/exception_n22.c"
+        "demo/vendor/common/tl752x/calibration"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -1431,7 +1439,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl752x/driver/lib"
@@ -1450,16 +1459,17 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl752x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   DMA_Demo",
-        "rm -f ./DMA_Demo.bin"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl752x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}",
+        "rm -f ./${TARGET_NAME}.bin"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl752x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   DMA_Demo   TL_PLATFORM_SDK_752X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl752x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -1492,11 +1502,10 @@
         "demo/vendor/common/common/common.c",
         "demo/vendor/common/common/hal_driver/flash",
         "demo/vendor/common/common/soc_printf.c",
+        "demo/vendor/common/common/stubs.c",
         "demo/vendor/common/common/tl_log.c",
         "demo/vendor/common/common/tl_log_transport_uart.c",
-        "demo/vendor/common/tl752x/calibration",
-        "demo/vendor/common/tl752x/exception.c",
-        "demo/vendor/common/tl752x/exception_n22.c"
+        "demo/vendor/common/tl752x/calibration"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -1578,7 +1587,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl752x/driver/lib"
@@ -1597,16 +1607,17 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl752x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   Flash_Demo",
-        "rm -f ./Flash_Demo.bin"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl752x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}",
+        "rm -f ./${TARGET_NAME}.bin"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl752x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   Flash_Demo   TL_PLATFORM_SDK_752X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl752x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -1639,11 +1650,10 @@
         "demo/vendor/common/common/common.c",
         "demo/vendor/common/common/hal_driver/flash",
         "demo/vendor/common/common/soc_printf.c",
+        "demo/vendor/common/common/stubs.c",
         "demo/vendor/common/common/tl_log.c",
         "demo/vendor/common/common/tl_log_transport_uart.c",
-        "demo/vendor/common/tl752x/calibration",
-        "demo/vendor/common/tl752x/exception.c",
-        "demo/vendor/common/tl752x/exception_n22.c"
+        "demo/vendor/common/tl752x/calibration"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -1723,7 +1733,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl752x/driver/lib"
@@ -1742,16 +1753,17 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl752x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   GPIO_Demo",
-        "rm -f ./GPIO_Demo.bin"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl752x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}",
+        "rm -f ./${TARGET_NAME}.bin"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl752x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   GPIO_Demo   TL_PLATFORM_SDK_752X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl752x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -1784,11 +1796,10 @@
         "demo/vendor/common/common/common.c",
         "demo/vendor/common/common/hal_driver/flash",
         "demo/vendor/common/common/soc_printf.c",
+        "demo/vendor/common/common/stubs.c",
         "demo/vendor/common/common/tl_log.c",
         "demo/vendor/common/common/tl_log_transport_uart.c",
-        "demo/vendor/common/tl752x/calibration",
-        "demo/vendor/common/tl752x/exception.c",
-        "demo/vendor/common/tl752x/exception_n22.c"
+        "demo/vendor/common/tl752x/calibration"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -1870,7 +1881,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl752x/driver/lib"
@@ -1889,16 +1901,17 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl752x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   I2C_Demo",
-        "rm -f ./I2C_Demo.bin"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl752x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}",
+        "rm -f ./${TARGET_NAME}.bin"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl752x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   I2C_Demo   TL_PLATFORM_SDK_752X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl752x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -1931,11 +1944,10 @@
         "demo/vendor/common/common/common.c",
         "demo/vendor/common/common/hal_driver/flash",
         "demo/vendor/common/common/soc_printf.c",
+        "demo/vendor/common/common/stubs.c",
         "demo/vendor/common/common/tl_log.c",
         "demo/vendor/common/common/tl_log_transport_uart.c",
-        "demo/vendor/common/tl752x/calibration",
-        "demo/vendor/common/tl752x/exception.c",
-        "demo/vendor/common/tl752x/exception_n22.c"
+        "demo/vendor/common/tl752x/calibration"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -2017,7 +2029,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl752x/driver/lib"
@@ -2036,16 +2049,17 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl752x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   MULTI_CORE_Demo",
-        "rm -f ./MULTI_CORE_Demo.bin"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl752x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}",
+        "rm -f ./${TARGET_NAME}.bin"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl752x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   MULTI_CORE_Demo   TL_PLATFORM_SDK_752X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl752x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -2078,11 +2092,10 @@
         "demo/vendor/common/common/common.c",
         "demo/vendor/common/common/hal_driver/flash",
         "demo/vendor/common/common/soc_printf.c",
+        "demo/vendor/common/common/stubs.c",
         "demo/vendor/common/common/tl_log.c",
         "demo/vendor/common/common/tl_log_transport_uart.c",
-        "demo/vendor/common/tl752x/calibration",
-        "demo/vendor/common/tl752x/exception.c",
-        "demo/vendor/common/tl752x/exception_n22.c"
+        "demo/vendor/common/tl752x/calibration"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -2164,7 +2177,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl752x/driver/lib"
@@ -2183,16 +2197,17 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl752x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   N22_Flash_Demo_BY_MCUA",
-        "rm -f ./N22_Flash_Demo_BY_MCUA.bin"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl752x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}",
+        "rm -f ./${TARGET_NAME}.bin"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl752x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   N22_Flash_Demo_BY_MCUA   TL_PLATFORM_SDK_752X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl752x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -2225,11 +2240,10 @@
         "demo/vendor/common/common/common.c",
         "demo/vendor/common/common/hal_driver/flash",
         "demo/vendor/common/common/soc_printf.c",
+        "demo/vendor/common/common/stubs.c",
         "demo/vendor/common/common/tl_log.c",
         "demo/vendor/common/common/tl_log_transport_uart.c",
-        "demo/vendor/common/tl752x/calibration",
-        "demo/vendor/common/tl752x/exception.c",
-        "demo/vendor/common/tl752x/exception_n22.c"
+        "demo/vendor/common/tl752x/calibration"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -2311,7 +2325,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl752x/driver/lib"
@@ -2330,16 +2345,17 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl752x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   N22_RF_Demo",
-        "rm -f ./N22_RF_Demo.bin"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl752x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}",
+        "rm -f ./${TARGET_NAME}.bin"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl752x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   N22_RF_Demo   TL_PLATFORM_SDK_752X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl752x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -2372,11 +2388,10 @@
         "demo/vendor/common/common/common.c",
         "demo/vendor/common/common/hal_driver/flash",
         "demo/vendor/common/common/soc_printf.c",
+        "demo/vendor/common/common/stubs.c",
         "demo/vendor/common/common/tl_log.c",
         "demo/vendor/common/common/tl_log_transport_uart.c",
-        "demo/vendor/common/tl752x/calibration",
-        "demo/vendor/common/tl752x/exception.c",
-        "demo/vendor/common/tl752x/exception_n22.c"
+        "demo/vendor/common/tl752x/calibration"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -2458,7 +2473,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl752x/driver/lib"
@@ -2477,16 +2493,17 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl752x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   N22_STimer_Demo",
-        "rm -f ./N22_STimer_Demo.bin"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl752x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}",
+        "rm -f ./${TARGET_NAME}.bin"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl752x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   N22_STimer_Demo   TL_PLATFORM_SDK_752X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl752x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -2519,11 +2536,10 @@
         "demo/vendor/common/common/common.c",
         "demo/vendor/common/common/hal_driver/flash",
         "demo/vendor/common/common/soc_printf.c",
+        "demo/vendor/common/common/stubs.c",
         "demo/vendor/common/common/tl_log.c",
         "demo/vendor/common/common/tl_log_transport_uart.c",
-        "demo/vendor/common/tl752x/calibration",
-        "demo/vendor/common/tl752x/exception.c",
-        "demo/vendor/common/tl752x/exception_n22.c"
+        "demo/vendor/common/tl752x/calibration"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -2605,7 +2621,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl752x/driver/lib"
@@ -2624,16 +2641,17 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl752x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   N22_TRAP_Demo",
-        "rm -f ./N22_TRAP_Demo.bin"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl752x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}",
+        "rm -f ./${TARGET_NAME}.bin"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl752x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   N22_TRAP_Demo   TL_PLATFORM_SDK_752X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl752x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -2666,11 +2684,10 @@
         "demo/vendor/common/common/common.c",
         "demo/vendor/common/common/hal_driver/flash",
         "demo/vendor/common/common/soc_printf.c",
+        "demo/vendor/common/common/stubs.c",
         "demo/vendor/common/common/tl_log.c",
         "demo/vendor/common/common/tl_log_transport_uart.c",
-        "demo/vendor/common/tl752x/calibration",
-        "demo/vendor/common/tl752x/exception.c",
-        "demo/vendor/common/tl752x/exception_n22.c"
+        "demo/vendor/common/tl752x/calibration"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -2752,7 +2769,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl752x/driver/lib"
@@ -2771,16 +2789,17 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl752x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   PM_D25F",
-        "rm -f ./PM_D25F.bin"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl752x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}",
+        "rm -f ./${TARGET_NAME}.bin"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl752x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   PM_D25F   TL_PLATFORM_SDK_752X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl752x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -2813,11 +2832,10 @@
         "demo/vendor/common/common/common.c",
         "demo/vendor/common/common/hal_driver/flash",
         "demo/vendor/common/common/soc_printf.c",
+        "demo/vendor/common/common/stubs.c",
         "demo/vendor/common/common/tl_log.c",
         "demo/vendor/common/common/tl_log_transport_uart.c",
-        "demo/vendor/common/tl752x/calibration",
-        "demo/vendor/common/tl752x/exception.c",
-        "demo/vendor/common/tl752x/exception_n22.c"
+        "demo/vendor/common/tl752x/calibration"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -2899,7 +2917,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl752x/driver/lib"
@@ -2918,16 +2937,17 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl752x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   PM_N22",
-        "rm -f ./PM_N22.bin"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl752x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}",
+        "rm -f ./${TARGET_NAME}.bin"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl752x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   PM_N22   TL_PLATFORM_SDK_752X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl752x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -2960,11 +2980,10 @@
         "demo/vendor/common/common/common.c",
         "demo/vendor/common/common/hal_driver/flash",
         "demo/vendor/common/common/soc_printf.c",
+        "demo/vendor/common/common/stubs.c",
         "demo/vendor/common/common/tl_log.c",
         "demo/vendor/common/common/tl_log_transport_uart.c",
-        "demo/vendor/common/tl752x/calibration",
-        "demo/vendor/common/tl752x/exception.c",
-        "demo/vendor/common/tl752x/exception_n22.c"
+        "demo/vendor/common/tl752x/calibration"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -3048,7 +3067,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl752x/driver/lib"
@@ -3067,16 +3087,17 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl752x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   SPI_Demo",
-        "rm -f ./SPI_Demo.bin"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl752x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}",
+        "rm -f ./${TARGET_NAME}.bin"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl752x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   SPI_Demo   TL_PLATFORM_SDK_752X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl752x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -3109,11 +3130,10 @@
         "demo/vendor/common/common/common.c",
         "demo/vendor/common/common/hal_driver/flash",
         "demo/vendor/common/common/soc_printf.c",
+        "demo/vendor/common/common/stubs.c",
         "demo/vendor/common/common/tl_log.c",
         "demo/vendor/common/common/tl_log_transport_uart.c",
-        "demo/vendor/common/tl752x/calibration",
-        "demo/vendor/common/tl752x/exception.c",
-        "demo/vendor/common/tl752x/exception_n22.c"
+        "demo/vendor/common/tl752x/calibration"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -3197,7 +3217,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl752x/driver/lib"
@@ -3216,16 +3237,17 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl752x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   STIMER_Demo",
-        "rm -f ./STIMER_Demo.bin"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl752x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}",
+        "rm -f ./${TARGET_NAME}.bin"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl752x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   STIMER_Demo   TL_PLATFORM_SDK_752X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl752x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -3258,11 +3280,10 @@
         "demo/vendor/common/common/common.c",
         "demo/vendor/common/common/hal_driver/flash",
         "demo/vendor/common/common/soc_printf.c",
+        "demo/vendor/common/common/stubs.c",
         "demo/vendor/common/common/tl_log.c",
         "demo/vendor/common/common/tl_log_transport_uart.c",
-        "demo/vendor/common/tl752x/calibration",
-        "demo/vendor/common/tl752x/exception.c",
-        "demo/vendor/common/tl752x/exception_n22.c"
+        "demo/vendor/common/tl752x/calibration"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -3346,7 +3367,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl752x/driver/lib"
@@ -3365,16 +3387,17 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl752x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   TIMER_Demo",
-        "rm -f ./TIMER_Demo.bin"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl752x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}",
+        "rm -f ./${TARGET_NAME}.bin"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl752x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   TIMER_Demo   TL_PLATFORM_SDK_752X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl752x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -3407,11 +3430,10 @@
         "demo/vendor/common/common/common.c",
         "demo/vendor/common/common/hal_driver/flash",
         "demo/vendor/common/common/soc_printf.c",
+        "demo/vendor/common/common/stubs.c",
         "demo/vendor/common/common/tl_log.c",
         "demo/vendor/common/common/tl_log_transport_uart.c",
-        "demo/vendor/common/tl752x/calibration",
-        "demo/vendor/common/tl752x/exception.c",
-        "demo/vendor/common/tl752x/exception_n22.c"
+        "demo/vendor/common/tl752x/calibration"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -3493,7 +3515,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl752x/driver/lib"
@@ -3512,16 +3535,17 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl752x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   TRAP_Demo",
-        "rm -f ./TRAP_Demo.bin"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl752x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}",
+        "rm -f ./${TARGET_NAME}.bin"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl752x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   TRAP_Demo   TL_PLATFORM_SDK_752X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl752x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -3554,11 +3578,10 @@
         "demo/vendor/common/common/common.c",
         "demo/vendor/common/common/hal_driver/flash",
         "demo/vendor/common/common/soc_printf.c",
+        "demo/vendor/common/common/stubs.c",
         "demo/vendor/common/common/tl_log.c",
         "demo/vendor/common/common/tl_log_transport_uart.c",
-        "demo/vendor/common/tl752x/calibration",
-        "demo/vendor/common/tl752x/exception.c",
-        "demo/vendor/common/tl752x/exception_n22.c"
+        "demo/vendor/common/tl752x/calibration"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -3640,7 +3663,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl752x/driver/lib"
@@ -3659,16 +3683,17 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl752x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   TRNG_Demo",
-        "rm -f ./TRNG_Demo.bin"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl752x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}",
+        "rm -f ./${TARGET_NAME}.bin"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl752x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   TRNG_Demo   TL_PLATFORM_SDK_752X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl752x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -3701,11 +3726,10 @@
         "demo/vendor/common/common/common.c",
         "demo/vendor/common/common/hal_driver/flash",
         "demo/vendor/common/common/soc_printf.c",
+        "demo/vendor/common/common/stubs.c",
         "demo/vendor/common/common/tl_log.c",
         "demo/vendor/common/common/tl_log_transport_uart.c",
-        "demo/vendor/common/tl752x/calibration",
-        "demo/vendor/common/tl752x/exception.c",
-        "demo/vendor/common/tl752x/exception_n22.c"
+        "demo/vendor/common/tl752x/calibration"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -3787,7 +3811,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl752x/driver/lib"
@@ -3806,16 +3831,17 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl752x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   UART_Demo",
-        "rm -f ./UART_Demo.bin"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl752x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}",
+        "rm -f ./${TARGET_NAME}.bin"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl752x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   UART_Demo   TL_PLATFORM_SDK_752X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl752x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -3849,11 +3875,10 @@
         "demo/vendor/common/common/common.c",
         "demo/vendor/common/common/hal_driver/flash",
         "demo/vendor/common/common/soc_printf.c",
+        "demo/vendor/common/common/stubs.c",
         "demo/vendor/common/common/tl_log.c",
         "demo/vendor/common/common/tl_log_transport_uart.c",
-        "demo/vendor/common/tl752x/calibration",
-        "demo/vendor/common/tl752x/exception.c",
-        "demo/vendor/common/tl752x/exception_n22.c"
+        "demo/vendor/common/tl752x/calibration"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -3946,7 +3971,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl752x/driver/lib"
@@ -3965,16 +3991,17 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl752x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   USB0_Demo",
-        "rm -f ./USB0_Demo.bin"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl752x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}",
+        "rm -f ./${TARGET_NAME}.bin"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl752x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   USB0_Demo   TL_PLATFORM_SDK_752X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl752x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"

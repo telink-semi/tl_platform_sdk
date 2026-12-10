@@ -29,10 +29,11 @@
 #include "lib/include/clock.h"
 #include "dma.h"
 
+#define PM_POWER_OPTIMIZATION  1
 
 /**
  * @brief these analog register can store data in deep sleep mode or deep sleep with SRAM retention mode.
- *        Reset these analog registers by watchdog, software reboot (sys_reboot()), RESET Pin, power cycle, 32k watchdog, vbus detect.
+ *        Reset these analog registers by watchdog, software reboot (tlk_sys_reboot()), RESET Pin, power cycle, 32k watchdog, vbus detect.
  */
 #define PM_ANA_REG_WD_CLR_BUF1 0x36 // initial value 0x00.
 #define PM_ANA_REG_WD_CLR_BUF2 0x37 // initial value 0x00.
@@ -70,8 +71,8 @@ typedef enum
 typedef enum
 {
     //available mode for customer
-    SUSPEND_MODE   = 0x00,
-    DEEPSLEEP_MODE = 0xf0,                  //when use deep mode pad wakeup(low or high level), if the high(low) level always in the pad,
+    SUSPEND_MODE                    = 0x00,
+    DEEPSLEEP_MODE                  = 0xf0, //when use deep mode pad wakeup(low or high level), if the high(low) level always in the pad,
                                             //system will not enter sleep and go to below of pm API, will reboot by core_6f = 0x20.
                                             //deep retention also had this issue, but not to reboot.
     DEEPSLEEP_MODE_RET_SRAM_LOW32K  = 0x01, //for boot from sram
@@ -79,7 +80,7 @@ typedef enum
     DEEPSLEEP_MODE_RET_SRAM_LOW128K = 0x07, //for boot from sram
     DEEPSLEEP_MODE_RET_SRAM_LOW256K = 0x0f, //for boot from sram
     //not available mode
-    DEEPSLEEP_RETENTION_FLAG = 0x0F,
+    DEEPSLEEP_RETENTION_FLAG        = 0x0F,
 } pm_sleep_mode_e;
 
 /**
@@ -97,7 +98,8 @@ typedef enum
 
                                             2.When entering sleep, keep the input voltage and reference voltage difference must be greater than 30mV, otherwise can not enter sleep normally, crash occurs.
                                           */
-    //   PM_WAKEUP_SHUTDOWN     = BIT(7),
+    PM_WAKEUP_FILTER     = BIT(8),
+    PM_WAKEUP_PAD_FILTER = PM_WAKEUP_PAD | PM_WAKEUP_FILTER, /**< pad wakeup with filter. The filter is also enabled when PM_WAKEUP_TIMER is selected. */
 } pm_sleep_wakeup_src_e;
 
 /**
@@ -132,7 +134,7 @@ typedef enum
     MCU_HW_REBOOT_TIMER_WATCHDOG = BIT(5), /**< If determine whether is 32k watchdog/timer watchdog,can also use the interface wd_32k_get_status()/wd_get_status() to determine. */
     MCU_HW_REBOOT_32K_WATCHDOG   = BIT(6), /**< - When the 32k watchdog/timer watchdog status is set to 1, if it is not cleared:
                                               - power cyele/vbus detect/reset pin come back, the status is lost;
-                                              - but software reboot(sys_reboot())/deep/deepretation/32k watchdog come back,the status remains;
+                                              - but software reboot(tlk_sys_reboot())/deep/deepretation/32k watchdog come back,the status remains;
                                               */
 
     MCU_STATUS_POWER_ON          = MCU_POWER_ON,
@@ -198,7 +200,7 @@ typedef enum
 extern pm_power_cfg_e g_dvdd_vol;
 
 /**
- * @brief   early wakeup time
+ * @brief   early wake up time
  */
 typedef struct
 {
@@ -236,8 +238,47 @@ typedef struct
 
 extern _attribute_aligned_(4) pm_status_info_s g_pm_status_info;
 
+/**
+ * @brief       This function serves to get whether the last wakeup was triggered by pad.
+ * @return      non-zero if the last wakeup was triggered by pad, otherwise 0.
+ */
+static _always_inline unsigned char pm_get_is_pad_wakeup(void)
+{
+    return g_pm_status_info.is_pad_wakeup;
+}
+
+/**
+ * @brief       This function serves to get the wakeup source of the last sleep.
+ * @return      wakeup source, refer to pm_wakeup_status_e.
+ * @note        The wakeup source is sampled in the sleep-wakeup flow and cached in g_pm_status_info.
+ */
+static _always_inline pm_wakeup_status_e pm_get_wakeup_src_status(void)
+{
+    return ((pm_wakeup_status_e)g_pm_status_info.wakeup_src);
+}
+
+/**
+ * @brief       This function serves to get the mcu status of the last boot.
+ * @return      mcu status, refer to pm_mcu_status.
+ */
+static _always_inline pm_mcu_status pm_get_mcu_status(void)
+{
+    return ((pm_mcu_status)g_pm_status_info.mcu_status);
+}
+
+/**
+ * @brief       This function serves to check whether the last boot is a wakeup from
+ *              deep sleep with retention.
+ * @return      MCU_STATUS_DEEPRET_BACK if the last boot is a deep-retention wakeup, otherwise 0.
+ * @note        The return value is g_pm_status_info.mcu_status masked with MCU_STATUS_DEEPRET_BACK,
+ *              so it is usually used as a boolean condition.
+ */
+static _always_inline pm_mcu_status pm_get_is_mcu_status_deepret_wakeup(void)
+{
+    return ((pm_mcu_status)g_pm_status_info.mcu_status & MCU_STATUS_DEEPRET_BACK);
+}
+
 extern _attribute_data_retention_sec_ unsigned char g_pm_vbat_v;
-extern unsigned char                                g_areg_aon_7f;
 
 /**
  * @brief       This function serves to get wakeup source.
@@ -288,7 +329,8 @@ static _always_inline void pm_set_vbat_type(vbat_type_e vbat_v)
      * ---------------------------------------------------------------------------
      * <3>:pd_vbat_sw  default:1,->vbat_v Power down of bypass switch(VBAT LDO).
      */
-    analog_write_reg8(areg_aon_0x06, (analog_read_reg8(areg_aon_0x06) | FLD_PD_VBAT_SW) & ~(vbat_v));
+    g_areg_aon_06 = (g_areg_aon_06 | FLD_PD_VBAT_SW) & ~(vbat_v);
+    analog_write_reg8(areg_aon_0x06, g_areg_aon_06);
 }
 
 /**
@@ -366,7 +408,11 @@ void pm_set_suspend_power_cfg(pm_pd_module_e value, unsigned char on_off);
  * @return      indicate whether the cpu is wake up successful.
  * @attention   Must ensure that all GPIOs cannot be floating status before going to sleep to prevent power leakage.
  */
+#if PM_POWER_OPTIMIZATION
+_attribute_ram_code_sec_optimize_o2_noinline_ int pm_sleep_wakeup(pm_sleep_mode_e sleep_mode, pm_sleep_wakeup_src_e wakeup_src, pm_wakeup_tick_type_e wakeup_tick_type, unsigned int wakeup_tick);
+#else
 _attribute_text_sec_ int pm_sleep_wakeup(pm_sleep_mode_e sleep_mode, pm_sleep_wakeup_src_e wakeup_src, pm_wakeup_tick_type_e wakeup_tick_type, unsigned int wakeup_tick);
+#endif
 
 /**
  * @brief       This function is used to obtain the cause of software reboot.
@@ -376,12 +422,25 @@ _attribute_text_sec_ int pm_sleep_wakeup(pm_sleep_mode_e sleep_mode, pm_sleep_wa
 pm_sw_reboot_reason_e pm_get_sw_reboot_event(void);
 
 /**
- * @brief       This function serves to switch digital module power.
- * @param[in]   module - digital module.
- * @param[in]   power_sel - power up or power down.
+ * @brief       This function serves to test different voltages from pd3.
+ * @param[in]   mux_sel - select different voltages from pd3.
  * @return      none.
  */
-_attribute_ram_code_sec_optimize_o2_noinline_ void pm_set_dig_module_power_switch(pm_pd_module_e module, pm_power_sel_e power_sel);
+void pm_set_probe_vol_to_pd3(pm_vol_mux_sel_e mux_sel);
+
+/**
+ * @brief       This function serves to update wakeup status.
+ * @param[in]   clr_en  - Whether to set the value of the status register to a fixed value.
+ *                        If the interface is called twice, the first time it is not modified, clr_en=0;
+ *                        if the interface is called once, it is modified, clr_en=1.
+ * @return      none.
+ * @note        After calling this interface, it is necessary to clear the flag of the timer watchdog or the 32k watchdog.
+ *              Otherwise, if the flag remains set, it may affect the next judgment.
+ *              After calling this interface, other states are set to fixed values.
+ *              Therefore, this interface cannot be called twice,
+ *              and if it is called twice, the state will be fixed to one state, not the correct state.
+ */
+_attribute_ram_code_sec_noinline_ void pm_update_status_info(unsigned char clr_en);
 
 /**
  * @brief       This function serves to set dvdd
@@ -407,40 +466,6 @@ _attribute_ram_code_sec_optimize_o2_noinline_ void pm_set_dig_module_power_switc
  *                Therefore, make sure to call this interface to restore the voltage to 0.8V before going to sleep.
  */
 drv_api_status_e pm_set_dvdd(pm_power_cfg_e vol, dma_chn_e chn, unsigned int dma_timeout_us);
-
-/**
- * @brief       This function serves to test different voltages from pd3.
- * @param[in]   mux_sel - select different voltages from pd3.
- * @return      none.
- */
-void pm_set_probe_vol_to_pd3(pm_vol_mux_sel_e mux_sel);
-
-/**
- * @brief       This function serves to update wakeup status.
- * @param[in]   clr_en  - Whether to set the value of the status register to a fixed value.
- *                        If the interface is called twice, the first time it is not modified, clr_en=0;
- *                        if the interface is called once, it is modified, clr_en=1.
- * @return      none.
- * @note        After calling this interface, it is necessary to clear the flag of the timer watchdog or the 32k watchdog.
- *              Otherwise, if the flag remains set, it may affect the next judgment.
- *              After calling this interface, other states are set to fixed values.
- *              Therefore, this interface cannot be called twice,
- *              and if it is called twice, the state will be fixed to one state, not the correct state.
- */
-_attribute_ram_code_sec_noinline_ void pm_update_status_info(unsigned char clr_en);
-
-/**
- * @brief       This function serves to set system power mode.
- * @param[in]   power_mode  - power mode(LDO/DCDC/LDO_DCDC).
- * @return      none.
- * @note        pd_dcdc_ldo_sw<1:0>, dcdc & bypass ldo status bits:
-                    dcdc_0p94   dcdc_1p8     ldo_0p94    ldo_1p8
-                00:     N           N           Y           Y
-                01:     Y           N           N           Y
-                10:     Y           N           N           N
-                11:     Y           Y           N           N
- */
-_attribute_ram_code_sec_noinline_ void pm_set_power_mode(power_mode_e power_mode);
 
 /**
  * @brief      This function serves to update vdd0p94 and vddo1p8 current value current from global variable.
@@ -469,3 +494,11 @@ _attribute_ram_code_sec_noinline_ void pm_set_vdd0p94(pm_cal_0p94v_e value);
  * @return      none.
  */
 _attribute_ram_code_sec_optimize_o2_noinline_ void pm_sys_reboot_with_reason(pm_sw_reboot_reason_e reboot_reason, unsigned char all_ramcode_en);
+
+/**
+ * @brief       This function serves to switch digital module power.
+ * @param[in]   module - digital module.
+ * @param[in]   power_sel - power up or power down.
+ * @return      none.
+ */
+_attribute_ram_code_sec_optimize_o2_noinline_ void pm_set_dig_module_power_switch(pm_pd_module_e module, pm_power_sel_e power_sel);

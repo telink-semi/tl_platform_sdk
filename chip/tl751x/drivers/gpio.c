@@ -21,7 +21,6 @@
  *          limitations under the License.
  *
  *******************************************************************************************************/
-#include <assert.h>
 #include "gpio.h"
 
 /**********************************************************************************************************************
@@ -354,7 +353,7 @@ void gpio_set_up_down_res(gpio_pin_e pin, gpio_pull_type_e up_down_res)
         unsigned char group = pin >> 8;
         if (group < 7) {
             if (analog_read_reg8(0x9e + group) & (pin & 0xff)) {
-                assert(0);
+                __asm__ volatile("ecall" ::: "memory");
             }
         }
     }
@@ -554,6 +553,37 @@ void gpio_ds_dis(gpio_pin_e pin)
         BM_CLR(reg_gpio_ds(pin), bit);
     }
 }
+
+/**
+ * @brief     This function set jtag or sdp function.
+ * @param[in] pin
+ * @return    none.
+ */
+void jtag_sdp_set_pin(gpio_pin_e pin)
+{
+    gpio_input_en(pin);
+    reg_gpio_func_mux(pin) = 0;
+    gpio_function_dis(pin);
+}
+
+/**
+ * @brief     This function serves to set jtag(4 wires) pin . Where, PB[4]; PB[3]; PB[2]; PB[1] correspond to TDI; TDO; TMS; TCK functions mux respectively.
+ * @param[in] none
+ * @return    none.
+ * @note      Power-on or hardware reset will detect the level of PB0 (reboot will not detect it), detecting a low level is configured as jtag,
+               detecting a high level is configured as sdp.  the level of PB0 can not be configured internally by the software, and can only be input externally.
+ */
+void jtag_set_pin_en(void)
+{
+    jtag_sdp_set_pin(GPIO_PB4); //TDI
+    gpio_set_up_down_res(GPIO_PB4, GPIO_PIN_PULLDOWN_100K);
+    jtag_sdp_set_pin(GPIO_PB3); //TDO
+    jtag_sdp_set_pin(GPIO_PB2); //TMS
+    gpio_set_up_down_res(GPIO_PB2, GPIO_PIN_PULLUP_10K);
+    jtag_sdp_set_pin(GPIO_PB1); //TCK
+    gpio_set_up_down_res(GPIO_PB1, GPIO_PIN_PULLUP_10K);
+}
+
 /**********************************************************************************************************************
   *                                         local function implementation                                             *
   *********************************************************************************************************************/

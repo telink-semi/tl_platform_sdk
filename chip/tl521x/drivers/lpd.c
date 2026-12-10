@@ -37,8 +37,10 @@ void lpd_power_down_protect_ana_config(void)
 #if WITH_HYSTERESIS
     lpd_set_vbat_threshold(LPD_FALLING_1P673V_RISING_1P777V);
 #else
-/* set 1P731V for lixiang'project early before ATE statistical data, confirmed by weihua,wenfeng,lixiang,20260918 */
-    lpd_set_vbat_threshold(LPD_FALLING_1P731V);
+/* set 1P731V for lixiang'project early before ATE statistical data, confirmed by weihua,wenfeng,lixiang,20260918
+ * After the final discussion, it was decided to use the 1.703 gear.confirmed yangya,oulei,added by fan.zhang, 20261106.
+ * */
+    lpd_set_vbat_threshold(LPD_FALLING_1P703V);
 #endif
     lpd_ana_enable();
 }
@@ -68,11 +70,14 @@ void lpd_set_vbat_threshold(lpd_threshold_vol_e thres_vol)
 {
 #if WITH_HYSTERESIS
     /*lpd_hy_en :0x10<7>=1b'1 en_lpd_high_detect :0x13<3>=1b'0, select the threshold voltage table According to the LPD_Voltage_table document*/
-    analog_write_reg8(0x10, analog_read_reg8(0x10) | BIT(7));
-    analog_write_reg8(0x13, analog_read_reg8(0x13) & (~BIT(3)));
+    g_areg_aon_10 |= BIT(7);
+    analog_write_reg8(areg_aon_0x10, g_areg_aon_10);
 #else
-    analog_write_reg8(0x10, analog_read_reg8(0x10) & (~BIT(7)));
-    analog_write_reg8(0x13, analog_read_reg8(0x13) & (~BIT(3)));
+    g_areg_aon_10 &= (~BIT(7));
+    analog_write_reg8(areg_aon_0x10, g_areg_aon_10);
 #endif
-    analog_write_reg8(0x9, (analog_read_reg8(0x9) & 0xf0) | thres_vol);
+    g_areg_aon_13 &= (~BIT(3));
+    analog_write_reg8(areg_aon_0x13, g_areg_aon_13);
+    g_areg_aon_09 = (g_areg_aon_09 & 0xf0) | thres_vol;
+    analog_write_reg8(areg_aon_0x09, g_areg_aon_09);
 }

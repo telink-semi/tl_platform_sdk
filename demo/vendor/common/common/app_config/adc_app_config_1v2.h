@@ -38,16 +38,29 @@ extern "C"
 #define  GPIO_L_CHNN_SAMPLE_SIGNAL     ADC0_GPIO_PC3N
 #define  GPIO_R_CHNP_SAMPLE_SIGNAL     ADC0_GPIO_PC4P
 #define  GPIO_R_CHNN_SAMPLE_SIGNAL     ADC0_GPIO_PC5N
+#elif defined(MCU_CORE_TL523X)
+#define  GPIO_M_CHNP_SAMPLE_SIGNAL     ADC0_GPIO_PB4P
+#define  GPIO_M_CHNN_SAMPLE_SIGNAL     ADC_GND_N
+#define  GPIO_L_CHNP_SAMPLE_SIGNAL     ADC0_GPIO_PB6P
+#define  GPIO_L_CHNN_SAMPLE_SIGNAL     ADC0_GPIO_PB7N
+#define  GPIO_R_CHNP_SAMPLE_SIGNAL     ADC0_GPIO_PC4P
+#define  GPIO_R_CHNN_SAMPLE_SIGNAL     ADC_GND_N
 #endif
+
 #include "driver.h"
 #define NORMAL_MODE             1
 #define TEST_MODE               2 // For internal testing, users don't need to care
 #define DEMO_MODE               NORMAL_MODE
 
-#define ADC_SIGNAL_ADC_RUNNING_MODE   0
+#define ADC_SINGLE_ADC_RUNNING_MODE   0 /*TL523x has only one SAR, so only ADC_SINGLE_ADC_RUNNING_MODE is supported.*/
 #define ADC_DOUBLE_ADC_RUNNING_MODE   1
 
-#define ADC_MODE ADC_DOUBLE_ADC_RUNNING_MODE
+
+#define ADC_MODE ADC_SINGLE_ADC_RUNNING_MODE
+
+#if defined(MCU_CORE_TL523X) && (ADC_MODE == ADC_DOUBLE_ADC_RUNNING_MODE)
+#error "TL523X has only one SAR, ADC_DOUBLE_ADC_RUNNING_MODE is not supported."
+#endif
 
 #define ADC_NDMA_MODE           1
 #define ADC_DMA_INTERRUPT_MODE  2
@@ -65,9 +78,11 @@ extern "C"
 
 
 #define ADC0_MODULE   0 //ADC0
+#if defined(MCU_CORE_TL322X)
 #define ADC1_MODULE   1 //ADC1
+#endif
 
-#define ADC_MODULE_SEL ADC0_MODULE
+#define ADC_MODULE_SEL ADC0_MODULE  /*TL523X only supported ADC0, TL322x support both ADC0 and ADC1*/
 #define ADC_GPIO_SAMPLE         0
 #define ADC_VBAT_SAMPLE         1
 #if INTERNAL_TEST_FUNC_EN
@@ -79,17 +94,16 @@ extern "C"
 //Multiple channels can be used in DMA mode.
 #define DMA_M_1_CHN_EN      1//When using one channels in DMA mode, only M channel can be selected.
 #define DMA_M_L_2_CHN_EN    2//When using two channels in DMA mode, only M and L channels can be selected.
-#define DMA_M_L_R_3_CHN_EN  3
+#define DMA_M_L_R_3_CHN_EN  3 
 
 // The maximum value is set at 10,000.
 #define  ADC_SAMPLE_GROUP_CNT       8//Number of adc sample codes per channel.
 
-#define  ADC_FEATURE_MODE           ADC_NO_FEATURE
 
-#if (ADC_MODE == ADC_SIGNAL_ADC_RUNNING_MODE)
+#if (ADC_MODE == ADC_SINGLE_ADC_RUNNING_MODE)
     #if (ADC_SLE_DMA_MODE != ADC_NDMA_MODE )
 #define  ADC_DMA_CHN                DMA6
-#define  ADC_SAMPLE_CHN_CNT         NDMA_M_1_CHN_EN  //Number of channels enabled
+#define  ADC_SAMPLE_CHN_CNT         DMA_M_1_CHN_EN  //Number of channels enabled
 #define  ADC_M_CHN_SAMPLE_MODE      ADC_GPIO_SAMPLE
 #define  ADC_L_CHN_SAMPLE_MODE      ADC_VBAT_SAMPLE
 #define  ADC_R_CHN_SAMPLE_MODE      ADC_GPIO_SAMPLE
@@ -97,7 +111,7 @@ extern "C"
 #define  ADC_SAMPLE_CHN_CNT         NDMA_M_1_CHN_EN
 #define  ADC_SAMPLE_MODE            ADC_GPIO_SAMPLE
     #endif
-#elif (ADC_MODE == ADC_DOUBLE_ADC_RUNNING_MODE)
+#elif (ADC_MODE == ADC_DOUBLE_ADC_RUNNING_MODE && defined(MCU_CORE_TL322X))
     #if (ADC_SLE_DMA_MODE != ADC_NDMA_MODE )
 #define SAR0_DMA_CHN    DMA7
 #define SAR1_DMA_CHN    DMA6

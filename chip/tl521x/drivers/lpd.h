@@ -97,7 +97,8 @@ static _always_inline void lpd_trigger_reset_config_and_enable(unsigned char mcu
     } else {
         reg_lpd_ctrl |= FLD_LPD_FLASH_SEL;//mspi reset hold, not release
     }
-    analog_write_reg8(0x0C, (analog_read_reg8(0x0C) & (~BIT(6))));//release the analog lpd reset signal
+    g_areg_aon_0c &= (~BIT(6));
+    analog_write_reg8(areg_aon_0x0c, g_areg_aon_0c);//release the analog lpd reset signal
     reg_lpd_int_status |= FLD_LPD_FLASH_STATUS;//clear lpd irq status to prevent accidental triggering
 #if !WITH_HYSTERESIS
 /* minimum cycles based on pclk to trigger LPD flash protection. actual minimum cycles = (lpd_thres+1),lpd_thres=0~0xFE */
@@ -115,14 +116,17 @@ static _always_inline void lpd_trigger_reset_config_and_enable(unsigned char mcu
  */
 static _always_inline void lpd_ana_enable(void)
 {
-    analog_write_reg8(0x0C, (analog_read_reg8(0x0C) & (~BIT(5))));//lpd analog configuration must be set before lpd digital configuration, otherwise lpd may be triggered abnormally.
-    analog_write_reg8(0x0C, analog_read_reg8(0x0C) | BIT(6));//hold the analog lpd reset signal to prevent accidental triggering
+    g_areg_aon_0c &= (~BIT(5));
+    analog_write_reg8(areg_aon_0x0c, g_areg_aon_0c);//lpd analog configuration must be set before lpd digital configuration, otherwise lpd may be triggered abnormally.
+    g_areg_aon_0c |= BIT(6);
+    analog_write_reg8(areg_aon_0x0c, g_areg_aon_0c);//hold the analog lpd reset signal to prevent accidental triggering
 }
 
 static _always_inline void lpd_disable(void)
 {
     reg_lpd_ctrl &= ~(FLD_LPD_FLASH_SEL | FLD_LPD_FLASH_EN | FLD_LPD_FLASH_RST_MCU);//lpd digital disable
-    analog_write_reg8(0x0C, (analog_read_reg8(0x0C) | BIT(5)));
+    g_areg_aon_0c |= BIT(5);
+    analog_write_reg8(areg_aon_0x0c, g_areg_aon_0c);
 }
 
 /**

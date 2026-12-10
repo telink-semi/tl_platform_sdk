@@ -320,13 +320,20 @@ enum
 #define reg_clkzb_set REG_ADDR8(SC_BASE_ADDR + 0x56)
 
 #define reg_pvd_config    REG_ADDR8(SC_BASE_ADDR + 0x58)
+enum
+{
+    FLD_LPD_FLASH_SEL          = BIT(0),
+    FLD_LPD_FLASH_POL          = BIT(1), //LPD flash trigger polarity (level trigger): 0 trigger below threshold, 1 trigger above threshold
+    FLD_LPD_FLASH_EN           = BIT(2),
+    FLD_LPD_INT_MASK           = BIT(3),
+    FLD_LPD_FLASH_RST_MCU      = BIT(4),
+};
 
 #define reg_lpd_int_status    REG_ADDR8(SC_BASE_ADDR + 0x59)
 enum
 {
     FLD_LPD_FLASH_STATUS     = BIT(0),
     FLD_CMP_RESULT           = BIT(1),
-    FLD_LPD_RESULT           = BIT(2),
 };
 
 #define reg_i2s0_step REG_ADDR16(SC_BASE_ADDR + 0x06)

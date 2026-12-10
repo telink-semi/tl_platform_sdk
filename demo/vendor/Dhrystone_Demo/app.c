@@ -156,17 +156,46 @@ void user_init(void)
         dhry_main();
     }
 
-    #else
+#elif defined(MCU_CORE_TL523X) && (CURRENT_PER_MHZ_TEST)
+    #if (CLOCK_FREQUENCY == SYSCLK_48M_DOUBLER)
+    DOUBLER_48M_SYSCLK_48M;
+    #elif (CLOCK_FREQUENCY == SYSCLK_32M_DOUBLER)
+    DOUBLER_48M_SYSCLK_32M;
+    #elif (CLOCK_FREQUENCY == SYSCLK_24M_XTAL)
+    XTAL_24M_SYSCLK_24M;
+    #elif (CLOCK_FREQUENCY == SYSCLK_16M_XTAL)
+    XTAL_24M_SYSCLK_16M;
+    #elif (CLOCK_FREQUENCY == SYSCLK_12M_XTAL)
+    XTAL_24M_SYSCLK_12M;
+    #endif
+
+    gpio_shutdown(GPIO_ALL);
+
+    reg_rst     = 0x80304280;
+    reg_clk_en  = 0x00300280;
+    reg_rst3    = 0x00;
+    reg_clk_en3 = 0x00;
+
+    for (int i = 0; i < 1; i++) {
+        dhry_main();
+    }
+    reg_rst1    = 0x4a;
+    reg_clk_en1 = 0x0a;
+#else
 #if !(defined(MCU_CORE_TL7518_N22) || defined(MCU_CORE_TL751X_N22) || defined(MCU_CORE_TL753X_N22) || defined(MCU_CORE_TL322X_N22))
     CLOCK_INIT;
 #endif
     printf("\r\n\r\n Drystone Benchmark %d Starts ...", 1);
     dhry_main();
-    #endif
+#if defined(MCU_CORE_TL523X)
+    /* TL523X has no FPU: Dhrystone_DMIPS_Per_MHz is already scaled by 1000, e.g. 1403 means 1.403 */
+    printf("\r\n[dhrystone] : %d\r\n", Dhrystone_DMIPS_Per_MHz);
+#else
+    printf("\r\n[dhrystone] : %d.%02d\r\n", (int)Dhrystone_DMIPS_Per_MHz, (int)((Dhrystone_DMIPS_Per_MHz - (int)Dhrystone_DMIPS_Per_MHz) * 100));
+#endif
+#endif
 
-    printf("\r\n[dhrystone] : %6.2f\r\n", Dhrystone_DMIPS_Per_MHz);
     delay_ms(100);
-
     gpio_function_en(LED2);
     gpio_output_en(LED2);
     gpio_input_dis(LED2);

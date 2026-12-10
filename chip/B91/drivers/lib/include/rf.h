@@ -589,6 +589,14 @@ typedef enum
     RF_MI_P1p40 = 140, /**< MI = 1.4 */
 } rf_mi_value_e;
 
+/**
+ * @brief   Get the pointer to the idx-th default configuration for SDK internal use
+ *          (compound literal, no global array required).
+ *          idx must be a compile-time constant (0/1/2).
+ */
+#define RF_CRC_CONFIG_DEFAULT_PTR(idx) \
+    (NULL)
+
 /**********************************************************************************************************************
  *                                         RF global constants                                                        *
  *********************************************************************************************************************/
@@ -639,7 +647,7 @@ void rf_set_rxpara(void);
  * @return      -#0:idle
  *              -#1:rx_busy
  */
-static inline unsigned char rf_receiving_flag(void)
+static _always_inline unsigned char rf_receiving_flag(void)
 {
     //if the value of [2:0] of the reg_0x140840 isn't 0 , it means that the RF is in the receiving packet phase.(confirmed by jun wen).
     return ((read_reg8(0x140840) & 0x07) > 1);
@@ -651,7 +659,7 @@ static inline unsigned char rf_receiving_flag(void)
  * @return      -#0:Not in parameter setting state
  *              -#1:In parameter setting state
  */
-static inline unsigned short rf_get_state_machine_status(state_machine_status_e status)
+static _always_inline unsigned short rf_get_state_machine_status(state_machine_status_e status)
 {
     return status == read_reg8(0x140a24);
 }
@@ -661,7 +669,7 @@ static inline unsigned short rf_get_state_machine_status(state_machine_status_e 
  * @param[in]   mask    - Options that need to be enabled.
  * @return      Yes: 1, NO: 0.
  */
-static inline void rf_set_irq_mask(rf_irq_e mask)
+static _always_inline void rf_set_irq_mask(rf_irq_e mask)
 {
     BM_SET(reg_rf_irq_mask, mask);
 }
@@ -671,7 +679,7 @@ static inline void rf_set_irq_mask(rf_irq_e mask)
  * @param[in]   mask    - RX/TX irq value.
  * @return      none.
  */
-static inline void rf_clr_irq_mask(rf_irq_e mask)
+static _always_inline void rf_clr_irq_mask(rf_irq_e mask)
 {
     BM_CLR(reg_rf_irq_mask, mask);
 }
@@ -682,7 +690,7 @@ static inline void rf_clr_irq_mask(rf_irq_e mask)
  * @retval    non-zero   -  the interrupt occurred.
  * @retval    zero  -  the interrupt did not occur.
  */
-static inline unsigned short rf_get_irq_status(rf_irq_e status)
+static _always_inline unsigned short rf_get_irq_status(rf_irq_e status)
 {
     return ((unsigned short)BM_IS_SET(reg_rf_irq_status, status));
 }
@@ -695,7 +703,7 @@ static inline unsigned short rf_get_irq_status(rf_irq_e status)
  *          manually clear this flag bit so as to avoid misjudgment.
  *@return   none.
  */
-static inline void rf_clr_irq_status(rf_irq_e status)
+static _always_inline void rf_clr_irq_status(rf_irq_e status)
 {
     reg_rf_irq_status = status;
 }
@@ -706,7 +714,7 @@ static inline void rf_clr_irq_status(rf_irq_e status)
  * @param[in]   txstl_us   - adjust TX settle time.
  * @return      none.
  */
-static inline void rf_tx_settle_us(unsigned short txstl_us)
+static _always_inline void rf_tx_settle_us(unsigned short txstl_us)
 {
     REG_ADDR16(0x80140a04) = txstl_us;
 }
@@ -716,7 +724,7 @@ static inline void rf_tx_settle_us(unsigned short txstl_us)
  * @param[in]   acc   - the value of access code.
  * @return      none.
  */
-static inline void rf_access_code_comm(unsigned int acc)
+static _always_inline void rf_access_code_comm(unsigned int acc)
 {
     reg_rf_access_code = acc;
     //The following two lines of code are for trigger access code in S2,S8 mode.It has no effect on other modes.
@@ -733,7 +741,7 @@ static inline void rf_access_code_comm(unsigned int acc)
  *                        all access_code channels (0~5) are enabled.
  * @return      none
  */
-static inline void rf_rx_acc_code_pipe_en(rf_channel_e pipe)
+static _always_inline void rf_rx_acc_code_pipe_en(rf_channel_e pipe)
 {
     write_reg8(0x140c4d, (read_reg8(0x140c4d) & 0xc0) | pipe); //rx_access_code_chn_en
 }
@@ -748,7 +756,7 @@ static inline void rf_rx_acc_code_pipe_en(rf_channel_e pipe)
  *                        the access_code channel (5) is enabled.
  * @return      none
  */
-static inline void rf_tx_acc_code_pipe_en(unsigned char pipe)
+static _always_inline void rf_tx_acc_code_pipe_en(unsigned char pipe)
 {
     write_reg8(0x140a15, ((read_reg8(0x140a15) & 0xf8) | (pipe&0x07)) | BIT(4)); //Tx_Channel_man[2:0]
 }
@@ -757,7 +765,7 @@ static inline void rf_tx_acc_code_pipe_en(unsigned char pipe)
  * @brief     This function serves to reset RF Tx/Rx mode.
  * @return    none.
  */
-static inline void rf_set_tx_rx_off(void)
+static _always_inline void rf_set_tx_rx_off(void)
 {
     write_reg8(0x80140a16, 0x29);
     write_reg8(0x80140828, 0x80); // rx disable
@@ -771,7 +779,7 @@ static inline void rf_set_tx_rx_off(void)
  *           that rx is not in the process of receiving packets.Otherwise, an error may be caused.To determine
  *           whether the packet is being received, you can use the function rf_receiving_flag.
  */
-static inline void rf_set_tx_rx_off_auto_mode(void)
+static _always_inline void rf_set_tx_rx_off_auto_mode(void)
 {
     write_reg8(0x80140a00, 0x80);
 }
@@ -780,7 +788,7 @@ static inline void rf_set_tx_rx_off_auto_mode(void)
  * @brief    This function serves to set CRC advantage.
  * @return   none.
  */
-static inline void rf_set_ble_crc_adv(void)
+static _always_inline void rf_set_ble_crc_adv(void)
 {
     write_reg32(0x80140824, 0x555555);
 }
@@ -790,7 +798,7 @@ static inline void rf_set_ble_crc_adv(void)
  * @param[in]   crc  - CRC value.
  * @return      none.
  */
-static inline void rf_set_ble_crc_value(unsigned int crc)
+static _always_inline void rf_set_ble_crc_value(unsigned int crc)
 {
     write_reg32(0x80140824, crc);
 }
@@ -801,7 +809,7 @@ static inline void rf_set_ble_crc_value(unsigned int crc)
  * @param[in]  byte_len  - The longest of rx packet.
  * @return     none.
  */
-static inline void rf_set_rx_maxlen(unsigned int byte_len)
+static _always_inline void rf_set_rx_maxlen(unsigned int byte_len)
 {
     reg_rf_rxtmaxlen = byte_len;
 }
@@ -811,7 +819,7 @@ static inline void rf_set_rx_maxlen(unsigned int byte_len)
  * @param[in]   fifo_byte_size - The length of one dma fifo,the range is 0x10~0xff0(the corresponding number of fifo bytes is fifo_byte_size;and must be a multiple of 16).
  * @return      none
  */
-static inline void rf_set_rx_dma_fifo_size(unsigned short fifo_byte_size)
+static _always_inline void rf_set_rx_dma_fifo_size(unsigned short fifo_byte_size)
 {
     reg_rf_bb_rx_size = fifo_byte_size >> 4;
 }
@@ -822,7 +830,7 @@ static inline void rf_set_rx_dma_fifo_size(unsigned short fifo_byte_size)
  *                           The number of FIFOs enabled is the value of wptr_mask plus 1.(0x01,0x02,0x04,0x08,0x10,0x20)
  * @return      none
  */
-static inline void rf_set_rx_dma_fifo_num(unsigned char fifo_num)
+static _always_inline void rf_set_rx_dma_fifo_num(unsigned char fifo_num)
 {
     reg_rf_rx_wptr_mask = fifo_num; //rx_wptr_real=rx_wptr & mask:After receiving 4 packets,the address returns to original address.mask value must in (0x01,0x03,0x07,0x0f,0x1f).
 }
@@ -836,7 +844,7 @@ static inline void rf_set_rx_dma_fifo_num(unsigned char fifo_num)
  * @return      none.
  * @note        rx_addr:must be aligned by word (4 bytes), otherwise the program will enter an exception.
  */
-static inline void rf_set_rx_buffer(unsigned char *rx_addr)
+static _always_inline void rf_set_rx_buffer(unsigned char *rx_addr)
 {
     rx_addr += 4;
     dma_set_dst_address(DMA1, (unsigned int)rx_addr);
@@ -847,7 +855,7 @@ static inline void rf_set_rx_buffer(unsigned char *rx_addr)
  * @param[in]   fifo_dep - the number of dma fifo is 2 to the power of fifo_dep.
  * @return      none
  */
-static inline void rf_set_tx_dma_fifo_num(unsigned char fifo_num)
+static _always_inline void rf_set_tx_dma_fifo_num(unsigned char fifo_num)
 {
     reg_rf_bb_tx_chn_dep = fifo_num; //tx_chn_dep = 2^2 =4 (have 4 fifo)
 }
@@ -857,7 +865,7 @@ static inline void rf_set_tx_dma_fifo_num(unsigned char fifo_num)
  * @param[in]   fifo_byte_size - the size of each dma fifo.
  * @return      none
  */
-static inline void rf_set_tx_dma_fifo_size(unsigned short fifo_byte_size)
+static _always_inline void rf_set_tx_dma_fifo_size(unsigned short fifo_byte_size)
 {
     reg_rf_bb_tx_size = fifo_byte_size >> 4; //tx_idx_addr = {tx_chn_adr*bb_tx_size,4'b0}// in this setting the max data in one dma buffer is 0x20<<4.And the The product of fifo_dep and bytesize cannot exceed 0xfff.
 }
@@ -869,7 +877,7 @@ static inline void rf_set_tx_dma_fifo_size(unsigned short fifo_byte_size)
  * @return  none.
  * @note        Attention:It is not necessary to call this function to adjust the settling time in the normal sending state.
  */
-static inline void rf_set_tx_settle_time(unsigned short tx_stl_us)
+static _always_inline void rf_set_tx_settle_time(unsigned short tx_stl_us)
 {
     tx_stl_us &= 0x0fff;
     write_reg16(0x140a04, (read_reg16(0x140a04) & 0xf000) | (tx_stl_us - 1));
@@ -882,37 +890,42 @@ static inline void rf_set_tx_settle_time(unsigned short tx_stl_us)
  * @return  none.
  * @note       Attention:It is not necessary to call this function to adjust the settling time in the normal packet receiving state.
  */
-static inline void rf_set_rx_settle_time(unsigned short rx_stl_us)
+static _always_inline void rf_set_rx_settle_time(unsigned short rx_stl_us)
 {
     rx_stl_us &= 0x0fff;
     write_reg16(0x140a0c, (read_reg16(0x140a0c) & 0xf000) | (rx_stl_us - 1));
 }
 
 /**
+ * @brief       This function serves to set crc for RF.
+ * @param[in]   config - crc config address pointer
+ * @return      none.
+ */
+_attribute_ram_code_sec_ static inline void rf_set_crc_config(const void *config)
+{
+    (void) config;
+}
+
+
+/**
  * @brief      This function serves to set the tx wait time during the rx2tx process
- * @param[in]  tx_wait_us  tx wait time,the unit is us.The max value of this param is 0xfff; The default wait time value is 10us.
+ * @param[in]  tx_wait_us  tx wait time,the unit is us.value range: 0x1~0xfff; The default wait time value is 10us.
  * @return     none.
  * @note       Attention:It is not necessary to call this function to adjust the wait time in the rx2tx process.
  */
-static inline void rf_set_tx_wait_time(unsigned short tx_wait_us)
+static _always_inline void rf_set_tx_wait_time(unsigned short tx_wait_us)
 {
-    if (tx_wait_us > 0x0fff) {
-        tx_wait_us = 0x0fff;
-    }
     reg_rf_ll_txwait = (reg_rf_ll_txwait & 0xf000) | (tx_wait_us - 1);
 }
 
 /**
  * @brief      This function serves to set the rx wait time during the tx2rx process
- * @param[in]  rx_wait_us  rx wait time,the unit is us.The max value of this param is 0xfff; The default wait time value is 10us.
+ * @param[in]  rx_wait_us  rx wait time,the unit is us.value range: 0x1~0xfff; The default wait time value is 10us.
  * @return     none.
  * @note       Attention:It is not necessary to call this function to adjust the wait time in the tx2rx process.
  */
-static inline void rf_set_rx_wait_time(unsigned short rx_wait_us)
+static _always_inline void rf_set_rx_wait_time(unsigned short rx_wait_us)
 {
-    if (rx_wait_us > 0x0fff) {
-        rx_wait_us = 0x0fff;
-    }
     reg_rf_ll_rxwait = (reg_rf_ll_rxwait & 0xf000) | (rx_wait_us - 1);
 }
 
@@ -921,7 +934,7 @@ static inline void rf_set_rx_wait_time(unsigned short rx_wait_us)
  * @param[in]   pipe_id -   The number of tx fifo.0<= pipe_id <=5.
  * @return      The write pointer of the tx.
  */
-static inline unsigned char rf_get_tx_wptr(unsigned char pipe_id)
+static _always_inline unsigned char rf_get_tx_wptr(unsigned char pipe_id)
 {
     return reg_rf_dma_tx_wptr(pipe_id);
 }
@@ -932,7 +945,7 @@ static inline unsigned char rf_get_tx_wptr(unsigned char pipe_id)
  * @param[in]   wptr    -   The pointer of write in tx terminal.
  * @return      none
  */
-static inline void rf_set_tx_wptr(unsigned char pipe_id, unsigned char wptr)
+static _always_inline void rf_set_tx_wptr(unsigned char pipe_id, unsigned char wptr)
 {
     reg_rf_dma_tx_wptr(pipe_id) = wptr;
 }
@@ -942,7 +955,7 @@ static inline void rf_set_tx_wptr(unsigned char pipe_id, unsigned char wptr)
  * @param[in]   pipe_id -   The number of tx DMA.0<= pipe_id <=5.
  * @return  none.
  */
-static inline void rf_clr_tx_wptr(unsigned char pipe_id)
+static _always_inline void rf_clr_tx_wptr(unsigned char pipe_id)
 {
     reg_rf_dma_tx_wptr(pipe_id) = 0;
 }
@@ -952,7 +965,7 @@ static inline void rf_clr_tx_wptr(unsigned char pipe_id)
  * @param[in]   pipe_id -The number of tx pipe.0<= pipe_id <=5.
  * @return      The read pointer of the tx.
  */
-static inline unsigned char rf_get_tx_rptr(unsigned char pipe_id)
+static _always_inline unsigned char rf_get_tx_rptr(unsigned char pipe_id)
 {
     return reg_rf_dma_tx_rptr(pipe_id);
 }
@@ -962,7 +975,7 @@ static inline unsigned char rf_get_tx_rptr(unsigned char pipe_id)
  * @param[in]   pipe_id -   The number of tx DMA.0<= pipe_id <=5.
  * @return  none.
  */
-static inline void rf_clr_tx_rptr(unsigned char pipe_id)
+static _always_inline void rf_clr_tx_rptr(unsigned char pipe_id)
 {
     reg_rf_dma_tx_rptr(pipe_id) = 0x80;
 }
@@ -971,7 +984,7 @@ static inline void rf_clr_tx_rptr(unsigned char pipe_id)
  * @brief   This function serve to get the pointer of read in rx terminal.
  * @return  wptr    -   The pointer of rx_rptr.
  */
-static inline unsigned char rf_get_rx_rptr(void)
+static _always_inline unsigned char rf_get_rx_rptr(void)
 {
     return reg_rf_dma_rx_rptr;
 }
@@ -980,7 +993,7 @@ static inline unsigned char rf_get_rx_rptr(void)
  * @brief   This function serve to clear read pointer of rx terminal.
  * @return  none.
  */
-static inline void rf_clr_rx_rptr(void)
+static _always_inline void rf_clr_rx_rptr(void)
 {
     write_reg8(0x1004f5, 0x80); //clear rptr
 }
@@ -989,7 +1002,7 @@ static inline void rf_clr_rx_rptr(void)
  * @brief   This function serve to get the pointer of write in rx terminal.
  * @return  wptr    -   The pointer of rx_wptr.
  */
-static inline unsigned char rf_get_rx_wptr(void)
+static _always_inline unsigned char rf_get_rx_wptr(void)
 {
     return reg_rf_dma_rx_wptr;
 }
@@ -998,7 +1011,7 @@ static inline unsigned char rf_get_rx_wptr(void)
  * @brief   This function serve to get ptx initial pid value.
  * @return  The  value of ptx pid before update.
  */
-static inline unsigned char rf_get_ptx_pid(void)
+static _always_inline unsigned char rf_get_ptx_pid(void)
 {
     return ((reg_rf_ll_ctrl_1 & 0xc0) >> 6);
 }
@@ -1008,7 +1021,7 @@ static inline unsigned char rf_get_ptx_pid(void)
  * @param[in]   pipe_id -The number of pipe.0<= pipe_id <=5.
  * @return  none
  */
-static inline void rf_set_ptx_pid(unsigned char pipe_pid)
+static _always_inline void rf_set_ptx_pid(unsigned char pipe_pid)
 {
     reg_rf_ll_ctrl_1 |= (pipe_pid << 6);
 }
@@ -1365,10 +1378,10 @@ void rf_set_pipe_access_code(unsigned int pipe_id, unsigned char *addr);
 
 /**
  * @brief   This function serves to set RF rx timeout.
- * @param[in]   timeout_us  -   rx_timeout after timeout_us us,The maximum of this param is 0xfff.
+ * @param[in]   timeout_us  -   rx_timeout after timeout_us us; the valid range for this parameter is 0x1 to 0xfff.
  * @return  none.
  */
-static inline void rf_set_rx_timeout(unsigned short timeout_us)
+static _always_inline void rf_set_rx_timeout(unsigned short timeout_us)
 {
     reg_rf_rx_timeout = timeout_us - 1;
 }
@@ -1692,7 +1705,7 @@ void rf_aoa_aod_iq_data_mode(rf_aoa_aod_iq_data_mode_e mode);
  *              the normal packet without AOA/D is received.
  * @return      none.
  */
-static inline void rf_aoa_aod_set_rx_mode(rf_aoa_aod_rx_mode_e mode)
+static _always_inline void rf_aoa_aod_set_rx_mode(rf_aoa_aod_rx_mode_e mode)
 {
     reg_rf_rxsupp = ((reg_rf_rxsupp & 0xfc) | mode);
 }
@@ -1706,7 +1719,7 @@ static inline void rf_aoa_aod_set_rx_mode(rf_aoa_aod_rx_mode_e mode)
  *              the normal packet without AOA/D is sending.
  * @return      none.
  */
-static inline void rf_aoa_aod_set_tx_mode(rf_aoa_aod_tx_mode_e mode)
+static _always_inline void rf_aoa_aod_set_tx_mode(rf_aoa_aod_tx_mode_e mode)
 {
     reg_rf_rxsupp = ((reg_rf_rxsupp & 0xf3) | mode);
 }
@@ -1721,7 +1734,7 @@ static inline void rf_aoa_aod_set_tx_mode(rf_aoa_aod_tx_mode_e mode)
  *              is multiplied by 0.125us.
  * @return      none.
  */
-static inline void rf_aoa_aod_sample_point_adjust(char sample_point_offset)
+static _always_inline void rf_aoa_aod_sample_point_adjust(char sample_point_offset)
 {
     reg_rf_samp_offset = 0x65 + sample_point_offset;
 }
@@ -1815,7 +1828,7 @@ unsigned int rf_aoa_aod_get_pkt_timestamp(unsigned char *p);
  *              is multiplied by 0.125us.
  * @return      none.
  */
-static inline void rf_aoa_ant_switch_point_adjust(char switch_point_offset)
+static _always_inline void rf_aoa_ant_switch_point_adjust(char switch_point_offset)
 {
     reg_rf_rx_antoffset = 0x86 + switch_point_offset;
 }
@@ -1830,7 +1843,7 @@ static inline void rf_aoa_ant_switch_point_adjust(char switch_point_offset)
  *              is multiplied by 0.125us.
  * @return      none.
  */
-static inline void rf_aod_ant_switch_point_adjust(char switch_point_offset)
+static _always_inline void rf_aod_ant_switch_point_adjust(char switch_point_offset)
 {
     reg_rf_tx_antoffset = 0x74 + switch_point_offset;
 }

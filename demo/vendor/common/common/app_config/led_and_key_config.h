@@ -221,6 +221,18 @@
     #define KEY2 GPIO_PC3
     #define KEY3 GPIO_PA1
     #define KEY4 GPIO_PB2
+#elif defined(MCU_CORE_TL325X)
+/*Note: the default pins are only a proposal for the tl325x FPGA/board test, please modify them
+        according to the actual board wiring before running the GPIO_Demo.*/
+    #define LED1 GPIO_PD0
+    #define LED2 GPIO_PD1
+    #define LED3 GPIO_PD2
+    #define LED4 GPIO_PD3
+/*the key defined according to the hardware design, row0, row1,col0 col1*/
+    #define KEY1 GPIO_PD4
+    #define KEY2 GPIO_PD5
+    #define KEY3 GPIO_PD6
+    #define KEY4 GPIO_PD7
 #elif defined(MCU_CORE_TL752X)
     #define LED1 GPIO_PA7
     #define LED2 GPIO_PA9
@@ -246,7 +258,26 @@
     #define PULL_WAKEUP_SRC_PC3 GPIO_PIN_UP_DOWN_FLOAT
     #define PULL_WAKEUP_SRC_PC2 GPIO_PIN_UP_DOWN_FLOAT
     #define PULL_WAKEUP_SRC_PC1 GPIO_PIN_UP_DOWN_FLOAT
+#elif defined(MCU_CORE_TL781X)
+    #define LED1 GPIO_PA4
+    #define LED2 GPIO_PA3
+    #define LED3 GPIO_PA2
+    #define LED4 GPIO_PB4
 
+    #define KEY1 GPIO_PB2
+    #define KEY2 GPIO_PB0
+    #define KEY3 GPIO_PB7
+    #define KEY4 GPIO_PB1
+#elif defined(MCU_CORE_TL611X)
+    #define LED1 GPIO_PA4
+    #define LED2 GPIO_PA3
+    #define LED3 GPIO_PA2
+    #define LED4 GPIO_PB4
+
+    #define KEY1 GPIO_PB2
+    #define KEY2 GPIO_PB0
+    #define KEY3 GPIO_PB7
+    #define KEY4 GPIO_PB1
 #else
     #define LED1 GPIO_PD0
     #define LED2 GPIO_PD1

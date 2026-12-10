@@ -36,7 +36,6 @@ void usbhw_init(void)
     BM_SET(reg_rst0, FLD_RST0_USB);
     BM_SET(reg_clk_en0, FLD_CLK0_USB_EN);
 
-    clock_bbpll_config(PLL_CLK);
     write_reg8(SC_BASE_ADDR + 0x3b, sys_clk.pll_clk / 48); // Split the PLL clock to the USB clock
 }
 

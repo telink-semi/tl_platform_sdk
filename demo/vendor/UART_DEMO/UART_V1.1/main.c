@@ -33,8 +33,8 @@ extern void main_loop (void);
  * 1.The rec_buff_Len value is a multiple of 16     (16 * n)
  * 2.The length of the receive data is less than (16 * n -4)
  */
-#define rec_buff_Len        16
-#define trans_buff_Len      16
+#define rec_buff_Len        DATA_LENGTH
+#define trans_buff_Len      DATA_LENGTH
 volatile unsigned char rts_count=1;
 
 
@@ -90,39 +90,34 @@ _attribute_ram_code_sec_noinline_ void uart1_irq_handler(void)
     uart_ndma_irqsrc = uart_ndmairq_get(UART_MODULE_SEL);
     if(uart_ndma_irqsrc)
     {
-     if(reg_uart_status1(UART_MODULE_SEL)&FLD_UART_RX_BUF_IRQ)
-     {
-         if(uart_rx_flag==0)
-         {
-             unsigned char fifo_cnt=reg_uart_buf_cnt(UART_MODULE_SEL)&FLD_UART_RX_BUF_CNT;
-             for(int i=0;i<fifo_cnt;i++){
+        if(reg_uart_status1(UART_MODULE_SEL)&FLD_UART_RX_BUF_IRQ)
+        {
+            unsigned char fifo_cnt=reg_uart_buf_cnt(UART_MODULE_SEL)&FLD_UART_RX_BUF_CNT;
+            if(uart_rx_flag == 0)
+            {
+                for(unsigned char i = 0; i < fifo_cnt; i++)
+                {
+                    if((uart_ndmairq_cnt % trans_buff_Len == 0) && (uart_ndmairq_cnt != 0))
+                    {
+                        uart_ndma_read_byte(UART_MODULE_SEL);
+                    }else{
+                        rec_buff[uart_ndmairq_cnt++] = uart_ndma_read_byte(UART_MODULE_SEL);
+                    }
+                }
 
-                 if((uart_ndmairq_cnt%trans_buff_Len==0)&&(uart_ndmairq_cnt!=0))
-                 {
-                     uart_ndma_read_byte(UART_MODULE_SEL);
-                 }else{
-                     rec_buff[uart_ndmairq_cnt++] = uart_ndma_read_byte(UART_MODULE_SEL);
-                 }
-             }
-             if((uart_ndmairq_cnt%trans_buff_Len==0)&&(uart_ndmairq_cnt!=0))
-             {
-                 uart_rx_flag=1;
-             }
-
-         }
-         else
-         {
-             unsigned char uart_fifo_cnt =0;
-             uart_fifo_cnt= reg_uart_buf_cnt(UART_MODULE_SEL)&FLD_UART_RX_BUF_CNT;
-             if(uart_fifo_cnt !=0)
-             {
-                 for(unsigned char j=0;j<uart_fifo_cnt;j++){
-                     uart_ndma_read_byte(UART_MODULE_SEL);
-                 }
-             }
-         }
-
-     }
+                if((uart_ndmairq_cnt % trans_buff_Len == 0) && (uart_ndmairq_cnt != 0))
+                {
+                    uart_rx_flag = 1;
+                    uart_rx_done_flag = 1;
+                }
+            }
+            else{
+                for(unsigned char i = 0; i < fifo_cnt; i++)
+                {
+                    uart_ndma_read_byte(UART_MODULE_SEL);
+                }
+            }
+        }
      if(uart_is_parity_error(UART_MODULE_SEL))
      {
          uart_reset(UART_MODULE_SEL);
@@ -142,7 +137,7 @@ _attribute_ram_code_sec_noinline_ void uart1_irq_handler(void)
 }
 
 #if (UART_MODULE_SEL == UART0_MODULE)
-PLIC_ISR_REGISTER(uart0_irq_handler, IRQ_UART)
+PLIC_ISR_REGISTER(uart0_irq_handler, IRQ_UART0)
 #elif (UART_MODULE_SEL == UART1_MODULE)
 PLIC_ISR_REGISTER(uart1_irq_handler, IRQ_UART1)
 #endif

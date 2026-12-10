@@ -23,6 +23,15 @@
  *******************************************************************************************************/
 #include "common.h"
 
+/* tl325x / tl781x use a Nuclei core with a CLIC interrupt controller, the other chips use a PLIC. */
+#if defined(MCU_CORE_TL325X) || defined(MCU_CORE_TL781X)
+    #define TIMER_IRQ_ENABLE(irq)        clic_interrupt_enable(irq)
+    #define TIMER_ISR_REGISTER(isr, irq) CLIC_ISR_REGISTER(isr, irq)
+#else
+    #define TIMER_IRQ_ENABLE(irq)        plic_interrupt_enable(irq)
+    #define TIMER_ISR_REGISTER(isr, irq) PLIC_ISR_REGISTER(isr, irq)
+#endif
+
 
 /**
     ===============================================================================
@@ -30,13 +39,15 @@
     ===============================================================================
 */
 
-#define TIMER_MODE_GPIO_TRIGGER_TICK 0x01
+#define TIMER_MODE_GPIO_TRIGGER_TICK 0x05
 volatile int          timer0_irq_cnt    = 0;
 volatile int          timer1_irq_cnt    = 0;
+volatile int          timer2_irq_cnt    = 0;
 volatile unsigned int timer0_gpio_width = 0;
 volatile unsigned int timer1_gpio_width = 0;
+volatile unsigned int timer2_gpio_width = 0;
 
-#if defined(MCU_CORE_TL721X)
+#if defined(MCU_CORE_TL721X) || defined(MCU_CORE_TL781X)
 #if((TIMER_MODE == TIMER_INPUT_CAPTURE_MODE) || (TIMER_MODE == TIMER_INPUT_CAPTURE_MODE_WITH_DMA) || (TIMER_MODE == TIMER_INPUT_CAPTURE_MODE_WITH_DMA_LLP))
 #define     PWM_PCLK_SPEED              12000000 //pwm clock 12M.
 /**
@@ -55,7 +66,11 @@ enum
  */
 void pwm0_set_output(gpio_func_pin_e pin)
 {
+#if defined(MCU_CORE_TL781X)
+    pwm_set_pin(pin,PA0_PWM0);
+#else
     pwm_set_pin(pin,PWM0);
+#endif
     pwm_set_clk((unsigned char) (sys_clk.pclk*1000*1000/PWM_PCLK_SPEED-1));
     pwm_set_pwm0_mode(PWM_NORMAL_MODE);
     pwm_set_tcmp(PWM0_ID,50 * CLOCK_PWM_CLOCK_1US);
@@ -98,40 +113,67 @@ void user_init(void)
     gpio_output_en(LED3);
     gpio_output_en(LED4);
 
+#if defined(MCU_CORE_TL781X) || defined(MCU_CORE_TL325X)
+    clic_init();
+#endif
     clock_cal_24m_rc();
+
 #if (TIMER_MODE == TIMER_SYS_CLOCK_MODE)
-    plic_interrupt_enable(IRQ_TIMER0);
-    plic_interrupt_enable(IRQ_TIMER1);
+    TIMER_IRQ_ENABLE(IRQ_TIMER0);
+    TIMER_IRQ_ENABLE(IRQ_TIMER1);
+    #if defined(MCU_CORE_TL523X)
+    TIMER_IRQ_ENABLE(IRQ_TIMER2);
+    #endif
     core_interrupt_enable();
+
     timer_set_init_tick(TIMER0, 0);
     timer_set_cap_tick(TIMER0, 500 * sys_clk.pclk * 1000); //500ms
     timer_set_init_tick(TIMER1, 0);
     timer_set_cap_tick(TIMER1, 500 * sys_clk.pclk * 1000); //500ms
+    #if defined(MCU_CORE_TL523X)
+    timer_set_init_tick(TIMER2, 0);
+    timer_set_cap_tick(TIMER2, 500 * sys_clk.pclk * 1000); //500ms
+    #endif
     timer_set_mode(TIMER0, TIMER_MODE_SYSCLK);
     timer_set_mode(TIMER1, TIMER_MODE_SYSCLK);
-    #if defined(MCU_CORE_TL721X) || defined(MCU_CORE_TL321X) || defined(MCU_CORE_TL322X) || defined(MCU_CORE_TL323X) ||defined(MCU_CORE_TL521X) || defined(MCU_CORE_TL522X)
+    #if defined(MCU_CORE_TL523X)
+    timer_set_mode(TIMER2, TIMER_MODE_SYSCLK);
+    #endif
+    #if defined(MCU_CORE_TL721X) || defined(MCU_CORE_TL321X) || defined(MCU_CORE_TL322X) || defined(MCU_CORE_TL323X) || defined(MCU_CORE_TL521X) || defined(MCU_CORE_TL522X) || defined(MCU_CORE_TL325X) || defined(MCU_CORE_TL781X)
     timer_set_irq_mask(FLD_TMR0_MODE_IRQ);
     timer_set_irq_mask(FLD_TMR1_MODE_IRQ);
+    #endif
+    #if defined(MCU_CORE_TL523X)
+    timer_start(TIMER2);
     #endif
     timer_start(TIMER1);
     timer_start(TIMER0);
 
 #elif (TIMER_MODE == TIMER_GPIO_TRIGGER_MODE)
 
-    plic_interrupt_enable(IRQ_TIMER0);
-    plic_interrupt_enable(IRQ_TIMER1);
+    TIMER_IRQ_ENABLE(IRQ_TIMER0);
+    TIMER_IRQ_ENABLE(IRQ_TIMER1);
+#if defined(MCU_CORE_TL523X)
+    TIMER_IRQ_ENABLE(IRQ_TIMER2);
+#endif
     core_interrupt_enable();
 
+#if defined(MCU_CORE_TL523X)
+    gpio_function_en(TIMER0_TRIG_PIN | TIMER1_TRIG_PIN | TIMER2_TRIG_PIN);
+    gpio_output_en(TIMER0_TRIG_PIN | TIMER1_TRIG_PIN | TIMER2_TRIG_PIN);
+    gpio_set_low_level(TIMER0_TRIG_PIN | TIMER1_TRIG_PIN | TIMER2_TRIG_PIN);
+#else
     gpio_function_en(TIMER0_TRIG_PIN | TIMER1_TRIG_PIN);
     gpio_output_en(TIMER0_TRIG_PIN | TIMER1_TRIG_PIN);
     gpio_set_low_level(TIMER0_TRIG_PIN | TIMER1_TRIG_PIN);
+#endif
 
     /****  timer0 POL_RISING  TIMER0_GPIO link TIMER0_TRIG_PIN  **/
     timer_gpio_init(TIMER0, TIMER0_GPIO, POL_RISING);
     timer_set_init_tick(TIMER0, 0);
     timer_set_cap_tick(TIMER0, TIMER_MODE_GPIO_TRIGGER_TICK);
     timer_set_mode(TIMER0, TIMER_MODE_GPIO_TRIGGER);
-    #if defined(MCU_CORE_TL721X) || defined(MCU_CORE_TL321X) || defined(MCU_CORE_TL322X) || defined(MCU_CORE_TL323X)||defined(MCU_CORE_TL521X) || defined(MCU_CORE_TL522X)
+    #if defined(MCU_CORE_TL721X) || defined(MCU_CORE_TL321X) || defined(MCU_CORE_TL322X) || defined(MCU_CORE_TL323X)||defined(MCU_CORE_TL521X) || defined(MCU_CORE_TL522X) || defined(MCU_CORE_TL325X) || defined(MCU_CORE_TL781X)
     timer_set_irq_mask(FLD_TMR0_MODE_IRQ);
     #endif
     timer_start(TIMER0);
@@ -141,19 +183,36 @@ void user_init(void)
     timer_set_init_tick(TIMER1, 0);
     timer_set_cap_tick(TIMER1, TIMER_MODE_GPIO_TRIGGER_TICK);
     timer_set_mode(TIMER1, TIMER_MODE_GPIO_TRIGGER);
-    #if defined(MCU_CORE_TL721X) || defined(MCU_CORE_TL321X) || defined(MCU_CORE_TL322X) || defined(MCU_CORE_TL323X)||defined(MCU_CORE_TL521X) || defined(MCU_CORE_TL522X)
+    #if defined(MCU_CORE_TL721X) || defined(MCU_CORE_TL321X) || defined(MCU_CORE_TL322X) || defined(MCU_CORE_TL323X)||defined(MCU_CORE_TL521X) || defined(MCU_CORE_TL522X) || defined(MCU_CORE_TL325X) || defined(MCU_CORE_TL781X)
     timer_set_irq_mask(FLD_TMR1_MODE_IRQ);
     #endif
     timer_start(TIMER1);
 
+#if defined(MCU_CORE_TL523X)
+    /****  timer2  POL_RISING  TIMER2_GPIO link TIMER2_TRIG_PIN  **/
+    timer_gpio_init(TIMER2, TIMER2_GPIO, POL_RISING);
+    timer_set_init_tick(TIMER2, 0);
+    timer_set_cap_tick(TIMER2, TIMER_MODE_GPIO_TRIGGER_TICK);
+    timer_set_mode(TIMER2, TIMER_MODE_GPIO_TRIGGER);
+    timer_start(TIMER2);
+#endif
+
 #elif (TIMER_MODE == TIMER_GPIO_WIDTH_MODE)
 
     core_interrupt_enable();
-    plic_interrupt_enable(IRQ_TIMER0);
-    plic_interrupt_enable(IRQ_TIMER1);
+    TIMER_IRQ_ENABLE(IRQ_TIMER0);
+    TIMER_IRQ_ENABLE(IRQ_TIMER1);
+#if defined(MCU_CORE_TL523X)
+    TIMER_IRQ_ENABLE(IRQ_TIMER2);
+#endif
 
+#if defined(MCU_CORE_TL523X)
+    gpio_function_en(TIMER0_TRIG_PIN | TIMER1_TRIG_PIN | TIMER2_TRIG_PIN);
+    gpio_output_en(TIMER0_TRIG_PIN | TIMER1_TRIG_PIN | TIMER2_TRIG_PIN);
+#else
     gpio_function_en(TIMER0_TRIG_PIN | TIMER1_TRIG_PIN);
     gpio_output_en(TIMER0_TRIG_PIN | TIMER1_TRIG_PIN);
+#endif
 
     /****  timer0 POL_RISING  TIMER0_GPIO link TIMER0_TRIG_PIN  **/
     gpio_set_high_level(TIMER0_TRIG_PIN);
@@ -162,7 +221,7 @@ void user_init(void)
     timer_set_init_tick(TIMER0, 0);
     timer_set_cap_tick(TIMER0, 0);
     timer_set_mode(TIMER0, TIMER_MODE_GPIO_WIDTH);
-    #if defined(MCU_CORE_TL721X) || defined(MCU_CORE_TL321X) || defined(MCU_CORE_TL322X) || defined(MCU_CORE_TL323X)||defined(MCU_CORE_TL521X) || defined(MCU_CORE_TL522X)
+    #if defined(MCU_CORE_TL721X) || defined(MCU_CORE_TL321X) || defined(MCU_CORE_TL322X) || defined(MCU_CORE_TL323X)||defined(MCU_CORE_TL521X) || defined(MCU_CORE_TL522X) || defined(MCU_CORE_TL325X) || defined(MCU_CORE_TL781X)
     timer_set_irq_mask(FLD_TMR0_MODE_IRQ);
     #endif
     timer_start(TIMER0);
@@ -177,13 +236,27 @@ void user_init(void)
     timer_set_init_tick(TIMER1, 0);
     timer_set_cap_tick(TIMER1, 0);
     timer_set_mode(TIMER1, TIMER_MODE_GPIO_WIDTH);
-    #if defined(MCU_CORE_TL721X) || defined(MCU_CORE_TL321X) || defined(MCU_CORE_TL322X) || defined(MCU_CORE_TL323X)||defined(MCU_CORE_TL521X) || defined(MCU_CORE_TL522X)
+    #if defined(MCU_CORE_TL721X) || defined(MCU_CORE_TL321X) || defined(MCU_CORE_TL322X) || defined(MCU_CORE_TL323X)||defined(MCU_CORE_TL521X) || defined(MCU_CORE_TL522X) || defined(MCU_CORE_TL325X) || defined(MCU_CORE_TL781X)
     timer_set_irq_mask(FLD_TMR1_MODE_IRQ);
     #endif
     timer_start(TIMER1);
     gpio_set_high_level(TIMER1_TRIG_PIN);
     delay_ms(250);
     gpio_set_low_level(TIMER1_TRIG_PIN);
+
+#if defined(MCU_CORE_TL523X)
+    /****  timer2  POL_RISING  TIMER2_GPIO link TIMER2_TRIG_PIN  **/
+    gpio_set_low_level(TIMER2_TRIG_PIN);
+    delay_ms(50);
+    timer_gpio_init(TIMER2, TIMER2_GPIO, POL_RISING);
+    timer_set_init_tick(TIMER2, 0);
+    timer_set_cap_tick(TIMER2, 0);
+    timer_set_mode(TIMER2, TIMER_MODE_GPIO_WIDTH);
+    timer_start(TIMER2);
+    gpio_set_high_level(TIMER2_TRIG_PIN);
+    delay_ms(250);
+    gpio_set_low_level(TIMER2_TRIG_PIN);
+#endif
 
 #elif (TIMER_MODE == TIMER_TICK_MODE)
     /** Timer0*/
@@ -196,6 +269,13 @@ void user_init(void)
     timer_set_cap_tick(TIMER1, 0);
     timer_set_mode(TIMER1, TIMER_MODE_TICK); //cpu clock tick.
     timer_start(TIMER1);
+#if defined(MCU_CORE_TL523X)
+    /** Timer2*/
+    timer_set_init_tick(TIMER2, 0);
+    timer_set_cap_tick(TIMER2, 0);
+    timer_set_mode(TIMER2, TIMER_MODE_TICK); //cpu clock tick.
+    timer_start(TIMER2);
+#endif
 
 #elif (TIMER_MODE == TIMER_WATCHDOG_MODE)
     delay_ms(500);
@@ -212,11 +292,7 @@ void user_init(void)
      * Wd_clear() must be executed before each call to wd_start() to avoid abnormal watchdog reset time because the initial count value is not 0.
      * For example, the watchdog is reset soon or a few minutes later.
      */
-    #if !defined(MCU_CORE_TL523X)
     wd_set_interval_ms(1000);
-    #else
-    wd_set_interval_ms(1000, sys_clk.pclk*1000);
-    #endif
     wd_clear();
     wd_start();
 
@@ -237,6 +313,8 @@ void user_init(void)
     }
 
     #if (WATCHDOG_MODE == WATCHDOG_32K_RC_MODE)
+    /*TL523X only supports the 32K RC clock and provides no clock_32k_init() interface
+     *(no 32K xtal and no clock source selection), so only the 32K RC needs calibrating.*/
 #if !defined(MCU_CORE_TL523X)
     clock_32k_init(CLK_32K_RC);
 #endif
@@ -247,7 +325,7 @@ void user_init(void)
     clock_kick_32k_xtal(10);
     #endif
 
-    #if defined(MCU_CORE_TL321X)||defined(MCU_CORE_TL323X)||defined(MCU_CORE_TL521X) || defined(MCU_CORE_TL523X)
+    #if defined(MCU_CORE_TL321X)||defined(MCU_CORE_TL323X)||defined(MCU_CORE_TL521X) || defined(MCU_CORE_TL523X) || defined(MCU_CORE_TL781X) || defined(MCU_CORE_TL325X)
     wd_32k_set_interval_ms(1000);
     #else
     wd_32k_stop();
@@ -255,7 +333,7 @@ void user_init(void)
     wd_32k_start();
     #endif
 
-#elif (defined(MCU_CORE_TL721X) && (TIMER_MODE == TIMER_INPUT_CAPTURE_MODE))
+#elif ((defined(MCU_CORE_TL721X) || defined(MCU_CORE_TL781X)) && (TIMER_MODE == TIMER_INPUT_CAPTURE_MODE))
 
 //PWM_OUTPUT_PIN link to TIMER0_CAPT_PIN and TIMER1_CAPT_PIN, output waveform to timer for trigger capture.
     pwm0_set_output(PWM_OUTPUT_PIN);
@@ -270,11 +348,11 @@ void user_init(void)
     timer_set_irq_mask(FLD_TMR1_CAPT_IRQ);
     timer_start(TIMER1);
 
-    plic_interrupt_enable(IRQ_TIMER0);
-    plic_interrupt_enable(IRQ_TIMER1);
+    TIMER_IRQ_ENABLE(IRQ_TIMER0);
+    TIMER_IRQ_ENABLE(IRQ_TIMER1);
     core_interrupt_enable();
 
-#elif (defined(MCU_CORE_TL721X) && (TIMER_MODE == TIMER_INPUT_CAPTURE_MODE_WITH_DMA))
+#elif ((defined(MCU_CORE_TL721X) || defined(MCU_CORE_TL781X)) && (TIMER_MODE == TIMER_INPUT_CAPTURE_MODE_WITH_DMA))
 
 //PWM_OUTPUT_PIN link to TIMER0_CAPT_PIN and TIMER1_CAPT_PIN, output waveform to timer for trigger capture.
     pwm0_set_output(PWM_OUTPUT_PIN);
@@ -293,9 +371,13 @@ void user_init(void)
     timer_set_input_capture_mode(TIMER1,TMR_CAPT_RISING_EDGE,TIMER1_CAPT_PIN);
     timer_start(TIMER1);
 
-#elif (defined(MCU_CORE_TL721X) && (TIMER_MODE == TIMER_INPUT_CAPTURE_MODE_WITH_DMA_LLP))
+#elif ((defined(MCU_CORE_TL721X) || defined(MCU_CORE_TL781X)) && (TIMER_MODE == TIMER_INPUT_CAPTURE_MODE_WITH_DMA_LLP))
     //PWM_OUTPUT_PIN link to TIMER0_CAPT_PIN and TIMER1_CAPT_PIN, output waveform to timer for trigger capture.
-    pwm0_set_output(PWM_OUTPUT_PIN);
+    #if defined(MCU_CORE_TL781X)
+    //    pwm0_set_output(PWM_OUTPUT_PIN);
+    #else
+        pwm0_set_output(PWM_OUTPUT_PIN);
+    #endif
 /*Timer0*/
     //timer0 DMA LLP set
     timer_set_dma_chain_llp(TIMER0,DMA0,(unsigned char*)(rev_buff3),DMA_REV_LEN,&rx_dma_list1[0]);
@@ -326,18 +408,26 @@ void main_loop(void)
 
     gpio_toggle(TIMER0_TRIG_PIN);
     gpio_toggle(TIMER1_TRIG_PIN);
+#if defined(MCU_CORE_TL523X)
+    gpio_toggle(TIMER2_TRIG_PIN);
+#endif
 
 #elif (TIMER_MODE == TIMER_TICK_MODE)
 
     if (timer0_get_tick() > 500 * sys_clk.pclk * 1000) {
         timer0_set_tick(0);
         gpio_toggle(LED2);
-        gpio_toggle(LED3);
     }
     if (timer1_get_tick() > 500 * sys_clk.pclk * 1000) {
         timer1_set_tick(0);
+        gpio_toggle(LED3);
+    }
+#if defined(MCU_CORE_TL523X)
+    if (timer2_get_tick() > 500 * sys_clk.pclk * 1000) {
+        timer2_set_tick(0);
         gpio_toggle(LED4);
     }
+#endif
 #endif
 
 #if (TIMER_MODE == TIMER_WATCHDOG_MODE)
@@ -366,13 +456,17 @@ void main_loop(void)
     //800ms<1000ms, watchdog does not overflow and the program continues to run.
     for(int i=0; i<2; i++)
     {
+        #if defined(MCU_CORE_TL781X) || defined(MCU_CORE_TL325X)
+        delay_ms(200);
+        #else
         pm_sleep_wakeup(SUSPEND_MODE, PM_WAKEUP_TIMER, PM_TICK_STIMER, stimer_get_tick() + 200 * SYSTEM_TIMER_TICK_1MS);
+        #endif
         gpio_set_high_level(LED2);
         delay_ms(200);
         gpio_set_low_level(LED2);
     }
 
-    #if defined(MCU_CORE_TL321X)||defined(MCU_CORE_TL323X)||defined(MCU_CORE_TL521X) || defined(MCU_CORE_TL523X)
+    #if defined(MCU_CORE_TL321X)||defined(MCU_CORE_TL323X)||defined(MCU_CORE_TL521X) || defined(MCU_CORE_TL523X) || defined(MCU_CORE_TL325X)
     wd_32k_feed();
     #else
     wd_32k_stop();
@@ -383,12 +477,20 @@ void main_loop(void)
     //1200ms>1000ms, watchdog overflows, program restarts.
     for(int i=0; i<2; i++)
     {
+        #if defined(MCU_CORE_TL781X) || defined(MCU_CORE_TL325X)
+        delay_ms(200);
+        #else
         pm_sleep_wakeup(SUSPEND_MODE, PM_WAKEUP_TIMER, PM_TICK_STIMER, stimer_get_tick() + 200 * SYSTEM_TIMER_TICK_1MS);
+        #endif
         gpio_set_high_level(LED2);
         delay_ms(200);
         gpio_set_low_level(LED2);
     }
+    #if defined(MCU_CORE_TL781X) || defined(MCU_CORE_TL325X)
+    delay_ms(400);
+    #else
         pm_sleep_wakeup(SUSPEND_MODE, PM_WAKEUP_TIMER, PM_TICK_STIMER, stimer_get_tick() + 400 * SYSTEM_TIMER_TICK_1MS);
+    #endif
     gpio_set_high_level(LED4);
     while(1){}
 #else
@@ -402,13 +504,13 @@ void main_loop(void)
 _attribute_ram_code_sec_ void timer0_irq_handler(void)
 {
 #if (TIMER_MODE == TIMER_SYS_CLOCK_MODE)
-    #if defined(MCU_CORE_TL721X) || defined(MCU_CORE_TL321X) || defined(MCU_CORE_TL322X) || defined(MCU_CORE_TL323X)||defined(MCU_CORE_TL521X) || defined(MCU_CORE_TL522X)
+    #if defined(MCU_CORE_TL721X) || defined(MCU_CORE_TL321X) || defined(MCU_CORE_TL322X) || defined(MCU_CORE_TL323X)||defined(MCU_CORE_TL521X) || defined(MCU_CORE_TL522X) || defined(MCU_CORE_TL325X) || defined(MCU_CORE_TL781X)
     if (timer_get_irq_status(FLD_TMR0_MODE_IRQ))
     #else
     if (timer_get_irq_status(TMR_STA_TMR0))
     #endif
     {
-    #if defined(MCU_CORE_TL721X) || defined(MCU_CORE_TL321X) || defined(MCU_CORE_TL322X) || defined(MCU_CORE_TL323X)||defined(MCU_CORE_TL521X) || defined(MCU_CORE_TL522X)
+    #if defined(MCU_CORE_TL721X) || defined(MCU_CORE_TL321X) || defined(MCU_CORE_TL322X) || defined(MCU_CORE_TL323X)||defined(MCU_CORE_TL521X) || defined(MCU_CORE_TL522X) || defined(MCU_CORE_TL325X) || defined(MCU_CORE_TL781X)
         timer_clr_irq_status(FLD_TMR0_MODE_IRQ); //clear irq status
     #else
         timer_clr_irq_status(TMR_STA_TMR0); //clear irq status
@@ -417,13 +519,13 @@ _attribute_ram_code_sec_ void timer0_irq_handler(void)
         timer0_irq_cnt++;
     }
 #elif (TIMER_MODE == TIMER_GPIO_TRIGGER_MODE)
-    #if defined(MCU_CORE_TL721X) || defined(MCU_CORE_TL321X) || defined(MCU_CORE_TL322X) || defined(MCU_CORE_TL323X)||defined(MCU_CORE_TL521X) || defined(MCU_CORE_TL522X)
+    #if defined(MCU_CORE_TL721X) || defined(MCU_CORE_TL321X) || defined(MCU_CORE_TL322X) || defined(MCU_CORE_TL323X)||defined(MCU_CORE_TL521X) || defined(MCU_CORE_TL522X) || defined(MCU_CORE_TL325X) || defined(MCU_CORE_TL781X)
     if (timer_get_irq_status(FLD_TMR0_MODE_IRQ))
     #else
     if (timer_get_irq_status(TMR_STA_TMR0))
     #endif
     {
-    #if defined(MCU_CORE_TL721X) || defined(MCU_CORE_TL321X) || defined(MCU_CORE_TL322X) || defined(MCU_CORE_TL323X)||defined(MCU_CORE_TL521X) || defined(MCU_CORE_TL522X)
+    #if defined(MCU_CORE_TL721X) || defined(MCU_CORE_TL321X) || defined(MCU_CORE_TL322X) || defined(MCU_CORE_TL323X)||defined(MCU_CORE_TL521X) || defined(MCU_CORE_TL522X) || defined(MCU_CORE_TL325X) || defined(MCU_CORE_TL781X)
         timer_clr_irq_status(FLD_TMR0_MODE_IRQ); //clear irq status
     #else
         timer_clr_irq_status(TMR_STA_TMR0); //clear irq status
@@ -432,13 +534,13 @@ _attribute_ram_code_sec_ void timer0_irq_handler(void)
         timer0_irq_cnt++;
     }
 #elif (TIMER_MODE == TIMER_GPIO_WIDTH_MODE)
-    #if defined(MCU_CORE_TL721X) || defined(MCU_CORE_TL321X) || defined(MCU_CORE_TL322X) || defined(MCU_CORE_TL323X)||defined(MCU_CORE_TL521X) || defined(MCU_CORE_TL522X)
+    #if defined(MCU_CORE_TL721X) || defined(MCU_CORE_TL321X) || defined(MCU_CORE_TL322X) || defined(MCU_CORE_TL323X)||defined(MCU_CORE_TL521X) || defined(MCU_CORE_TL522X) || defined(MCU_CORE_TL325X) || defined(MCU_CORE_TL781X)
     if (timer_get_irq_status(FLD_TMR0_MODE_IRQ))
     #else
     if (timer_get_irq_status(TMR_STA_TMR0))
     #endif
     {
-    #if defined(MCU_CORE_TL721X) || defined(MCU_CORE_TL321X) || defined(MCU_CORE_TL322X) || defined(MCU_CORE_TL323X)||defined(MCU_CORE_TL521X) || defined(MCU_CORE_TL522X)
+    #if defined(MCU_CORE_TL721X) || defined(MCU_CORE_TL321X) || defined(MCU_CORE_TL322X) || defined(MCU_CORE_TL323X)||defined(MCU_CORE_TL521X) || defined(MCU_CORE_TL522X) || defined(MCU_CORE_TL325X) || defined(MCU_CORE_TL781X)
         timer_clr_irq_status(FLD_TMR0_MODE_IRQ); //clear irq status
     #else
         timer_clr_irq_status(TMR_STA_TMR0); //clear irq status
@@ -447,7 +549,7 @@ _attribute_ram_code_sec_ void timer0_irq_handler(void)
         timer0_set_tick(0);
         gpio_toggle(LED2);
     }
-#elif (defined(MCU_CORE_TL721X)&&(TIMER_MODE == TIMER_INPUT_CAPTURE_MODE))
+#elif ((defined(MCU_CORE_TL721X) || defined(MCU_CORE_TL781X)) && (TIMER_MODE == TIMER_INPUT_CAPTURE_MODE))
     if(timer_get_irq_status(FLD_TMR0_CAPT_IRQ))//tmr0_capt_irq
     {
          timer_clr_irq_status(FLD_TMR0_CAPT_IRQ);
@@ -462,18 +564,18 @@ _attribute_ram_code_sec_ void timer0_irq_handler(void)
     }
 #endif
 }
-PLIC_ISR_REGISTER(timer0_irq_handler, IRQ_TIMER0)
+TIMER_ISR_REGISTER(timer0_irq_handler, IRQ_TIMER0)
 
 _attribute_ram_code_sec_ void timer1_irq_handler(void)
 {
 #if (TIMER_MODE == TIMER_SYS_CLOCK_MODE)
-    #if defined(MCU_CORE_TL721X) || defined(MCU_CORE_TL321X) || defined(MCU_CORE_TL322X) || defined(MCU_CORE_TL323X)||defined(MCU_CORE_TL521X) || defined(MCU_CORE_TL522X)
+    #if defined(MCU_CORE_TL721X) || defined(MCU_CORE_TL321X) || defined(MCU_CORE_TL322X) || defined(MCU_CORE_TL323X)||defined(MCU_CORE_TL521X) || defined(MCU_CORE_TL522X) || defined(MCU_CORE_TL325X) || defined(MCU_CORE_TL781X)
     if (timer_get_irq_status(FLD_TMR1_MODE_IRQ))
     #else
     if (timer_get_irq_status(TMR_STA_TMR1))
     #endif
     {
-    #if defined(MCU_CORE_TL721X) || defined(MCU_CORE_TL321X) || defined(MCU_CORE_TL322X) || defined(MCU_CORE_TL323X)||defined(MCU_CORE_TL521X) || defined(MCU_CORE_TL522X)
+    #if defined(MCU_CORE_TL721X) || defined(MCU_CORE_TL321X) || defined(MCU_CORE_TL322X) || defined(MCU_CORE_TL323X)||defined(MCU_CORE_TL521X) || defined(MCU_CORE_TL522X) || defined(MCU_CORE_TL325X) || defined(MCU_CORE_TL781X)
         timer_clr_irq_status(FLD_TMR1_MODE_IRQ); //clear irq status
     #else
         timer_clr_irq_status(TMR_STA_TMR1); //clear irq status
@@ -482,13 +584,13 @@ _attribute_ram_code_sec_ void timer1_irq_handler(void)
         timer1_irq_cnt++;
     }
 #elif (TIMER_MODE == TIMER_GPIO_TRIGGER_MODE)
-    #if defined(MCU_CORE_TL721X) || defined(MCU_CORE_TL321X) || defined(MCU_CORE_TL322X) || defined(MCU_CORE_TL323X)||defined(MCU_CORE_TL521X) || defined(MCU_CORE_TL522X)
+    #if defined(MCU_CORE_TL721X) || defined(MCU_CORE_TL321X) || defined(MCU_CORE_TL322X) || defined(MCU_CORE_TL323X)||defined(MCU_CORE_TL521X) || defined(MCU_CORE_TL522X) || defined(MCU_CORE_TL325X) || defined(MCU_CORE_TL781X)
     if (timer_get_irq_status(FLD_TMR1_MODE_IRQ))
     #else
     if (timer_get_irq_status(TMR_STA_TMR1))
     #endif
     {
-    #if defined(MCU_CORE_TL721X) || defined(MCU_CORE_TL321X) || defined(MCU_CORE_TL322X) || defined(MCU_CORE_TL323X)||defined(MCU_CORE_TL521X) || defined(MCU_CORE_TL522X)
+    #if defined(MCU_CORE_TL721X) || defined(MCU_CORE_TL321X) || defined(MCU_CORE_TL322X) || defined(MCU_CORE_TL323X)||defined(MCU_CORE_TL521X) || defined(MCU_CORE_TL522X) || defined(MCU_CORE_TL325X) || defined(MCU_CORE_TL781X)
         timer_clr_irq_status(FLD_TMR1_MODE_IRQ); //clear irq status
     #else
         timer_clr_irq_status(TMR_STA_TMR1); //clear irq status
@@ -497,13 +599,13 @@ _attribute_ram_code_sec_ void timer1_irq_handler(void)
         timer1_irq_cnt++;
     }
 #elif (TIMER_MODE == TIMER_GPIO_WIDTH_MODE)
-    #if defined(MCU_CORE_TL721X) || defined(MCU_CORE_TL321X) || defined(MCU_CORE_TL322X) || defined(MCU_CORE_TL323X)||defined(MCU_CORE_TL521X) || defined(MCU_CORE_TL522X)
+    #if defined(MCU_CORE_TL721X) || defined(MCU_CORE_TL321X) || defined(MCU_CORE_TL322X) || defined(MCU_CORE_TL323X)||defined(MCU_CORE_TL521X) || defined(MCU_CORE_TL522X) || defined(MCU_CORE_TL325X) || defined(MCU_CORE_TL781X)
     if (timer_get_irq_status(FLD_TMR1_MODE_IRQ))
     #else
     if (timer_get_irq_status(TMR_STA_TMR1))
     #endif
     {
-    #if defined(MCU_CORE_TL721X) || defined(MCU_CORE_TL321X) || defined(MCU_CORE_TL322X) || defined(MCU_CORE_TL323X)||defined(MCU_CORE_TL521X) || defined(MCU_CORE_TL522X)
+    #if defined(MCU_CORE_TL721X) || defined(MCU_CORE_TL321X) || defined(MCU_CORE_TL322X) || defined(MCU_CORE_TL323X)||defined(MCU_CORE_TL521X) || defined(MCU_CORE_TL522X) || defined(MCU_CORE_TL325X) || defined(MCU_CORE_TL781X)
         timer_clr_irq_status(FLD_TMR1_MODE_IRQ); //clear irq status
     #else
         timer_clr_irq_status(TMR_STA_TMR1); //clear irq status
@@ -512,7 +614,7 @@ _attribute_ram_code_sec_ void timer1_irq_handler(void)
         timer1_set_tick(0);
         gpio_toggle(LED3);
     }
-#elif (defined(MCU_CORE_TL721X)&&(TIMER_MODE == TIMER_INPUT_CAPTURE_MODE))
+#elif ((defined(MCU_CORE_TL721X) || defined(MCU_CORE_TL781X)) && (TIMER_MODE == TIMER_INPUT_CAPTURE_MODE))
     if(timer_get_irq_status(FLD_TMR1_CAPT_IRQ))
     {
          timer_clr_irq_status(FLD_TMR1_CAPT_IRQ);
@@ -527,4 +629,70 @@ _attribute_ram_code_sec_ void timer1_irq_handler(void)
     }
 #endif
 }
-PLIC_ISR_REGISTER(timer1_irq_handler, IRQ_TIMER1)
+TIMER_ISR_REGISTER(timer1_irq_handler, IRQ_TIMER1)
+#if defined(MCU_CORE_TL523X)
+_attribute_ram_code_sec_ void timer2_irq_handler(void)
+{
+#if (TIMER_MODE == TIMER_SYS_CLOCK_MODE)
+    #if defined(MCU_CORE_TL721X) || defined(MCU_CORE_TL321X) || defined(MCU_CORE_TL322X) || defined(MCU_CORE_TL323X)
+    if (timer_get_irq_status(FLD_TMR2_MODE_IRQ))
+    #else
+    if (timer_get_irq_status(TMR_STA_TMR2))
+    #endif
+    {
+    #if defined(MCU_CORE_TL721X) || defined(MCU_CORE_TL321X) || defined(MCU_CORE_TL322X) || defined(MCU_CORE_TL323X)
+        timer_clr_irq_status(FLD_TMR2_MODE_IRQ); //clear irq status
+    #else
+        timer_clr_irq_status(TMR_STA_TMR2); //clear irq status
+    #endif
+        gpio_toggle(LED4);
+        timer2_irq_cnt++;
+    }
+#elif (TIMER_MODE == TIMER_GPIO_TRIGGER_MODE)
+    #if defined(MCU_CORE_TL721X) || defined(MCU_CORE_TL321X) || defined(MCU_CORE_TL322X) || defined(MCU_CORE_TL323X)
+    if (timer_get_irq_status(FLD_TMR2_MODE_IRQ))
+    #else
+    if (timer_get_irq_status(TMR_STA_TMR2))
+    #endif
+    {
+    #if defined(MCU_CORE_TL721X) || defined(MCU_CORE_TL321X) || defined(MCU_CORE_TL322X) || defined(MCU_CORE_TL323X)
+        timer_clr_irq_status(FLD_TMR2_MODE_IRQ); //clear irq status
+    #else
+        timer_clr_irq_status(TMR_STA_TMR2); //clear irq status
+    #endif
+        gpio_toggle(LED4);
+        timer2_irq_cnt++;
+    }
+#elif (TIMER_MODE == TIMER_GPIO_WIDTH_MODE)
+    #if defined(MCU_CORE_TL721X) || defined(MCU_CORE_TL321X) || defined(MCU_CORE_TL322X) || defined(MCU_CORE_TL323X)
+    if (timer_get_irq_status(FLD_TMR2_MODE_IRQ))
+    #else
+    if (timer_get_irq_status(TMR_STA_TMR2))
+    #endif
+    {
+    #if defined(MCU_CORE_TL721X) || defined(MCU_CORE_TL321X) || defined(MCU_CORE_TL322X) || defined(MCU_CORE_TL323X)
+        timer_clr_irq_status(FLD_TMR2_MODE_IRQ); //clear irq status
+    #else
+        timer_clr_irq_status(TMR_STA_TMR2); //clear irq status
+    #endif
+        timer2_gpio_width = timer2_get_gpio_width();
+        timer2_set_tick(0);
+        gpio_toggle(LED4);
+    }
+#elif (defined(MCU_CORE_TL721X) && (TIMER_MODE == TIMER_INPUT_CAPTURE_MODE))
+    if (timer_get_irq_status(FLD_TMR2_CAPT_IRQ))
+    {
+        timer_clr_irq_status(FLD_TMR2_CAPT_IRQ);
+        if (tmr2_capt_cnt >= 200)
+        {
+            tmr2_capt_cnt = 0;
+        }
+        timer2_curr_capt_val = timer_get_capture_value(TIMER2);
+        g_tick_cycle_tmr2[tmr2_capt_cnt] = (timer2_curr_capt_val - timer2_last_capt_val);
+        timer2_last_capt_val = timer2_curr_capt_val;
+        tmr2_capt_cnt++;
+    }
+#endif
+}
+TIMER_ISR_REGISTER(timer2_irq_handler, IRQ_TIMER2)
+#endif

@@ -22,6 +22,7 @@
  *
  *******************************************************************************************************/
 #ifdef MCU_STARTUP_RAM
+#include "lpc_flash_prot.h"
 #define __LOAD_DUT  64
 
 /**
@@ -100,8 +101,17 @@ _RAM_RESET_ENTRY:
     .org 0x10
     .word(_RF_CERTIFICATION_CFG_ADDR_OFFSET)
 #endif
+    /* Reserve 4 bytes at the fixed RAM address LPC_FLASH_PROT_VALUE_ADDR(defined in lpc_flash_prot.h) for
+     * the LPC flash-protect feature(see lpc.c lpc_pem_flash_prot_config()): the DMA triggered by LPC/PEM
+     * reads this fixed address at the time of the trigger and writes the value(LPC_FLASH_PROT_REG_RST_VALUE)
+     * to reg_rst(SC+0x20) to hold MSPI/MCU during power-down. The reserved 4 bytes are dedicated to
+     * the Driver and MUST NOT be reused by other SDKs. */
+    .org LPC_FLASH_PROT_VALUE_ADDR
+    .word LPC_FLASH_PROT_REG_RST_VALUE
+
     .org 0x14
     .word(0x01000000+__LOAD_DUT<<16)
+
     .org 0x22
 
 _RAM_START:

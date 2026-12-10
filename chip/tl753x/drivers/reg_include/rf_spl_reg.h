@@ -363,7 +363,7 @@ enum
     FLD_RF_SPL_R_SPL_RX_FOOTER_EN = BIT(6),
 };
 
-
+#define reg_rf_spl_trx_pldlen         REG_ADDR16(REG_SPL_BB_BASE_ADDR + 0x0C)
 #define reg_rf_spl_trx_pldlen0        REG_ADDR8(REG_SPL_BB_BASE_ADDR + 0x0C)
 
 enum
@@ -404,6 +404,7 @@ enum
 };
 
 
+#define reg_rf_spl_crc_init         REG_ADDR32(REG_SPL_BB_BASE_ADDR + 0x10)
 #define reg_rf_spl_crc_init0        REG_ADDR8(REG_SPL_BB_BASE_ADDR + 0x10)
 
 enum
@@ -798,6 +799,7 @@ typedef enum
 }rf_spl_error_e;
 
 
+#define reg_rf_spl_fsm_indicator         REG_ADDR16(REG_SPL_BB_BASE_ADDR + 0x3E)
 #define reg_rf_spl_fsm_indicator0        REG_ADDR8(REG_SPL_BB_BASE_ADDR + 0x3E)
 
 enum
@@ -1762,7 +1764,7 @@ typedef enum
 }rf_spl_irq_status_e;
 
 
-#define reg_rf_spl_irq_mask        REG_ADDR8(REG_SPL_LL_BASE_ADDR + 0x24)
+#define reg_rf_spl_irq_mask        REG_ADDR16(REG_SPL_LL_BASE_ADDR + 0x24)
 
 typedef enum
 {
@@ -1834,6 +1836,7 @@ enum
 };
 
 
+#define reg_rf_spl_txstart_timestamp          REG_ADDR32(REG_SPL_LL_BASE_ADDR + 0x30)
 #define reg_rf_spl_txstart_timestamp_0        REG_ADDR8(REG_SPL_LL_BASE_ADDR + 0x30)
 
 enum
@@ -1866,6 +1869,7 @@ enum
 };
 
 
+#define reg_rf_spl_txdone_timestamp          REG_ADDR32(REG_SPL_LL_BASE_ADDR + 0x34)
 #define reg_rf_spl_txdone_timestamp_0        REG_ADDR8(REG_SPL_LL_BASE_ADDR + 0x34)
 
 enum
@@ -1898,6 +1902,7 @@ enum
 };
 
 
+#define reg_rf_spl_rxsync_timestamp          REG_ADDR32(REG_SPL_LL_BASE_ADDR + 0x38)
 #define reg_rf_spl_rxsync_timestamp_0        REG_ADDR8(REG_SPL_LL_BASE_ADDR + 0x38)
 
 enum
@@ -1930,6 +1935,7 @@ enum
 };
 
 
+#define reg_rf_spl_rxdone_timestamp          REG_ADDR32(REG_SPL_LL_BASE_ADDR + 0x3C)
 #define reg_rf_spl_rxdone_timestamp_0        REG_ADDR8(REG_SPL_LL_BASE_ADDR + 0x3C)
 
 enum
@@ -2041,7 +2047,8 @@ enum
 };
 
 #define reg_rf_spl_tx_chn_dep  REG_ADDR8(REG_SPL_DMA_BASE_ADDR+0xf3)
-#define reg_rf_spl_tx_size     REG_ADDR8(REG_SPL_DMA_BASE_ADDR+0xf0)
+#define reg_rf_spl_tx_size     REG_ADDR16(REG_SPL_DMA_BASE_ADDR+0xf0)
+#define reg_rf_spl_tx_size_l   REG_ADDR8(REG_SPL_DMA_BASE_ADDR+0xf0)
 #define reg_rf_spl_tx_size_h   REG_ADDR8(REG_SPL_DMA_BASE_ADDR+0xf1)
 
 #define reg_rf_spl_dma_rx_wptr    REG_ADDR8(REG_SPL_DMA_BASE_ADDR+0xf4)
@@ -2067,9 +2074,9 @@ enum
 #define reg_rf_spl_dma_tx_rptr1(i) REG_ADDR8(REG_SPL_DMA_BASE_ADDR+0x119 + (i << 1))
 #define reg_rf_spl_dma_tx_wptr1(i) REG_ADDR8(REG_SPL_DMA_BASE_ADDR+0x118 + (i << 1))
 
-#define reg_rf_spl_dma_rx_size_l     REG_ADDR8(REG_SPL_DMA_BASE_ADDR + 0xf6)
+#define reg_rf_spl_dma_rx_size_l    REG_ADDR8(REG_SPL_DMA_BASE_ADDR + 0xf6)
 #define reg_rf_spl_dma_rx_size_h    REG_ADDR8(REG_SPL_DMA_BASE_ADDR + 0xf7)
-#define reg_rf_spl_dma_rx_size     REG_ADDR16(REG_SPL_DMA_BASE_ADDR + 0xf6)
+#define reg_rf_spl_dma_rx_size      REG_ADDR16(REG_SPL_DMA_BASE_ADDR + 0xf6)
 
 #define reg_rf_spl_rx_wptr_mask    REG_ADDR8(REG_SPL_DMA_BASE_ADDR + 0x10d)
 

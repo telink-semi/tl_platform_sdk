@@ -26,7 +26,7 @@
 
 #include "flash.h"
 #include "flash_mid146085.h" // P25Q80SU
-#include "flash_mid136085.h" // P25Q40SU
+#include "flash_mid136085.h" // P25Q40SU/P25Q40TU
 #include "flash_mid156085.h" // P25Q16SU
 #include "flash_mid166085.h" // P25Q32SU
 #include "flash_mid1460c8.h" // GD25LE80E
@@ -34,6 +34,7 @@
 #include "flash_mid1151cd.h" // TH25D10UB(untest) 4-line read is not supported
 #include "flash_mid1271cd.h" // TH25D20UB(untest) 4-line read is not supported
 #include "flash_mid124585.h" // P25D24U(untest) 4-line read is not supported
+#include "flash_mid1260b3.h" // UC25WD20(untest) 4-line read is not supported
 
 /**
  * @brief       This function reads the status of flash.
@@ -65,6 +66,9 @@ unsigned char flash_read_status(flash_command_e cmd);
  *              Risk description: When the chip power supply voltage is relatively low, due to the unstable power supply,
  *              there may be a risk of error in the operation of the flash (especially for the write and erase operations.
  *              If an abnormality occurs, the firmware and user data may be rewritten, resulting in the final Product failure)
+ *
+ *              Attention: The erase/write endurance of the status registers is 100,000 cycles, and read operations do not affect the endurance.
+ *              Exceeding this limit may cause the status register data to be stored incorrectly, please avoid unnecessary frequent writes.
  */
 void flash_write_status(flash_status_typedef_e type, unsigned short data);
 

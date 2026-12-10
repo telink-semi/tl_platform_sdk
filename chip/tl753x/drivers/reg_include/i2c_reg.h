@@ -32,8 +32,8 @@
 #define reg_i2c_data_buf0_addr 0x80140288
 
 /**
- * this register to configure I2C master clock speed,eagle i2c has default clock speed.
- * for eagle i2c,its default clock resource is 24M, its default speed is 200K.
+ * this register to configure I2C master clock speed.
+ * the default clock resource of i2c is 24M, and its default speed is 200K.
  * user can configure this register to get other speed: i2c clock = i2c_system_clock/(4*DivClock)
  * DivClock=0x80140280[7:0].max_value=0xff.
  */
@@ -170,8 +170,8 @@ typedef enum
 {
     FLD_I2C_MASTER             = BIT(0),
     FLD_I2C_MASTER_STRETCH_EN  = BIT(1),
-    FLD_MANUAL_TX_STOP_HIT     = BIT(2),
-    FLD_MANUAL_RX_STOP_HIT     = BIT(3),
+    FLD_MANUAL_RX_STOP_HIT     = BIT(2),
+    FLD_MANUAL_TX_STOP_HIT     = BIT(3),
     FLD_I2C_MASTER_NAK_STOP_EN = BIT(4),
     FLD_I2C_TX_STRETCH_SEL     = BIT(5),
     FLD_I2C_MASK_STRETCH       = BIT(6),
@@ -259,7 +259,7 @@ enum
  * BIT_RNG[0,2] rbcnt is the accumulation of this action read, fifo clear will clear.
  * BIT[3]       Indicates whether i2c is in an interrupted state.
  * BIT_RNG[4,6] Indicates the number of bytes of tx_buffer.
- * BIT[7]       the rx_done interrupt,consistent with eagle's rx_done functionality
+ * BIT[7]       the rx_done interrupt
  */
 #define reg_i2c_status REG_ADDR8(REG_I2C_BASE + 0x0d)
 

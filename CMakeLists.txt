@@ -1,5 +1,9 @@
 cmake_minimum_required(VERSION 3.19)
 
+if(DEFINED TOOLCHAIN_PATH AND NOT TOOLCHAIN_PATH STREQUAL "")
+    file(TO_CMAKE_PATH "${TOOLCHAIN_PATH}" TOOLCHAIN_PATH)
+endif()
+
 if(NOT DEFINED COMPILER)
     set(COMPILER "gcc")
 endif()
@@ -19,7 +23,7 @@ if(APPLE)
     set(CMAKE_OSX_DEPLOYMENT_TARGET "" CACHE STRING "" FORCE)
 endif()
 
-set(TLK_CMAKE_TEMPLATE_VERSION "1.3.0")
+set(TLK_CMAKE_TEMPLATE_VERSION "1.3.4")
 message(STATUS "Telink CMake template version: ${TLK_CMAKE_TEMPLATE_VERSION}")
 
 if(NOT DEFINED PROJECT_NAME)
@@ -84,7 +88,10 @@ else()
     set(SUFFIX "")
 endif()
 
-if (TOOLCHAIN_NAME STREQUAL "TC32-GCC Toolchain")
+# 本地注册工具链由 settings 的 prefix 传入 TOOL_PRE；未传时保持原有前缀规则。
+if(DEFINED TOOL_PRE)
+    # 使用调用方指定的前缀（空字符串表示 bin/gcc、bin/g++）。
+elseif (TOOLCHAIN_NAME STREQUAL "TC32-GCC Toolchain")
     set(TOOL_PRE "tc32-elf-")
 elseif(TOOLCHAIN_NAME STREQUAL "RISC-V GCC/Newlib")
     if(COMPILER STREQUAL "clang")
@@ -173,8 +180,14 @@ function(json_to_list JSON_ARRAY_STRING OUTPUT_LIST)
         math(EXPR LAST_INDEX "${ARRAY_LENGTH} - 1")
         foreach(INDEX RANGE 0 ${LAST_INDEX})
             string(JSON ELEMENT GET "${JSON_ARRAY_STRING}" ${INDEX})
+            # map 文件路径可能包含空格，必须作为一个完整的链接参数传递。
+            if(ELEMENT MATCHES "^(-Wl,-Map=|-Map=)[$][{]TARGET_OUTPUT_DIR[}]/")
+                string(CONFIGURE "${ELEMENT}" ELEMENT)
+                list(APPEND LOCAL_OUTPUT_LIST "${ELEMENT}")
+                continue()
+            endif()
             string(CONFIGURE "${ELEMENT}" ELEMENT)
-            string(REPLACE " " ";" ELEMENT "${ELEMENT}")
+            # 由 separate_arguments 按引号分词，避免把带空格的路径拆开。
             separate_arguments(ELEMENT UNIX_COMMAND "${ELEMENT}")
             foreach(ELEMENT_ITEM ${ELEMENT})
                 list(APPEND LOCAL_OUTPUT_LIST ${ELEMENT_ITEM})

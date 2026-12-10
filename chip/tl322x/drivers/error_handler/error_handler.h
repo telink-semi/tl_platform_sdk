@@ -48,6 +48,7 @@ typedef enum
     DRV_API_FAILURE       = 0x01,
     DRV_API_TIMEOUT       = 0x02,
     DRV_API_INVALID_PARAM = 0x03,
+    DRV_API_ALREADY_DONE  = 0x04,
 } drv_api_status_e;
 
 /**
@@ -62,6 +63,7 @@ typedef enum
     DRV_API_ERROR_TIMEOUT_ANALOG_WAIT   = 0x04,
     DRV_API_ERROR_TIMEOUT_ANA_TX_BUFCNT = 0x05,
     DRV_API_ERROR_TIMEOUT_EFUSE_WAIT    = 0x06,
+    DRV_API_ERROR_TIMEOUT_FLASH         = 0x07,
 } drv_api_error_code_e;
 
 /**********************************************************************************************************************

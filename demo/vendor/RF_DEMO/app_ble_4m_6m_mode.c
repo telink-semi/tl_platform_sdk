@@ -22,7 +22,7 @@
  *
  *******************************************************************************************************/
 #include "common.h"
-#if (defined(MCU_CORE_TL322X) && (RF_MODE == RF_BLE_4M || RF_MODE == RF_BLE_4M_NO_PN || RF_MODE == RF_BLE_6M || RF_MODE == RF_BLE_6M_NO_PN)) || \
+#if ((defined(MCU_CORE_TL322X) || defined(MCU_CORE_TL652X) || defined(MCU_CORE_TL652XT)) && (RF_MODE == RF_BLE_4M || RF_MODE == RF_BLE_4M_NO_PN || RF_MODE == RF_BLE_6M || RF_MODE == RF_BLE_6M_NO_PN)) || \
     (defined(MCU_CORE_TL521X) && (RF_MODE == RF_BLE_4M || RF_MODE == RF_BLE_4M_NO_PN))
 
 
@@ -92,7 +92,7 @@ void user_init(void)
     rf_set_power_level(RF_POWER);
         #if (defined(MCU_CORE_TL521X) && (RF_MODE == RF_BLE_4M_NO_PN)) || (defined(MCU_CORE_TL322X) && (RF_MODE == RF_BLE_4M_NO_PN || RF_MODE == RF_BLE_6M_NO_PN))
     rf_set_chn(RF_FREQ);
-        #else
+#else
     rf_set_ble_chn(RF_FREQ);
         #endif
     rf_access_code_comm(ACCESS_CODE);
@@ -146,9 +146,12 @@ void main_loop(void)
         while (!(rf_get_irq_status(FLD_RF_IRQ_TX)));
         rf_clr_irq_status(FLD_RF_IRQ_TX);
         rf_start_stx(ble_tx_packet, rf_stimer_get_tick());
-        gpio_toggle(LED1);
+        // gpio_toggle(LED1);
         //delay_ms(100);
         tx_cnt++;
+        if (tx_cnt % 40 == 0) {
+            gpio_toggle(LED2);
+        }
     }
 
 
@@ -160,8 +163,11 @@ void main_loop(void)
         if (rf_get_irq_status(FLD_RF_IRQ_RX)) {
             unsigned char *raw_pkt = rf_get_rx_packet_addr(RX_FIFO_NUM, RX_FIFO_DEP, rx_packet);
             if (rf_ble_packet_crc_ok(raw_pkt)) {
-                gpio_toggle(LED1);
+                // gpio_toggle(LED2);
                 rx_cnt++;
+                if (rx_cnt % 40 == 0) {
+                    gpio_toggle(LED3);
+                }
                 //delay_ms(100);
             }
             rf_clr_irq_status(FLD_RF_IRQ_RX);

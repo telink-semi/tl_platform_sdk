@@ -31,7 +31,6 @@
 #if 0  //TODO :Will be developed in future versions; not available in this release.
 #include "lib/include/rf/rf_private.h"
 #include "lib/include/rf/rf_zigbee.h"
-#include "lib/include/rf/rf_sle.h"
 #endif
 #include "lib/include/sys.h"
 #include "lib/include/trng/trng.h"
@@ -73,10 +72,12 @@
 #include "lpc.h"
 #include "lib/include/clock.h"
 #include "lib/include/mspi.h"
+#include "adc.h"
 #include "qdec.h"
 #include "mailbox.h"
 #include "plic_sw.h"
 #include "plmt.h"
 #include "lib/include/otp.h"
 #include "flash/flash_type.h"
+#include "ctb.h"
 #include "i3c.h"

@@ -45,9 +45,9 @@ extern "C"
 #if defined(MCU_CORE_B91) || defined(MCU_CORE_B92)
 #include "app_config/adc_app_config_1v0.h"
 #endif
-#if defined(MCU_CORE_TL7518) || defined(MCU_CORE_TL751X) || defined(MCU_CORE_TL721X) || defined(MCU_CORE_TL321X)
+#if defined(MCU_CORE_TL7518) || defined(MCU_CORE_TL751X) || defined(MCU_CORE_TL721X) || defined(MCU_CORE_TL321X) || defined(MCU_CORE_TL753X)
 #include "app_config/adc_app_config_1v1.h"
-#elif defined(MCU_CORE_TL322X)
+#elif defined(MCU_CORE_TL322X) || defined(MCU_CORE_TL523X)
 #include "app_config/adc_app_config_1v2.h"
 #endif
 #endif
@@ -93,7 +93,7 @@ extern "C"
 #if defined(MCU_CORE_B92)
 #include "app_config/audio_app_config_1v1.h"
 #endif
-#if defined(MCU_CORE_TL721X) || defined(MCU_CORE_TL321X) || defined(MCU_CORE_TL322X) || defined(MCU_CORE_TL521X)
+#if defined(MCU_CORE_TL721X) || defined(MCU_CORE_TL321X) || defined(MCU_CORE_TL322X) || defined(MCU_CORE_TL521X) || defined(MCU_CORE_TL325X)
 #include "app_config/audio_app_config_1v3.h"
 #endif
 #if (defined(MCU_CORE_TL751X) || defined(MCU_CORE_TL7518))
@@ -102,7 +102,7 @@ extern "C"
 #if defined(MCU_CORE_TL752X)
 #include "app_config/audio_app_config_1v4.h"
 #endif
-#if defined(MCU_CORE_TL753X)
+#if (defined(MCU_CORE_TL753X) || defined(MCU_CORE_TL652X) || defined(MCU_CORE_TL652XT))
 #include "app_config/audio_app_config_1v5.h"
 #endif
 #endif
@@ -182,7 +182,11 @@ extern "C"
 #endif
 
 #if defined(CURRENT_BUILD_s7816_Demo)
-#include "app_config/s7816_app_config.h"
+#if defined(MCU_CORE_TL523X)
+#include "app_config/s7816_app_config_1v1.h"
+#else
+#include "app_config/s7816_app_config_1v0.h"
+#endif
 #endif
 
 #if defined(CURRENT_BUILD_SKE_Demo)
@@ -193,9 +197,9 @@ extern "C"
 #if defined(MCU_CORE_B91)
 #include "app_config/spi_app_config_1v0.h"
 #endif
-#if defined(MCU_CORE_B92) || defined(MCU_CORE_TL7518) || defined(MCU_CORE_TL751X) || defined(MCU_CORE_TL721X) || defined(MCU_CORE_TL321X) || defined(MCU_CORE_TL322X) || defined(MCU_CORE_TL323X) || defined(MCU_CORE_TL753X) || defined(MCU_CORE_TL521X) || defined(MCU_CORE_TL522X)
+#if defined(MCU_CORE_B92) || defined(MCU_CORE_TL7518) || defined(MCU_CORE_TL751X) || defined(MCU_CORE_TL721X) || defined(MCU_CORE_TL321X) || defined(MCU_CORE_TL322X) || defined(MCU_CORE_TL323X) || defined(MCU_CORE_TL753X) || defined(MCU_CORE_TL521X) || defined(MCU_CORE_TL522X) || defined(MCU_CORE_TL781X)
 #include "app_config/spi_app_config_1v1.h"
-#elif defined(MCU_CORE_TL752X)
+#elif defined(MCU_CORE_TL752X) || defined(MCU_CORE_TL523X)
 #include "app_config/spi_app_config_1v2.h"
 #endif
 #endif
@@ -419,6 +423,10 @@ extern "C"
 #include "app_config/can_app_config.h"
 #endif
 
+#if defined(CURRENT_BUILD_MCAL_Demo)
+#include "app_config/mcal_app_config.h"
+#endif
+
 #if defined(CURRENT_BUILD_I3C_Demo)
 #include "app_config/i3c_app_config.h"
 #endif
@@ -453,6 +461,14 @@ extern "C"
 
 #if defined(CURRENT_BUILD_Programmer_Demo)
 #include "app_config/programmer_app_config.h"
+#endif
+
+#if defined(CURRENT_BUILD_SLE_Demo)
+#include "app_config/sle_app_config.h"
+#endif
+
+#if defined(CURRENT_BUILD_SLE_UNITTEST_DEMO)
+#include "app_config/sle_app_config.h"
 #endif
 
 #if defined(__cplusplus)

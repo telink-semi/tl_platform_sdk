@@ -258,6 +258,7 @@ unsigned char clock_kick_32k_xtal(unsigned char xtal_times);
  *            The 24M RC needs to be calibrated before the pm_sleep_wakeup function,
  *            because this clock will be used to kick 24m xtal start after wake up,
  *            The more accurate this time, the faster the crystal will start.Calibration cycle depends on usage
+ * @note      When the system clock is set to 24M RC, the 24M RC calibration (clock_cal_24m_rc) cannot be invoked.
  * @return    none.
  */
 _attribute_ram_code_sec_noinline_ void clock_cal_24m_rc(void);

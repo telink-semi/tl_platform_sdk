@@ -24,7 +24,7 @@
 #include "common.h"
 
 
-#if defined(MCU_CORE_TL522X) && (RF_MODE == TEST_BLE_AES_CCM)
+#if (defined(MCU_CORE_TL522X) || defined(MCU_CORE_TL652X)) && (RF_MODE == TEST_BLE_AES_CCM)
 
 unsigned char sKey[16]
         __attribute__((aligned(4))) = { 0xd6, 0xbe, 0x89, 0x8e, 0xd6, 0xbe, 0x89, 0x8e, 0xd6, 0xbe, 0x89, 0x8e, 0xd6, 0xbe, 0x89, 0x8e };
@@ -56,6 +56,7 @@ volatile unsigned int tx_cnt = 0;
 void user_init(void)
 {
     rf_set_ble_2M_NO_PN_mode();
+    rf_set_crc_config(RF_CRC_CONFIG_DEFAULT_PTR(0));
     rf_set_power_level(RF_POWER);
     rf_set_chn(RF_FREQ);
     rf_access_code_comm(ACCESS_CODE);

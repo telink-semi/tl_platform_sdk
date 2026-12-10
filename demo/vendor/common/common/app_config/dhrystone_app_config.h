@@ -59,7 +59,7 @@ extern "C"
     #define GPIO_TEST_MODE             MANUAL_TEST_MODE
 
 
-    #define CURRENT_PER_MHZ_TEST       1
+    #define CURRENT_PER_MHZ_TEST       0
 
     #define CCLK_24M_HCLK_24M_PCLK_24M 1
     #define CCLK_48M_HCLK_24M_PCLK_24M 2
@@ -72,8 +72,29 @@ extern "C"
     #define CLOCK_FREQUENCY            CCLK_48M_HCLK_24M_PCLK_24M
 
 #endif
+
+#if defined(MCU_CORE_TL523X)
+    #define MANUAL_TEST_MODE           1 // For internal testing, users need not care
+    #define AUTO_TEST_MODE             2 // For internal testing, users need not care
+    #define GPIO_TEST_MODE             MANUAL_TEST_MODE
+
+
+    #define CURRENT_PER_MHZ_TEST       0
+
+    #define SYSCLK_48M_DOUBLER         1
+    #define SYSCLK_32M_DOUBLER         2
+    #define SYSCLK_24M_XTAL            3
+    #define SYSCLK_16M_XTAL            4
+    #define SYSCLK_12M_XTAL            5
+    #define CLOCK_FREQUENCY            SYSCLK_32M_DOUBLER
+
+#endif
     extern void  dhry_main(void);
+#if defined(MCU_CORE_TL523X)
     extern int Dhrystone_DMIPS_Per_MHz;
+#else
+    extern float Dhrystone_DMIPS_Per_MHz;
+#endif
 
 
 /* Disable C linkage for C++ Compilers: */

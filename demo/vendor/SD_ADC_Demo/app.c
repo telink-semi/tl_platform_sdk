@@ -85,8 +85,17 @@ void main_loop(void)
     sd_adc_vol = sd_adc_vol_10x / 10;
     printf("vol = %d.%d mv \n",(sd_adc_vol_10x / 10),((unsigned int)sd_adc_vol_10x % 10));
     #elif(SD_ADC_MODE==SD_ADC_TEMP_MODE && !defined(MCU_CORE_TL521X)) || (defined(MCU_CORE_TL521X) && SD_ADC_INTERNAL_TEST_FUNC_EN)
+    #if defined(MCU_CORE_TL323X)
+    temp_value = sd_adc_get_result(TEMP_VALUE_10X);
+    if (temp_value < 0) {
+        printf("temp = -%d.%d \n", ((-temp_value) / 10), ((unsigned int)(-temp_value) % 10));
+    } else {
+        printf("temp = %d.%d \n", (temp_value / 10), ((unsigned int)temp_value % 10));
+    }
+    #else
     temp_value = sd_adc_get_result(TEMP_VALUE);
     printf("temp = %d \n",temp_value);
+    #endif
     #endif
 #elif(SAMPLE_MODE == DMA_INTERRUPT_MODE)
     if(sd_adc_rx_done_flag == 1)
@@ -97,8 +106,17 @@ void main_loop(void)
         sd_adc_vol = sd_adc_vol_10x / 10;
         printf("vol = %d.%d mv\n", (sd_adc_vol_10x / 10), ((unsigned int)sd_adc_vol_10x % 10));
     #elif(SD_ADC_MODE==SD_ADC_TEMP_MODE && !defined(MCU_CORE_TL521X)) || (defined(MCU_CORE_TL521X) && SD_ADC_INTERNAL_TEST_FUNC_EN)
+    #if defined(MCU_CORE_TL323X)
+            temp_value = sd_adc_get_result(TEMP_VALUE_10X);
+            if (temp_value < 0) {
+                printf("temp = -%d.%d \n", ((-temp_value) / 10), ((unsigned int)(-temp_value) % 10));
+            } else {
+                printf("temp = %d.%d \n", (temp_value / 10), ((unsigned int)temp_value % 10));
+            }
+    #else
             temp_value = sd_adc_get_result(TEMP_VALUE);
             printf("temp = %d \n", temp_value);
+    #endif
     #endif
 
         sd_adc_rx_done_flag = 0;
@@ -197,10 +215,17 @@ signed int sd_adc_get_result(sd_adc_result_type_e result_type)
             return sd_adc_result;
         }
 #if !defined(MCU_CORE_TL521X) || (defined(MCU_CORE_TL521X) && SD_ADC_INTERNAL_TEST_FUNC_EN)
+    #if defined(MCU_CORE_TL323X)
+        else if(result_type == TEMP_VALUE_10X || result_type == TEMP_VALUE)
+        {
+            return sd_adc_calculate_temperature(code_average, result_type);
+        }
+    #else
         else if(result_type == TEMP_VALUE)
         {
             return sd_adc_calculate_temperature(code_average);
         }
+    #endif
 #endif
     }
 }

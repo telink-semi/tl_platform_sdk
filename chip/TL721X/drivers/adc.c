@@ -309,6 +309,7 @@ void adc_power_off(void)
         adc_dig_clk_en();  //Turn on the digital clock of the ADC.
         delay_us(1);  //Wait for the digital state machine to transmit the register values to the analog module.
         adc_dig_clk_dis();  //Turn off the digital clock of the ADC.
+        adc_reset(); 
         analog_write_reg8(areg_adc_pga_ctrl, (analog_read_reg8(areg_adc_pga_ctrl) | FLD_SAR_ADC_POWER_DOWN));  //adc power down
         core_restore_interrupt(r);
     }

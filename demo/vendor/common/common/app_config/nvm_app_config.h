@@ -31,12 +31,10 @@ extern "C"
 
 #include "driver.h"
 
-
 #define N22_FW_DOWNLOAD_FLASH_ADDR 0x20080000
 #define N22_FW_DOWNLOAD_NVM_ADDR   0x00540000
 
 #define N22_TEST                   0
-
 
 /* Enable C linkage for C++ Compilers: */
 #if defined(__cplusplus)

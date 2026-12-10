@@ -80,6 +80,16 @@ void i2c_master_send_stop(unsigned char en)
 }
 
 /**
+ * @brief      This function serves to launch a stop cycle immediately.
+ * @return     none.
+ * @note       It is used to terminate the current transfer when an abnormal condition occurs(e.g. the master receives a NACK).
+ */
+void i2c_master_trigger_stop(void)
+{
+    reg_i2c_sct1 = (FLD_I2C_LS_STOP);
+}
+
+/**
  * @brief      This function selects a pin port for I2C interface.
  * @param[in]  sda_pin - the pin port selected as I2C sda pin port.
  * @param[in]  scl_pin - the pin port selected as I2C scl pin port.

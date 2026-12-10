@@ -60,9 +60,16 @@ void user_init(void)
     //Upward Voltage
     pm_set_dvdd(DIG_VOL_1V1_MODE, 1000);
     PLL_144M_CCLK_144M_HCLK_72M_PCLK_72M_MSPI_48M;
+
+    #elif defined(MCU_CORE_TL781X)
+    //Upward Voltage
+    pm_set_dvdd(LDORAM_DVDD_VOL_0P9V, 1000);
+    RC_96M_CCLK_48M_HCLK_48M_PCLK_48M_MSPI_48M;
     #endif    
 
+#if !defined(MCU_CORE_TL781X)
     clock_cal_24m_rc();
+#endif
 
     // init the LED pin, for indication
     gpio_function_en(LED1);
@@ -113,6 +120,11 @@ void main_loop(void)
     //Upward Voltage
     PLL_144M_CCLK_48M_HCLK_48M_PCLK_48M_MSPI_48M;
     pm_set_dvdd(DIG_VOL_1V_MODE, 1000);
+
+    #elif defined(MCU_CORE_TL781X)
+    //Downward Voltage
+    RC_24M_CCLK_24M_HCLK_24M_PCLK_24M_MSPI_24M;
+    pm_set_dvdd(LDORAM_DVDD_VOL_0P8V, 1000);
     #endif
 
     delay_ms(1500);

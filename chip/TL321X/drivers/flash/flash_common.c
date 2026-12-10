@@ -32,10 +32,12 @@
     +--------------+------------+---------+----------+---------+---------------------------------+--------------------------------------+
     |   Internal   | P25Q80SU   |   0x4b  | 0x146085 |  PUYA   |           8us                   |                   30ms               |
     |              | P25Q40SU   |   0x4b  | 0x136085 |  PUYA   |           8us                   |                   30ms               |
+    |              | P25Q40TU   |   0x4b  | 0x136085 |  PUYA   |           8us                   |                   30ms               |
     |              | P25Q16SU   |   0x4b  | 0x156085 |  PUYA   |           8us                   |                   30ms               |
     |              | P25Q32SU   |   0x4b  | 0x166085 |  PUYA   |           8us                   |                   30ms               |
     |              | GD25LE16E  |   0x4b  | 0x1560c8 |    GD   |           20us                  | 300ms/500ms(85 Celsius/125 Celsius)  |
     |              | GD25LE80E  |   0x4b  | 0x1460c8 |    GD   |           20us                  | 600ms/1000ms(85 Celsius/125 Celsius) |
+    |              | UC25WD20   |   0x4b  | 0x1260b3 |  UCUN   |           8us                   |                   20ms               |
     +--------------+------------+---------+----------+---------+---------------------------------+--------------------------------------+
 
     Note:
@@ -48,6 +50,7 @@ const flash_hal_handler_t flash_list[] = {
     //256K
     {0x1271cd, flash_get_lock_block_mid1271cd, flash_unlock_mid1271cd, flash_lock_mid1271cd, FLASH_LOCK_LOW_128K_MID1271CD, flash_write_status_mid1271cd, FLASH_NO_QE_SUPPORT_MID1271CD, FLASH_NO_QE_SUPPORT_MID1271CD, FLASH_NO_QE_SUPPORT_MID1271CD},
     {0x124585, flash_get_lock_block_mid124585, flash_unlock_mid124585, flash_lock_mid124585, FLASH_LOCK_LOW_128K_MID124585, flash_write_status_mid124585, FLASH_NO_QE_SUPPORT_MID124585, FLASH_NO_QE_SUPPORT_MID124585, FLASH_NO_QE_SUPPORT_MID124585},
+    {0x1260b3, flash_get_lock_block_mid1260b3, flash_unlock_mid1260b3, flash_lock_mid1260b3, FLASH_LOCK_LOW_128K_MID1260B3, flash_write_status_mid1260b3, FLASH_NO_QE_SUPPORT_MID1260B3, FLASH_NO_QE_SUPPORT_MID1260B3, FLASH_NO_QE_SUPPORT_MID1260B3},
     //512K
     {0x136085, flash_get_lock_block_mid136085, flash_unlock_mid136085, flash_lock_mid136085, FLASH_LOCK_LOW_256K_MID136085, flash_write_status_mid136085, FLASH_WRITE_STATUS_QE_MID136085, FLASH_QE_ENABLE_MID136085, FLASH_QE_DISABLE_MID136085},
     //1M

@@ -38,7 +38,7 @@
 #include "reg_include/sc_bb_reg.h"
 #include "compiler.h"
 
-#define  INTERNAL_SIMULATION_DEBUG    0
+#define INTERNAL_SIMULATION_DEBUG 0
 
 /**********************************************************************************************************************
  *                                         global constants                                                           *
@@ -189,6 +189,7 @@ typedef enum
 {
     CHIP_VERSION_A0 = 0x00,
     CHIP_VERSION_A1 = 0x01,
+    CHIP_VERSION_A2 = 0x02,
 } sys_chip_version_e;
 
 extern unsigned int g_chip_version;
@@ -200,7 +201,16 @@ extern unsigned int g_chip_version;
  * @brief      This function reboot mcu.
  * @return     none
  */
-_attribute_text_sec_ void sys_reboot(void);
+_attribute_text_sec_ void tlk_sys_reboot(void);
+
+/*
+ * Backward-compatible alias: map the old name "sys_reboot" to "tlk_sys_reboot" so that the
+ * shared SDK/demo code which still calls sys_reboot() keeps building for tl322x.
+ * Remove this macro once all callers are updated to call tlk_sys_reboot() directly.
+ */
+#ifndef sys_reboot
+#define sys_reboot  tlk_sys_reboot
+#endif
 
 /**
  * @brief      This function reboot mcu.

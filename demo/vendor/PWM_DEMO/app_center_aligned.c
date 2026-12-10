@@ -45,8 +45,17 @@
         #define PWM_PIN1    GPIO_FC_PA2
         #define PWM_FUNC    PWM2
         #define PWM_FUNC1   PWM3
+     #elif defined(MCU_CORE_TL523X)
+        #define PWM_PIN     GPIO_FC_PB3
+        #define PWM_PIN1    GPIO_FC_PB5
+        #define PWM_FUNC    PWM1
+        #define PWM_FUNC1   PWM2
+    #elif defined(MCU_CORE_TL781X)
+        #define PWM_PIN     GPIO_FC_PA1
+        #define PWM_PIN1    GPIO_FC_PA2
+        #define PWM_FUNC    PWM1
+        #define PWM_FUNC1   PWM2
     #endif
-
 
     #define ALIGNED_NEGATION 1
     #define DELAY            2

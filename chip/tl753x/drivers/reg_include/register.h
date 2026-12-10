@@ -56,5 +56,6 @@
 #include "analog_afe1v_reg.h"
 #include "sc_dsp_reg.h"
 #include "sc_bb_reg.h"
+#include "ctb_reg.h"
 #include "dpr_reg.h"
 #endif

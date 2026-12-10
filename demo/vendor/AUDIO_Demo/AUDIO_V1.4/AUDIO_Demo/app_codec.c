@@ -52,6 +52,7 @@ void user_init(void)
     audio_init(PLL1_AUDIO_CLK_172P032M); /* must configured first. */
 #else
     audio_init(PLL0_AUDIO_CLK_288M); /* must configured first. */
+    extern void pm_audio_pll_power_down(void);
     pm_audio_pll_power_down();
 #endif
 #if (CODEC_MODE_SELECT == LINE_INPUT_TO_BUF_TO_LINEOUT)

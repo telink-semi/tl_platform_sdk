@@ -49,9 +49,17 @@ _Bool enqueue(can_tx_task_t *task, can_frame_t*tx_data){
      }
      memcpy(task->queue.items+task->queue.rear, tx_data, (DLC_LENGTH_DECODE(tx_data->length)+8));
      task->queue.rear = (task->queue.rear + 1) % (task->queue.queue_len);
+#if defined(MCU_CORE_TL325X)
+     g_can_r = clic_enter_critical_sec(s_can_preempt_config.preempt_en,s_can_preempt_config.threshold);
+#else
      g_can_r = plic_enter_critical_sec(s_can_preempt_config.preempt_en,s_can_preempt_config.threshold);
+#endif
      task->queue.queue_len_flag++;
+#if defined(MCU_CORE_TL325X)
+     clic_exit_critical_sec(s_can_preempt_config.preempt_en,g_can_r);
+#else
      plic_exit_critical_sec(s_can_preempt_config.preempt_en,g_can_r);
+#endif
      return 1;
 }
 
@@ -62,9 +70,17 @@ can_frame_t* dequeue(can_tx_task_t *task){
      }
     unsigned char value = task->queue.front;
     task->queue.front = (task->queue.front + 1) % (task->queue.queue_len);
+#if defined(MCU_CORE_TL325X)
+     g_can_r = clic_enter_critical_sec(s_can_preempt_config.preempt_en,s_can_preempt_config.threshold);
+#else
      g_can_r = plic_enter_critical_sec(s_can_preempt_config.preempt_en,s_can_preempt_config.threshold);
+#endif
      task->queue.queue_len_flag--;
-    plic_exit_critical_sec(s_can_preempt_config.preempt_en,g_can_r);
+#if defined(MCU_CORE_TL325X)
+     clic_exit_critical_sec(s_can_preempt_config.preempt_en,g_can_r);
+#else
+     plic_exit_critical_sec(s_can_preempt_config.preempt_en,g_can_r);
+#endif
     return task->queue.items + value;
 }
 
@@ -159,9 +175,17 @@ _Bool fd_enqueue(can_fd_tx_task_t *task, can_fd_frame_t*tx_data){
      }
      memcpy(task->queue.items+task->queue.rear, tx_data, (DLC_LENGTH_DECODE(tx_data->length)+8));
      task->queue.rear = (task->queue.rear + 1) % (task->queue.queue_len);
+#if defined(MCU_CORE_TL325X)
+     g_can_r = clic_enter_critical_sec(s_can_preempt_config.preempt_en,s_can_preempt_config.threshold);
+#else
      g_can_r = plic_enter_critical_sec(s_can_preempt_config.preempt_en,s_can_preempt_config.threshold);
+#endif
      task->queue.queue_len_flag++;
+#if defined(MCU_CORE_TL325X)
+     clic_exit_critical_sec(s_can_preempt_config.preempt_en,g_can_r);
+#else
      plic_exit_critical_sec(s_can_preempt_config.preempt_en,g_can_r);
+#endif
      return 1;
 }
 
@@ -172,9 +196,17 @@ can_fd_frame_t* fd_dequeue(can_fd_tx_task_t *task){
      }
     unsigned char value = task->queue.front;
     task->queue.front = (task->queue.front + 1) % 8;
+#if defined(MCU_CORE_TL325X)
+     g_can_r = clic_enter_critical_sec(s_can_preempt_config.preempt_en,s_can_preempt_config.threshold);
+#else
      g_can_r = plic_enter_critical_sec(s_can_preempt_config.preempt_en,s_can_preempt_config.threshold);
+#endif
      task->queue.queue_len_flag--;
-    plic_exit_critical_sec(s_can_preempt_config.preempt_en,g_can_r);
+#if defined(MCU_CORE_TL325X)
+     clic_exit_critical_sec(s_can_preempt_config.preempt_en,g_can_r);
+#else
+     plic_exit_critical_sec(s_can_preempt_config.preempt_en,g_can_r);
+#endif
     return task->queue.items + value;
 }
 

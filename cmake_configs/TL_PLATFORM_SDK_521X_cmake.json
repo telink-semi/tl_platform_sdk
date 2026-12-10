@@ -18,7 +18,7 @@
         "demo/vendor/ALG_REG_Demo",
         "demo/vendor/common/common",
         "demo/vendor/common/tl521x/calibration",
-        "demo/vendor/common/tl521x/exception.c"
+        "tools/secure_boot_tool/config/tl521x/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -94,7 +94,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl521x/drivers/lib"
@@ -113,17 +114,18 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ALG_REG_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ALG_REG_Demo   TL_PLATFORM_SDK_521X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -158,7 +160,7 @@
         "demo/vendor/AUDIO_Demo/AUDIO_V1.3/AUDIO_Demo/main.c",
         "demo/vendor/common/common",
         "demo/vendor/common/tl521x/calibration",
-        "demo/vendor/common/tl521x/exception.c"
+        "tools/secure_boot_tool/config/tl521x/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -234,7 +236,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl521x/drivers/lib"
@@ -253,17 +256,18 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   AUDIO_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   AUDIO_Demo   TL_PLATFORM_SDK_521X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -295,7 +299,7 @@
         "demo/vendor/RF_Certification/common",
         "demo/vendor/common/common",
         "demo/vendor/common/tl521x/calibration",
-        "demo/vendor/common/tl521x/exception.c"
+        "tools/secure_boot_tool/config/tl521x/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -375,7 +379,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl521x/drivers/lib"
@@ -394,17 +399,18 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   BQB_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   BQB_Demo   TL_PLATFORM_SDK_521X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -435,7 +441,7 @@
         "demo/vendor/CAN_Demo",
         "demo/vendor/common/common",
         "demo/vendor/common/tl521x/calibration",
-        "demo/vendor/common/tl521x/exception.c"
+        "tools/secure_boot_tool/config/tl521x/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -511,7 +517,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl521x/drivers/lib"
@@ -530,17 +537,18 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   CAN_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   CAN_Demo   TL_PLATFORM_SDK_521X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -571,7 +579,7 @@
         "demo/vendor/Coremark_demo",
         "demo/vendor/common/common",
         "demo/vendor/common/tl521x/calibration",
-        "demo/vendor/common/tl521x/exception.c"
+        "tools/secure_boot_tool/config/tl521x/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -611,7 +619,8 @@
       "linker_options": [
         "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl521x/link/flash_boot_ramcode.link",
         "-nostartfiles",
-        "-Wl,--gc-sections"
+        "-Wl,--gc-sections",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl521x/drivers/lib"
@@ -630,17 +639,18 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   COREMARK"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   COREMARK   TL_PLATFORM_SDK_521X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -671,7 +681,7 @@
         "demo/vendor/Debug_Demo",
         "demo/vendor/common/common",
         "demo/vendor/common/tl521x/calibration",
-        "demo/vendor/common/tl521x/exception.c"
+        "tools/secure_boot_tool/config/tl521x/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -747,7 +757,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd\n"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl521x/drivers/lib"
@@ -766,17 +777,18 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   Debug_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   Debug_Demo   TL_PLATFORM_SDK_521X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -807,7 +819,7 @@
         "demo/vendor/Debug_Demo",
         "demo/vendor/common/common",
         "demo/vendor/common/tl521x/calibration",
-        "demo/vendor/common/tl521x/exception.c"
+        "tools/secure_boot_tool/config/tl521x/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -883,7 +895,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd\n"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl521x/drivers/lib"
@@ -902,17 +915,18 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   Debug_Demo_ram"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   Debug_Demo_ram   TL_PLATFORM_SDK_521X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -943,7 +957,7 @@
         "demo/vendor/Dhrystone_Demo",
         "demo/vendor/common/common",
         "demo/vendor/common/tl521x/calibration",
-        "demo/vendor/common/tl521x/exception.c"
+        "tools/secure_boot_tool/config/tl521x/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -979,7 +993,8 @@
       "linker_options": [
         "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl521x/link/flash_boot_ramcode.link",
         "-nostartfiles",
-        "-Wl,--gc-sections"
+        "-Wl,--gc-sections",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl521x/drivers/lib"
@@ -998,17 +1013,18 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   DHRYSTONE"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   DHRYSTONE   TL_PLATFORM_SDK_521X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -1040,7 +1056,7 @@
         "demo/vendor/RF_Certification/common",
         "demo/vendor/common/common",
         "demo/vendor/common/tl521x/calibration",
-        "demo/vendor/common/tl521x/exception.c"
+        "tools/secure_boot_tool/config/tl521x/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -1120,7 +1136,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl521x/drivers/lib"
@@ -1139,17 +1156,18 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   EMI_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   EMI_Demo   TL_PLATFORM_SDK_521X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -1180,7 +1198,7 @@
         "demo/vendor/Flash_Demo",
         "demo/vendor/common/common",
         "demo/vendor/common/tl521x/calibration",
-        "demo/vendor/common/tl521x/exception.c"
+        "tools/secure_boot_tool/config/tl521x/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -1256,7 +1274,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl521x/drivers/lib"
@@ -1275,17 +1294,18 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   Flash_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   Flash_Demo   TL_PLATFORM_SDK_521X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -1316,7 +1336,7 @@
         "demo/vendor/GPIO_Demo",
         "demo/vendor/common/common",
         "demo/vendor/common/tl521x/calibration",
-        "demo/vendor/common/tl521x/exception.c"
+        "tools/secure_boot_tool/config/tl521x/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -1392,7 +1412,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd\n"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl521x/drivers/lib"
@@ -1411,17 +1432,18 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   GPIO_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   GPIO_Demo   TL_PLATFORM_SDK_521X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -1452,7 +1474,7 @@
         "demo/vendor/HASH_Demo/HASH_Demo_Telink_2025Q4-v1.1.0-a/HASH_Demo",
         "demo/vendor/common/common",
         "demo/vendor/common/tl521x/calibration",
-        "demo/vendor/common/tl521x/exception.c"
+        "tools/secure_boot_tool/config/tl521x/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -1528,7 +1550,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl521x/drivers/lib"
@@ -1547,17 +1570,18 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   HASH_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   HASH_Demo   TL_PLATFORM_SDK_521X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -1588,7 +1612,7 @@
         "demo/vendor/I2C_Demo/I2C_V1.1",
         "demo/vendor/common/common",
         "demo/vendor/common/tl521x/calibration",
-        "demo/vendor/common/tl521x/exception.c"
+        "tools/secure_boot_tool/config/tl521x/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -1664,7 +1688,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd\n"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl521x/drivers/lib"
@@ -1683,17 +1708,18 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   I2C_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   I2C_Demo   TL_PLATFORM_SDK_521X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -1724,7 +1750,7 @@
         "demo/vendor/I3C_Demo",
         "demo/vendor/common/common",
         "demo/vendor/common/tl521x/calibration",
-        "demo/vendor/common/tl521x/exception.c"
+        "tools/secure_boot_tool/config/tl521x/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -1800,7 +1826,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl521x/drivers/lib"
@@ -1819,17 +1846,18 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   I3C_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   I3C_Demo   TL_PLATFORM_SDK_521X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -1860,7 +1888,7 @@
         "demo/vendor/IR_LEARN_Demo",
         "demo/vendor/common/common",
         "demo/vendor/common/tl521x/calibration",
-        "demo/vendor/common/tl521x/exception.c"
+        "tools/secure_boot_tool/config/tl521x/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -1936,7 +1964,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl521x/drivers/lib"
@@ -1955,17 +1984,18 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   IR_LEARN_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   IR_LEARN_Demo   TL_PLATFORM_SDK_521X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -1996,7 +2026,7 @@
         "demo/vendor/Keyscan_Demo",
         "demo/vendor/common/common",
         "demo/vendor/common/tl521x/calibration",
-        "demo/vendor/common/tl521x/exception.c"
+        "tools/secure_boot_tool/config/tl521x/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -2072,7 +2102,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl521x/drivers/lib"
@@ -2091,17 +2122,18 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   Keyscan_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   Keyscan_Demo   TL_PLATFORM_SDK_521X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -2132,7 +2164,7 @@
         "demo/vendor/LPC_Demo",
         "demo/vendor/common/common",
         "demo/vendor/common/tl521x/calibration",
-        "demo/vendor/common/tl521x/exception.c"
+        "tools/secure_boot_tool/config/tl521x/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -2208,7 +2240,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl521x/drivers/lib"
@@ -2227,17 +2260,18 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   LPC_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   LPC_Demo   TL_PLATFORM_SDK_521X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -2268,7 +2302,7 @@
         "demo/vendor/PEM_Demo",
         "demo/vendor/common/common",
         "demo/vendor/common/tl521x/calibration",
-        "demo/vendor/common/tl521x/exception.c"
+        "tools/secure_boot_tool/config/tl521x/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -2344,7 +2378,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl521x/drivers/lib"
@@ -2363,17 +2398,18 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   PEM_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   PEM_Demo   TL_PLATFORM_SDK_521X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -2404,7 +2440,7 @@
         "demo/vendor/PKE_Demo/PKE_Demo_Telink_2025Q4-v1.1.0-a/PKE_Demo",
         "demo/vendor/common/common",
         "demo/vendor/common/tl521x/calibration",
-        "demo/vendor/common/tl521x/exception.c"
+        "tools/secure_boot_tool/config/tl521x/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -2480,7 +2516,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl521x/drivers/lib"
@@ -2499,17 +2536,18 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   PKE_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   PKE_Demo   TL_PLATFORM_SDK_521X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -2540,7 +2578,7 @@
         "demo/vendor/PM_DEMO",
         "demo/vendor/common/common",
         "demo/vendor/common/tl521x/calibration",
-        "demo/vendor/common/tl521x/exception.c"
+        "tools/secure_boot_tool/config/tl521x/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -2616,7 +2654,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl521x/drivers/lib"
@@ -2635,17 +2674,18 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   PM_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   PM_Demo   TL_PLATFORM_SDK_521X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -2676,7 +2716,7 @@
         "demo/vendor/PMP_Demo",
         "demo/vendor/common/common",
         "demo/vendor/common/tl521x/calibration",
-        "demo/vendor/common/tl521x/exception.c"
+        "tools/secure_boot_tool/config/tl521x/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -2752,7 +2792,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd\n"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl521x/drivers/lib"
@@ -2771,17 +2812,18 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   PMP_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   PMP_Demo   TL_PLATFORM_SDK_521X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -2812,7 +2854,7 @@
         "demo/vendor/PWM_DEMO",
         "demo/vendor/common/common",
         "demo/vendor/common/tl521x/calibration",
-        "demo/vendor/common/tl521x/exception.c"
+        "tools/secure_boot_tool/config/tl521x/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -2888,7 +2930,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl521x/drivers/lib"
@@ -2907,17 +2950,18 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   PWM_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   PWM_Demo   TL_PLATFORM_SDK_521X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -2948,7 +2992,7 @@
         "demo/vendor/QDEC_Demo",
         "demo/vendor/common/common",
         "demo/vendor/common/tl521x/calibration",
-        "demo/vendor/common/tl521x/exception.c"
+        "tools/secure_boot_tool/config/tl521x/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -3024,7 +3068,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl521x/drivers/lib"
@@ -3043,17 +3088,18 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   QDEC_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   QDEC_Demo   TL_PLATFORM_SDK_521X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -3084,7 +3130,7 @@
         "demo/vendor/RF_DEMO",
         "demo/vendor/common/common",
         "demo/vendor/common/tl521x/calibration",
-        "demo/vendor/common/tl521x/exception.c"
+        "tools/secure_boot_tool/config/tl521x/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -3160,7 +3206,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl521x/drivers/lib"
@@ -3179,17 +3226,18 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   RF_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   RF_Demo   TL_PLATFORM_SDK_521X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -3220,7 +3268,7 @@
         "demo/vendor/RZ_DEMO",
         "demo/vendor/common/common",
         "demo/vendor/common/tl521x/calibration",
-        "demo/vendor/common/tl521x/exception.c"
+        "tools/secure_boot_tool/config/tl521x/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -3296,7 +3344,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd\n"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl521x/drivers/lib"
@@ -3315,17 +3364,18 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   RZ_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   RZ_Demo   TL_PLATFORM_SDK_521X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -3356,7 +3406,7 @@
         "demo/vendor/SD_ADC_Demo",
         "demo/vendor/common/common",
         "demo/vendor/common/tl521x/calibration",
-        "demo/vendor/common/tl521x/exception.c"
+        "tools/secure_boot_tool/config/tl521x/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -3432,7 +3482,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd\n"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl521x/drivers/lib"
@@ -3451,17 +3502,18 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   SD_ADC_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   SD_ADC_Demo   TL_PLATFORM_SDK_521X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -3492,7 +3544,7 @@
         "demo/vendor/Debug_Demo",
         "demo/vendor/common/common",
         "demo/vendor/common/tl521x/calibration",
-        "demo/vendor/common/tl521x/exception.c"
+        "tools/secure_boot_tool/config/tl521x/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -3568,7 +3620,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl521x/drivers/lib"
@@ -3587,18 +3640,19 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   Secure_Boot_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   Secure_Boot_Demo   TL_PLATFORM_SDK_521X",
-        "../../../../tools/secure_boot_tool/secure_boot_tool.sh ../../../../tools/secure_boot_tool ../../../../tools/secure_boot_tool/config/TL323X/secure_boot_tool_cfg.ini ./Secure_Boot_Demo.bin ./Secure_Boot_Demo_run_desc.bin"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}",
+        "${CMAKE_CURRENT_SOURCE_DIR}/tools/secure_boot_tool/secure_boot_tool.sh ${CMAKE_CURRENT_SOURCE_DIR}/tools/secure_boot_tool ${CMAKE_CURRENT_SOURCE_DIR}/tools/secure_boot_tool/config/TL521X/secure_boot_tool_cfg.ini ./${TARGET_NAME}.bin ./${TARGET_NAME}_run_desc.bin"
       ],
       "print_size": [
         "-t"
@@ -3629,7 +3683,7 @@
         "demo/vendor/SKE_Demo/SKE_Demo_Telink_2025Q4-v1.1.0-a/SKE_Demo",
         "demo/vendor/common/common",
         "demo/vendor/common/tl521x/calibration",
-        "demo/vendor/common/tl521x/exception.c"
+        "tools/secure_boot_tool/config/tl521x/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -3704,7 +3758,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl521x/drivers/lib"
@@ -3723,17 +3778,18 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   SKE_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   SKE_Demo   TL_PLATFORM_SDK_521X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -3764,7 +3820,7 @@
         "demo/vendor/SPI_Demo/SPI_V1.1/SPI_Demo",
         "demo/vendor/common/common",
         "demo/vendor/common/tl521x/calibration",
-        "demo/vendor/common/tl521x/exception.c"
+        "tools/secure_boot_tool/config/tl521x/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -3840,7 +3896,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl521x/drivers/lib"
@@ -3859,17 +3916,18 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   SPI_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   SPI_Demo   TL_PLATFORM_SDK_521X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -3900,7 +3958,7 @@
         "demo/vendor/STimer_Demo",
         "demo/vendor/common/common",
         "demo/vendor/common/tl521x/calibration",
-        "demo/vendor/common/tl521x/exception.c"
+        "tools/secure_boot_tool/config/tl521x/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -3934,8 +3992,8 @@
         "-x assembler-with-cpp",
         "-DMCU_STARTUP_FLASH=1",
         "-DMCU_CORE_TL521X=1",
-        "-mcpu=n22",
-        "-mabi=ilp32",
+        "-mcpu=d25f",
+        "-mext-dsp",
         "-fomit-frame-pointer",
         "-fno-strict-aliasing",
         "-std=c99",
@@ -3955,8 +4013,8 @@
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl521x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common",
-        "-mcpu=n22",
-        "-mabi=ilp32",
+        "-mcpu=d25f",
+        "-mext-dsp",
         "-fomit-frame-pointer",
         "-fno-strict-aliasing",
         "-std=c99",
@@ -3969,14 +4027,15 @@
         "-Xlinker --gc-sections",
         "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl521x/link/flash_boot.link",
         "-nostartfiles",
-        "-mcpu=n22",
-        "-mabi=ilp32",
+        "-mcpu=d25f",
+        "-mext-dsp",
         "-fomit-frame-pointer",
         "-fno-strict-aliasing",
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd\r\n"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl521x/drivers/lib"
@@ -3995,17 +4054,18 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   STIMER_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   STIMER_Demo   TL_PLATFORM_SDK_521X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -4036,7 +4096,7 @@
         "demo/vendor/Timer_Demo",
         "demo/vendor/common/common",
         "demo/vendor/common/tl521x/calibration",
-        "demo/vendor/common/tl521x/exception.c"
+        "tools/secure_boot_tool/config/tl521x/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -4112,7 +4172,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl521x/drivers/lib"
@@ -4131,17 +4192,18 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   TIMER_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   TIMER_Demo   TL_PLATFORM_SDK_521X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -4172,7 +4234,7 @@
         "demo/vendor/TRAP_Demo",
         "demo/vendor/common/common",
         "demo/vendor/common/tl521x/calibration",
-        "demo/vendor/common/tl521x/exception.c"
+        "tools/secure_boot_tool/config/tl521x/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -4248,7 +4310,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl521x/drivers/lib"
@@ -4267,17 +4330,18 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   TRAP_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   TRAP_Demo   TL_PLATFORM_SDK_521X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -4308,7 +4372,7 @@
         "demo/vendor/TRNG_Demo",
         "demo/vendor/common/common",
         "demo/vendor/common/tl521x/calibration",
-        "demo/vendor/common/tl521x/exception.c"
+        "tools/secure_boot_tool/config/tl521x/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -4384,7 +4448,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl521x/drivers/lib"
@@ -4403,17 +4468,18 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   TRNG_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   TRNG_Demo   TL_PLATFORM_SDK_521X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -4444,7 +4510,7 @@
         "demo/vendor/UART_DEMO/UART_V1.0",
         "demo/vendor/common/common",
         "demo/vendor/common/tl521x/calibration",
-        "demo/vendor/common/tl521x/exception.c"
+        "tools/secure_boot_tool/config/tl521x/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -4520,7 +4586,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl521x/drivers/lib"
@@ -4539,17 +4606,18 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   UART_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   UART_Demo   TL_PLATFORM_SDK_521X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -4580,7 +4648,7 @@
         "demo/vendor/USB_Demo",
         "demo/vendor/common/common",
         "demo/vendor/common/tl521x/calibration",
-        "demo/vendor/common/tl521x/exception.c"
+        "tools/secure_boot_tool/config/tl521x/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -4656,7 +4724,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl521x/drivers/lib"
@@ -4675,17 +4744,18 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   USB_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   USB_Demo   TL_PLATFORM_SDK_521X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"

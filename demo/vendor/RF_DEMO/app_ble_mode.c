@@ -39,6 +39,8 @@ unsigned char ble_tx_packet[48] __attribute__((aligned(4))) = {3, 0, 0, 0, 0, 10
     #define MANUAL         2
     #define RF_AUTO_MODE   AUTO
 
+    #define FAST_SETTLE_EN 0 //TL321x, TL721x, TL323x, TL523x Supported.
+
     #define RF_RX_IRQ_EN   0
 
     #define TX_PKT_PAYLOAD 15
@@ -78,7 +80,7 @@ _attribute_ram_code_sec_ void rf_irq_handler(void)
         rf_clr_irq_status(FLD_RF_IRQ_ALL);
     }
 }
-        #if defined(MCU_CORE_TL751X_N22)
+        #if defined(MCU_CORE_TL751X_N22) || defined(MCU_CORE_TL652X) || defined(MCU_CORE_TL652XT)
 CLIC_ISR_REGISTER(rf_irq_handler, IRQ_ZB_RT)
         #else
 PLIC_ISR_REGISTER(rf_irq_handler, IRQ_ZB_RT)
@@ -89,11 +91,17 @@ PLIC_ISR_REGISTER(rf_irq_handler, IRQ_ZB_RT)
 void user_init(void)
 {
     rf_set_power_level(RF_POWER);
-    #if (RF_MODE == RF_BLE_1M_NO_PN || RF_MODE == RF_BLE_2M_NO_PN)
+        #if (FAST_SETTLE_EN)
+    rf_fast_settle_en();
+    rf_set_tx_settle_time(21);
+    rf_set_rx_settle_time(21);
+        #endif
+
+        #if (RF_MODE == RF_BLE_1M_NO_PN || RF_MODE == RF_BLE_2M_NO_PN)
     rf_set_chn(RF_FREQ);
-    #else
+        #else
     rf_set_ble_chn(RF_FREQ);
-    #endif
+        #endif
 
     rf_access_code_comm(ACCESS_CODE);
 
@@ -103,7 +111,7 @@ void user_init(void)
     rf_set_rx_dma(rx_packet, RX_FIFO_NUM - 1, RX_FIFO_DEP);
             #if (RF_RX_IRQ_EN)
     core_interrupt_enable();
-                #if defined(MCU_CORE_TL751X_N22)
+                #if defined(MCU_CORE_TL751X_N22) || defined(MCU_CORE_TL652X) || defined(MCU_CORE_TL652XT)
     clic_init();
     clic_interrupt_enable(IRQ_ZB_RT);
                 #else
@@ -115,18 +123,18 @@ void user_init(void)
             #endif
         #endif
 
-//    gpio_function_en(LED1);
-//    gpio_output_en(LED1);
-//    gpio_input_dis(LED1);
-//    gpio_function_en(LED2);
-//    gpio_output_en(LED2);
-//    gpio_input_dis(LED2);
-//    gpio_function_en(LED3);
-//    gpio_output_en(LED3);
-//    gpio_input_dis(LED3);
-//    gpio_function_en(LED4);
-//    gpio_output_en(LED4);
-//    gpio_input_dis(LED4);
+    gpio_function_en(LED1);
+    gpio_output_en(LED1);
+    gpio_input_dis(LED1);
+    gpio_function_en(LED2);
+    gpio_output_en(LED2);
+    gpio_input_dis(LED2);
+    gpio_function_en(LED3);
+    gpio_output_en(LED3);
+    gpio_input_dis(LED3);
+    gpio_function_en(LED4);
+    gpio_output_en(LED4);
+    gpio_input_dis(LED4);
 }
 
 void main_loop(void)
@@ -163,7 +171,10 @@ void main_loop(void)
         delay_us(20);
         rf_set_vant1p05_power_trim_vol_up();
         rf_start_stx(ble_tx_packet, rf_stimer_get_tick());
-//        gpio_toggle(LED1);
+        if (tx_cnt % 40 == 0) {
+            gpio_toggle(LED3);
+        }
+        delay_us(200);
         tx_cnt++;
     }
 
@@ -178,6 +189,9 @@ void main_loop(void)
             if (rf_ble_packet_crc_ok(raw_pkt)) {
                 gpio_toggle(LED1);
                 rx_cnt++;
+                if (rx_cnt % 40 == 0) {
+                    gpio_toggle(LED3);
+                }
                 //              delay_ms(100);
             }
             rf_clr_irq_status(FLD_RF_IRQ_RX);
@@ -198,7 +212,7 @@ void main_loop(void)
 void user_init(void)
 {
     rf_set_power_level(RF_POWER);
-#if defined(MCU_CORE_TL753X)//TODO this function just used on fpga.
+#if defined(MCU_CORE_TL753X) || defined(MCU_CORE_TL652X) || defined(MCU_CORE_TL652XT)
         #if (RF_MODE == RF_BLE_1M_NO_PN || RF_MODE == RF_BLE_2M_NO_PN)
     rf_set_chn_fpga(RF_FREQ);
         #else
@@ -221,7 +235,7 @@ void user_init(void)
 
             #if (RF_RX_IRQ_EN)
     core_interrupt_enable();
-                #if defined(MCU_CORE_TL751X_N22)
+                #if defined(MCU_CORE_TL751X_N22) || defined(MCU_CORE_TL652X) || defined(MCU_CORE_TL652XT)
     clic_init();
     clic_interrupt_enable(IRQ_ZB_RT);
                 #else

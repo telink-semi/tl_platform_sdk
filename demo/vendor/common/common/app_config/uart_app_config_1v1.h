@@ -29,10 +29,6 @@
 extern "C" {
 #endif
 
-/**
- * @brief Define system clock
- */
-#define CLOCK_SYS_CLOCK_HZ 24000000
 
 /**
  * @note The sys_clock.h file depends on the definition of CLOCK_SYS_CLOCK_HZ so CLOCK_SYS_CLOCK_HZ must be placed before #include "sys_clock.h" without reversing the order.
@@ -84,6 +80,7 @@ extern "C" {
 
 #define UART_MODE         UART_NDMA
 
+#define DATA_LENGTH       16
 /***********set uart_dma interrupt type*************/
 #define UART_RXDMA_IRQ   1
 

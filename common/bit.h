@@ -24,8 +24,8 @@
 #ifndef BIT_H_
 #define BIT_H_
 
-#define BIT(n)                 (1 << (n))
-#define BIT_MASK_LEN(len)      (BIT(len) - 1)
+#define BIT(n)                 (1U << (n))     /* n: 0..31 */
+#define BIT_MASK_LEN(len)      (((len) >= 32) ? 0xFFFFFFFFu : (BIT(len) - 1))
 #define BIT_RNG(s, e)          (BIT_MASK_LEN((e) - (s) + 1) << (s))
 
 #define BM_CLR_MASK_V(x, mask) ((x) & ~(mask))

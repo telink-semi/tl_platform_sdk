@@ -82,6 +82,8 @@ enum
     FLD_PD_VDD_DCORE = BIT(7), //power down the supply to dcore
 };
 
+#define areg_aon_0x09 0x09
+
 #define areg_aon_0x0a 0x0a  //When using, please remember to update the variable g_areg_aon_0a.
 #define areg_aon_0x0b 0x0b
 
@@ -98,6 +100,13 @@ enum
 #define areg_aon_0x0e 0x0e
 #define areg_aon_0x0f 0x0f
 #define areg_aon_0x13 0x13
+#define areg_aon_0x14 0x14
+enum
+{
+    FLD_ACTIVE_LPD_SEL = BIT_RNG(0, 3),
+    FLD_PD_ACTIVE_LPD  = BIT(4),
+    FLD_RESET_SIGNAL   = BIT(5),
+};
 
 /**
  * Customers cannot use analog register 0x35 because driver and chip functions are occupied, details are as follows:
@@ -117,8 +126,8 @@ enum
  * Customers cannot use analog register 0x3a because driver and chip functions are occupied, details are as follows:
  * [Bit0]: If this bit is 1, it means that reboot has occurred.
  * REBOOT_MANUAL, it means that manually invoke the reboot interface.
- * REBOOT_XTAL_UNSTABLE, it means that the software calls the function sys_reboot() when the crystal oscillator does not start up normally.
- * REBOOT_PM_CLR_PLIC_REQUEST_FAIL, it means that the pm_sleep_wakeup function failed to clear the PM wake flag bit when using the deep wake source, and the software called sys_reboot().
+ * REBOOT_XTAL_UNSTABLE, it means that the software calls the function tlk_sys_reboot() when the crystal oscillator does not start up normally.
+ * REBOOT_PM_CLR_PLIC_REQUEST_FAIL, it means that the pm_sleep_wakeup function failed to clear the PM wake flag bit when using the deep wake source, and the software called tlk_sys_reboot().
  * Bit0 has been used and can no longer be used, any combination of other bits can be used.
  */
 #define PM_ANA_REG_POWER_ON_CLR_BUF0 0x3a // initial value 0x00.

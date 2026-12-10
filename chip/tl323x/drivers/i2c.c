@@ -161,6 +161,17 @@ void i2c_master_send_stop(i2c_chn_e chn,unsigned char en)
 }
 
 /**
+ * @brief      This function serves to launch a stop cycle immediately.
+ * @param[in]  chn - i2c channel.
+ * @return     none.
+ * @note       It is used to terminate the current transfer when an abnormal condition occurs(e.g. the master receives a NACK).
+ */
+void i2c_master_trigger_stop(i2c_chn_e chn)
+{
+    reg_i2c_sct1(chn) = (FLD_I2C_LS_STOP);
+}
+
+/**
  * @brief      This function selects a pin port for I2C interface.
  * @param[in]  sda_pin - the pin port selected as I2C sda pin port.
  * @param[in]  scl_pin - the pin port selected as I2C scl pin port.
@@ -331,6 +342,8 @@ static unsigned char i2c_master_data_nack_detect(i2c_chn_e chn)
  */
 unsigned char i2c_master_write(i2c_chn_e chn,unsigned char id, unsigned char *data, unsigned int len)
 {
+    reg_i2c_ctrl2(chn) &= ~FLD_MANUAL_TX_STOP_HIT;
+
     i2c_clr_irq_status(chn,I2C_TX_BUF_STATUS);
     reg_i2c_id(chn)   = id & (~FLD_I2C_WRITE_READ_BIT); //BIT(0):R:High  W:Low
     reg_i2c_sct1(chn) = (FLD_I2C_LS_ID | FLD_I2C_LS_START);
@@ -339,6 +352,12 @@ unsigned char i2c_master_write(i2c_chn_e chn,unsigned char id, unsigned char *da
     }
 
     I2C_NACK_DETECT(i2c_master_id_nack_detect,chn);
+
+    if (len == 0) {
+            reg_i2c_ctrl2(chn) |= FLD_MANUAL_TX_STOP_HIT;
+            reg_i2c_sct1(chn) &= ~FLD_I2C_LS_STOP;
+            reg_i2c_sct1(chn) = (g_i2c_stop_en[chn]); //launch stop cycle
+    }
     i2c_master_set_len(chn,len);
     unsigned int       cnt         = 0;
     unsigned long long start_cycle = stimer_get_tick();
@@ -645,5 +664,5 @@ i2c_slave_wr_e i2c_slave_get_cmd(i2c_chn_e chn)
  */
 i2c_master_wr_e i2c_get_master_wr_status(i2c_chn_e chn)
 {
-    return (reg_i2c_sct1(chn) & FLD_I2C_LS_ID_R);
+    return (reg_i2c_sct1(chn) & FLD_I2C_LS_ID_R) ? I2C_MASTER_READ : I2C_MASTER_WRITE;
 }

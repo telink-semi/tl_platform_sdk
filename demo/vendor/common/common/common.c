@@ -99,6 +99,7 @@ flash_user_defined_list_t flash_init_list[] = {
     //256K
     {0x124585, FLASH_LOCK_LOW_128K_MID124585},
     {0x1271CD, FLASH_LOCK_LOW_128K_MID1271CD},
+    {0x1260B3, FLASH_LOCK_LOW_128K_MID1260B3},
     //512K
     {0x136085, FLASH_LOCK_LOW_256K_MID136085},
     //1M
@@ -128,6 +129,8 @@ flash_user_defined_list_t flash_init_list[] = {
     //8M
     {0x176085, FLASH_LOCK_LOW_4M_MID176085},
 #elif defined(MCU_CORE_TL323X)
+    //512K
+    {0x136085, FLASH_LOCK_LOW_256K_MID136085},
     //1M
     {0x146085, FLASH_LOCK_LOW_512K_MID146085},
     {0x1460c8, FLASH_LOCK_LOW_512K_MID1460C8},
@@ -142,6 +145,15 @@ flash_user_defined_list_t flash_init_list[] = {
 #elif defined(MCU_CORE_W92)
     //4M
     {0x166085, FLASH_LOCK_LOW_2M_MID166085}
+#elif defined(MCU_CORE_TL652X) || defined(MCU_CORE_TL652XT)
+    //1M
+    {0x146085, FLASH_LOCK_LOW_512K_MID146085},
+    //2M
+    {0x156085, FLASH_LOCK_LOW_1M_MID156085},
+    //4M
+    {0x166085, FLASH_LOCK_LOW_2M_MID166085},
+    //8M
+    {0x176085, FLASH_LOCK_LOW_4M_MID176085},
 #elif defined(MCU_CORE_TL521X)
     //1m
     {0x1460c8, FLASH_LOCK_LOW_512K_MID1460C8},
@@ -151,6 +163,14 @@ flash_user_defined_list_t flash_init_list[] = {
     {0x156085, FLASH_LOCK_LOW_1M_MID156085},
     //4M
     {0x1660cd, FLASH_LOCK_LOW_2M_MID1660CD},
+#elif defined(MCU_CORE_TL523X)
+    //128K
+    {0x114485, FLASH_LOCK_LOW_64K_MID114485},
+    {0x1151cd, FLASH_LOCK_LOW_64K_MID1151CD},
+    //512K
+    {0x1371cd, FLASH_LOCK_LOW_256K_MID1371CD},
+    //1M
+    {0x1471cd, FLASH_LOCK_LOW_512K_MID1471CD},
 #else
     {0, 0}
 #endif
@@ -162,13 +182,13 @@ flash_user_defined_list_t flash_init_list[] = {
 #endif
 
 
-#if defined(MCU_CORE_B91) || defined(MCU_CORE_B92) || defined(MCU_CORE_TL321X) || defined(MCU_CORE_TL323X)||defined(MCU_CORE_TL521X) || defined(MCU_CORE_TL752X)
+#if defined(MCU_CORE_B91) || defined(MCU_CORE_B92) || defined(MCU_CORE_TL321X) || defined(MCU_CORE_TL323X)||defined(MCU_CORE_TL521X) || defined(MCU_CORE_TL523X) || defined(MCU_CORE_TL752X)
 
 flash_hal_user_handler_t flash_handler = {
     .list      = list_fp,
     .flash_cnt = (sizeof(flash_init_list) / sizeof(flash_user_defined_list_t)),
 };
-#elif defined(MCU_CORE_TL7518) || defined(MCU_CORE_TL751X) || defined(MCU_CORE_TL753X) || defined(MCU_CORE_TL721X) || defined(MCU_CORE_TL322X) || defined(MCU_CORE_W92)|| defined(MCU_CORE_TL522X)
+#elif defined(MCU_CORE_TL7518) || defined(MCU_CORE_TL751X) || defined(MCU_CORE_TL753X) || defined(MCU_CORE_TL721X) || defined(MCU_CORE_TL322X) || defined(MCU_CORE_W92)|| defined(MCU_CORE_TL522X) || defined(MCU_CORE_TL652X) || defined(MCU_CORE_TL652XT)
 flash_hal_user_handler_t flash_handler[SLAVE_CNT] = {
     {
      .list       = list_fp,
@@ -216,12 +236,20 @@ void platform_init(power_mode_e power_mode, vbat_type_e vbat_v, cap_typedef_e ca
 void platform_init(power_mode_e power_mode, vbat_type_e vbat_v, unsigned char flash_protect_en)
 #elif defined(MCU_CORE_TL521X)
 void platform_init(power_mode_e power_mode, vbat_type_e vbat_v, cap_typedef_e cap, unsigned char flash_protect_en)
+#elif defined(MCU_CORE_TL325X)
+void platform_init(power_mode_e power_mode, vbat_type_e vbat_v, cap_typedef_e cap, unsigned char flash_protect_en)
 #elif defined(MCU_CORE_TL711X)
 void platform_init(power_mode_e power_mode, vbat_type_e vbat_v, unsigned char flash_protect_en)
 #elif defined(MCU_CORE_TL523X)
 void platform_init(power_mode_e power_mode, vbat_type_e vbat_v, cap_typedef_e cap, unsigned char flash_protect_en)
 #elif defined(MCU_CORE_TL522X)
 void platform_init(unsigned char flash_protect_en)
+#elif defined(MCU_CORE_TL781X)
+void platform_init(power_mode_e power_mode, unsigned char flash_protect_en)
+#elif defined(MCU_CORE_TL611X)
+void platform_init(power_mode_e power_mode, unsigned char flash_protect_en)
+#elif defined(MCU_CORE_TL652X) || defined(MCU_CORE_TL652XT)
+void platform_init(power_mode_e power_mode, vbat_type_e vbat_v, unsigned char flash_protect_en)
 #else
 void platform_init(unsigned char flash_protect_en)
 #endif
@@ -253,19 +281,27 @@ void platform_init(unsigned char flash_protect_en)
     sys_init(power_mode, vbat_v);
 #elif defined(MCU_CORE_TL521X)
     sys_init(power_mode, vbat_v, cap);
+#elif defined(MCU_CORE_TL325X)
+    sys_init(power_mode, vbat_v, cap);
 #elif defined(MCU_CORE_TL711X)
     sys_init(power_mode, vbat_v);
 #elif defined(MCU_CORE_TL523X)
     sys_init(power_mode, vbat_v, cap);
 #elif defined(MCU_CORE_TL522X)
     sys_init();
+#elif defined(MCU_CORE_TL781X)
+    sys_init(power_mode);
+#elif defined(MCU_CORE_TL611X)
+    sys_init(power_mode);
+#elif defined(MCU_CORE_TL652X) || defined(MCU_CORE_TL652XT)
+    sys_init(power_mode, vbat_v);
 #else
     sys_init();
 #endif
 
 
 #if (!defined(DUT_TEST))
-   #if defined(MCU_CORE_TL751X) || defined(MCU_CORE_TL322X) || defined(MCU_CORE_TL753X) || defined(MCU_CORE_TL521X)
+   #if defined(MCU_CORE_TL751X) || defined(MCU_CORE_TL322X) || defined(MCU_CORE_TL753X) || defined(MCU_CORE_TL521X) || defined(MCU_CORE_TL523X)
     /**
         ===============================================================================
         To prevent leakage, all GPIOs are set to High-impedance and also enable the pull-down resistor except the MSPI pins and SWS.
@@ -296,7 +332,7 @@ void platform_init(unsigned char flash_protect_en)
     Otherwise, the next judgment may be inaccurate because the corresponding value is not configured.
     ===============================================================================
 */
-#if defined(MCU_CORE_B92) || defined(MCU_CORE_TL721X) || defined(MCU_CORE_TL321X) || defined(MCU_CORE_TL751X) || defined(MCU_CORE_TL322X) || defined(MCU_CORE_TL323X) || defined(MCU_CORE_TL523X)|| defined(MCU_CORE_TL522X) || defined(MCU_CORE_TL753X)
+#if defined(MCU_CORE_B92) || defined(MCU_CORE_TL721X) || defined(MCU_CORE_TL321X) || defined(MCU_CORE_TL751X) || defined(MCU_CORE_TL322X) || defined(MCU_CORE_TL323X) || defined(MCU_CORE_TL523X) || defined(MCU_CORE_TL521X) || defined(MCU_CORE_TL522X) || defined(MCU_CORE_TL753X)
     pm_update_status_info(1);
 #elif defined(MCU_CORE_TL752X)
     pm_update_status_info(0);
@@ -313,6 +349,7 @@ void platform_init(unsigned char flash_protect_en)
 */
 #if defined(MCU_CORE_TL752X)
     gpio_set_up_down_res(GPIO_SWS, GPIO_PULLUP);
+#elif defined(MCU_CORE_TL325X)
 #else
     gpio_set_up_down_res(GPIO_SWS, GPIO_PIN_PULLUP_1M);
 #endif
@@ -341,7 +378,7 @@ void platform_init(unsigned char flash_protect_en)
     you can replace this place with the dog feeder interface.
     ===============================================================================
 */
-#if !defined(MCU_CORE_TL752X)
+#if !(defined(MCU_CORE_TL752X) || defined(MCU_CORE_TL325X))
     wd_stop();
 #endif    
 /**
@@ -358,7 +395,7 @@ void platform_init(unsigned char flash_protect_en)
     user_read_flash_value_calib();
 #elif defined(MCU_CORE_B92)
     calibration_func(gpio_v);
-#elif defined(MCU_CORE_TL721X) || defined(MCU_CORE_TL321X) || defined(MCU_CORE_TL751X) || defined(MCU_CORE_TL322X) || defined(MCU_CORE_TL323X) || defined(MCU_CORE_TL752X) || defined(MCU_CORE_TL521X)
+#elif defined(MCU_CORE_TL721X) || defined(MCU_CORE_TL321X) || defined(MCU_CORE_TL751X) || defined(MCU_CORE_TL322X) || defined(MCU_CORE_TL323X) || defined(MCU_CORE_TL752X) || defined(MCU_CORE_TL521X) || defined(MCU_CORE_TL753X)
     calibration_func();
 #endif
 
@@ -433,7 +470,6 @@ void platform_init(unsigned char flash_protect_en)
         core_interrupt_enable();
     }
 #endif
-
 /**
     ===============================================================================
                         ##### driver sdk firmware protection #####
@@ -450,7 +486,7 @@ void platform_init(unsigned char flash_protect_en)
 #if !INTERNAL_SIMULATION_DEBUG
     #if (!defined(DUT_TEST) && defined(MCU_STARTUP_FLASH))
     if (flash_protect_en) {
-        #if defined(MCU_CORE_B91) || defined(MCU_CORE_B92) || defined(MCU_CORE_TL321X) || defined(MCU_CORE_TL323X)|| defined(MCU_CORE_TL521X) || defined(MCU_CORE_TL752X)
+        #if defined(MCU_CORE_B91) || defined(MCU_CORE_B92) || defined(MCU_CORE_TL321X) || defined(MCU_CORE_TL323X)|| defined(MCU_CORE_TL521X) || defined(MCU_CORE_TL523X) || defined(MCU_CORE_TL752X)
         unsigned char flash_init_flag = hal_flash_init(&flash_handler);
         #elif defined(MCU_CORE_TL751X) || defined(MCU_CORE_TL721X) || defined(MCU_CORE_W92) || defined(MCU_CORE_TL322X) || defined(MCU_CORE_TL522X) || defined(MCU_CORE_TL753X)
         unsigned char flash_init_flag = hal_flash_init((flash_hal_user_handler_t *)flash_handler);
@@ -465,7 +501,8 @@ void platform_init(unsigned char flash_protect_en)
 
         #if defined(MCU_CORE_B91) || defined(MCU_CORE_B92) || defined(MCU_CORE_TL321X) || defined(MCU_CORE_TL323X)||defined(MCU_CORE_TL521X)|| defined(MCU_CORE_TL523X) || defined(MCU_CORE_TL752X)
         unsigned char lock_flag = hal_flash_lock();
-        #elif defined(MCU_CORE_TL751X) || defined(MCU_CORE_TL753X) || defined(MCU_CORE_TL7518) || defined(MCU_CORE_TL721X) || defined(MCU_CORE_TL322X) || defined(MCU_CORE_TL522X) || defined(MCU_CORE_W92) || defined(MCU_CORE_TL711X)
+        #elif defined(MCU_CORE_TL751X) || defined(MCU_CORE_TL753X) || defined(MCU_CORE_TL7518) || defined(MCU_CORE_TL721X) || defined(MCU_CORE_TL322X) || defined(MCU_CORE_TL522X) || defined(MCU_CORE_W92) || defined(MCU_CORE_TL711X) || defined(MCU_CORE_TL781X) \
+           || defined(MCU_CORE_TL325X) || defined(MCU_CORE_TL652X) || defined(MCU_CORE_TL652XT) || defined(MCU_CORE_TL611X)
         unsigned char lock_flag = hal_flash_lock_with_device_num(SLAVE0);
         #endif
         if (!(lock_flag == 1)) {
@@ -510,6 +547,24 @@ _attribute_ram_code_sec_ void pm_level_irq_handler(void)
     pm_clr_irq_status(FLD_WAKEUP_STATUS_ALL);
 }
 PLIC_ISR_REGISTER(pm_level_irq_handler, IRQ_PM_LVL)
+
+#elif defined(MCU_CORE_TL323X) && LPD_IRQ_ENABLE
+/**
+ * @brief      This function serves as the LPD (low power detection) interrupt handler.
+ *             When LPD is triggered, the mspi reset is held by hardware, and the mcu reset
+ *             is held by software here.
+ * @return     none
+ */
+_attribute_ram_code_sec_ void lpd_irq_handler(void)
+{
+    if(lpd_get_irq_status())
+    {
+        sys_mcu_reset_hold();//mcu reset hold, not release (mspi reset will be held by hardware)
+        lpd_clr_irq_status();
+    }
+}
+PLIC_ISR_REGISTER(lpd_irq_handler, IRQ_LPD)
+
 #endif
 
 #endif

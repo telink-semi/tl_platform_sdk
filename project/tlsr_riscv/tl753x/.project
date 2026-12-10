@@ -50,6 +50,11 @@
 			<locationURI>virtual:/virtual</locationURI>
 		</link>
 		<link>
+			<name>vendor/ADC_Demo</name>
+			<type>2</type>
+			<locationURI>PARENT-3-PROJECT_LOC/demo/vendor/ADC_Demo/ADC_V1.1/ADC_Demo</locationURI>
+		</link>
+		<link>
 			<name>vendor/ALG_REG_Demo</name>
 			<type>2</type>
 			<locationURI>PARENT-3-PROJECT_LOC/demo/vendor/ALG_REG_Demo</locationURI>
@@ -58,6 +63,11 @@
 			<name>vendor/AUDIO_Demo</name>
 			<type>2</type>
 			<locationURI>PARENT-3-PROJECT_LOC/demo/vendor/AUDIO_Demo/AUDIO_V1.4/AUDIO_Demo</locationURI>
+		</link>
+		<link>
+			<name>vendor/CTB_Demo</name>
+			<type>2</type>
+			<locationURI>PARENT-3-PROJECT_LOC/demo/vendor/CTB_Demo/CTB_V1.1/CTB_Demo</locationURI>
 		</link>
 		<link>
 			<name>vendor/Coremark_demo</name>
@@ -183,16 +193,6 @@
 			<name>vendor/common/calibration</name>
 			<type>2</type>
 			<locationURI>PARENT-3-PROJECT_LOC/demo/vendor/common/tl753x/calibration</locationURI>
-		</link>
-		<link>
-			<name>vendor/common/exception.c</name>
-			<type>1</type>
-			<locationURI>PARENT-3-PROJECT_LOC/demo/vendor/common/tl753x/exception.c</locationURI>
-		</link>
-		<link>
-			<name>vendor/common/exception_n22.c</name>
-			<type>1</type>
-			<locationURI>PARENT-3-PROJECT_LOC/demo/vendor/common/tl753x/exception_n22.c</locationURI>
 		</link>
 	</linkedResources>
 	<variableList>

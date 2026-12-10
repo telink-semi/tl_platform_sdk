@@ -141,6 +141,20 @@ void user_init(void)
     gpio_function_en(LED1);
     gpio_output_en(LED1);
     gpio_input_dis(LED1);
+    gpio_function_en(LED2);
+    gpio_output_en(LED2);
+    gpio_input_dis(LED2);
+    gpio_function_en(LED3);
+    gpio_output_en(LED3);
+    gpio_input_dis(LED3);
+    gpio_function_en(LED4);
+    gpio_output_en(LED4);
+    gpio_input_dis(LED4);
+
+    gpio_toggle(LED1);
+    gpio_toggle(LED2);
+    gpio_toggle(LED3);
+    gpio_toggle(LED4);
 
     usbd_mouse_driver.driver_num          = 0;
     usbd_mouse_driver.usbd_driver_handler = usbd_hid_interface_request_handler;

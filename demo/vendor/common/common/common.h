@@ -161,6 +161,14 @@ void platform_init(power_mode_e power_mode, vbat_type_e vbat_v, cap_typedef_e ca
     #ifndef CLOCK_INIT
         #define CLOCK_INIT PLL_144M_CCLK_72M_HCLK_36M_PCLK_36M_MSPI_48M
     #endif
+#elif defined(MCU_CORE_TL325X)
+void platform_init(power_mode_e power_mode, vbat_type_e vbat_v, cap_typedef_e cap, unsigned char flash_protect_en);
+    #ifndef PLATFORM_INIT
+     #define PLATFORM_INIT platform_init(LDO_0P94_LDO_1P8, VBAT_MAX_VALUE_GREATER_THAN_3V6, INTERNAL_CAP_XTAL24M, 0)
+    #endif
+    #ifndef CLOCK_INIT
+        #define CLOCK_INIT
+    #endif
 #elif defined (MCU_CORE_TL752X)
 #include "tl_chip.h"
 void platform_init(unsigned char flash_protect_en);
@@ -187,6 +195,14 @@ void platform_init(power_mode_e power_mode, vbat_type_e vbat_v, unsigned char fl
     #ifndef CLOCK_INIT
         #define CLOCK_INIT
     #endif
+#elif defined(MCU_CORE_TL652X) || defined(MCU_CORE_TL652XT)
+void platform_init(power_mode_e power_mode, vbat_type_e vbat_v, unsigned char flash_protect_en);
+    #ifndef PLATFORM_INIT
+        #define PLATFORM_INIT platform_init(LDO_AVDD_LDO_DVDD, VBAT_MAX_VALUE_GREATER_THAN_3V6, 0)
+    #endif
+    #ifndef CLOCK_INIT
+        #define CLOCK_INIT
+    #endif
 #elif defined(MCU_CORE_TL523X)
 void platform_init(power_mode_e power_mode, vbat_type_e vbat_v, cap_typedef_e cap, unsigned char flash_protect_en);
     #ifndef PLATFORM_INIT
@@ -196,12 +212,12 @@ void platform_init(power_mode_e power_mode, vbat_type_e vbat_v, cap_typedef_e ca
         #define CLOCK_INIT DOUBLER_48M_SYSCLK_48M
     #endif
 #else
-void platform_init(unsigned char flash_protect_en);
+void platform_init(power_mode_e power_mode, unsigned char flash_protect_en);
     #ifndef PLATFORM_INIT
-        #define PLATFORM_INIT platform_init(0)
+        #define PLATFORM_INIT platform_init(LDO_AVDD_LDO_DVDD, 0)
     #endif
     #ifndef CLOCK_INIT
-        #define CLOCK_INIT
+        #define CLOCK_INIT RC_24M_CCLK_24M_HCLK_24M_PCLK_24M_MSPI_24M
     #endif
 #endif
 

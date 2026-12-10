@@ -83,7 +83,7 @@ volatile unsigned char mailbox_dsp_to_d25_cnt      = 0;
 
     #define N22_BOOTLOADER_BY_POINTER   3
 
-    #define N22_BOOTLOADER_MODE   N22_BOOTLOADER_BY_DMA
+    #define N22_BOOTLOADER_MODE   N22_BOOTLOADER_BY_MCU
 
     #if (N22_BOOTLOADER_MODE == N22_BOOTLOADER_BY_DMA  ||N22_BOOTLOADER_MODE == N22_BOOTLOADER_BY_POINTER)
         #if defined(MCU_CORE_TL7518)
@@ -128,6 +128,69 @@ unsigned int n22_dlm_lma_start = 0;
 #endif
 
 #if (!(defined(MCU_CORE_TL322X)||defined(MCU_CORE_TL522X))  && ENABLE_DSP) || (ENABLE_N22)
+dma_config_t flash_sram_dma_config = {
+    .dst_req_sel    = 0,
+    .src_req_sel    = 0,
+    .dst_addr_ctrl  = DMA_ADDR_INCREMENT,
+    .src_addr_ctrl  = DMA_ADDR_INCREMENT,
+    .dstmode        = DMA_NORMAL_MODE,
+    .srcmode        = DMA_NORMAL_MODE,
+    .dstwidth       = DMA_CTR_WORD_WIDTH, //must word
+    .srcwidth       = DMA_CTR_WORD_WIDTH, ////must word
+    .src_burst_size = 0,
+    .read_num_en    = 0,
+    .priority       = 0,
+    .write_num_en   = 0,
+    .auto_en        = 0, //must 0
+};
+#endif
+
+#if (ENABLE_CORE1)
+/*
+ * In this demo, the program of CORE1 was burned in flash, and CORE0 will use DMA to transport the program of CORE1 from flash to CORE1's RAM, and let CORE1 start from IRAM.
+ * 1. CORE1_IRAM_STARTUP_ADDR, CORE1_DRAM_STARTUP_ADDR and CORE1_FW_DOWNLOAD_FLASH_ADDR all are configurable.
+ * 2. Compile MULTI_CORE_Demo, burn to flash address 0.
+ * 3. Compile CORE1_TEST_DEMO (boot (cstartup_ram. S)/link (ram_boot. link)) and burn to CORE1_FW_DOWNLOAD_FLASH_ADDR address.
+ */
+    #define CORE1_BOOTLOADER_BY_CORE0_DMA       0 //core1 use cstartup_ram.S and ram_boot.link
+
+/*
+ * In this demo, CORE0 will not transport code. The CORE1 program will start from the address it is burned to.
+ * You can configure the corresponding s and link files according to the scene.
+ */
+    #define CORE1_BOOTLOADER_BY_CORE1_MCU       1 //core1 use cstartup_flash.S and flash_boot_ramcode.link
+
+    #define CORE1_BOOTLOADER_BY_CORE0_POINTER   2 //core1 use cstartup_ram.S and ram_boot.link
+
+    #define CORE1_BOOTLOADER_MODE               CORE1_BOOTLOADER_BY_CORE0_DMA
+
+    #if (CORE1_BOOTLOADER_MODE == CORE1_BOOTLOADER_BY_CORE0_DMA || CORE1_BOOTLOADER_MODE == CORE1_BOOTLOADER_BY_CORE0_POINTER)
+
+    #define CORE1_IRAM_STARTUP_ADDR             0x60000000 /* Note:  If modified, please make sure this value is within the IRAM address range of CORE1.
+                                                            The corresponding link file need to modify in the same time. */
+
+    #define CORE1_DRAM_ADDR                     0x61000000 /* Note:  If modified, please make sure this value is within the DRAM address range of CORE1.
+                                                            The corresponding link file need to modify in the same time. */
+    #endif
+    #define CORE1_FW_DOWNLOAD_FLASH_ADDR        0x20080000 /* Note:  If modified, please make sure this value is within the address range of Flash.
+                                                        The corresponding link file need to modify in the same time. */
+
+    #if (TEST_MAILBOX)
+        unsigned int           val_core0_to_core1_word[2]       = {0x01234567, 0x89abcdef};
+        unsigned int           val_core1_to_core0_word[2]       = {0};
+        volatile unsigned char mailbox_core1_to_core0_irq_flag  = 0;
+        volatile unsigned char mailbox_core1_to_core0_cnt       = 0;
+    #endif
+
+    #if (CORE1_BOOTLOADER_MODE == CORE1_BOOTLOADER_BY_CORE0_DMA  || CORE1_BOOTLOADER_MODE == CORE1_BOOTLOADER_BY_CORE0_POINTER)
+        unsigned int n22_ilm_bin_size  = 0;
+        unsigned int n22_dlm_bin_size  = 0;
+        unsigned int n22_dlm_lma_start = 0;
+    #endif
+
+#endif
+
+#if (ENABLE_CORE1)
 dma_config_t flash_sram_dma_config = {
     .dst_req_sel    = 0,
     .src_req_sel    = 0,
@@ -227,6 +290,47 @@ void user_init(void)
 
 #endif
 
+#if (ENABLE_CORE1)
+    #if (CORE1_BOOTLOADER_MODE == CORE1_BOOTLOADER_BY_CORE0_DMA)
+    sys_n22_init(CORE1_IRAM_STARTUP_ADDR);
+
+    n22_ilm_bin_size  = REG_ADDR32(CORE1_FW_DOWNLOAD_FLASH_ADDR + 0x08);
+    n22_dlm_bin_size  = REG_ADDR32(CORE1_FW_DOWNLOAD_FLASH_ADDR + 0x0c);
+    n22_dlm_lma_start = REG_ADDR32(CORE1_FW_DOWNLOAD_FLASH_ADDR + 0x10) + CORE1_FW_DOWNLOAD_FLASH_ADDR;
+    dma_config(DMA2, &flash_sram_dma_config);
+    dma_config(DMA3, &flash_sram_dma_config);
+
+    dma_set_address(DMA2, CORE1_FW_DOWNLOAD_FLASH_ADDR, CORE1_IRAM_STARTUP_ADDR);
+    dma_set_size(DMA2, n22_ilm_bin_size, DMA_WORD_WIDTH);
+    dma_chn_en(DMA2);
+
+    dma_set_address(DMA3, n22_dlm_lma_start, CORE1_DRAM_ADDR);
+    dma_set_size(DMA3, n22_dlm_bin_size, DMA_WORD_WIDTH);
+    dma_chn_en(DMA3);
+
+    while (reg_dma_ctr0(DMA2) & 1)
+        ;
+    while (reg_dma_ctr0(DMA3) & 1)
+        ;
+
+    sys_n22_start();
+    #elif (CORE1_BOOTLOADER_MODE ==CORE1_BOOTLOADER_BY_CORE0_POINTER)
+    sys_n22_init(CORE1_IRAM_STARTUP_ADDR);
+
+    n22_ilm_bin_size  = REG_ADDR32(CORE1_FW_DOWNLOAD_FLASH_ADDR + 0x08);
+    n22_dlm_bin_size  = REG_ADDR32(CORE1_FW_DOWNLOAD_FLASH_ADDR + 0x0c);
+    n22_dlm_lma_start = REG_ADDR32(CORE1_FW_DOWNLOAD_FLASH_ADDR + 0x10) + CORE1_FW_DOWNLOAD_FLASH_ADDR;
+
+    memcpy((unsigned int*)CORE1_IRAM_STARTUP_ADDR, (unsigned int*)CORE1_FW_DOWNLOAD_FLASH_ADDR, n22_ilm_bin_size);
+    memcpy((unsigned int*)CORE1_DRAM_ADDR, (unsigned int*)n22_dlm_lma_start, n22_dlm_bin_size);
+    sys_n22_start();
+    #elif (CORE1_BOOTLOADER_MODE == CORE1_BOOTLOADER_BY_CORE1_MCU)
+    sys_n22_init(CORE1_FW_DOWNLOAD_FLASH_ADDR);
+    sys_n22_start();
+    #endif
+
+#endif
+
 #if (TEST_MAILBOX)
 
     #if !(defined(MCU_CORE_TL322X)||defined(MCU_CORE_TL522X))  && (ENABLE_DSP)
@@ -249,6 +353,13 @@ void user_init(void)
         #if (!TEST_STALL)
     mailbox_d25f_set_n22_msg(val_d25f_to_n22_word);
         #endif
+    #endif
+
+    #if (ENABLE_CORE1)
+    mailbox_set_irq_mask(FLD_MAILBOX_M1_TO_M0_IRQ);
+    clic_init();
+    clic_interrupt_enable(IRQ_MAILBOX_N310S_TO_N310M);
+    core_interrupt_enable();
     #endif
 
 #endif
@@ -313,6 +424,18 @@ void main_loop(void)
     delay_ms(1000);
     mailbox_d25f_set_n22_msg(val_d25f_to_n22_word);
         #endif
+
+        #if (ENABLE_CORE1)
+    if (mailbox_core1_to_core0_irq_flag == 1) {
+        mailbox_core1_to_core0_irq_flag = 0;
+        if ((val_core1_to_core0_word[0] == val_core0_to_core1_word[0]) && (val_core1_to_core0_word[1] == val_core0_to_core1_word[1])) {
+            gpio_toggle(LED1);
+        }
+    }
+    mailbox_core0_set_core1_msg(val_core0_to_core1_word);
+    delay_ms(1000);
+        #endif
+
     #endif
 
 #else
@@ -359,5 +482,18 @@ _attribute_ram_code_sec_noinline_ void mailbox_n22_to_d25_irq_handler(void)
     }
 }
 PLIC_ISR_REGISTER(mailbox_n22_to_d25_irq_handler, IRQ_MAILBOX_N22_TO_D25)
+    #endif
+
+    #if defined(ENABLE_CORE1)
+_attribute_ram_code_sec_noinline_ void mailbox_core1_to_core0_irq_handler(void)
+{
+    if (mailbox_get_irq_status() & FLD_MAILBOX_M1_TO_M0_IRQ) {
+        mailbox_clr_irq_status(FLD_MAILBOX_M1_TO_M0_IRQ);
+        mailbox_core0_get_core1_msg(val_core1_to_core0_word);
+        mailbox_core1_to_core0_irq_flag = 1;
+        mailbox_core1_to_core0_cnt++;
+    }
+}
+CLIC_ISR_REGISTER(mailbox_core1_to_core0_irq_handler, IRQ_MAILBOX_N310S_TO_N310M)
     #endif
 #endif

@@ -51,14 +51,13 @@ static xfer_ctl_t xfer_status[9][2];
  */
 void usb0hw_init(usb0_speed_e speed_sel)
 {
-    /* gpio_init pull down PA3, PA4, when using usb0 function, set pin floating. */
-    gpio_set_up_down_res(GPIO_PA3, GPIO_PIN_UP_DOWN_FLOAT); /* USB0_DM */
-    gpio_set_up_down_res(GPIO_PA4, GPIO_PIN_UP_DOWN_FLOAT); /* USB0_DP */
-
     #if (PM_7D_POWER_DEBUG == 0)
+    if(analog_read_reg8(areg_aon_0x7d) & FLD_PD_USB_EN)
+    {
         pm_set_dig_module_power_switch(FLD_PD_USB_EN, PM_POWER_UP);
         pm_set_dig_module_power_switch(FLD_PD_USB_EN, PM_POWER_DOWN);
         pm_set_dig_module_power_switch(FLD_PD_USB_EN, PM_POWER_UP);
+    }
     #endif
     BM_SET(reg_rst0, FLD_RST0_USB);
     BM_SET(reg_clk_en0, FLD_RST0_USB);
@@ -91,9 +90,9 @@ void usb0hw_power_down(void)
     usb0hw_phy_pll_dis();
     BM_CLR(reg_clk_en0, FLD_RST0_USB);
     BM_CLR(reg_rst0, FLD_RST0_USB);
-    #if (PM_7D_POWER_DEBUG == 0)
-        pm_set_dig_module_power_switch(FLD_PD_USB_EN, PM_POWER_DOWN);
-    #endif
+    // #if (PM_7D_POWER_DEBUG == 0)
+    //     pm_set_dig_module_power_switch(FLD_PD_USB_EN, PM_POWER_DOWN);
+    // #endif
 }
 
 /**

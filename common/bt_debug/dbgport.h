@@ -75,20 +75,24 @@ typedef enum
     BT_DBG2_BB18_C5 = GPIO_PC5,
     BT_DBG2_BB19_C6 = GPIO_PC6,
     BT_DBG2_BB20_C7 = GPIO_PC7,
+#if !(defined(MCU_CORE_TL781X) || defined(MCU_CORE_TL611X))
     BT_DBG2_BB21_D0 = GPIO_PD0,
     BT_DBG2_BB22_D1 = GPIO_PD1,
     BT_DBG2_BB23_D2 = GPIO_PD2,
 
     BT_DBG3_BB24_D3 = GPIO_PD3,
+#endif
 #if defined(MCU_CORE_TL721X) && (SPECIAL_APPLICATION)
     BT_DBG3_BB25_D4 = GPIO_PD4,
 #endif
+#if !(defined(MCU_CORE_TL781X) || defined(MCU_CORE_TL611X))
     BT_DBG3_BB26_D5 = GPIO_PD5,
     BT_DBG3_BB27_D6 = GPIO_PD6,
     BT_DBG3_BB28_D7 = GPIO_PD7,
     BT_DBG3_BB29_E0 = GPIO_PE0,
     BT_DBG3_BB30_E1 = GPIO_PE1,
     BT_DBG3_BB31_E2 = GPIO_PE2,
+#endif
 } btdbg_pin_e;
 
 #define reg_bt_dbg_sel REG_ADDR16(0x140354)

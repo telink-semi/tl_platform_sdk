@@ -45,6 +45,9 @@
 #define mcache_ctl 0x7CA
 #endif
 
+#define HTOL_SRAM_CRC_CHECK_EN          0       // only enable for htol test
+
+.extern pm_crc_check
 .extern gpio_shutdown_flashcode_for_asm
 .extern gpio_shutdown_ramcode_for_asm
 
@@ -279,6 +282,12 @@ _FILL_STK_BEGIN:
     j      _FILL_STK_BEGIN
 #endif
 
+#if HTOL_SRAM_CRC_CHECK_EN
+    // crc judge
+    la     t0, pm_crc_check
+    jalr   t0
+#endif
+
     /* Jump to the main function */
 _MAIN_FUNC:
     nop
@@ -306,7 +315,12 @@ _IRESET_ENTRY:
     /* Decide whether this is an NMI or cold reset */
     j       _ISTART
 
+#if HTOL_SRAM_CRC_CHECK_EN
+    .org 0x24
+#else
     .org 0x22
+#endif
+
 _ISTART:
     /*Initialize D25 ILM DLM Size */
     lui    t0 , 0x80141

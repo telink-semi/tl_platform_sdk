@@ -22,6 +22,7 @@
  *
  *******************************************************************************************************/
 #include "uart.h"
+#include "clock.h"
 
 /**********************************************************************************************************************
  *                                            local constants                                                       *
@@ -277,6 +278,30 @@ void uart_cal_div_and_bwpc(unsigned int baudrate, unsigned int pclk, unsigned sh
         *bwpc = position_max + 3;
         *div  = D_int[position_max];
     }
+}
+/**
+ * @brief      Get the actual baud rate of UART.
+ * @param[in]  uart_num - UART0/UART1.
+ * @return     the actual baud rate(unit: bps); 0 means the uart clock divider is not enabled(uart_init() has not been called).
+ * @note
+ *             -# baudrate = pclk/((div+1)*(bwpc+1)), the actual baud rate may not be exactly equal to the configured one;
+ *             -# pclk is obtained from sys_clk.pclk, and div/bwpc are read from the current register values,
+ *                so the interface can only be called after uart_init();
+ *             -# the return value is an integer division result, there may be a rounding error.
+ */
+unsigned int uart_get_baudrate(uart_num_e uart_num)
+{
+    unsigned int   pclk = (unsigned int)sys_clk.pclk * 1000 * 1000;               /* pclk is in MHz, convert to Hz */
+    unsigned short div  = reg_uart_clk_div(uart_num) & FLD_UART_CLK_DIV;          /* clock divider, bit[14:0] */
+    unsigned char  bwpc = reg_uart_ctrl0(uart_num) & FLD_UART_BPWC_O;             /* bit width per clock, bit[3:0] */
+
+    /* return 0 if the uart clock divider is not enabled, i.e. uart_init() has not been called;
+       otherwise div/bwpc read as 0 and the result would be mistaken for a valid baud rate(pclk). */
+    if (!(reg_uart_clk_div(uart_num) & FLD_UART_CLK_DIV_EN)) {
+        return 0;
+    }
+    /* baudrate = pclk / ((div + 1) * (bwpc + 1)) */
+    return pclk / ((div + 1) * (bwpc + 1));
 }
 
 /**

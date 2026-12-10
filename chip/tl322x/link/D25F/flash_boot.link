@@ -65,9 +65,11 @@ ENTRY(_RESET_ENTRY)
 SECTIONS
 {
     NVM_LMA = 0x00400000;
+    /* Defined outside the section: ld evaluates `.` to 0 inside an empty output section,
+     * which makes NVM_BIN_SIZE overflow when the project has no NVM code. */
+    PROVIDE(NVM_BIN_BEGIN = NVM_LMA);
     .nvm_code NVM_LMA :
     {
-        PROVIDE(NVM_BIN_BEGIN = .);
         KEEP(*(.nvm_code))
     }
 
@@ -177,4 +179,15 @@ SECTIONS
 ASSERT((NVM_BIN_SIZE)<= NVM_SIZE, "NVM BIN FILE OVERFLOW");
 ASSERT((BIN_SIZE)<= FLASH_SIZE, "BIN FILE OVERFLOW");
 ASSERT((_ILM_USE_SIZE)<= 0x8000 * __D25F_IRAM_SIZE, "IRAM OVERFLOW");
-ASSERT((_DLM_USE_SIZE)<= (_STACK_TOP-600), "DRAM OVERFLOW");/*Error: RAM size maybe overflow.(This is determined based on the stack size of 600 bytes. If this does not match the actual usage, the corresponding judgment criteria in the link file can be modified*/
+/* Checked only when the project enables the flash write AC image (its link flags then carry
+ * -Wl,--defsym=FLASH_WRITE_AC_ADDR=...): the image is downloaded there at run time, it must not
+ * overlap the RAM code this build uses.
+ * GNU ld resolves every symbol referenced in an ASSERT, even on the side of || that would be
+ * short-circuited, so FLASH_WRITE_AC_ADDR has to be defined for projects that do not use the AC
+ * image as well.  Remember whether the project really provided it, then give it a harmless
+ * default that keeps the ASSERTs quiet. */
+_PROJECT_USES_FLASH_WRITE_AC = DEFINED(FLASH_WRITE_AC_ADDR);
+PROVIDE(FLASH_WRITE_AC_ADDR = 0xFFFFFFFF);
+ASSERT((_PROJECT_USES_FLASH_WRITE_AC == 0) || ((_ILM_USE_END) <= FLASH_WRITE_AC_ADDR), "FLASH WRITE AC WINDOW OVERLAP WITH RAMCODE");
+ASSERT((_PROJECT_USES_FLASH_WRITE_AC == 0) || ((FLASH_WRITE_AC_ADDR) + 0x1000 <= 0x8000 * __D25F_IRAM_SIZE), "FLASH WRITE AC WINDOW OUT OF IRAM");
+ASSERT((_DLM_USE_SIZE)<= (_STACK_TOP - 600), "DRAM OVERFLOW");/*Error: RAM size maybe overflow.(This is determined based on the stack size of 600 bytes. If this does not match the actual usage, the corresponding judgment criteria in the link file can be modified*/

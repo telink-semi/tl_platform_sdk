@@ -87,7 +87,7 @@ volatile unsigned long gap1 = 0;
 
 volatile int ANC_PASS = 0;
 volatile int offset = 0;
-
+volatile int AAAAA_DEBUG = 0;
 
 #define I2S_SEL                                 1//I2S0
 #if (I2S_SEL == 0)
@@ -1569,21 +1569,17 @@ void user_init(void)
 
     audio_anc_set_adder3_priority(ANC_CHANNEL_SELECT, ANC_RESAMPLE_FIRST);
 
-    AAAAA_DEBUG1 = 1;
     audio_anc_set_ref_mic_gain(ANC_CHANNEL_SELECT, ANC0_REF0, 0x4000, 0x0e);
-    AAAAA_DEBUG1 = 2;
     audio_anc_set_wz_gain(ANC_CHANNEL_SELECT, ANC0_WZ0, 0x4000, 0x0e);
     audio_anc_update_wcz_iir_coef(ANC_CHANNEL_SELECT, ANC0_WCZ0, wz_iir);  //wz0
     audio_anc_update_wcz_fir_coef(ANC_CHANNEL_SELECT, ANC0_WCZ0, wz0_fir); //wz0
 
     audio_anc_set_ref_mic_gain(ANC_CHANNEL_SELECT, ANC0_REF1, 0x4000, 0x0e);
-    AAAAA_DEBUG1 = 3;
     audio_anc_set_wz_gain(ANC_CHANNEL_SELECT, ANC0_WZ1, 0x4000, 0x0e);     //wz1
     audio_anc_update_wcz_iir_coef(ANC_CHANNEL_SELECT, ANC0_WCZ2, wz_iir);  //wcz2->wz1
     audio_anc_update_wcz_fir_coef(ANC_CHANNEL_SELECT, ANC0_WCZ2, wz1_fir); //wcz2->wz1
 
     audio_anc_set_ref_mic_gain(ANC_CHANNEL_SELECT, ANC0_REF2, 0x4000, 0x0e);
-    AAAAA_DEBUG1 = 4;
     audio_anc_set_wz_gain(ANC_CHANNEL_SELECT, ANC0_WZ2, 0x4000, 0x0e);     //wz2
     audio_anc_update_wcz_iir_coef(ANC_CHANNEL_SELECT, ANC0_WCZ3, wz_iir);  //wcz3->wz2
     audio_anc_update_wcz_fir_coef(ANC_CHANNEL_SELECT, ANC0_WCZ3, wz2_fir); //wcz3->wz2

@@ -30,10 +30,16 @@ extern "C"
 
 #include "driver.h"
 
-#if !defined(MCU_CORE_TL322X)
+#if !(defined(MCU_CORE_TL322X) || defined(MCU_CORE_TL652X) || defined(MCU_CORE_TL652XT))
     #define ENABLE_DSP 0
 #endif
-#define ENABLE_N22   0
+
+#if defined(MCU_CORE_TL652X) || defined(MCU_CORE_TL652XT)
+#define ENABLE_CORE1 1
+#else
+#define ENABLE_CORE1 0
+#define ENABLE_N22   1
+#endif
 
 #define TEST_MAILBOX 0
 #define TEST_STALL   0

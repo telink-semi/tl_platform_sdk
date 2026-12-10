@@ -30,6 +30,7 @@ extern "C"
 
     /* Enable C linkage for C++ Compilers: */
 
+#if defined(MCU_CORE_TL752X)
 #define SPI_MASTER_DMA_MODE        1        //spi master and slave demo without DMA
 #define SPI_MASTER_INTERRUPT_MODE  2        //spi master and slave demo with DMA
 #define SPI_MASTER_POLL_MODE       3        //spi master and slave demo without DMA
@@ -40,6 +41,20 @@ extern "C"
 
 #define SPI_MODE    SPI_SLAVE_DMA_MODE
 
+#elif defined(MCU_CORE_TL523X)
+
+//To make sure the communication between master and slave device is normal,the slave device should power on first.
+#define SPI_MASTER_DEVICE       1
+#define SPI_SLAVE_DEVICE        2
+#define SPI_DEVICE              SPI_SLAVE_DEVICE
+
+#define SHARE_MODE          0
+/**
+ * @brief Define system clock
+ */
+#define CLOCK_SYS_CLOCK_HZ 24000000
+
+#endif
 #include "driver.h"
 
 /* Disable C linkage for C++ Compilers: */

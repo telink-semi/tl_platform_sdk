@@ -28,14 +28,14 @@
 #define     I2C_MASTER_DEVICE           1   //i2c master demo
 #define     I2C_SLAVE_DEVICE            2   //i2c slave demo
 
-#define     I2C_DEVICE                  1
+#define     I2C_DEVICE                  I2C_SLAVE_DEVICE
 
 
 
 #define     BUFF_DATA_LEN               64
 #define     I2C_CLK_SPEED               200000
-volatile unsigned char i2c_tx_buff[BUFF_DATA_LEN] = {0x00,0x11,0x22,0x33,0x44,0x55,0x66,0x77,0x88,0x99,0xaa,0xbb,0xcc,0xdd,0xee,0xff};
-volatile unsigned char i2c_rx_buff[BUFF_DATA_LEN] = {0};
+unsigned char i2c_tx_buff[BUFF_DATA_LEN] = {0x00,0x11,0x22,0x33,0x44,0x55,0x66,0x77,0x88,0x99,0xaa,0xbb,0xcc,0xdd,0xee,0xff};
+unsigned char i2c_rx_buff[BUFF_DATA_LEN] = {0};
 __attribute__((aligned(128))) unsigned char i2c_slave_mapping_buff[128] = {0};
 
 volatile int irq_cnt = 0;
@@ -44,16 +44,16 @@ volatile int i2c_write_cnt = 0;
 
 void user_init(void)
 {
-    sleep_ms(2000);
+    delay_ms(2000);
     //1.init the LED pin,for indication
-        gpio_function_en(LED1);
-    gpio_set_output_en(LED1, 1);        //enable output
-    gpio_set_input_en(LED1 ,0);         //disable input
+    gpio_function_en(LED1);
+    gpio_output_en(LED1);
+    gpio_input_dis(LED1);
     gpio_set_low_level(LED1);
 
     gpio_function_en(LED2);
-    gpio_set_output_en(LED2, 1);        //enable output
-    gpio_set_input_en(LED2 ,0);         //disable input
+    gpio_output_en(LED2);
+    gpio_input_dis(LED2);
     gpio_set_high_level(LED2);
 #if(MCU_CORE_TL523X)
     i2c_gpio_set(I2C_GPIO_SDA,I2C_GPIO_SCL);
@@ -61,13 +61,13 @@ void user_init(void)
 
 #if(I2C_DEVICE == I2C_MASTER_DEVICE)
 
-    i2c_master_init(0x5C, (unsigned char)(CLOCK_SYS_CLOCK_HZ/(4*I2C_CLK_SPEED)) ); // 200KHz
+    i2c_master_init(0x5C, (unsigned char)((clock_get_system_clk() >> 16) * 1000000/(4*I2C_CLK_SPEED)) ); // 200KHz
 
 #elif(I2C_DEVICE == I2C_SLAVE_DEVICE)
 
-    i2c_slave_init(0x5C, I2C_SLAVE_MAP, (unsigned char *)i2c_slave_mapping_buff+64);
-    irq_set_mask(FLD_IRQ_MIX_CMD_EN);
-    irq_enable();
+    i2c_slave_init(0x5C, I2C_SLAVE_MAP, (unsigned char *)i2c_slave_mapping_buff);
+    plic_interrupt_enable(IRQ_HOST_CMD_EN);
+    core_interrupt_enable();
 
 #endif
 }
@@ -75,10 +75,11 @@ void user_init(void)
 void main_loop (void)
 {
 #if(I2C_DEVICE == I2C_MASTER_DEVICE)
-    sleep_ms(500);
+    delay_ms(500);
     i2c_tx_buff[0]++;
     i2c_write_series(0,0,(unsigned char*)i2c_tx_buff, BUFF_DATA_LEN);
-    sleep_ms(500);
+    gpio_toggle(LED2);
+    delay_ms(500);
     i2c_read_series(0,0,(unsigned char*)i2c_rx_buff, BUFF_DATA_LEN);
     gpio_toggle(LED1);
 #endif
@@ -91,7 +92,7 @@ void main_loop (void)
  * @param[in]   none
  * @return      none
  */
-_attribute_ram_code_sec_noinline_ void irq_handler(void)
+_attribute_ram_code_sec_noinline_ void i2c_irq_handler(void)
 {
     irq_cnt ++;
 
@@ -113,4 +114,8 @@ _attribute_ram_code_sec_noinline_ void irq_handler(void)
         }
     }
 }
+
+#if(I2C_DEVICE == I2C_SLAVE_DEVICE)
+PLIC_ISR_REGISTER(i2c_irq_handler, IRQ_HOST_CMD_EN)
+#endif
 #endif

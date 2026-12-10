@@ -706,6 +706,16 @@ void uart_init(uart_num_e uart_num, unsigned short div, unsigned char bwpc, uart
          - CCLK_96M_HCLK_48M_PCLK_24M: in nodma,the maximum speed is 3 MHz; in dma,the maximum speed is 3 MHz;
  */
 void uart_cal_div_and_bwpc(unsigned int baudrate, unsigned int pclk, unsigned short *div, unsigned char *bwpc);
+/**
+ * @brief      Get the actual baud rate of UART.
+ * @param[in]  uart_num - UART0/UART1.
+ * @return     the actual baud rate(unit: bps); 0 means the uart clock divider is not enabled(uart_init() has not been called).
+ * @note
+ *             -# The actual baud rate = pclk/((div+1)*(bwpc+1)), which may not be exactly equal to the configured baud rate;
+ *             -# div and bwpc are read from the registers, so this interface must be called after uart_init();
+ *             -# the return value is an integer division result, there may be a rounding error.
+ */
+unsigned int uart_get_baudrate(uart_num_e uart_num);
 
 /**
  * @brief    Set rx_timeout.

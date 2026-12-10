@@ -55,6 +55,26 @@
 #define EFUSE_LOAD_AND_FLASH_WAKEUP_LOOP_NUM        320 //25us
 #define FLASH_LOOP_NUM_TEST                         0
 
+#define  SRAM_128K      0
+#define  SRAM_64K       1
+#define  SRAM_32K       2
+#define  SRAM_SIZE     SRAM_128K
+
+/* default sram allocation, could be modified by user */
+#if  (SRAM_SIZE  ==   SRAM_128K)
+    .equ _IRAM_SIZE,   0x18000      //96KB
+    .equ _DRAM_SIZE,   0x8000       //32KB
+#elif(SRAM_SIZE  ==   SRAM_64K)
+    .equ _IRAM_SIZE,   0x8000       //32KB
+    .equ _DRAM_SIZE,   0x8000       //32KB
+#elif(SRAM_SIZE  ==   SRAM_32K)
+    .equ _IRAM_SIZE,   0x4000       //16KB, min 4KB
+    .equ _DRAM_SIZE,   0x4000       //16KB, min 4KB
+#endif
+
+    .global     _IRAM_SIZE
+    .global     _DRAM_SIZE
+
     .section .vectors, "ax"
 
     //.org  and linker's relaxation (-flto) cannot be used at the same time

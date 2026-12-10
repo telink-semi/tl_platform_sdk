@@ -1738,7 +1738,7 @@ enum
 
 enum
 {
-    FLD_RF_CHNL_FREQ_H        = BIT_RNG(0, 5),
+    FLD_RF_CHNL_FREQ_H        = BIT_RNG(0, 4),
     FLD_RF_DSN_DITHER_DISABLE = BIT(6),
     FLD_RF_DSM_INT_MODE       = BIT(7),
 };

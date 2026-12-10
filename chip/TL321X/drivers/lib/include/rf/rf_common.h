@@ -223,6 +223,7 @@ typedef struct
     unsigned char LDO_RXTXHF_TRIM;
     unsigned char LDO_RXTXLF_TRIM;
     unsigned char LDO_PLL_TRIM;
+    unsigned char LDO_VCO_TRIM;
 } rf_ldo_trim_t;
 
 /**
@@ -250,7 +251,8 @@ typedef struct
     unsigned short cal_tbl[81];
     rf_ldo_trim_t  ldo_trim;
     rf_dcoc_cal_t  dcoc_cal;
-    rf_rccal_cal_t rccal_cal;
+    rf_rccal_cal_t rccal_cal_1m;
+    rf_rccal_cal_t rccal_cal_2m;
     unsigned char  fcal[81];
 } rf_fast_settle_t;
 
@@ -513,12 +515,50 @@ typedef enum
     RF_RX_HIGH_PERFORMANCE = 1,
 } rf_rx_performance_e;
 
+/**
+ *  @brief  Define the mode of 3-wire PTA.
+ */
+typedef enum
+{
+    PTA_BLE_STATUS_TX = 0,
+    PTA_BLE_STATUS_RX = 1,
+} pta_3wire_mode_e;
+
+/**
+ *  @brief  Define the mode of 2-wire PTA.
+ */
+typedef enum
+{
+    PTA_BLE_PRIORITY_TX  = 0,
+    PTA_BLE_PRIORITY_RX  = 1,
+    PTA_BLE_PRIORITY_TRX = 2,
+} pta_2wire_mode_e;
+
+/**
+ * @brief   Default reference values for RF CRC configuration (list, without the outer array braces).
+ *          Index order: 0=BLE, 1=Private(2.4G), 2=Zigbee/Hybee.
+ *          Users may #define this before including this header to override the reference values.
+ */
+#ifndef RF_CRC_CONFIG_DEFAULT
+#define RF_CRC_CONFIG_DEFAULT \
+    {0x555555,   0x0000065b, 0, 1, 0, 3}, /* ble */ \
+    {0xffffffff, 0x00001021, 0, 1, 0, 2}, /* private */ \
+    {0x00000000, 0x00001021, 0, 1, 1, 2}  /* zigbee,hybee */
+#endif
+
+/**
+ * @brief   Get the pointer to the idx-th default configuration for SDK internal use
+ *          (compound literal, no global array required).
+ *          idx must be a compile-time constant (0/1/2).
+ */
+#define RF_CRC_CONFIG_DEFAULT_PTR(idx) \
+    (&((const rf_crc_config_t[]){ RF_CRC_CONFIG_DEFAULT })[idx])
+
 /**********************************************************************************************************************
  *                                         RF global constants                                                        *
  *********************************************************************************************************************/
 extern const rf_power_level_e                       rf_power_Level_list[60];
 extern rf_mode_e                                    g_rfmode;
-extern rf_crc_config_t                              rf_crc_config[3];
 extern _attribute_data_retention_sec_ unsigned char g_rf_rx_high_performance;
 
 /**********************************************************************************************************************
@@ -541,7 +581,7 @@ static _always_inline unsigned char rf_receiving_flag(void)
  * @param[in]   mask    - Options that need to be enabled.
  * @return      Yes: 1, NO: 0.
  */
-static inline void rf_set_irq_mask(rf_irq_e mask)
+static _always_inline void rf_set_irq_mask(rf_irq_e mask)
 {
     BM_SET(reg_rf_irq_mask, mask);
     BM_SET(reg_rf_ll_irq_mask_h, (mask & 0xff0000) >> 16);
@@ -553,7 +593,7 @@ static inline void rf_set_irq_mask(rf_irq_e mask)
  * @param[in]   mask    - RX/TX irq value.
  * @return      none.
  */
-static inline void rf_clr_irq_mask(rf_irq_e mask)
+static _always_inline void rf_clr_irq_mask(rf_irq_e mask)
 {
     BM_CLR(reg_rf_irq_mask, mask);
     BM_CLR(reg_rf_ll_irq_mask_h, (mask & 0xff0000) >> 16);
@@ -566,7 +606,7 @@ static inline void rf_clr_irq_mask(rf_irq_e mask)
  * @retval      non-zero      -  the interrupt occurred.
  * @retval      zero  -  the interrupt did not occur.
  */
-static inline unsigned int rf_get_irq_status(rf_irq_e status)
+static _always_inline unsigned int rf_get_irq_status(rf_irq_e status)
 {
     return ((unsigned int)(BM_IS_SET(reg_rf_irq_status, status) | BM_IS_SET((reg_rf_irq_status_h << 16), status) | BM_IS_SET((reg_rf_irq_status_h1 << 24), status)));
 }
@@ -579,7 +619,7 @@ static inline unsigned int rf_get_irq_status(rf_irq_e status)
  *          manually clear this flag bit so as to avoid misjudgment.
  *@return   none.
  */
-static inline void rf_clr_irq_status(rf_irq_e status)
+static _always_inline void rf_clr_irq_status(rf_irq_e status)
 {
     reg_rf_irq_status    = status;
     reg_rf_irq_status_h  = (status & 0xff0000) >> 16;
@@ -591,7 +631,7 @@ static inline void rf_clr_irq_status(rf_irq_e status)
  * @param[in]   acc   - the value of access code.
  * @return      none.
  */
-static inline void rf_access_code_comm(unsigned int acc)
+static _always_inline void rf_access_code_comm(unsigned int acc)
 {
     reg_rf_access_code = acc;
     //The following two lines of code are for trigger access code in S2,S8 mode.It has no effect on other modes.
@@ -609,7 +649,7 @@ static inline void rf_access_code_comm(unsigned int acc)
  *                        all access_code channels (0~7) are enabled.
  * @return      none
  */
-static inline void rf_rx_acc_code_pipe_en(rf_channel_e pipe)
+static _always_inline void rf_rx_acc_code_pipe_en(rf_channel_e pipe)
 {
     reg_rf_modem_rx_ctrl_1 = pipe; //rx_access_code_chn_en
 }
@@ -621,7 +661,7 @@ static inline void rf_rx_acc_code_pipe_en(rf_channel_e pipe)
  *                        If "enable" is set as 0x7 (i.e. 0111),the access_code channel (7) is enabled.
  * @return      none
  */
-static inline void rf_tx_acc_code_pipe_en(unsigned char pipe)
+static _always_inline void rf_tx_acc_code_pipe_en(unsigned char pipe)
 {
     write_reg8(0x170215, ((read_reg8(0x170215) & 0xf8) | (pipe&0x07)) | BIT(4)); //Tx_Channel_man[2:0]
 }
@@ -644,7 +684,7 @@ static _always_inline void rf_set_tx_rx_off(void)
  *           that rx is not in the process of receiving packets.Otherwise, an error may be caused.To determine
  *           whether the packet is being received, you can use the function rf_receiving_flag.
  */
-static inline void rf_set_tx_rx_off_auto_mode(void)
+static _always_inline void rf_set_tx_rx_off_auto_mode(void)
 {
     reg_rf_ll_cmd = FLD_RF_R_CMD_TRIG;
 }
@@ -654,7 +694,7 @@ static inline void rf_set_tx_rx_off_auto_mode(void)
  * @param[in]   fifo_byte_size - The length of one dma fifo,the range is 1~0xffff(the corresponding number of fifo bytes is fifo_byte_size).
  * @return      none
  */
-static inline void rf_set_rx_dma_fifo_size(unsigned short fifo_byte_size)
+static _always_inline void rf_set_rx_dma_fifo_size(unsigned short fifo_byte_size)
 {
     reg_rf_bb_rx_size   = fifo_byte_size & 0xff;
     reg_rf_bb_rx_size_h = fifo_byte_size >> 8;
@@ -666,7 +706,7 @@ static inline void rf_set_rx_dma_fifo_size(unsigned short fifo_byte_size)
  *                           The number of FIFOs enabled is the value of wptr_mask plus 1.(0x01,0x02,0x04,0x08,0x10,0x20)
  * @return      none
  */
-static inline void rf_set_rx_dma_fifo_num(unsigned char fifo_num)
+static _always_inline void rf_set_rx_dma_fifo_num(unsigned char fifo_num)
 {
     reg_rf_rx_wptr_mask = fifo_num;
 }
@@ -680,7 +720,7 @@ static inline void rf_set_rx_dma_fifo_num(unsigned char fifo_num)
  * @return      none
  * @note        rx_addr:must be aligned by word (4 bytes), otherwise the program will enter an exception.
  */
-static inline void rf_set_rx_buffer(unsigned char *rx_addr)
+static _always_inline void rf_set_rx_buffer(unsigned char *rx_addr)
 {
     rx_addr += 4;
     rf_dma_set_dst_address(RF_RX_DMA, (unsigned int)(rx_addr));
@@ -691,7 +731,7 @@ static inline void rf_set_rx_buffer(unsigned char *rx_addr)
  * @param[in]   fifo_dep - the number of dma fifo is 2 to the power of fifo_dep.
  * @return      none
  */
-static inline void rf_set_tx_dma_fifo_num(unsigned char fifo_num)
+static _always_inline void rf_set_tx_dma_fifo_num(unsigned char fifo_num)
 {
     reg_rf_bb_tx_chn_dep = fifo_num; //tx_chn_dep = 2^2 =4 (have 4 fifo)
 }
@@ -701,7 +741,7 @@ static inline void rf_set_tx_dma_fifo_num(unsigned char fifo_num)
  * @param[in]   fifo_byte_size - the size of each dma fifo.
  * @return      none
  */
-static inline void rf_set_tx_dma_fifo_size(unsigned short fifo_byte_size)
+static _always_inline void rf_set_tx_dma_fifo_size(unsigned short fifo_byte_size)
 {
     reg_rf_bb_tx_size   = fifo_byte_size & 0xff; //tx_idx_addr = {tx_chn_adr*bb_tx_size,4'b0}// in this setting the max data in one dma buffer is 0x20<<4.And the The product of fifo_dep and bytesize cannot exceed 0xfff.
     reg_rf_bb_tx_size_h = fifo_byte_size >> 8;
@@ -714,7 +754,7 @@ static inline void rf_set_tx_dma_fifo_size(unsigned short fifo_byte_size)
  * @return  none.
  * @note       Attention:It is not necessary to call this function to adjust the settling time in the normal sending state.
  */
-static inline void rf_set_tx_settle_time(unsigned short tx_stl_us)
+static _always_inline void rf_set_tx_settle_time(unsigned short tx_stl_us)
 {
     tx_stl_us &= 0x0fff;
     write_reg16(0x170204, (read_reg16(0x170204) & 0xf000) | (tx_stl_us - 1));
@@ -727,7 +767,7 @@ static inline void rf_set_tx_settle_time(unsigned short tx_stl_us)
  * @return  none.
  * @note       Attention:It is not necessary to call this function to adjust the settling time in the normal packet receiving state.
  */
-static inline void rf_set_rx_settle_time(unsigned short rx_stl_us)
+static _always_inline void rf_set_rx_settle_time(unsigned short rx_stl_us)
 {
     rx_stl_us &= 0x0fff;
     write_reg16(0x17020c, (read_reg16(0x17020c) & 0xf000) | (rx_stl_us - 1));
@@ -739,20 +779,13 @@ static inline void rf_set_rx_settle_time(unsigned short rx_stl_us)
  * @return      none.
  * @note        Attention:when CRC length is 0,TX need to disable CRC.
  */
-static inline void rf_set_crc_len(unsigned char len)
-{
-    reg_rf_crc_config2 = ((reg_rf_crc_config2 & (~FLD_RF_CRC_LENGTH)) | len);
-}
-
+_attribute_ram_code_sec_noinline_ void rf_set_crc_len(unsigned char len);
 /**
  * @brief       This function serves to set CRC value for RF.
  * @param[in]   init_value - The CRC init value to be set for RF.
  * @return      none.
  */
-static inline void rf_set_crc_init_value(unsigned int init_value)
-{
-    reg_rf_crc_init = init_value;
-}
+_attribute_ram_code_sec_noinline_ void rf_set_crc_init_value(unsigned int init_value);
 
 /**
  * @brief       This function serves to set CRC polynomial for RF.
@@ -762,10 +795,7 @@ static inline void rf_set_crc_init_value(unsigned int init_value)
  *              the crc_poly value would be 0x65b.
  * @return      none.
  */
-static inline void rf_set_crc_poly(unsigned int poly)
-{
-    reg_rf_crc_poly = poly;
-}
+_attribute_ram_code_sec_noinline_ void rf_set_crc_poly(unsigned int poly);
 
 /**
  * @brief       This function serves to set CRC start byte for RF.
@@ -775,37 +805,28 @@ static inline void rf_set_crc_poly(unsigned int poly)
  *              zigbee:The starting position is the first byte after SHR.
  * @return      none.
  */
-static inline void rf_set_crc_start_cal_byte_pos(unsigned char byte_pos)
-{
-    reg_rf_crc_config1 = (reg_rf_crc_config1 & (~FLD_RF_CRC_START_BYTE)) | byte_pos;
-}
+_attribute_ram_code_sec_noinline_ void rf_set_crc_start_cal_byte_pos(unsigned char byte_pos);
 
 /**
  * @brief       This function serves to set the XOR value of the CRC result for RF.
  * @param[in]   xor_value - XOR mask for CRC result (for no mask, should be 0)
  * @return      none.
  */
-static inline void rf_set_crc_xor_out(unsigned int xor_value)
-{
-    reg_rf_crc_xorout = xor_value;
-}
+_attribute_ram_code_sec_noinline_ void rf_set_crc_xor_out(unsigned int xor_value);
 
 /**
  * @brief       This function serves to set the CRC output byte order for RF.
  * @param[in]   order - CRC output byte order (1:MSByte first,0:LSByte first)
  * @return      none.
  */
-static inline void rf_set_crc_byte_order(unsigned char order)
-{
-    reg_rf_crc_config2 = (reg_rf_crc_config2 & 0xf7) | (order << 3);
-}
+_attribute_ram_code_sec_noinline_ void rf_set_crc_byte_order(unsigned char order);
 
 /**
  * @brief       This function serves to set crc for RF.
  * @param[in]   config - crc config address pointer
  * @return      none.
  */
-static inline void rf_set_crc_config(const rf_crc_config_t *config)
+_attribute_ram_code_sec_ static inline void rf_set_crc_config(const rf_crc_config_t *config)
 {
     rf_set_crc_init_value(config->init_value);
     rf_set_crc_poly(config->poly);
@@ -820,7 +841,7 @@ static inline void rf_set_crc_config(const rf_crc_config_t *config)
  * @param[in]   pipe_id -   The number of tx fifo.0<= pipe_id <=5.
  * @return      The write pointer of the tx.
  */
-static inline unsigned char rf_get_tx_wptr(unsigned char pipe_id)
+static _always_inline unsigned char rf_get_tx_wptr(unsigned char pipe_id)
 {
     return reg_rf_dma_tx_wptr(pipe_id);
 }
@@ -831,7 +852,7 @@ static inline unsigned char rf_get_tx_wptr(unsigned char pipe_id)
  * @param[in]   wptr    -   The pointer of write in tx terminal.
  * @return      none
  */
-static inline void rf_set_tx_wptr(unsigned char pipe_id, unsigned char wptr)
+static _always_inline void rf_set_tx_wptr(unsigned char pipe_id, unsigned char wptr)
 {
     reg_rf_dma_tx_wptr(pipe_id) = wptr;
 }
@@ -841,7 +862,7 @@ static inline void rf_set_tx_wptr(unsigned char pipe_id, unsigned char wptr)
  * @param[in]   pipe_id -   The number of tx DMA.0<= pipe_id <=5.
  * @return  none.
  */
-static inline void rf_clr_tx_wptr(unsigned char pipe_id)
+static _always_inline void rf_clr_tx_wptr(unsigned char pipe_id)
 {
     reg_rf_dma_tx_wptr(pipe_id) = 0;
 }
@@ -851,7 +872,7 @@ static inline void rf_clr_tx_wptr(unsigned char pipe_id)
  * @param[in]   pipe_id -The number of tx pipe.0<= pipe_id <=5.
  * @return      The read pointer of the tx.
  */
-static inline unsigned char rf_get_tx_rptr(unsigned char pipe_id)
+static _always_inline unsigned char rf_get_tx_rptr(unsigned char pipe_id)
 {
     return reg_rf_dma_tx_rptr(pipe_id);
 }
@@ -861,7 +882,7 @@ static inline unsigned char rf_get_tx_rptr(unsigned char pipe_id)
  * @param[in]   pipe_id -   The number of tx DMA.0<= pipe_id <=5.
  * @return  none.
  */
-static inline void rf_clr_tx_rptr(unsigned char pipe_id)
+static _always_inline void rf_clr_tx_rptr(unsigned char pipe_id)
 {
     reg_rf_dma_tx_rptr(pipe_id) = 0x80;
 }
@@ -870,7 +891,7 @@ static inline void rf_clr_tx_rptr(unsigned char pipe_id)
  * @brief   This function serve to get the pointer of read in rx terminal.
  * @return  wptr    -   The pointer of rx_rptr.
  */
-static inline unsigned char rf_get_rx_rptr(void)
+static _always_inline unsigned char rf_get_rx_rptr(void)
 {
     return reg_rf_dma_rx_rptr;
 }
@@ -879,7 +900,7 @@ static inline unsigned char rf_get_rx_rptr(void)
  * @brief   This function serve to clear read pointer of rx terminal.
  * @return  none.
  */
-static inline void rf_clr_rx_rptr(void)
+static _always_inline void rf_clr_rx_rptr(void)
 {
     write_reg8(0x1708f5, 0x80); //clear rptr
 }
@@ -888,7 +909,7 @@ static inline void rf_clr_rx_rptr(void)
  * @brief   This function serve to get the pointer of write in rx terminal.
  * @return  wptr    -   The pointer of rx_wptr.
  */
-static inline unsigned char rf_get_rx_wptr(void)
+static _always_inline unsigned char rf_get_rx_wptr(void)
 {
     return reg_rf_dma_rx_wptr;
 }
@@ -1082,10 +1103,10 @@ void rf_set_access_code_len(unsigned char byte_len);
 
 /**
  * @brief       This function serves to set RF rx timeout.
- * @param[in]   timeout_us  -   rx_timeout after timeout_us us,The maximum of this param is 0xfff.
+ * @param[in]   timeout_us  -   rx_timeout after timeout_us us; the valid range for this parameter is 0x1 to 0xfff.
  * @return      none.
  */
-static inline void rf_set_rx_timeout(unsigned short timeout_us)
+static _always_inline void rf_set_rx_timeout(unsigned short timeout_us)
 {
     reg_rf_rx_timeout = timeout_us - 1;
 }
@@ -1094,7 +1115,7 @@ static inline void rf_set_rx_timeout(unsigned short timeout_us)
  * @brief   This function serves to disable RF rx timeout.
  * @return  none.
  */
-static inline void rf_dis_rx_timeout(void)
+static _always_inline void rf_dis_rx_timeout(void)
 {
     reg_rf_ll_ctrl_1 &= ~(FLD_RF_RX_TIMEOUT_EN);
 }
@@ -1159,61 +1180,26 @@ static _always_inline void rf_set_rx_maxlen(unsigned int byte_len)
  */
 void rf_pn_disable(void);
 
-/**********************************************************************************************************************
- *  Fast settle related interfaces
- *  Attention:
- *  (1)This part of the function is only for the internal use of the driver, not open to customers to use,
- *  we will rewrite this part, and provide demo
- *  (2)When using TL321X fast settle, it should be noted that different settle times correspond to different calibration modules being turned off,
- *     so you need to manually configure the calibration values of these calibration modules before using fast settle.
- *  (3)Calibration modules that require manual setting of calibration values:
- *     RX_SETTLE_TIME_15US: ldo trim; rx_fcal; dcoc;
- *     RX_SETTLE_TIME_37US: ldo trim; dcoc;
- *     RX_SETTLE_TIME_77US: ldo trim;
- *
- *     TX_SETTLE_TIME_23US: ldo trim; tx_fcal; hpmc;
- *     TX_SETTLE_TIME_59US: ldo trim; hpmc;
- *     TX_SETTLE_TIME_112US: ldo trim;
- *
- *********************************************************************************************************************/
-
 /**
- * @brief      This function serve to adjust tx/rx settle timing sequence.
- * @param[in]  tx_settle_us    After adjusting the timing sequence, the time required for tx to settle.
- * @param[in]  rx_settle_us    After adjusting the timing sequence, the time required for rx to settle.
- * @return       0                   -  Correct configuration.
- *              -1                   -  Incorrect configuration.
+ * @brief      This function serves to configure the AGC table of a specified RF mode.
+ * @param[in]  mode    - RF mode whose AGC table is to be configured.
+ * @return     none.
  */
-signed char rf_fast_settle_config(rf_tx_fast_settle_time_e tx_settle_us, rf_rx_fast_settle_time_e rx_settle_us);
-
+void rf_config_agc_table(rf_mode_e mode);
 
 /**
- *  @brief      This function serve to enable the tx timing sequence adjusted.
+ *  @brief      This function serve to enable the tx/rx timing sequence adjusted.
  *  @param[in]  none
  *  @return     none
 */
-void rf_tx_fast_settle_en(void);
+void rf_fast_settle_en(void);
 
 /**
- *  @brief      This function serve to disable the tx timing sequence adjusted.
+ *  @brief      This function serve to disable the tx/rx timing sequence adjusted.
  *  @param[in]  none
  *  @return     none
 */
-void rf_tx_fast_settle_dis(void);
-
-/**
- *  @brief      This function serve to enable the rx timing sequence adjusted.
- *  @param[in]  none
- *  @return     none
-*/
-void rf_rx_fast_settle_en(void);
-
-/**
- *  @brief      This function serve to disable the rx timing sequence adjusted.
- *  @param[in]  none
- *  @return     none
-*/
-void rf_rx_fast_settle_dis(void);
+void rf_fast_settle_dis(void);
 
 /**
  *  @brief      This function is mainly used to get rccal Calibration-related values.
@@ -1227,33 +1213,27 @@ void rf_get_rccal_cal_val(rf_rccal_cal_t *rccal_cal);
  *  @param[in]  rccal_cal    - rccal Calibration-related values.
  *  @return     none
  */
-void rf_set_rccal_cal_val(rf_rccal_cal_t rccal_cal);
+void rf_set_rccal_cal_val(rf_rccal_cal_t *rccal_cal);
 
 /**
  * @brief      This function serves to set the tx wait time during the rx2tx process
- * @param[in]  tx_wait_us  tx wait time,the unit is us.The max value of this param is 0xfff; The default wait time value is 10us.
+ * @param[in]  tx_wait_us  tx wait time,the unit is us.value range: 0x1~0xfff; The default wait time value is 10us.
  * @return     none.
  * @note       Attention:It is not necessary to call this function to adjust the wait time in the rx2tx process.
  */
-static inline void rf_set_tx_wait_time(unsigned short tx_wait_us)
+static _always_inline void rf_set_tx_wait_time(unsigned short tx_wait_us)
 {
-    if (tx_wait_us > 0x0fff) {
-        tx_wait_us = 0x0fff;
-    }
     reg_rf_ll_txwait = (reg_rf_ll_txwait & 0xf000) | (tx_wait_us - 1);
 }
 
 /**
  * @brief      This function serves to set the rx wait time during the tx2rx process
- * @param[in]  rx_wait_us  rx wait time,the unit is us.The max value of this param is 0xfff; The default wait time value is 10us.
+ * @param[in]  rx_wait_us  rx wait time,the unit is us.value range: 0x1~0xfff; The default wait time value is 10us.
  * @return     none.
  * @note       Attention:It is not necessary to call this function to adjust the wait time in the tx2rx process.
  */
-static inline void rf_set_rx_wait_time(unsigned short rx_wait_us)
+static _always_inline void rf_set_rx_wait_time(unsigned short rx_wait_us)
 {
-    if (rx_wait_us > 0x0fff) {
-        rx_wait_us = 0x0fff;
-    }
     reg_rf_ll_rxwait = (reg_rf_ll_rxwait & 0xf000) | (rx_wait_us - 1);
 }
 
@@ -1281,24 +1261,6 @@ _attribute_ram_code_sec_noinline_ void rf_clr_dig_logic_state(void);
  */
 _attribute_ram_code_sec_noinline_ void rf_reset_register_value(void);
 
-/**
- *  @brief      This function is used to set the tx fast_settle calibration value.
- *  @param[in]  tx_settle_us    After adjusting the timing sequence, the time required for tx to settle.
- *  @param[in]  chn             Calibrates the frequency (2400 + chn). Range: 0 to 80. Applies to TX_SETTLE_TIME_23US and TX_SETTLE_TIME_59US, other parameters are invalid.
- *                              (When tx_settle_us is 23us or 59us, the modules to be calibrated are frequency-dependent, so all used frequency points need to be calibrated.)
- *  @return     none
-*/
-void rf_tx_fast_settle_update_cal_val(rf_tx_fast_settle_time_e tx_settle_time, unsigned char chn);
-
-/**
- *  @brief      This function is used to set the rx fast_settle calibration value.
- *  @param[in]  rx_settle_us    After adjusting the timing sequence, the time required for rx to settle.
- *  @param[in]  chn             Calibrates the frequency (2400 + chn). Range: 0 to 80. Applies to RX_SETTLE_TIME_15US, other parameters are invalid.
- *                              (When rx_settle_us is 15us, the modules to be calibrated are frequency-dependent, so all used frequency points need to be calibrated.)
- *  @return     none
-*/
-void rf_rx_fast_settle_update_cal_val(rf_rx_fast_settle_time_e rx_settle_time, unsigned char chn);
-
 
 /**
  * @brief          This function is mainly used to set the energy when sending a single carrier.
@@ -1308,44 +1270,18 @@ void rf_rx_fast_settle_update_cal_val(rf_rx_fast_settle_time_e rx_settle_time, u
 void rf_set_power_level_singletone(rf_power_level_e level);
 
 /**
- *  @brief      This function is used to get the tx fast_settle calibration value.
- *  @param[in]  tx_settle_us    After adjusting the timing sequence, the time required for tx to settle.
- *  @param[in]  chn             Calibrates the frequency (2400 + chn). Range: 0 to 80. Applies to TX_SETTLE_TIME_23US and TX_SETTLE_TIME_59US, other parameters are invalid.
- *                              (When tx_settle_us is 23us or 59us, the modules to be calibrated are frequency-dependent, so all used frequency points need to be calibrated.)
- *  @param[in]  fs_cv           Fast settle calibration value address pointer.
+ *  @brief      This function is mainly used to set LDO Calibration-related values.
+ *  @param[in]  ldo_trim   - ldo trim Calibration-related values.
  *  @return     none
 */
-void rf_tx_fast_settle_get_cal_val(rf_tx_fast_settle_time_e tx_settle_time, unsigned char chn, rf_fast_settle_t *fs_cv);
+void rf_set_ldo_trim_val(rf_ldo_trim_t *ldo_trim);
 
 /**
- *  @brief      This function is used to set the tx fast_settle calibration value.
- *  @param[in]  tx_settle_us    After adjusting the timing sequence, the time required for tx to settle.
- *  @param[in]  chn             Calibrates the frequency (2400 + chn). Range: 0 to 80. Applies to TX_SETTLE_TIME_23US and TX_SETTLE_TIME_59US, other parameters are invalid.
- *                              (When tx_settle_us is 23us or 59us, the modules to be calibrated are frequency-dependent, so all used frequency points need to be calibrated.)
- *  @param[in]  fs_cv           Fast settle calibration value address pointer.
+ *  @brief      This function is used to get the fast_settle calibration value.
+ *  @param[in]  none
  *  @return     none
 */
-void rf_tx_fast_settle_set_cal_val(rf_tx_fast_settle_time_e tx_settle_time, unsigned char chn, rf_fast_settle_t *fs_cv);
-
-/**
- *  @brief      This function is used to get the rx fast_settle calibration value.
- *  @param[in]  rx_settle_us    After adjusting the timing sequence, the time required for rx to settle.
- *  @param[in]  chn             Calibrates the frequency (2400 + chn). Range: 0 to 80. Applies to RX_SETTLE_TIME_15US, other parameters are invalid.
- *                              (When rx_settle_us is 15us, the modules to be calibrated are frequency-dependent, so all used frequency points need to be calibrated.)
- *  @param[in]  fs_cv           Fast settle calibration value address pointer.
- *  @return     none
-*/
-void rf_rx_fast_settle_get_cal_val(rf_rx_fast_settle_time_e rx_settle_time, unsigned char chn, rf_fast_settle_t *fs_cv);
-
-/**
- *  @brief      This function is used to set the rx fast_settle calibration value.
- *  @param[in]  rx_settle_us    After adjusting the timing sequence, the time required for rx to settle.
- *  @param[in]  chn             Calibrates the frequency (2400 + chn). Range: 0 to 80. Applies to RX_SETTLE_TIME_15US, other parameters are invalid.
- *                              (When rx_settle_us is 15us, the modules to be calibrated are frequency-dependent, so all used frequency points need to be calibrated.)
- *  @param[in]  fs_cv           Fast settle calibration value address pointer.
- *  @return     none
-*/
-void rf_rx_fast_settle_set_cal_val(rf_rx_fast_settle_time_e rx_settle_time, unsigned char chn, rf_fast_settle_t *fs_cv);
+void rf_fast_settle_get_cal_val(void);
 
 /**
  *  @brief      This function is used to perform a linear fit on the RF calibration tlinear fit.able data.
@@ -1414,5 +1350,62 @@ void rf_set_tx_modulation_index(rf_mi_value_e mi_value);
  * @return     none.
  */
 void rf_set_fcal_value(unsigned char fcal_value);
+
+/**********************************************************************************************************************
+ *  PTA related interfaces
+ *  Attention:
+ *  (1)Only the 2-wire and 3-wire PTA functions are implemented in this module. The 4-wire mode requires one additional  
+ *     GPIO compared with the 3-wire mode.
+ *********************************************************************************************************************/
+/**
+ * @brief      This function serves to init the 2-wire-PTA.
+ * @param[in]  ble_priority_pin - the pin of ble_priority.
+ * @param[in]  wlan_active_pin  - the pin of wlan_active.
+ * @param[in]  ble_priority_mode- the mode of ble_priority pin.
+ *             when the mode is PTA_BLE_PRIORITY_TX,the pin of ble_priority will be high if tx.
+ *             when the mode is PTA_BLE_PRIORITY_RX,the pin of ble_priority will be high if rx.
+ *             when the mode is PTA_BLE_PRIORITY_TRX,the pin of ble_priority will be high if tx and rx.
+ * @return     none
+ */
+void rf_2wire_pta_init(gpio_func_pin_e ble_priority_pin, gpio_func_pin_e wlan_active_pin, pta_2wire_mode_e ble_priority_mode);
+
+/**
+ * @brief      This function serves to init the 3-wire-PTA.
+ * @param[in]  ble_active_pin - the pin of ble_active.
+ * @param[in]  ble_status_pin - the pin of ble_status.
+ * @param[in]  wlan_deny_pin  - the pin of wlan_deny.
+ * @param[in]  ble_status_mode  - the mode of ble_status.
+               when the mode is PTA_BLE_STATUS_TX,the ble_status pin will be high if stx.
+               when the mode is PTA_BLE_STATUS_RX,the ble_status pin will be high if srx.
+ * @return     none
+ * @note       Attention:In the three-wire PTA mode, there will be a period of time t1 to
+ *             detect wlan_active and a time t2 to switch the ble_status state before the
+ *             action is triggered.The actual start time of the corresponding RF action will
+ *             shift backward by the larger of the two.These two periods of time can be set
+ *             by function rf_set_pta_t1_time and function rf_set_pta_t2_time respectively.
+ */
+void rf_3wire_pta_init(gpio_func_pin_e ble_active_pin, gpio_func_pin_e ble_status_pin, gpio_func_pin_e wlan_deny_pin, pta_3wire_mode_e ble_status_mode);
+
+ /**
+  * @brief        Specifies the time after assertion of BLE_ACTIVITY signal at which the WLAN_DENY should be stable and is sampled by BLE device to determine whether to launch transaction.
+  * @param[in]    time_us - Set the time value of the conversion,the unit is "us".The default value is 0x31, and the maximum value is 0xff. No special requirements do not need to call
+  *                 this function to make changes.
+  * @return         none.
+  */
+ static _always_inline void rf_set_pta_t1_time(unsigned char time_us)
+ {
+    reg_rf_t_coex_t1 = (time_us - 1);
+ }
+
+ /**
+  * @brief        The state switch of ble_status from the last trigger event to the next trigger event should be completed within this period of time.
+  * @param[in]    time_us - Set the time value of the conversion,the unit is "us".The default value is 0x13, and the maximum value is 0xff. No special requirements do not need to call
+  *                 this function to make changes.
+  * @return         none.
+  */
+ static _always_inline void rf_set_pta_t2_time(unsigned char time_us)
+ {
+     reg_rf_t_coex_t2 = (time_us - 1);
+ }
 
 #endif

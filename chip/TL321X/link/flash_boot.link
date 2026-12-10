@@ -62,8 +62,9 @@ SECTIONS
         { *(.eh_frame_hdr ) }
     . = ALIGN(0x20);
     .eh_frame   : AT(ALIGN(LOADADDR (.eh_frame_hdr) + SIZEOF (.eh_frame_hdr), 32))
-        { KEEP(*(.eh_frame )) }          
-    . = 0x00080000;
+        { KEEP(*(.eh_frame )) }
+
+    . = (0x80000);
 
     PROVIDE( __global_pointer$ = . + (4K / 2) );
     .rf_certification_cfg : AT(ALIGN(LOADADDR(.eh_frame) + SIZEOF(.eh_frame), ALIGNOF(.rf_certification_cfg)))
@@ -98,7 +99,7 @@ SECTIONS
     /* end is the starting address of the heap, the heap grows upward */
     _end = .;
     PROVIDE (end = .);      
-    PROVIDE (_STACK_TOP = 0x0088000);
+    PROVIDE (_STACK_TOP = (0x80000 + _DRAM_SIZE));
     PROVIDE (FLASH_SIZE = 0x0100000);
 }
 

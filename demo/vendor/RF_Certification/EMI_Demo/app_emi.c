@@ -40,8 +40,14 @@
     #define SRAM_BASE_ADDR 0x10000000
 #elif defined(MCU_CORE_TL753X)
     #define SRAM_BASE_ADDR 0x10000000
+#elif defined(MCU_CORE_TL652X)
+    #define SRAM_BASE_ADDR 0x10000000
+#elif defined(MCU_CORE_TL652XT)
+    #define SRAM_BASE_ADDR 0x10000000
 #elif defined(MCU_CORE_TL522X)
     #define SRAM_BASE_ADDR 0x10000000
+#elif defined(MCU_CORE_TL523X)
+    #define SRAM_BASE_ADDR 0x840000
 #else
     #define SRAM_BASE_ADDR 0x00000000
 #endif
@@ -96,7 +102,7 @@ emi_cmd_t emi_cmd_now =
         .rx_cfg.tx_cfg.g_pkt_tone_delay = EMI_PKT_TONE_DLY,
 };
 
-#if defined(MCU_CORE_TL322X)
+#if defined(MCU_CORE_TL322X) || defined(MCU_CORE_TL652X) || defined(MCU_CORE_TL652XT)
 extern const rf_mode_e rf_mode_list[15];
 #else
 extern const rf_mode_e rf_mode_list[10];
@@ -114,11 +120,11 @@ void read_emi_calibration(void)
         if (g_emi_setting.cal_pos == 1) {
             //OTP:need to be added.
         } else {
-#if defined(MCU_CORE_B91)
+#if defined(MCU_CORE_B91) || defined(MCU_CORE_TL523X)
             user_read_flash_value_calib();
 #elif defined(MCU_CORE_B92)
             calibration_func(g_emi_setting.io_voltage);
-#elif defined(MCU_CORE_TL322X)
+#elif defined(MCU_CORE_TL322X) || defined(MCU_CORE_TL652X) || defined(MCU_CORE_TL652XT)
 #elif defined(MCU_CORE_TL753X)
             rf_update_internal_cap(0x1f);//TODO:need to be checked.
 #else
@@ -168,7 +174,7 @@ void emicarrieronly(void);
 void emirx(void);
 void emi_tx_burst(void);
 void emi_tx_continue(void);
-#if defined(MCU_CORE_B92)||defined(MCU_CORE_TL721X)||defined(MCU_CORE_TL321X)||defined(MCU_CORE_TL322X)||defined(MCU_CORE_TL753X)
+#if defined(MCU_CORE_B92)||defined(MCU_CORE_TL721X)||defined(MCU_CORE_TL321X)||defined(MCU_CORE_TL322X)||defined(MCU_CORE_TL753X)||defined(MCU_CORE_TL523X)||defined(MCU_CORE_TL652X)||defined(MCU_CORE_TL652XT)
 void rf_emi_tx_current_test(void);
 void rf_emi_rx_current_test(void);
 #endif
@@ -182,7 +188,7 @@ test_list_t ate_list[] = {
     {0x02, emi_tx_continue       },
     {0x03, emirx                 },
     {0x04, emi_tx_burst          },
-#if defined(MCU_CORE_B92)||defined(MCU_CORE_TL721X)||defined(MCU_CORE_TL321X)||defined(MCU_CORE_TL322X)||defined(MCU_CORE_TL753X)
+#if defined(MCU_CORE_B92)||defined(MCU_CORE_TL721X)||defined(MCU_CORE_TL321X)||defined(MCU_CORE_TL322X)||defined(MCU_CORE_TL753X)||defined(MCU_CORE_TL523X)||defined(MCU_CORE_TL652X)||defined(MCU_CORE_TL652XT)
     {0x10, rf_emi_tx_current_test},
     {0x11, rf_emi_rx_current_test}
 #endif
@@ -199,7 +205,11 @@ static unsigned short rssi_cnt   = 0;
 signed char get_noise_value(void)
 {
     signed char   rtn;
+#if defined(MCU_CORE_TL523X)
+    unsigned char ss = (reg_rf_dec_err & 0x30) >> 4;
+#else
     unsigned char ss = reg_rf_dec_err & 0x03;
+#endif
     if (((reg_rf_ll_cmd & BIT(0)) == 0) && ((ss == 0) || (ss == 1))) {
         if (rssi_cnt >= READ_RSSI_TIMES) {
             rssi_noise = -110;
@@ -275,9 +285,12 @@ void emi_tx_burst(void)
     }
 
     rf_emi_stop();
-#if defined(MCU_CORE_TL721X)||defined(MCU_CORE_TL321X)||defined(MCU_CORE_TL751X)||defined(MCU_CORE_TL322X)||defined(MCU_CORE_TL323X)||defined(MCU_CORE_TL521X)||defined(MCU_CORE_TL753X)||defined(MCU_CORE_TL522X)
+#if defined(MCU_CORE_TL721X)||defined(MCU_CORE_TL321X)||defined(MCU_CORE_TL751X)||defined(MCU_CORE_TL322X)||defined(MCU_CORE_TL323X)||defined(MCU_CORE_TL521X)||defined(MCU_CORE_TL753X)||defined(MCU_CORE_TL522X)||defined(MCU_CORE_TL652X)||defined(MCU_CORE_TL652XT)
     rf_dma_reset();
     rf_clr_dig_logic_state();
+#elif defined(MCU_CORE_TL523X)
+    dma_reset();
+    reset_baseband();
 #else
     dma_reset();
     rf_emi_reset_baseband();
@@ -324,16 +337,19 @@ void emi_tx_continue(void)
         }
     }
     rf_emi_stop();
-#if defined(MCU_CORE_TL721X)||defined(MCU_CORE_TL321X)||defined(MCU_CORE_TL751X)||defined(MCU_CORE_TL322X)||defined(MCU_CORE_TL323X)||defined(MCU_CORE_TL521X)||defined(MCU_CORE_TL753X)||defined(MCU_CORE_TL522X)
+#if defined(MCU_CORE_TL721X)||defined(MCU_CORE_TL321X)||defined(MCU_CORE_TL751X)||defined(MCU_CORE_TL322X)||defined(MCU_CORE_TL323X)||defined(MCU_CORE_TL521X)||defined(MCU_CORE_TL753X)||defined(MCU_CORE_TL522X) || defined(MCU_CORE_TL652X) || defined(MCU_CORE_TL652XT)
     rf_dma_reset();
     rf_clr_dig_logic_state();
+#elif defined(MCU_CORE_TL523X)
+    dma_reset();
+    reset_baseband();
 #else
     dma_reset();
     rf_emi_reset_baseband();
 #endif
 }
 
-#if defined(MCU_CORE_B92)||defined(MCU_CORE_TL721X)||defined(MCU_CORE_TL321X)||defined(MCU_CORE_TL322X)||defined(MCU_CORE_TL753X)
+#if defined(MCU_CORE_B92)||defined(MCU_CORE_TL721X)||defined(MCU_CORE_TL321X)||defined(MCU_CORE_TL322X)||defined(MCU_CORE_TL753X)||defined(MCU_CORE_TL523X)||defined(MCU_CORE_TL652X)||defined(MCU_CORE_TL652XT)
 /**
  * @brief      This function serves to test RF tx current
  * @param[in]  none
@@ -346,9 +362,13 @@ void rf_emi_tx_current_test(void)
     extern unsigned char g_single_tong_freqoffset;
     rf_mode_init();
 #endif
-#if defined(MCU_CORE_TL322X)
+#if defined(MCU_CORE_TL322X) || defined(MCU_CORE_TL652X) || defined(MCU_CORE_TL652XT) 
     if((emi_cmd_now.g_rf_mode==RF_MODE_BLE_4M_NO_PN)||(emi_cmd_now.g_rf_mode==RF_MODE_BLE_6M_NO_PN)) {
+#if defined(MCU_CORE_TL322X)
         PLL_192M_D25F_48M_HCLK_N22_24M_PCLK_12M_MSPI_48M;
+#else
+        // to do
+#endif
         rf_modem_rate_mode(RF_48M_MODEM_RATE);
     }else{
         rf_modem_rate_mode(RF_24M_MODEM_RATE);
@@ -392,9 +412,13 @@ void rf_emi_tx_current_test(void)
  */
 void rf_emi_rx_current_test(void)
 {
-#if defined(MCU_CORE_TL322X)
+#if defined(MCU_CORE_TL322X) || defined(MCU_CORE_TL652X) || defined(MCU_CORE_TL652XT) 
     if((emi_cmd_now.g_rf_mode==RF_MODE_BLE_4M_NO_PN)||(emi_cmd_now.g_rf_mode==RF_MODE_BLE_6M_NO_PN)) {
+#if defined(MCU_CORE_TL322X)
         PLL_192M_D25F_48M_HCLK_N22_24M_PCLK_12M_MSPI_48M;
+#else
+        // to do
+#endif
         rf_modem_hp_path(1);
         if(emi_cmd_now.g_rf_mode==RF_MODE_BLE_4M_NO_PN){
             rf_emi_rx_setup(RF_MODE_BLE_4M_NO_PN, emi_cmd_now.g_chn);
@@ -406,6 +430,9 @@ void rf_emi_rx_current_test(void)
     }
     rf_modem_hp_path(1);
 #else
+        #if defined(MCU_CORE_TL523X)
+    rf_set_rx_fix_gain(5); //RX FIX GAIN
+        #endif
     rf_emi_rx_setup(RF_MODE_BLE_1M_NO_PN, emi_cmd_now.g_chn);
 #endif
     gpio_shutdown(GPIO_ALL);
@@ -452,9 +479,12 @@ void emicarrieronly(void)
         }
     }
     rf_emi_stop();
-#if defined(MCU_CORE_TL721X)||defined(MCU_CORE_TL321X)||defined(MCU_CORE_TL751X)||defined(MCU_CORE_TL322X)||defined(MCU_CORE_TL323X)||defined(MCU_CORE_TL521X)||defined(MCU_CORE_TL753X)||defined(MCU_CORE_TL522X)
+#if defined(MCU_CORE_TL721X)||defined(MCU_CORE_TL321X)||defined(MCU_CORE_TL751X)||defined(MCU_CORE_TL322X)||defined(MCU_CORE_TL323X)||defined(MCU_CORE_TL521X)||defined(MCU_CORE_TL753X)||defined(MCU_CORE_TL522X)||defined(MCU_CORE_TL652X)||defined(MCU_CORE_TL652XT) 
     rf_dma_reset();
     rf_clr_dig_logic_state();
+#elif defined(MCU_CORE_TL523X)
+    dma_reset();
+    reset_baseband();
 #else
     dma_reset();
     rf_emi_reset_baseband();
@@ -488,7 +518,7 @@ void emirx(void)
     rf_emi_stop();
 }
 
-/**
+/** 
  * @brief      This function serves to EMI ServiceLoop
  * @return       none
  */
@@ -557,6 +587,10 @@ void emi_pa_init(void)
  */
 void user_init(void)
 {
+#if defined(MCU_CORE_TL523X)
+    PLATFORM_INIT;
+#endif
+
 #ifdef RF_CERTIFICATION_CGF_EN
 
     config_obj_init();
@@ -633,6 +667,10 @@ void user_init(void)
 #elif defined(MCU_CORE_TL521X)
     platform_init(g_emi_setting.power_mode, VBAT_MAX_VALUE_GREATER_THAN_3V6, INTERNAL_CAP_XTAL24M, 0);
 #elif defined(MCU_CORE_TL753X)
+    platform_init(g_emi_setting.power_mode, VBAT_MAX_VALUE_GREATER_THAN_3V6, 0);
+#elif defined(MCU_CORE_TL523X)
+    platform_init(g_emi_setting.power_mode, VBAT_MAX_VALUE_GREATER_THAN_3V6, g_emi_setting.cap, 0);
+#elif defined(MCU_CORE_TL652X) || defined(MCU_CORE_TL652XT)
     platform_init(g_emi_setting.power_mode, VBAT_MAX_VALUE_GREATER_THAN_3V6, 0);
 #endif
     CLOCK_INIT;

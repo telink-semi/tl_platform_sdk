@@ -70,10 +70,15 @@ extern long time();
 unsigned long Begin_Time,
     End_Time,
     User_Time;
+#if defined(MCU_CORE_TL523X)
 int Microseconds,
     Dhrystones_Per_Second,
     Dhrystone_DMIPS_Per_MHz;
-
+#else
+float Microseconds,
+    Dhrystones_Per_Second,
+    Dhrystone_DMIPS_Per_MHz;
+#endif
 
 /* end of variables for time measurement */
 
@@ -145,8 +150,6 @@ _attribute_ram_code_ void dhry_main(void)
     #else
     cpu_mhz = sys_clk.hclk_n22;
     #endif
-#elif defined(MCU_CORE_TL523X)
-    cpu_mhz = 24;
 #else
     cpu_mhz = sys_clk.cclk;
 #endif
@@ -189,7 +192,9 @@ _attribute_ram_code_ void dhry_main(void)
     /***************/
 
 
+#if !CURRENT_PER_MHZ_TEST
     Begin_Time = stimer_get_tick(); //read_csr(NDS_MCYCLE);
+#endif
     for (Run_Index = 1; Run_Index <= Number_Of_Runs; ++Run_Index) {
         Proc_5();
         Proc_4();
@@ -239,7 +244,9 @@ _attribute_ram_code_ void dhry_main(void)
     /**************/
 
 
+#if !CURRENT_PER_MHZ_TEST
     End_Time = stimer_get_tick(); //read_csr(NDS_MCYCLE);
+#endif
 
 #if !CURRENT_PER_MHZ_TEST
     printf("Execution ends\r\n");
@@ -295,14 +302,13 @@ _attribute_ram_code_ void dhry_main(void)
     printf("        should be:   DHRYSTONE PROGRAM, 2'ND STRING\r\n");
     printf("\r\n");
 #endif
+#if !CURRENT_PER_MHZ_TEST
     User_Time = End_Time - Begin_Time;
 
     if (User_Time < Too_Small_Time) {
-#if !CURRENT_PER_MHZ_TEST
         printf("Measured time too small to obtain meaningful results\r\n");
         printf("Please increase number of runs\r\n");
         printf("\r\n");
-#endif
     } else {
 #ifdef TIME
         Microseconds          = (float)User_Time * Mic_secs_Per_Second / (float)Number_Of_Runs;
@@ -318,26 +324,30 @@ _attribute_ram_code_ void dhry_main(void)
         Dhrystones_Per_Second = (float)Number_Of_Runs * Micro_secs_Per_Second / (float)User_Time;
 #endif
 
-        Dhrystone_DMIPS_Per_MHz = ((Dhrystones_Per_Second *1000) / (1757 * cpu_mhz ));
-
-#if !CURRENT_PER_MHZ_TEST
-        printf("%6.1f \r\n", Microseconds);
-        printf("Microseconds for one run through Dhrystone: ");
-        printf("%6.1f \r\n", Microseconds);
-        printf("%d \r\n", Microseconds);
-        printf("User_Time:  %ld\r\n", User_Time);
-        printf("%6.1f \r\n", Dhrystones_Per_Second);
-        printf("%d \r\n", Dhrystones_Per_Second);
-        printf("\r\n");
-
-        int dmips_i = Dhrystone_DMIPS_Per_MHz;
-        int dmips_f = (Dhrystone_DMIPS_Per_MHz - dmips_i) * 100;
-        printf("DMIPS per MHz:                                      ");
-        printf("%6.1f \r\n", Dhrystone_DMIPS_Per_MHz);
-        printf("%d.%d \r\n", dmips_i, dmips_f);
-        printf("\r\n");
+#if defined(MCU_CORE_TL523X)
+        /* TL523X has no FPU: scale the score by 1000, e.g. 1403 means 1.403 */
+        Dhrystone_DMIPS_Per_MHz = ((Dhrystones_Per_Second * 1000) / (1757 * cpu_mhz));
+#else
+        Dhrystone_DMIPS_Per_MHz = ((Dhrystones_Per_Second ) / (1757 * cpu_mhz));
 #endif
+
+        int micro_i = (int)Microseconds;
+        int micro_f = (int)((Microseconds - micro_i) * 10);
+        int dps_i   = (int)Dhrystones_Per_Second;
+        int dps_f   = (int)((Dhrystones_Per_Second - dps_i) * 10);
+
+        printf("Microseconds for one run through Dhrystone: %d.%d\r\n", micro_i, micro_f);
+        printf("Dhrystones per Second:                      %d.%d\r\n", dps_i, dps_f);
+        printf("User_Time:                                  %lu\r\n", User_Time);
+#if defined(MCU_CORE_TL523X)
+        /* TL523X has no FPU: Dhrystone_DMIPS_Per_MHz is already scaled by 1000, e.g. 1403 means 1.403 */
+        printf("DMIPS per MHz:                              %d\r\n", Dhrystone_DMIPS_Per_MHz);
+#else
+        printf("DMIPS per MHz:                              %d.%02d\r\n", (int)Dhrystone_DMIPS_Per_MHz, (int)((Dhrystone_DMIPS_Per_MHz - (int)Dhrystone_DMIPS_Per_MHz) * 100));
+#endif
+        printf("\r\n");
     }
+#endif
 }
 
 
@@ -425,7 +435,7 @@ _attribute_ram_code_ void Proc_4() /* without parameters */
 } /* Proc_4 */
 
 
-_attribute_ram_code_ void Proc_5() /* without parameters */
+_attribute_ram_code_ __attribute__((always_inline)) void Proc_5() /* without parameters */
 /*******/
 /* executed once */
 {

@@ -28,13 +28,16 @@ extern "C" {
 #endif
 
 #if defined(MCU_CORE_TL322X)
-    #define   CAN0_GPIO_TX_PIN             GPIO_FC_PB3
-    #define   CAN0_GPIO_RX_PIN             GPIO_FC_PB2
-    #define   CAN1_GPIO_TX_PIN             GPIO_FC_PB5
-    #define   CAN1_GPIO_RX_PIN             GPIO_FC_PB4
+    #define   CAN0_GPIO_TX_PIN             GPIO_FC_PH3
+    #define   CAN0_GPIO_RX_PIN             GPIO_FC_PH2
+    #define   CAN1_GPIO_TX_PIN             GPIO_FC_PH6
+    #define   CAN1_GPIO_RX_PIN             GPIO_FC_PH5
 #elif defined(MCU_CORE_TL521X)
     #define   CAN0_GPIO_TX_PIN             GPIO_FC_PB6
     #define   CAN0_GPIO_RX_PIN             GPIO_FC_PB7
+#elif defined(MCU_CORE_TL325X)
+    #define   CAN0_GPIO_TX_PIN             GPIO_FC_PA1
+    #define   CAN0_GPIO_RX_PIN             GPIO_FC_PA2
 #else
 #endif
 

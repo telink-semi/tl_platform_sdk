@@ -38,7 +38,7 @@ volatile unsigned int stimer_capt_step_val[CAPT_DMA_CNT];
 
 _attribute_ram_code_sec_ void stimer_irq_handler(void)
 {
-    #if defined(MCU_CORE_TL322X)
+    #if defined(MCU_CORE_TL322X)||defined(MCU_CORE_TL522X)
     if (stimer_get_irq_status_d25f(FLD_SYSTEM_IRQ_D25F)) {
         stimer_clr_irq_status_d25f(FLD_SYSTEM_IRQ_D25F);
         stimer_set_irq_capture_d25f(stimer_get_tick() + SYSTEM_TIMER_TICK_1S);
@@ -52,7 +52,7 @@ _attribute_ram_code_sec_ void stimer_irq_handler(void)
     }
     #endif
 
-    #if defined(MCU_CORE_TL322X)
+    #if defined(MCU_CORE_TL322X)||defined(MCU_CORE_TL522X)
     if (stimer_get_irq_status_d25f(FLD_SYSTEM_IRQ_CAPT)) {
         stimer_clr_irq_status_d25f(FLD_SYSTEM_IRQ_CAPT);
     #else
@@ -83,7 +83,7 @@ _attribute_ram_code_sec_ void stimer_irq_handler(void)
             stimer_cnt++;
         }
     }
-    #if defined(MCU_CORE_TL322X)
+    #if defined(MCU_CORE_TL322X)||defined(MCU_CORE_TL522X)
     if (stimer_get_irq_status_d25f(FLD_SYSTEM_IRQ_OVERFLOW)) {
         stimer_clr_irq_status_d25f(FLD_SYSTEM_IRQ_CAPT);
         stimer_clr_irq_status_d25f(FLD_SYSTEM_IRQ_OVERFLOW);
@@ -113,7 +113,7 @@ void pem_event_stimer_init(unsigned char pem_id, unsigned char stimer_sel)
 {
     switch (stimer_sel)
     {
-    #if defined(MCU_CORE_TL322X)
+    #if defined(MCU_CORE_TL322X)||defined(MCU_CORE_TL522X)
     case STIMER_EVENT_TRIG_POS:
         stimer_set_irq_capture_d25f(stimer_get_tick() + SYSTEM_TIMER_TICK_1S); //set capture tick
         stimer_set_irq_mask_d25f(FLD_SYSTEM_IRQ_MASK_D25F);
@@ -146,7 +146,7 @@ void pem_event_stimer_init(unsigned char pem_id, unsigned char stimer_sel)
         gpio_function_en(STIMER_CAPT_PIN);
         gpio_input_en(STIMER_CAPT_PIN);
         stimer_set_input_capt_pin(STIMER_CAPT_PIN, CAPT_RISING_EDGE);
-        #if defined(MCU_CORE_TL322X)
+        #if defined(MCU_CORE_TL322X)||defined(MCU_CORE_TL522X)
         stimer_set_irq_mask_d25f(FLD_SYSTEM_CAPT_IRQ_MASK);
         #else
         stimer_set_irq_mask(FLD_SYSTEM_CAPT_IRQ_MASK);
@@ -161,7 +161,7 @@ void pem_event_stimer_init(unsigned char pem_id, unsigned char stimer_sel)
         gpio_function_en(STIMER_CAPT_PIN);
         gpio_input_en(STIMER_CAPT_PIN);
         stimer_set_input_capt_pin(STIMER_CAPT_PIN, CAPT_RISING_EDGE);
-        #if defined(MCU_CORE_TL322X)
+        #if defined(MCU_CORE_TL322X)||defined(MCU_CORE_TL522X)
         stimer_set_irq_mask_d25f(FLD_SYSTEM_CAPT_IRQ_MASK | FLD_SYSTEM_OVERFLOW_IRQ_MASK);
         #else
         stimer_set_irq_mask(FLD_SYSTEM_CAPT_IRQ_MASK | FLD_SYSTEM_OVERFLOW_IRQ_MASK);
@@ -181,7 +181,7 @@ int pem_event_stimer_start(unsigned char stimer_sel)
 {
     switch (stimer_sel)
     {
-    #if defined(MCU_CORE_TL322X)
+    #if defined(MCU_CORE_TL322X)||defined(MCU_CORE_TL522X)
     case STIMER_EVENT_TRIG_POS:
         stimer_set_irq_capture_d25f(stimer_get_tick() + SYSTEM_TIMER_TICK_1S);
         break;
@@ -232,7 +232,7 @@ void pem_task_stimer_init(unsigned char pem_id, unsigned char stimer_sel)
         break;
 
     case STIMER_TASK_CAPT:
-        #if defined(MCU_CORE_TL322X)
+        #if defined(MCU_CORE_TL322X)||defined(MCU_CORE_TL522X)
         stimer_set_irq_mask_d25f(FLD_SYSTEM_CAPT_IRQ_MASK);
         #else
         stimer_set_irq_mask(FLD_SYSTEM_CAPT_IRQ_MASK);

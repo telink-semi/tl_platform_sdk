@@ -25,14 +25,15 @@
 
 /**
  * @brief      This function servers to set input port.
+ * @param[in]  num - qdec module number, QDEC0 or QDEC1.
  * @param[in]  chn_a - input types of a channel.
  * @param[in]  chn_b - input types of b channel.
  * @return     none.
  */
-void qdec_set_pin(qdec_chn_e chn_a, qdec_chn_e chn_b)
+void qdec_set_pin(qdec_num_e num, qdec_chn_e chn_a, qdec_chn_e chn_b)
 {
-    reg_qdec_channel_a = chn_a;
-    reg_qdec_channel_b = chn_b;
+    reg_qdec_channel_a(num) = chn_a;
+    reg_qdec_channel_b(num) = chn_b;
 }
 
 /**
@@ -40,68 +41,79 @@ void qdec_set_pin(qdec_chn_e chn_a, qdec_chn_e chn_b)
  *             common mode:the qdec counter value is increased/decreased by 1 only when the same rising/falling edges are detected from the two phase signals.
  *             double accuracy mode:the qdec counter value is increased/decreased by 1 on each rising/falling edge of the two phase signals;
  *             the counter value will be increased/decreased by 2 for one wheel rolling.
+ * @param[in]  num - qdec module number, QDEC0 or QDEC1.
  * @param[in]  mode - mode type to select.
  * @return     none.
  */
-void qdec_set_mode(qdec_mode_e mode)
+void qdec_set_mode(qdec_num_e num, qdec_mode_e mode)
 {
     if (mode == COMMON_MODE) {
-        reg_qdec_mode &= (~FLD_QDEC_DOUBLE0);
+        reg_qdec_mode(num) &= (~FLD_QDEC_DOUBLE0);
     } else if (mode == DOUBLE_ACCURACY_MODE) {
-        reg_qdec_mode |= FLD_QDEC_DOUBLE0;
+        reg_qdec_mode(num) |= FLD_QDEC_DOUBLE0;
     }
 }
 
 /**
  * @brief      This function servers to initial qedc source clock.
- * @param[in]  none.
+ * @param[in]  num - qdec module number, QDEC0 or QDEC1.
  * @return     none.
  */
-void qdec_clk_en(void)
+void qdec_clk_en(qdec_num_e num)
 {
     clock_32k_init(CLK_32K_RC);
     clock_cal_32k_rc();
-    reg_clk_en3 |= FLD_CLK3_QDEC_EN;
-    qdec_reset();
+    if (num == QDEC0) {
+        reg_clk_en3 |= FLD_CLK3_QDEC_EN;
+    } else if (num == QDEC1) {
+        reg_clk_en3 |= FLD_CLK3_QDEC1_EN;
+    }
+    qdec_reset(num);
 }
 
 /**
  * @brief      This function servers to read hardware counting value,
  *             After reading the value, if there is no input to channels A and B, then reading the value is 0 through this function,
  *             If the count is not read, the qdec read real time counting value increases or decreases with the direction of the wheel according to the qdec mode.
- * @param[in]  none.
+ * @param[in]  num - qdec module number, QDEC0 or QDEC1.
  * @return     hardware counting value.
  */
-signed char qdec_get_count_value(void)
+signed char qdec_get_count_value(qdec_num_e num)
 {
     //before reading the hardware counting value,write 1 to reg_qdec_load.
-    reg_qdec_load |= FLD_QDEC_COUNT0_RELOAD;
+    reg_qdec_load(num) |= FLD_QDEC_COUNT0_RELOAD;
     // Wait for the count0_reload register to change from 1 to 0 before reading the value, otherwise it will read the old value
-    while (FLD_QDEC_COUNT0_RELOAD == (reg_qdec_load & FLD_QDEC_COUNT0_RELOAD)) {
+    while (FLD_QDEC_COUNT0_RELOAD == (reg_qdec_load(num) & FLD_QDEC_COUNT0_RELOAD)) {
     }
-    return reg_qdec_count0;
+    return reg_qdec_count0(num);
 }
 
 /**
  * @brief      This function servers to reset qdec and the qdec counter value is cleared zero.
- * @param[in]  none.
+ * @param[in]  num - qdec module number, QDEC0 or QDEC1.
  * @return     none.
  */
-void qdec_reset(void)
+void qdec_reset(qdec_num_e num)
 {
-    reg_rst3 &= ~(FLD_RST3_QDEC);
-    reg_rst3 |= FLD_RST3_QDEC;
+    if (num == QDEC0) {
+        reg_rst3 &= ~(FLD_RST3_QDEC);
+        reg_rst3 |= FLD_RST3_QDEC;
+    } else if (num == QDEC1) {
+        reg_rst3 &= ~(FLD_RST3_QDEC1);
+        reg_rst3 |= FLD_RST3_QDEC1;
+    }
 }
 
 /**
  * @brief      This function servers to set hardware debouncing.
+ * @param[in]  num - qdec module number, QDEC0 or QDEC1.
  * @param[in]  thrsh - any signal with width lower than the threshold will be regarded as jitter,
  *             effective signals input from Channel A and B should contain high/low level with width more than the threshold.
  * @return     none.
  */
-void qdec_set_debouncing(qdec_thrsh_e thrsh)
+void qdec_set_debouncing(qdec_num_e num, qdec_thrsh_e thrsh)
 {
     //the threshold: 2^(n+1) *clk_32kHz *3 (n=0xd1[2:0]))
-    reg_qdec_dbntime &= (~FLD_QDEC_DBNTIME);
-    reg_qdec_dbntime |= thrsh;
+    reg_qdec_dbntime(num) &= (~FLD_QDEC_DBNTIME);
+    reg_qdec_dbntime(num) |= thrsh;
 }

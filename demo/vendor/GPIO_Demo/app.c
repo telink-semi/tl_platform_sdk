@@ -98,26 +98,31 @@ void user_init(void)
     plic_interrupt_enable(IRQ_GPIO_SRC0 + BIT_LOW_BIT(IRQ_PIN & 0x00ff));
             #endif
 
-        #elif defined(MCU_CORE_TL321X) || defined(MCU_CORE_TL322X) || defined(MCU_CORE_TL751X)|| defined(MCU_CORE_TL323X) || defined(MCU_CORE_TL521X) || defined(MCU_CORE_TL523X) || defined(MCU_CORE_TL522X)
+        #elif defined(MCU_CORE_TL321X) || defined(MCU_CORE_TL322X) || defined(MCU_CORE_TL751X)|| defined(MCU_CORE_TL323X) || defined(MCU_CORE_TL521X) || defined(MCU_CORE_TL523X) || defined(MCU_CORE_TL522X) || defined(MCU_CORE_TL325X)
+            //tl325x uses a Nuclei core with a CLIC interrupt controller, the other chips use a PLIC.
             //if disable irq0~7 interrupt,choose disable irq0~7 mask , use interface gpio_clr_irq_mask() instead of gpio_irq_dis(),if use gpio_irq0_dis,may generate a false interrupt.
             #if (GPIO_MODE == GPIO_IRQ_NUM0)
     /****GPIO_IRQ0  POL_RISING   Trigger an interrupt by externally flooding the IRQ_PIN pin with a rising edge. **/
+    gpio_set_high_level(KEY3); //do not rely on the power-up default level, KEY3 must output high to generate a rising edge when SW2 is pressed.
     gpio_set_up_down_res(IRQ_PIN, GPIO_PIN_PULLDOWN_100K);
     gpio_set_irq(GPIO_IRQ0, IRQ_PIN, INTR_RISING_EDGE);
     gpio_set_irq_mask(GPIO_IRQ_IRQ0);
-    plic_interrupt_enable(IRQ_GPIO_IRQ0);
+    GPIO_IRQ_INIT();
+    GPIO_IRQ_ENABLE(IRQ_GPIO_IRQ0);
 
             #elif (GPIO_MODE == GPIO_IRQ_NUM1)
     /****GPIO_IRQ7  POL_FALLING   Trigger an interrupt by externally flooding the IRQ_PIN pin with a falling edge. **/
+    gpio_set_low_level(KEY3); //do not rely on the power-up default level, KEY3 must output low to generate a falling edge when SW2 is pressed.
                 #if defined(MCU_CORE_TL523X) || defined(MCU_CORE_TL521X)
     gpio_set_up_down_res(IRQ_PIN, GPIO_PIN_PULLUP_20K);
                 #else
     gpio_set_up_down_res(IRQ_PIN, GPIO_PIN_PULLUP_10K);
                 #endif
-    
+
     gpio_set_irq(GPIO_IRQ7, IRQ_PIN, INTR_FALLING_EDGE);
     gpio_set_irq_mask(GPIO_IRQ_IRQ7);
-    plic_interrupt_enable(IRQ_GPIO_IRQ7);
+    GPIO_IRQ_INIT();
+    GPIO_IRQ_ENABLE(IRQ_GPIO_IRQ7);
 
             #endif
         #endif
@@ -253,7 +258,7 @@ PLIC_ISR_REGISTER(gpio_src7_irq_handler, IRQ_GPIO_SRC7)
         #endif
     #endif
 
-    #if defined(MCU_CORE_TL321X) || defined(MCU_CORE_TL322X) || defined(MCU_CORE_TL751X)|| defined(MCU_CORE_TL323X)|| defined(MCU_CORE_TL521X) || defined(MCU_CORE_TL523X) || defined(MCU_CORE_TL522X)
+    #if defined(MCU_CORE_TL321X) || defined(MCU_CORE_TL322X) || defined(MCU_CORE_TL751X)|| defined(MCU_CORE_TL323X)|| defined(MCU_CORE_TL521X) || defined(MCU_CORE_TL523X) || defined(MCU_CORE_TL522X) || defined(MCU_CORE_TL325X)
 volatile unsigned int gpio_irq0_cnt = 0;
 volatile unsigned int gpio_irq7_cnt = 0;
         #if (GPIO_MODE == GPIO_IRQ_NUM0)
@@ -262,7 +267,7 @@ _attribute_ram_code_sec_ void gpio_irq0_handler(void)
     gpio_irq0_cnt++;
     gpio_clr_irq_status(GPIO_IRQ_IRQ0);
 }
-PLIC_ISR_REGISTER(gpio_irq0_handler, IRQ_GPIO_IRQ0);
+GPIO_ISR_REGISTER(gpio_irq0_handler, IRQ_GPIO_IRQ0);
         #elif (GPIO_MODE == GPIO_IRQ_NUM1)
 _attribute_ram_code_sec_ void gpio_irq7_handler(void)
 {
@@ -270,7 +275,7 @@ _attribute_ram_code_sec_ void gpio_irq7_handler(void)
     gpio_clr_irq_status(GPIO_IRQ_IRQ7);
 }
 
-PLIC_ISR_REGISTER(gpio_irq7_handler, IRQ_GPIO_IRQ7);
+GPIO_ISR_REGISTER(gpio_irq7_handler, IRQ_GPIO_IRQ7);
         #endif
     #endif
 #endif

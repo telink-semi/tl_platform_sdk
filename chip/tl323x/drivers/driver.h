@@ -46,6 +46,7 @@
 #include "lib/include/core.h"
 #include "lib/include/efuse.h"
 #include "lpc.h"
+#include "lpd.h"
 #include "uart.h"
 #include "lib/include/stimer.h"
 

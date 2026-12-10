@@ -48,8 +48,10 @@ signed short AUDIO_BUFF[AUDIO_BUFF_SIZE >> 1] __attribute__((aligned(4)));
  * |------------------------------------------------------------------------------|--------------------------------|
  * |  TL322X   |     I2S2     |    FIFO0,FIFO1    |     FIFO1     |  16,20,24,32  |    support   | FIFO0_L,FIFO1_R |
  * |---------------------------------------------------------------------------------------------------------------|
+ * |  TL325X   |     I2S0     |       FIFO1       |     FIFO1     |   16,20,24    |  not support | FIFO0_L,FIFO1_R |
+ * |---------------------------------------------------------------------------------------------------------------|
  */
-#if defined(MCU_CORE_TL721X)
+#if defined(MCU_CORE_TL721X) || defined(MCU_CORE_TL325X)
 /**
  *                                          i2s_clk_config[2]   i2s_clk_config[3]-->lrclk_adc(sampling rate)
  *                                                  ||                  ||
@@ -486,7 +488,11 @@ void user_init(void)
 
     audio_i2s_config_t audio_i2s_config =
         {
+#if defined(MCU_CORE_TL325X)
+            .i2s_select        = I2S0,
+#else
             .i2s_select        = I2S2,
+#endif
             .i2s_mode          = I2S_I2S_MODE,
             .pin_config        = &i2s_pin_config,
             .data_width        = I2S_BIT_24_DATA,
@@ -498,7 +504,11 @@ void user_init(void)
             .i2s_select    = audio_i2s_config.i2s_select,
             .data_width    = audio_i2s_config.data_width,
             .i2s_ch_sel    = I2S_CHANNEL_STEREO,
+#if defined(MCU_CORE_TL325X)
+            .fifo_chn      = FIFO1, //TL325X: i2s audio input is enabled on rxfifo1
+#else
             .fifo_chn      = FIFO0,
+#endif
             .dma_num       = DMA0,
             .data_buf      = AUDIO_BUFF,
             .data_buf_size = sizeof(AUDIO_BUFF),
@@ -509,7 +519,7 @@ void user_init(void)
             .data_width    = audio_i2s_config.data_width,
             .i2s_ch_sel    = I2S_CHANNEL_STEREO,
 //Refer to the note at the start of the page to determine the corresponding FIFO channel.
-#if defined(MCU_CORE_TL322X) || defined(MCU_CORE_TL521X)
+#if defined(MCU_CORE_TL322X) || defined(MCU_CORE_TL521X) || defined(MCU_CORE_TL325X)
             .fifo_chn      = FIFO1,
 #else
             .fifo_chn      = FIFO2,
@@ -526,9 +536,11 @@ void user_init(void)
     audio_i2s_input_init(&audio_i2s_input);
     /**** i2s output init ****/
     audio_i2s_output_init(&audio_i2s_output);
+#if !defined(MCU_CORE_TL325X)
     /**** setting the codec clock of audio as the current mclk clock****/
     audio_set_codec_clk_as_mclk(GPIO_FC_PC6); //only set i2s as master mclk=24*/2=12M
-#if !(defined(MCU_CORE_TL322X) || defined(MCU_CORE_TL521X))
+#endif
+#if !(defined(MCU_CORE_TL322X) || defined(MCU_CORE_TL521X) || defined(MCU_CORE_TL325X))
     /**** configuring external codec-related registers via i2c***/
     audio_i2c_init_wm(GPIO_FC_PF7, GPIO_FC_PF6, (unsigned char)(sys_clk.pclk * 1000 * 1000 / (4 * 100000))); //set i2c frequency 100K
 #endif

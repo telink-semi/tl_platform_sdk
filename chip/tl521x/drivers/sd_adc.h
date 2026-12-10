@@ -379,12 +379,8 @@ static inline void sd_adc_clr_irq_status(void)
  */
 static inline void sd_adc_temp_sensor_power_on(void)
 {
-#if PM_POWER_OPTIMIZATION
     g_areg_aon_06 &= ~FLD_PD_TEMP_SENSOR_3V;
     analog_write_reg8(areg_aon_0x06,g_areg_aon_06);
-#else
-    analog_write_reg8(areg_aon_0x06,analog_read_reg8(areg_aon_0x06) & (~FLD_PD_TEMP_SENSOR_3V));
-#endif
 }
 
 /**
@@ -394,12 +390,8 @@ static inline void sd_adc_temp_sensor_power_on(void)
  */
 static inline void sd_adc_temp_sensor_power_off(void)
 {
-#if PM_POWER_OPTIMIZATION
     g_areg_aon_06 |= FLD_PD_TEMP_SENSOR_3V;
     analog_write_reg8(areg_aon_0x06,g_areg_aon_06);
-#else
-    analog_write_reg8(areg_aon_0x06,analog_read_reg8(areg_aon_0x06) | FLD_PD_TEMP_SENSOR_3V);
-#endif
 }
 
 /**

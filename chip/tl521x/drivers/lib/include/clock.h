@@ -97,9 +97,9 @@
 #define PLL_144M_CCLK_24M_HCLK_12M_PCLK_12M_MSPI_48M    clock_init(CLK_BBPLL_144M, CLK_DIV6, CCLK_DIV2_TO_HCLK_DIV2_TO_PCLK, CLK_DIV3)
 #define PLL_144M_CCLK_24M_HCLK_12M_PCLK_6M_MSPI_48M     clock_init(CLK_BBPLL_144M, CLK_DIV6, CCLK_DIV2_TO_HCLK_DIV4_TO_PCLK, CLK_DIV3)
 
-#define XTAL_24M_CCLK_24M_HCLK_24M_PCLK_24M_MSPI_24M clock_init(XTAL_24M, CLK_DIV1, CCLK_DIV1_TO_HCLK_DIV1_TO_PCLK, CLK_DIV1)
+#define XTAL_24M_CCLK_24M_HCLK_24M_PCLK_24M_MSPI_24M clock_init(CLK_XTAL_24M, CLK_DIV1, CCLK_DIV1_TO_HCLK_DIV1_TO_PCLK, CLK_DIV1)
 
-#define RC_24M_CCLK_24M_HCLK_24M_PCLK_24M_MSPI_24M   clock_init(RC_24M, CLK_DIV1, CCLK_DIV1_TO_HCLK_DIV1_TO_PCLK, CLK_DIV1)
+#define RC_24M_CCLK_24M_HCLK_24M_PCLK_24M_MSPI_24M   clock_init(CLK_RC_24M, CLK_DIV1, CCLK_DIV1_TO_HCLK_DIV1_TO_PCLK, CLK_DIV1)
 
 /**
  * -# If it is built-in flash, the maximum speed of mspi is 64M.
@@ -176,7 +176,7 @@ typedef struct
 {
     pll_bb_clk_e index;
     sys_pll_bb_config_t cfg;
-}sys_pll_bb_clk_t;
+} sys_pll_bb_clk_t;
 
 typedef enum
 {
@@ -307,6 +307,7 @@ unsigned char clock_kick_32k_xtal(unsigned char xtal_times);
  *            The 24M RC needs to be calibrated before the pm_sleep_wakeup function,
  *            because this clock will be used to kick 24m xtal start after wake up,
  *            The more accurate this time, the faster the crystal will start.Calibration cycle depends on usage
+ * @note      When the system clock is set to 24M RC, the 24M RC calibration (clock_cal_24m_rc) cannot be invoked.
  * @return    none.
  */
 _attribute_ram_code_sec_noinline_ void clock_cal_24m_rc(void);
@@ -330,6 +331,12 @@ _attribute_ram_code_sec_optimize_o2_noinline_ unsigned int clock_get_32k_tick(vo
  */
 _attribute_ram_code_sec_optimize_o2_noinline_ void clock_set_32k_tick(unsigned int tick);
 
+/********************************************************************************************************
+ *                                          internal
+ *******************************************************************************************************/
+/********************************************************************************************************
+ *              This is just for internal use, users are prohibited from calling.
+ *******************************************************************************************************/
 /**
  * @brief       This function use to set all clock to default. 
  * @return      none.
@@ -342,12 +349,6 @@ _attribute_ram_code_sec_optimize_o2_noinline_ void clock_set_32k_tick(unsigned i
  */
 _attribute_ram_code_sec_optimize_o2_noinline_ void clock_set_all_clock_to_default(void);
 
-/********************************************************************************************************
- *                                          internal
- *******************************************************************************************************/
-/********************************************************************************************************
- *              This is just for internal use, users are prohibited from calling.
- *******************************************************************************************************/
 /**
  * @brief       This function use to save all clock configuration for the follow-up restore. 
  * @return      none.

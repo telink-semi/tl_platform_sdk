@@ -58,7 +58,7 @@ void user_init(void)
     gpio_input_dis(LED4);
     gpio_output_en(LED4);
     gpio_set_high_level(LED4);
-    delay_us(100000);
+    delay_ms(500);
     gpio_set_low_level(LED1);
     gpio_set_low_level(LED2);
     gpio_set_low_level(LED3);
@@ -135,24 +135,24 @@ void main_loop(void)
             }
         }
 
-        if (gpio_get_level(KEY2) == 0) {
-            delay_us(10000);
-            if (gpio_get_level(KEY2) == 0) {
-                while (gpio_get_level(KEY2) == 0)
-                    ;
-                gpio_set_low_level(LED1);
-                //printf("Key:release \r\n");
-                mouse[0] = 0;
-                mouse[1] = 0;
-                mouse[2] = 0;
-                mouse[3] = 0;
-                if (usb_device_status_get() == USB_DEVICE_SUSPEND) {
-                    usb_hardware_remote_wakeup();
-                }
-                usbmouse_hid_report(USB_HID_MOUSE, (unsigned char *)mouse, 4);
-            }
-        }
-    }
+       if (gpio_get_level(KEY2) == 0) {
+           delay_us(10000);
+           if (gpio_get_level(KEY2) == 0) {
+               while (gpio_get_level(KEY2) == 0)
+                   ;
+               gpio_set_low_level(LED1);
+               //printf("Key:release \r\n");
+               mouse[0] = 0;
+               mouse[1] = 0;
+               mouse[2] = 0;
+               mouse[3] = 0;
+               if (usb_device_status_get() == USB_DEVICE_SUSPEND) {
+                   usb_hardware_remote_wakeup();
+               }
+               usbmouse_hid_report(USB_HID_MOUSE, (unsigned char *)mouse, 4);
+           }
+       }
+   }
 }
 
 #endif

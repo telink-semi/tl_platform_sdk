@@ -58,6 +58,10 @@ extern "C"
     #define BQB_TX_POWER RF_POWER_P8p00dBm
 #elif defined(MCU_CORE_TL753X)
     #define BQB_TX_POWER RF_POWER_P10p00dBm
+#elif defined(MCU_CORE_TL523X)
+    #define BQB_TX_POWER RF_POWER_P8p00dBm
+#elif defined(MCU_CORE_TL652X) || defined(MCU_CORE_TL652XT) 
+    #define BQB_TX_POWER RF_POWER_P8p03dBm
 #else
     #define BQB_TX_POWER RF_POWER_P7p00dBm
 #endif
@@ -96,6 +100,19 @@ extern "C"
 
     #define BQB_UART_TX_PORT GPIO_FC_PF3
     #define BQB_UART_RX_PORT GPIO_FC_PF4
+#elif defined(MCU_CORE_TL523X)
+    #define BQB_UART_TX_PORT GPIO_FC_PB0
+    #define BQB_UART_RX_PORT GPIO_FC_PB1
+#elif defined(MCU_CORE_TL652X) || defined(MCU_CORE_TL652XT)
+    #define BQB_UART_TX_PORT GPIO_FC_PD6
+    #define BQB_UART_RX_PORT GPIO_FC_PD7
+#endif
+
+/* set uart config */
+#if defined(MCU_CORE_TL523X)
+    #define BQB_UART_SENT_BYTE(chn, data)    uart_ndma_send_byte(chn, data)
+#else
+    #define BQB_UART_SENT_BYTE(chn, data)    uart_send_byte(chn, data)
 #endif
 
 

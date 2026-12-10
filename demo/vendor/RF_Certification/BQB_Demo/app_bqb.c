@@ -56,11 +56,12 @@ void read_bqb_calibration(void)
         if (g_bqb_setting.cal_pos == 1) {
             //OTP:need to be added.
         } else {
-#if defined(MCU_CORE_B91)
+#if defined(MCU_CORE_B91) || defined(MCU_CORE_TL523X)
             user_read_flash_value_calib();
 #elif defined(MCU_CORE_B92)
             calibration_func(g_bqb_setting.io_voltage);
 #elif defined(MCU_CORE_TL322X)
+#elif defined(MCU_CORE_TL652X) || defined(MCU_CORE_TL652XT)
 #elif defined(MCU_CORE_TL753X)
             rf_update_internal_cap(0x1f);//TODO:need to be checked.
 #else
@@ -132,7 +133,7 @@ uart_num_redef_e uart_setup(gpio_func_pin_e tx_pin, gpio_func_pin_e rx_pin, unsi
 
     return uart_num;
 }
-#elif defined(MCU_CORE_TL721X) || defined(MCU_CORE_TL321X) || defined(MCU_CORE_TL751X) || defined(MCU_CORE_TL322X) || defined(MCU_CORE_TL323X) || defined(MCU_CORE_TL521X)|| defined(MCU_CORE_TL753X)
+#elif defined(MCU_CORE_TL721X) || defined(MCU_CORE_TL321X) || defined(MCU_CORE_TL751X) || defined(MCU_CORE_TL322X) || defined(MCU_CORE_TL323X) || defined(MCU_CORE_TL521X)|| defined(MCU_CORE_TL753X) || defined(MCU_CORE_TL652X) || defined(MCU_CORE_TL652XT)
 uart_num_redef_e uart_setup(gpio_func_pin_e tx_pin, gpio_func_pin_e rx_pin, unsigned int baudrate, unsigned int pclk, uart_parity_e parity, uart_stop_bit_e stop_bit)
 {
     unsigned short   div      = 0;
@@ -146,11 +147,26 @@ uart_num_redef_e uart_setup(gpio_func_pin_e tx_pin, gpio_func_pin_e rx_pin, unsi
 
     return uart_num;
 }
+#elif defined(MCU_CORE_TL523X)
+uart_num_redef_e uart_setup(gpio_func_pin_e tx_pin, gpio_func_pin_e rx_pin, unsigned int baudrate, unsigned int System_clock, UART_ParityTypeDef parity, UART_StopBitTypeDef stop_bit)
+{
+    uart_num_redef_e uart_num = UART_NUM0;
+
+    uart_gpio_set((uart_num_e)uart_num, tx_pin, rx_pin);
+    uart_reset((uart_num_e)uart_num);
+    uart_init_baudrate((uart_num_e)uart_num, baudrate, System_clock, parity, stop_bit);
+
+    return uart_num;
+}
 #endif
 
 
 void user_init(void)
 {
+#if defined(MCU_CORE_TL523X)
+    PLATFORM_INIT;
+#endif
+
 #ifdef RF_CERTIFICATION_CGF_EN
     config_obj_init();
     bqb_config_data_t bqb_cfg_data;
@@ -233,6 +249,8 @@ void user_init(void)
     platform_init(g_bqb_setting.power_mode, VBAT_MAX_VALUE_GREATER_THAN_3V6, g_bqb_setting.cap, 0);
 #elif defined(MCU_CORE_TL753X)
     platform_init(g_bqb_setting.power_mode, VBAT_MAX_VALUE_GREATER_THAN_3V6, 0);
+#elif defined(MCU_CORE_TL523X)
+    platform_init(g_bqb_setting.power_mode, VBAT_MAX_VALUE_GREATER_THAN_3V6, g_bqb_setting.cap, 0);
 #endif
 
     CLOCK_INIT;
@@ -268,16 +286,25 @@ void user_init(void)
 #if defined(MCU_CORE_B91)
     uart_tx_pin_e bqb_uart_tx_port = g_bqb_setting.uart_tx;
     uart_rx_pin_e bqb_uart_rx_port = g_bqb_setting.uart_rx;
-#elif defined(MCU_CORE_B92)|| defined(MCU_CORE_TL721X)|| defined(MCU_CORE_TL321X)|| defined(MCU_CORE_TL751X)|| defined(MCU_CORE_TL322X)|| defined(MCU_CORE_TL323X)|| defined(MCU_CORE_TL521X)|| defined(MCU_CORE_TL753X)
+#elif defined(MCU_CORE_B92)|| defined(MCU_CORE_TL721X)|| defined(MCU_CORE_TL321X)|| defined(MCU_CORE_TL751X)|| defined(MCU_CORE_TL322X)|| defined(MCU_CORE_TL323X)|| defined(MCU_CORE_TL521X)|| defined(MCU_CORE_TL753X)|| defined(MCU_CORE_TL523X)|| defined(MCU_CORE_TL652X)|| defined(MCU_CORE_TL652XT)
     gpio_func_pin_e bqb_uart_tx_port = g_bqb_setting.uart_tx;
     gpio_func_pin_e bqb_uart_rx_port = g_bqb_setting.uart_rx;
 #endif
 
-
+#if defined(MCU_CORE_TL523X)
+    uart_using = uart_setup(bqb_uart_tx_port, bqb_uart_rx_port, BQB_UART_BAUD, sys_clk.cclk * 1000 * 1000, PARITY_NONE, STOP_BIT_ONE);
+    uart_dma_enable((uart_num_e)uart_using,0, 0);
+    plic_interrupt_disable(IRQ_DMA);
+    dma_chn_irq_enable((dma_chn_e)DMA_REQ_UART0_RX, 0);
+    dma_chn_irq_enable((dma_chn_e)DMA_REQ_UART0_TX, 0);
+    uart_irq_enable((uart_num_e)uart_using, 0, 0); //uart RX irq enable
+    uart_ndma_irq_triglevel((uart_num_e)uart_using, 0, 0); //set the trig level. 1 indicate one byte will occur interrupt
+#else
     uart_using = uart_setup(bqb_uart_tx_port, bqb_uart_rx_port, g_bqb_setting.baud_rate, sys_clk.pclk * 1000 * 1000, UART_PARITY_NONE, UART_STOP_BIT_ONE);
     uart_set_irq_mask((uart_num_e)uart_using, UART_RX_IRQ_MASK);
     uart_clr_irq_mask((uart_num_e)uart_using, UART_TX_IRQ_MASK);
     uart_rx_irq_trig_level((uart_num_e)uart_using, 1);
+#endif
     bqb_pa_init();
     bqbtest_init();
 }
