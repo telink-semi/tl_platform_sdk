@@ -24,6 +24,7 @@
 #pragma once
 
 #include "lib/include/analog.h"
+#include "lib/include/sys.h"
 
 /**
  * define input IO.
@@ -81,7 +82,8 @@ typedef enum
  */
 static inline void lpc_power_down(void)
 {
-    analog_write_reg8(areg_aon_0x06, analog_read_reg8(areg_aon_0x06) | FLD_PD_LC_COMP_3V);
+    g_areg_aon_06 |= FLD_PD_LC_COMP_3V;
+    analog_write_reg8(areg_aon_0x06, g_areg_aon_06);
 }
 
 /**
@@ -90,7 +92,8 @@ static inline void lpc_power_down(void)
  */
 static inline void lpc_power_on(void)
 {
-    analog_write_reg8(areg_aon_0x06, analog_read_reg8(areg_aon_0x06) & ~(FLD_PD_LC_COMP_3V));
+    g_areg_aon_06 &= ~(FLD_PD_LC_COMP_3V);
+    analog_write_reg8(areg_aon_0x06, g_areg_aon_06);
 }
 
 /**
@@ -139,4 +142,3 @@ void lpc_set_input_ref(lpc_mode_e mode, lpc_reference_e ref);
  * @return      none.
  */
 void lpc_gpio_vol_detect_init(lpc_mode_e mode, lpc_input_channel_e pin, lpc_reference_e ref,lpc_scaling_e divider);
-

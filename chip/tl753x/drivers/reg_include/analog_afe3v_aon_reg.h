@@ -76,10 +76,43 @@ enum
     FLD_EN_BYPASS_LDODIG_3V = BIT(14),
     FLD_EN_BYPASS_LDORAM_3V = BIT(15),
 };
+#define areg_aon_0x0a 0x0a
+enum
+{ 
+    FLD_CHSEL_SUPPLY_DETECT = BIT_RNG(4, 6),
+    FLD_EN_LC               = BIT(7),
+};
 
 #define areg_aon_0x0b 0x0b
+enum
+{ 
+    FLD_VCM_OPTION_SUPPLY_DETECT   = BIT(0),
+    FLD_REFSCALE                   = BIT_RNG(1, 2), 
+    FLD_ATB_SEL3P3V                = BIT(3),
+    FLD_REFSEL_SUPPLY_DETECT       = BIT_RNG(4, 6),
+    FLD_PD_BGTS                    = BIT(7),
+};
 
 #define areg_aon_0x0c 0x0c
+#define areg_aon_0x10 0x10
+enum
+{ 
+    FLD_PD_I10U_SUPPLY_DETECT = BIT(3),
+};
+
+#define areg_aon_0x13 0x13
+enum
+{ 
+    FLD_CHSEL                = BIT_RNG(4, 6),
+    FLD_PD_SUPPLY_DETECT     = BIT(7),
+};
+#define areg_aon_0x16 0x16
+enum
+{ 
+    FLD_TRIM_VBUSLDO_AVDD1_3V =  BIT_RNG(0, 2),
+    FLD_REFSEL3               = BIT(3),
+    FLD_TRIM_VBUSLDO_AVDD2_3V = BIT_RNG(4, 7),
+};
 
 #define areg_aon_0x17 0x17
 
@@ -88,6 +121,7 @@ enum
 enum
 {
     FLD_SW_1P8_3V3_LDO_EN   = BIT(0), // additional current of 1.8V ldo & 3.3V ldo
+    FLD_REL_MODEL_SEL_SUPPLY_DETECT     = BIT(1),
     FLD_SW_DVDD2_RETRAM_EN  = BIT(2),
     FLD_MSCN_PULLUP_RES_ENB = BIT(4), //mscn 1M pullup enb signal.
 };
@@ -175,8 +209,8 @@ enum
  * Customers cannot use analog register 0x3a because driver and chip functions are occupied, details are as follows:
  * [Bit0]: If this bit is 1, it means that reboot has occurred.
  * APPLIC_INTERFACE, it means that manually invoke the reboot interface.
- * XTAL_UNSTABLE, it means that the software calls the function sys_reboot() when the crystal oscillator does not start up normally.
- * PM_CLR_PLIC_REQUEST_FAIL, it means that the pm_sleep_wakeup function failed to clear the PM wake flag bit when using the deep wake source, and the software called sys_reboot().
+ * XTAL_UNSTABLE, it means that the software calls the function tlk_sys_reboot() when the crystal oscillator does not start up normally.
+ * PM_CLR_PLIC_REQUEST_FAIL, it means that the pm_sleep_wakeup function failed to clear the PM wake flag bit when using the deep wake source, and the software called tlk_sys_reboot().
  * Bit0 has been used and can no longer be used, any combination of other bits can be used.
  */
 #define PM_ANA_REG_POWER_ON_CLR_BUF0 0x3a // initial value 0x00.

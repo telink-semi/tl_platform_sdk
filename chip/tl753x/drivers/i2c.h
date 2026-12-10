@@ -4,7 +4,7 @@
  * @brief   This is the header file for tl753x
  *
  * @author  Driver Group
- * @date    2023
+ * @date    2026
  *
  * @par     Copyright (c) 2021, Telink Semiconductor (Shanghai) Co., Ltd. ("TELINK")
  *
@@ -300,8 +300,8 @@ typedef enum
     I2C_MASTER_NAK_MASK = BIT(1), /**< master detect to the nack, will generate interrupt */
     I2C_RX_BUF_MASK     = BIT(2), /**< rxfifo_cnt >= FLD_I2C_RX_IRQ_TRIG_LEV generates an interrupt */
     I2C_TX_BUF_MASK     = BIT(3), /**< txfifo_cnt <= FLD_I2C_TX_IRQ_TRIG_LEV, generate interrupt */
-    I2C_RX_DONE_MASK    = BIT(4), /**< when the stop signal is detected, an interrupt occurs */
-    I2C_TX_DONE_MASK    = BIT(5), /**< when the stop signal is detected, an interrupt occurs */
+    I2C_RX_DONE_MASK    = BIT(4), /**< when one frame of data is received, an interrupt occurs */
+    I2C_TX_DONE_MASK    = BIT(5), /**< when one frame of data is sent, an interrupt occurs */
     I2C_RX_END_MASK     = BIT(6), /**< An interrupt is generated when one frame of data is received(the stop signal has been sent) */
     I2C_TX_END_MASK     = BIT(7), /**< An interrupt is generated when one frame of data is sent(the stop signal has been sent) */
     I2C_STRETCH_IRQ     = BIT(8), /**< Combined with the stretch function i2c_slave_stretch_en(),the slave stretch interrupt,when tx_fifo is empty or rx_fifo is full,will generate interrupt */
@@ -512,7 +512,7 @@ static inline void i2c_clr_irq_status(i2c_irq_status_e status)
 
 /**
  * @brief      This function serves to enable slave mode.
- * @param[in]  id - the id of slave device.it contains write or read bit,the laster bit is write or read bit.
+ * @param[in]  id - the id of slave device.it contains write or read bit,the last bit is write or read bit.
  *                       ID|0x01 indicate read. ID&0xfe indicate write.
  * @return     none
  */
@@ -566,7 +566,7 @@ unsigned char i2c_master_write_read(unsigned char id, unsigned char *wr_data, un
  * @param[in]  id   - to set the slave ID.
  * @param[in]  data - The data to be sent,must be aligned by word (4 bytes).
  * @param[in]  len  - This length is the total length, including both the length of the slave RAM address and the length of the data to be sent,
- *                    the maximum transmission length of DMA is 0xFFFFFC bytes, so dont'n over this length.
+ *                    the maximum transmission length of DMA is 0xFFFFFC bytes, so don't over this length.
  * @return     none.
  * @note       After the DMA transfer is complete, the interface needs to be re-invoked to write the next batch of data.
  */
@@ -578,7 +578,7 @@ void i2c_master_write_dma(unsigned char id, unsigned char *data, unsigned int le
  *             but if a nack exception is received in id phase, during exception handling, a stop signal will be sent.
  * @param[in]  id      - to set the slave ID.
  * @param[in]  rx_data - Store the read data,must be aligned by word (4 bytes).
- * @param[in]  len     - The total length of the data read back,the maximum transmission length of DMA is 0xFFFFFC bytes, so dont'n over this length.
+ * @param[in]  len     - The total length of the data read back,the maximum transmission length of DMA is 0xFFFFFC bytes, so don't over this length.
  * @return     none
  * @note       After the DMA transfer is complete, the interface needs to be re-invoked to read the next batch of data.
  */
@@ -625,10 +625,10 @@ void i2c_slave_read(unsigned char *data, unsigned int len);
 void i2c_slave_write(unsigned char *data, unsigned int len);
 
 /**
- * @brief      This function serves to set the i2c clock frequency.The i2c clock is consistent with the system clock.
- *             Currently, the default system clock is 48M, and the i2c clock is also 48M.
+ * @brief      This function serves to set the i2c clock frequency.The i2c clock is consistent with the system clock(pclk).
+ *             The default pclk of tl753x is 24M.
  * @param[in]  clock - the division factor of I2C clock,
- *             I2C frequency = System_clock / (4*DivClock).
+ *             I2C frequency = pclk / (4*DivClock).
  * @return     none
  */
 void i2c_set_master_clk(unsigned char clock);
@@ -709,7 +709,7 @@ static inline void i2c_master_detect_nack_dis(void)
 
 /**
  * @brief     This function serves to configure the master i2c send and receive byte length,the hardware needs to know what the length is.
- * @param[in] len - the maximum transmission length of i2c is 0xffffff bytes, so dont'n over this length.
+ * @param[in] len - the maximum transmission length of i2c is 0xffffff bytes, so don't over this length.
  * @return    none
  */
 void i2c_master_set_len(unsigned int len);
@@ -735,6 +735,13 @@ i2c_master_wr_e i2c_get_master_wr_status(void);
  * @return     none
  */
 void i2c_master_send_stop(unsigned char en);
+
+/**
+ * @brief      This function serves to launch a stop cycle immediately.
+ * @return     none
+ * @note       It is used to terminate the current transfer when an abnormal condition occurs(e.g. the master receives a NACK).
+ */
+void i2c_master_trigger_stop(void);
 
 /**
  * @brief      This function selects a pin port for I2C interface.
@@ -809,7 +816,7 @@ unsigned char i2c1_m_master_write(unsigned char id, unsigned char *data_buf, uns
  * @brief      This function serves to read a packet of data.
  * @param[in]  id      - to set the slave ID.
  * @param[in]  data_buf - the first address of SRAM buffer master store data in.
- * @param[in]  data_len - the length of data master read from slave.
+ * @param[in]  data_len - the length of data master read from slave, must be greater than 0.
  * @return     0:During sending id, the master receives the nack returned by the slave, and stops sending.
  *             1:Master receive data successfully.
  */

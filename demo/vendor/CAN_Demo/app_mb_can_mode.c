@@ -27,7 +27,9 @@
 
 #define CAN_MODULE_SEL CAN0
 
-can_timing_config_t timing_cfg;
+can_timing_config_t timing_cfg={
+        .nsjw =1,
+};
 can_mb_cfg_t mb_cfg;
 
 can_rx_mb_config_t rxmb_cfg[4]={
@@ -51,7 +53,12 @@ can_frame_t rx_frame[4];
 #define MB_RX_NUM                4
 #define TXMB_START_INDEX         4
 
-#define  CAN_BIT_RATE    1000000
+can_baud_rate_t  rate_cfg={
+    .nominal_bit_rate = 1000000,
+    .nominal_sampling_rate = 0.8,
+    .nominal_sampling_rate_min=0.78,
+    .nominal_sampling_rate_max=0.82,
+};
 void user_init(void)
 {
     //io
@@ -72,7 +79,7 @@ void user_init(void)
     can_module_en(CAN_MODULE_SEL);
     can_enter_freeze_mode(CAN_MODULE_SEL);
     //init
-    can_cal_timing_config(CAN_MODULE_SEL,CAN_BIT_RATE,sys_clk.pclk * 1000000,&timing_cfg,0.75);
+    can_cal_timing_config(CAN_MODULE_SEL,&rate_cfg,sys_clk.pclk * 1000000,&timing_cfg);
     mb_cfg.mb_max         =  16;
     mb_cfg.mb_data_size   =  CAN_8BYTE_PERMB;
     can_init(CAN_MODULE_SEL,&timing_cfg,&mb_cfg,1,0);
@@ -91,7 +98,12 @@ void user_init(void)
     }
     can_set_mb_irq_mask(CAN_MODULE_SEL,TXMB_START_INDEX);
     can_set_err_irq_mask(CAN_MODULE_SEL,CAN_ERR_MASK);
+#if defined(MCU_CORE_TL325X)
+    clic_init();
+    clic_interrupt_enable(IRQ_CAN0);
+#else
     plic_interrupt_enable(IRQ_CAN0);
+#endif
     core_interrupt_enable();
     can_exit_freeze_mode(CAN_MODULE_SEL);
 }
@@ -126,7 +138,11 @@ _attribute_ram_code_sec_ void can0_irq_handler(void){
     }
 }
 
+#if defined(MCU_CORE_TL325X)
+CLIC_ISR_REGISTER(can0_irq_handler, IRQ_CAN0)
+#else
 PLIC_ISR_REGISTER(can0_irq_handler, IRQ_CAN0)
+#endif
 #endif
 
 

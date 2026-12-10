@@ -2,7 +2,7 @@
 CONFIG_NAME=$1;SCRIPT_DIR=$(dirname "$0");TARGET_FILE=$SCRIPT_DIR/../../demo/vendor/common/common/build_config.h;if [ -f "$TARGET_FILE" ]; then CURRENT_CONFIG=$(grep -oP 'CURRENT_BUILD_\K\w+(?=\s*1//Compile option name)' "$TARGET_FILE" || echo ""); else CURRENT_CONFIG=""; fi;if [ "$CURRENT_CONFIG" != "$CONFIG_NAME" ]; then echo '/********************************************************************************************************
  * @file    build_config.h
  *
- * @brief   This is the source file for Telink RISC-V MCU
+ * @brief   This is the header file for Telink RISC-V MCU
  *
  * @author  Driver Group
  * @date    2025

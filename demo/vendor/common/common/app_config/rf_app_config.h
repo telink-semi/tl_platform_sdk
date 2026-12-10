@@ -49,6 +49,8 @@ extern "C"
     #endif
 #define RF_PRIVATE_1M   10 //TODO:TL7518 is temporarily unavailable, available versions will be updated in the future
 #define RF_PRIVATE_2M   11 //TODO:TL7518 is temporarily unavailable, available versions will be updated in the future
+#define RF_PRIVATE_4M   20
+#define RF_PRIVATE_6M   21
 #endif
 #define RF_BLE_STX2RX   16
 #define RF_BLE_SDK_TEST 19
@@ -61,7 +63,7 @@ extern "C"
     #define RF_BLE_1M_HYPER_LENGTH 18 //TODO:TL721X  Currently only validated in FPGA, not in chip; available after subsequent validation
 #endif
 
-#if defined(MCU_CORE_TL721X) || defined(MCU_CORE_TL321X) || defined(MCU_CORE_TL322X) || defined(MCU_CORE_TL323X) || defined(MCU_CORE_TL521X)
+#if defined(MCU_CORE_TL721X) || defined(MCU_CORE_TL321X) || defined(MCU_CORE_TL322X) || defined(MCU_CORE_TL323X) || defined(MCU_CORE_TL521X) || defined(MCU_CORE_TL652X) || defined(MCU_CORE_TL652XT)
 //TODO:TL322X Currently only validated in FPGA, not in chip; available after subsequent validation
     #define RF_PRI_GENERIC_1M   22
     #define RF_PRI_GENERIC_2M   23
@@ -69,10 +71,10 @@ extern "C"
     #define RF_PRI_GENERIC_500K 25
 #endif
 
-#if defined(MCU_CORE_TL322X) || defined(MCU_CORE_TL521X)
+#if defined(MCU_CORE_TL322X) || defined(MCU_CORE_TL521X) || defined(MCU_CORE_TL652X) || defined(MCU_CORE_TL652XT)
     #define RF_BLE_4M   26//TODO:TL322X Currently only validated in FPGA, not in chip; available after subsequent validation
     #define RF_BLE_4M_NO_PN 28//TODO:TL322X Currently only validated in FPGA, not in chip; available after subsequent validation
-        #if defined(MCU_CORE_TL322X)
+        #if !defined(MCU_CORE_TL521X)
     #define RF_BLE_6M   27
     #define RF_BLE_6M_NO_PN 29
         #endif
@@ -80,8 +82,9 @@ extern "C"
 
 #define RF_FAST_SETTLE_TEST 41
 #define TEST_BLE_AES_CCM    42
+#define TEST_RPA_PAESE      43
 
-#define RF_MODE             RF_BLE_2M_NO_PN
+#define RF_MODE             RF_BLE_1M_NO_PN
 
 #if (defined(MCU_CORE_TL322X))||(defined(MCU_CORE_TL753X))
 #define RF_HIGH_PER_MODE     1
@@ -177,11 +180,13 @@ extern "C"
 #elif defined(MCU_CORE_TL753X)
     #define RF_POWER RF_POWER_P10p00dBm
 #elif defined(MCU_CORE_TL521X)
-    #define RF_POWER RF_POWER_P10p00dBm
+    #define RF_POWER RF_POWER_P8p00dBm
 #elif defined(MCU_CORE_TL523X)
-    #define RF_POWER RF_POWER_P4p50dBm
+    #define RF_POWER RF_POWER_P8p00dBm
 #elif defined(MCU_CORE_TL522X)
     #define RF_POWER RF_POWER_P10p00dBm
+#elif defined(MCU_CORE_TL652X) || defined(MCU_CORE_TL652XT)
+    #define RF_POWER RF_POWER_P7p19dBm
 #endif
 
 #if(!defined(MCU_CORE_TL752X))

@@ -70,9 +70,7 @@ enum
 
 /* PM_CLOCK_SELECT */
 #define PM_CLK_32K_RC                       00
-#if !defined(MCU_CORE_TL521X)
 #define PM_CLK_32K_XTAL                     01
-#endif
 #define PM_CLOCK_SELECT                     PM_CLK_32K_RC
 
 
@@ -82,7 +80,7 @@ enum
 #define PM_WAKEUP_TICK_TYPE                 PM_WAKEUP_SLEEP_TYPE
 
 #define PM_CORE_SINGLE                      1
-#if defined(MCU_CORE_TL751X) || defined(MCU_CORE_TL322X) || defined(MCU_CORE_TL753X)
+#if defined(MCU_CORE_TL751X) || defined(MCU_CORE_TL322X) || defined(MCU_CORE_TL753X) || defined(MCU_CORE_TL652X) || defined(MCU_CORE_TL652XT)
 #define PM_CORE_MULTI                       2
 #endif
 #define PM_SET_DVDD_MODE                    3 // Switch voltage for crash test
@@ -108,7 +106,7 @@ enum
 #define COMPARATOR_WAKEUP                   (1<<2)
 #define CORE_USB_WAKEUP                     (1<<3)              //only supported suspend
 #define CORE_GPIO_WAKEUP                    (1<<4)              //only supported suspend
-#if (defined(MCU_CORE_TL323X) || defined(MCU_CORE_TL521X))
+#if (defined(MCU_CORE_TL323X) || defined(MCU_CORE_TL521X) || defined(MCU_CORE_TL523X))
 #define SHUTDOWN_WAKEUP                     (1<<8)
 #endif
 #if defined(MCU_CORE_B91)
@@ -152,6 +150,49 @@ enum
 #define DEEP_RET256K_MODE                   DEEPSLEEP_MODE_RET_SRAM_LOW256K
 #define DEEP_RET384K_MODE                   DEEPSLEEP_MODE_RET_SRAM_LOW384K
 
+#elif defined(MCU_CORE_TL323X)
+#define PM_SUSPEND_MODE                     SUSPEND_MODE
+#define PM_DEEPSLEEP_MODE                   DEEPSLEEP_MODE
+#define DEEP_RET32K_MODE                    DEEPSLEEP_MODE_RET_SRAM_LOW32K
+#define DEEP_RET96K_MODE                    DEEPSLEEP_MODE_RET_SRAM_LOW96K
+#define DEEP_RET160K_MODE                   DEEPSLEEP_MODE_RET_SRAM_LOW160K
+#define PM_SHUTDOWN_MODE                    SHUTDOWN_MODE
+
+#elif defined(MCU_CORE_TL521X)
+#define PM_SUSPEND_MODE                     SUSPEND_MODE
+#define PM_DEEPSLEEP_MODE                   DEEPSLEEP_MODE
+#define DEEP_RET32K_MODE                    DEEPSLEEP_MODE_RET_SRAM_LOW32K
+#define DEEP_RET64K_MODE                    DEEPSLEEP_MODE_RET_SRAM_LOW64K
+#define DEEP_RET128K_MODE                   DEEPSLEEP_MODE_RET_SRAM_LOW128K
+#define DEEP_RET192K_MODE                   DEEPSLEEP_MODE_RET_SRAM_LOW192K
+#define DEEP_RET256K_MODE                   DEEPSLEEP_MODE_RET_SRAM_LOW256K
+#define PM_SHUTDOWN_MODE                    SHUTDOWN_MODE
+
+#elif defined(MCU_CORE_TL522X)
+#define PM_SUSPEND_MODE                     SUSPEND_MODE
+#define PM_DEEPSLEEP_MODE                   DEEPSLEEP_MODE
+#define DEEP_RET32K_MODE                    DEEPSLEEP_MODE_RET_SRAM_LOW32K
+#define DEEP_RET64K_MODE                    DEEPSLEEP_MODE_RET_SRAM_LOW64K
+#define DEEP_RET128K_MODE                   DEEPSLEEP_MODE_RET_SRAM_LOW128K
+#define DEEP_RET192K_MODE                   DEEPSLEEP_MODE_RET_SRAM_LOW192K
+#define DEEP_RET256K_MODE                   DEEPSLEEP_MODE_RET_SRAM_LOW256K
+#define DEEP_RET384K_MODE                   DEEPSLEEP_MODE_RET_SRAM_LOW384K
+#define DEEP_RET512K_MODE                   DEEPSLEEP_MODE_RET_SRAM_LOW512K
+#define DEEP_RET640K_MODE                   DEEPSLEEP_MODE_RET_SRAM_LOW640K
+
+#elif defined(MCU_CORE_TL523X)
+#define PM_SUSPEND_MODE                     SUSPEND_MODE
+#define PM_DEEPSLEEP_MODE                   DEEPSLEEP_MODE
+#define DEEP_RET16K_MODE                    DEEPSLEEP_MODE_RET_SRAM_LOW16K
+#define DEEP_RET32K_MODE                    DEEPSLEEP_MODE_RET_SRAM_LOW32K
+#define DEEP_RET64K_MODE                    DEEPSLEEP_MODE_RET_SRAM_LOW64K
+#define PM_SHUTDOWN_MODE                    SHUTDOWN_MODE
+
+#elif defined(MCU_CORE_TL652X) || defined(MCU_CORE_TL652XT)
+#define PM_SUSPEND_MODE                     SUSPEND_MODE
+#define PM_DEEPSLEEP_MODE                   DEEP_SLEEP_MODE
+#define PM_DEEPRET_MODE                     RET_SLEEP_MODE
+
 #elif defined(MCU_CORE_TL721X)
 #define PM_SUSPEND_MODE                     SUSPEND_MODE
 #define PM_DEEPSLEEP_MODE                   DEEPSLEEP_MODE
@@ -159,14 +200,6 @@ enum
 #define DEEP_RET64K_MODE                    DEEPSLEEP_MODE_RET_SRAM_LOW64K
 #define DEEP_RET128K_MODE                   DEEPSLEEP_MODE_RET_SRAM_LOW128K
 #define DEEP_RET256K_MODE                   DEEPSLEEP_MODE_RET_SRAM_LOW256K
-
-#elif defined(MCU_CORE_TL323X) || defined(MCU_CORE_TL521X)
-#define PM_SUSPEND_MODE                     SUSPEND_MODE
-#define PM_DEEPSLEEP_MODE                   DEEPSLEEP_MODE
-#define DEEP_RET32K_MODE                    DEEPSLEEP_MODE_RET_SRAM_LOW32K
-#define DEEP_RET96K_MODE                    DEEPSLEEP_MODE_RET_SRAM_LOW96K
-#define DEEP_RET160K_MODE                   DEEPSLEEP_MODE_RET_SRAM_LOW160K
-#define PM_SHUTDOWN_MODE                    SHUTDOWN_MODE
 
 #elif defined(MCU_CORE_TL751X)
 #define PM_SUSPEND_MODE                     SUSPEND_MODE
@@ -188,14 +221,6 @@ enum
 #define DEEP_RET64K_MODE                    RET_MODE_SRAM_LOW64K_NONE_NONE
 #define DEEP_RET384K_MODE                   RET_MODE_SRAM_LOW384K_NONE_NONE
 
-#elif defined(MCU_CORE_TL523X)
-#define PM_SUSPEND_MODE                     SUSPEND_MODE
-#define PM_DEEPSLEEP_MODE                   DEEPSLEEP_MODE
-#define DEEP_RET16K_MODE                    DEEPSLEEP_MODE_RET_SRAM_LOW16K
-#define DEEP_RET32K_MODE                    DEEPSLEEP_MODE_RET_SRAM_LOW32K
-#define DEEP_RET64K_MODE                    DEEPSLEEP_MODE_RET_SRAM_LOW64K
-#define PM_SHUTDOWN_MODE                    SHUTDOWN_MODE
-
 #endif
 
 #define PM_SLEEP_MODE                       PM_SUSPEND_MODE
@@ -205,7 +230,7 @@ enum
 /********************************************************************************************************
  *                                          user don't change                                           * 
  *******************************************************************************************************/
-#if (!defined(MCU_CORE_TL521X) && (PM_CLOCK_SELECT == PM_CLK_32K_XTAL))
+#if (PM_CLOCK_SELECT == PM_CLK_32K_XTAL)
 #if (defined(MCU_CORE_B91) || defined(MCU_CORE_B92))
 #define PULL_WAKEUP_SRC_PD0                 GPIO_PIN_UP_DOWN_FLOAT
 #define PULL_WAKEUP_SRC_PD1                 GPIO_PIN_UP_DOWN_FLOAT
@@ -214,7 +239,7 @@ enum
 #define PULL_WAKEUP_SRC_PD2                 GPIO_PIN_UP_DOWN_FLOAT
 #define PULL_WAKEUP_SRC_PD3                 GPIO_PIN_UP_DOWN_FLOAT
 
-#elif (defined(MCU_CORE_TL321X) || defined(MCU_CORE_TL322X) || defined(MCU_CORE_TL323X)) //|| defined(MCU_CORE_TL521X)
+#elif (defined(MCU_CORE_TL321X) || defined(MCU_CORE_TL322X) || defined(MCU_CORE_TL323X) || defined(MCU_CORE_TL521X))
 #define PULL_WAKEUP_SRC_PC2                 GPIO_PIN_UP_DOWN_FLOAT
 #define PULL_WAKEUP_SRC_PC3                 GPIO_PIN_UP_DOWN_FLOAT
 #endif
@@ -239,7 +264,7 @@ enum
 #define PM_SLEEP_WAKEUP_SRC                 PM_WAKEUP_CTB
 #elif (defined(MCU_CORE_TL751X) && (PM_MODE == WT_WAKEUP))
 #define PM_SLEEP_WAKEUP_SRC                 PM_WAKEUP_WT
-#elif ((defined(MCU_CORE_TL323X) || defined(MCU_CORE_TL521X)) && (PM_MODE == SHUTDOWN_WAKEUP))
+#elif ((defined(MCU_CORE_TL323X) || defined(MCU_CORE_TL521X) || defined(MCU_CORE_TL523X)) && (PM_MODE == SHUTDOWN_WAKEUP))
 #define PM_SLEEP_WAKEUP_SRC                 PM_WAKEUP_SHUTDOWN | PM_WAKEUP_PAD
 #elif (PM_MODE == ALL_WAKEUP)
 #if defined(MCU_CORE_B91)

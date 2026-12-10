@@ -21,6 +21,7 @@
  *          limitations under the License.
  *
  *******************************************************************************************************/
+#if !defined(MCU_CORE_TL523X)
 #include "common.h"
 #if (USB_DEMO_TYPE == USB_SPEAKER)
     #include "usb_default.h"
@@ -708,4 +709,5 @@ void main_loop(void)
 }
     #endif
 
+#endif
 #endif

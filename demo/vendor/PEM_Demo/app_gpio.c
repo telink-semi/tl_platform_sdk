@@ -24,7 +24,7 @@
 #include "common.h"
 #include "pem.h"
 
-#if defined(MCU_CORE_TL721X)||defined(MCU_CORE_TL321X)||defined(MCU_CORE_TL322X)
+#if defined(MCU_CORE_TL721X)||defined(MCU_CORE_TL321X)||defined(MCU_CORE_TL322X)||defined(MCU_CORE_TL522X)
 #define PEM_GPIO_GROUP         0x0700
 #elif defined(MCU_CORE_TL521X)||defined(MCU_CORE_TL323X)
 #define PEM_GPIO_GROUP         0x0600

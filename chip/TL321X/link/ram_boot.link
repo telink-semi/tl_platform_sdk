@@ -75,6 +75,6 @@ SECTIONS
     /* end is the starting address of the heap, the heap grows upward */
     _end = .;
     PROVIDE (end = .);  
-    PROVIDE (_STACK_TOP = 0x0088000);
+    PROVIDE (_STACK_TOP = (0x80000 + _DRAM_SIZE));
 
 }

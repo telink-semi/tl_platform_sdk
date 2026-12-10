@@ -6,7 +6,7 @@
   "toolchain_path": "",
   "targets": [
     {
-      "name": "ALG_REG_Demo",
+      "name": "ADC_Demo",
       "path": "./",
       "toolchain": "RISC-V Cross GCC",
       "toolchainVersionName": "TL32 ELF MCULIB V5F GCC12.2",
@@ -17,11 +17,9 @@
         "common/bt_debug",
         "common/sdk_version.c",
         "common/usb_dbg",
-        "demo/vendor/ALG_REG_Demo",
+        "demo/vendor/ADC_Demo/ADC_V1.1/ADC_Demo",
         "demo/vendor/common/common",
-        "demo/vendor/common/tl753x/calibration",
-        "demo/vendor/common/tl753x/exception.c",
-        "demo/vendor/common/tl753x/exception_n22.c"
+        "demo/vendor/common/tl753x/calibration"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -97,7 +95,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl753x/drivers/lib"
@@ -116,15 +115,153 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl753x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ALG_REG_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl753x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl753x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ALG_REG_Demo   TL_PLATFORM_SDK_753X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl753x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
+      ],
+      "print_size": [
+        "-t"
+      ],
+      "obj_copy": [
+        "-O binary"
+      ],
+      "obj_dump": [
+        "--source",
+        "--all-headers",
+        "--demangle",
+        "--line-numbers",
+        "--wide"
+      ],
+      "sub_directories": [],
+      "compiler": "gcc"
+    },
+    {
+      "name": "ALG_REG_Demo",
+      "path": "./",
+      "toolchain": "RISC-V Cross GCC",
+      "toolchainVersionName": "TL32 ELF MCULIB V5F GCC12.2",
+      "directories": [
+        "chip/tl753x/boot",
+        "chip/tl753x/drivers",
+        "chip/tl753x/link",
+        "common/bt_debug",
+        "common/sdk_version.c",
+        "common/usb_dbg",
+        "demo/vendor/ALG_REG_Demo",
+        "demo/vendor/common/common",
+        "demo/vendor/common/tl753x/calibration"
+      ],
+      "global_options": [
+        "-mcmodel=medium",
+        "-O2",
+        "-fmessage-length=0",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-flto",
+        "-g3",
+        "-Werror",
+        "-Wall",
+        "-Wextra",
+        "-Wshadow",
+        "-Wimplicit-fallthrough",
+        "-Wpointer-arith",
+        "-Wredundant-decls",
+        "-Wcast-qual",
+        "-Wsign-compare",
+        "-Wunused-parameter",
+        "-Wunused-variable",
+        "-Wswitch",
+        "-Wstrict-prototypes",
+        "-Wmissing-field-initializers",
+        "-Wdeprecated-declarations",
+        "-Wenum-conversion",
+        "-Wpacked-not-aligned",
+        "-Waddress-of-packed-member",
+        "-Wundef"
+      ],
+      "asm_compile_options": [
+        "-x assembler-with-cpp",
+        "-DMCU_STARTUP_FLASH=1",
+        "-DMCU_CORE_TL753X=1",
+        "-mcpu=d25f",
+        "-mext-dsp",
+        "-fomit-frame-pointer",
+        "-fno-strict-aliasing",
+        "-std=c99",
+        "-fno-jump-tables",
+        "-fno-fat-lto-objects",
+        "-fuse-ld=bfd",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl753x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl753x/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common"
+      ],
+      "cpp_compile_options": [],
+      "c_compile_options": [
+        "-DMCU_STARTUP_FLASH=1",
+        "-DMCU_CORE_TL753X=1",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl753x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl753x/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
+        "-mcpu=d25f",
+        "-mext-dsp",
+        "-fomit-frame-pointer",
+        "-fno-strict-aliasing",
+        "-std=c99",
+        "-fno-jump-tables",
+        "-fno-fat-lto-objects",
+        "-fuse-ld=bfd"
+      ],
+      "linker_script": "",
+      "linker_options": [
+        "-Xlinker --gc-sections",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl753x/link/d25/flash_boot.link",
+        "-nostartfiles",
+        "-mcpu=d25f",
+        "-mext-dsp",
+        "-fomit-frame-pointer",
+        "-fno-strict-aliasing",
+        "-std=c99",
+        "-fno-jump-tables",
+        "-fno-fat-lto-objects",
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
+      ],
+      "linker_directories": [
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl753x/drivers/lib"
+      ],
+      "linker_libraries": [
+        "driver_d25f"
+      ],
+      "cpp_linker_script": "",
+      "cpp_linker_options": [
+        "-Xlinker --gc-sections",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl753x/link/d25/flash_boot.link",
+        "-mcpu=d25f",
+        "-mext-dsp",
+        "-fomit-frame-pointer",
+        "-fno-strict-aliasing",
+        "-std=c99",
+        "-fno-jump-tables",
+        "-fno-fat-lto-objects",
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
+      ],
+      "cpp_linker_directories": [],
+      "cpp_linker_libraries": [],
+      "pre_build": [
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl753x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
+      ],
+      "post_build": [
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl753x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -156,9 +293,7 @@
         "common/usb_dbg",
         "demo/vendor/AUDIO_Demo/AUDIO_V1.4/AUDIO_Demo",
         "demo/vendor/common/common",
-        "demo/vendor/common/tl753x/calibration",
-        "demo/vendor/common/tl753x/exception.c",
-        "demo/vendor/common/tl753x/exception_n22.c"
+        "demo/vendor/common/tl753x/calibration"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -234,7 +369,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl753x/drivers/lib"
@@ -253,15 +389,153 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl753x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   AUDIO_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl753x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl753x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   AUDIO_Demo   TL_PLATFORM_SDK_753X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl753x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
+      ],
+      "print_size": [
+        "-t"
+      ],
+      "obj_copy": [
+        "-O binary"
+      ],
+      "obj_dump": [
+        "--source",
+        "--all-headers",
+        "--demangle",
+        "--line-numbers",
+        "--wide"
+      ],
+      "sub_directories": [],
+      "compiler": "gcc"
+    },
+    {
+      "name": "CTB_Demo",
+      "path": "./",
+      "toolchain": "RISC-V Cross GCC",
+      "toolchainVersionName": "TL32 ELF MCULIB V5F GCC12.2",
+      "directories": [
+        "chip/tl753x/boot",
+        "chip/tl753x/drivers",
+        "chip/tl753x/link",
+        "common/bt_debug",
+        "common/sdk_version.c",
+        "common/usb_dbg",
+        "demo/vendor/CTB_Demo/CTB_V1.1/CTB_Demo",
+        "demo/vendor/common/common",
+        "demo/vendor/common/tl753x/calibration"
+      ],
+      "global_options": [
+        "-mcmodel=medium",
+        "-O2",
+        "-fmessage-length=0",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-flto",
+        "-g3",
+        "-Werror",
+        "-Wall",
+        "-Wextra",
+        "-Wshadow",
+        "-Wimplicit-fallthrough",
+        "-Wpointer-arith",
+        "-Wredundant-decls",
+        "-Wcast-qual",
+        "-Wsign-compare",
+        "-Wunused-parameter",
+        "-Wunused-variable",
+        "-Wswitch",
+        "-Wstrict-prototypes",
+        "-Wmissing-field-initializers",
+        "-Wdeprecated-declarations",
+        "-Wenum-conversion",
+        "-Wpacked-not-aligned",
+        "-Waddress-of-packed-member",
+        "-Wundef"
+      ],
+      "asm_compile_options": [
+        "-x assembler-with-cpp",
+        "-DMCU_STARTUP_FLASH=1",
+        "-DMCU_CORE_TL753X=1",
+        "-mcpu=d25f",
+        "-mext-dsp",
+        "-fomit-frame-pointer",
+        "-fno-strict-aliasing",
+        "-std=c99",
+        "-fno-jump-tables",
+        "-fno-fat-lto-objects",
+        "-fuse-ld=bfd",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl753x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl753x/calibration"
+      ],
+      "cpp_compile_options": [],
+      "c_compile_options": [
+        "-DMCU_STARTUP_FLASH=1",
+        "-DMCU_CORE_TL753X=1",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl753x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl753x/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
+        "-mcpu=d25f",
+        "-mext-dsp",
+        "-fomit-frame-pointer",
+        "-fno-strict-aliasing",
+        "-std=c99",
+        "-fno-jump-tables",
+        "-fno-fat-lto-objects",
+        "-fuse-ld=bfd"
+      ],
+      "linker_script": "",
+      "linker_options": [
+        "-Xlinker --gc-sections",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl753x/link/d25/flash_boot.link",
+        "-nostartfiles",
+        "-mcpu=d25f",
+        "-mext-dsp",
+        "-fomit-frame-pointer",
+        "-fno-strict-aliasing",
+        "-std=c99",
+        "-fno-jump-tables",
+        "-fno-fat-lto-objects",
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
+      ],
+      "linker_directories": [
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl753x/drivers/lib"
+      ],
+      "linker_libraries": [
+        "driver_d25f"
+      ],
+      "cpp_linker_script": "",
+      "cpp_linker_options": [
+        "-Xlinker --gc-sections",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl753x/link/d25/flash_boot.link",
+        "-mcpu=d25f",
+        "-mext-dsp",
+        "-fomit-frame-pointer",
+        "-fno-strict-aliasing",
+        "-std=c99",
+        "-fno-jump-tables",
+        "-fno-fat-lto-objects",
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
+      ],
+      "cpp_linker_directories": [],
+      "cpp_linker_libraries": [],
+      "pre_build": [
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl753x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
+      ],
+      "post_build": [
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl753x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -293,9 +567,7 @@
         "common/usb_dbg",
         "demo/vendor/Coremark_demo",
         "demo/vendor/common/common",
-        "demo/vendor/common/tl753x/calibration",
-        "demo/vendor/common/tl753x/exception.c",
-        "demo/vendor/common/tl753x/exception_n22.c"
+        "demo/vendor/common/tl753x/calibration"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -348,7 +620,8 @@
         "-nostartfiles",
         "-mcpu=d25f",
         "-mext-dsp",
-        "-mabi=ilp32f"
+        "-mabi=ilp32f",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl753x/drivers/lib"
@@ -367,15 +640,16 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl753x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   D25F_COREMARK"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl753x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl753x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   D25F_COREMARK   TL_PLATFORM_SDK_753X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl753x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -407,9 +681,7 @@
         "common/usb_dbg",
         "demo/vendor/Dhrystone_Demo",
         "demo/vendor/common/common",
-        "demo/vendor/common/tl753x/calibration",
-        "demo/vendor/common/tl753x/exception.c",
-        "demo/vendor/common/tl753x/exception_n22.c"
+        "demo/vendor/common/tl753x/calibration"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -455,7 +727,8 @@
         "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl753x/link/d25/flash_boot_ramcode.link",
         "-nostartfiles",
         "-mcpu=d25f",
-        "-mext-dsp"
+        "-mext-dsp",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl753x/drivers/lib"
@@ -474,15 +747,16 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl753x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   D25F_DHRYSTONE"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl753x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl753x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   D25F_DHRYSTONE   TL_PLATFORM_SDK_753X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl753x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -514,9 +788,7 @@
         "common/usb_dbg",
         "demo/vendor/RF_DEMO",
         "demo/vendor/common/common",
-        "demo/vendor/common/tl753x/calibration",
-        "demo/vendor/common/tl753x/exception.c",
-        "demo/vendor/common/tl753x/exception_n22.c"
+        "demo/vendor/common/tl753x/calibration"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -592,7 +864,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl753x/drivers/lib"
@@ -611,15 +884,16 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl753x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   D25F_RF_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl753x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl753x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   D25F_RF_Demo   TL_PLATFORM_SDK_753X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl753x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -651,9 +925,7 @@
         "common/usb_dbg",
         "demo/vendor/Debug_Demo",
         "demo/vendor/common/common",
-        "demo/vendor/common/tl753x/calibration",
-        "demo/vendor/common/tl753x/exception.c",
-        "demo/vendor/common/tl753x/exception_n22.c"
+        "demo/vendor/common/tl753x/calibration"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -729,7 +1001,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl753x/drivers/lib"
@@ -748,15 +1021,16 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl753x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   Debug_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl753x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl753x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   Debug_Demo   TL_PLATFORM_SDK_753X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl753x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -788,9 +1062,7 @@
         "common/usb_dbg",
         "demo/vendor/Flash_Demo",
         "demo/vendor/common/common",
-        "demo/vendor/common/tl753x/calibration",
-        "demo/vendor/common/tl753x/exception.c",
-        "demo/vendor/common/tl753x/exception_n22.c"
+        "demo/vendor/common/tl753x/calibration"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -866,7 +1138,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl753x/drivers/lib"
@@ -885,15 +1158,16 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl753x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   Flash_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl753x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl753x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   Flash_Demo   TL_PLATFORM_SDK_753X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl753x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -925,9 +1199,7 @@
         "common/usb_dbg",
         "demo/vendor/GPIO_Demo",
         "demo/vendor/common/common",
-        "demo/vendor/common/tl753x/calibration",
-        "demo/vendor/common/tl753x/exception.c",
-        "demo/vendor/common/tl753x/exception_n22.c"
+        "demo/vendor/common/tl753x/calibration"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -1003,7 +1275,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl753x/drivers/lib"
@@ -1022,15 +1295,16 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl753x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   GPIO_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl753x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl753x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   GPIO_Demo   TL_PLATFORM_SDK_753X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl753x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -1062,9 +1336,7 @@
         "common/usb_dbg",
         "demo/vendor/HASH_Demo/HASH_Demo_v1.1.9/HASH_Demo",
         "demo/vendor/common/common",
-        "demo/vendor/common/tl753x/calibration",
-        "demo/vendor/common/tl753x/exception.c",
-        "demo/vendor/common/tl753x/exception_n22.c"
+        "demo/vendor/common/tl753x/calibration"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -1140,7 +1412,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl753x/drivers/lib"
@@ -1159,15 +1432,16 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl753x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   HASH_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl753x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl753x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   HASH_Demo   TL_PLATFORM_SDK_753X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl753x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -1199,9 +1473,7 @@
         "common/usb_dbg",
         "demo/vendor/I2C_Demo/I2C_V1.0",
         "demo/vendor/common/common",
-        "demo/vendor/common/tl753x/calibration",
-        "demo/vendor/common/tl753x/exception.c",
-        "demo/vendor/common/tl753x/exception_n22.c"
+        "demo/vendor/common/tl753x/calibration"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -1277,7 +1549,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl753x/drivers/lib"
@@ -1296,15 +1569,16 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl753x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   I2C_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl753x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl753x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   I2C_Demo   TL_PLATFORM_SDK_753X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl753x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -1336,9 +1610,7 @@
         "common/usb_dbg",
         "demo/vendor/I3C_Demo",
         "demo/vendor/common/common",
-        "demo/vendor/common/tl753x/calibration",
-        "demo/vendor/common/tl753x/exception.c",
-        "demo/vendor/common/tl753x/exception_n22.c"
+        "demo/vendor/common/tl753x/calibration"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -1414,7 +1686,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl753x/drivers/lib"
@@ -1433,15 +1706,16 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl753x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   I3C_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl753x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl753x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   I3C_Demo   TL_PLATFORM_SDK_753X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl753x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -1473,9 +1747,7 @@
         "common/usb_dbg",
         "demo/vendor/MULTI_CORE_Demo",
         "demo/vendor/common/common",
-        "demo/vendor/common/tl753x/calibration",
-        "demo/vendor/common/tl753x/exception.c",
-        "demo/vendor/common/tl753x/exception_n22.c"
+        "demo/vendor/common/tl753x/calibration"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -1551,7 +1823,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl753x/drivers/lib"
@@ -1570,15 +1843,16 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl753x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   MULTI_CORE_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl753x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl753x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   MULTI_CORE_Demo   TL_PLATFORM_SDK_753X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl753x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -1610,9 +1884,7 @@
         "common/usb_dbg",
         "demo/vendor/Coremark_demo",
         "demo/vendor/common/common",
-        "demo/vendor/common/tl753x/calibration",
-        "demo/vendor/common/tl753x/exception.c",
-        "demo/vendor/common/tl753x/exception_n22.c"
+        "demo/vendor/common/tl753x/calibration"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -1664,7 +1936,8 @@
         "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl753x/link/n22/flash_boot_ramcode.link",
         "-nostartfiles",
         "-mcpu=n22",
-        "-mabi=ilp32"
+        "-mabi=ilp32",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl753x/drivers/lib"
@@ -1683,15 +1956,16 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl753x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   N22_COREMARK"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl753x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl753x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   N22_COREMARK   TL_PLATFORM_SDK_753X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl753x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -1723,9 +1997,7 @@
         "common/usb_dbg",
         "demo/vendor/Dhrystone_Demo",
         "demo/vendor/common/common",
-        "demo/vendor/common/tl753x/calibration",
-        "demo/vendor/common/tl753x/exception.c",
-        "demo/vendor/common/tl753x/exception_n22.c"
+        "demo/vendor/common/tl753x/calibration"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -1772,7 +2044,8 @@
         "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl753x/link/n22/flash_boot_ramcode.link",
         "-nostartfiles",
         "-mcpu=n22",
-        "-mabi=ilp32"
+        "-mabi=ilp32",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl753x/drivers/lib"
@@ -1791,15 +2064,16 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl753x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   N22_DHRYSTONE"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl753x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl753x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   N22_DHRYSTONE   TL_PLATFORM_SDK_753X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl753x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -1831,9 +2105,7 @@
         "common/usb_dbg",
         "demo/vendor/N22_STimer_Demo",
         "demo/vendor/common/common",
-        "demo/vendor/common/tl753x/calibration",
-        "demo/vendor/common/tl753x/exception.c",
-        "demo/vendor/common/tl753x/exception_n22.c"
+        "demo/vendor/common/tl753x/calibration"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -1908,7 +2180,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl753x/drivers/lib"
@@ -1927,15 +2200,16 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl753x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   N22_STIMER_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl753x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl753x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   N22_STIMER_Demo   TL_PLATFORM_SDK_753X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl753x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -1967,9 +2241,7 @@
         "common/usb_dbg",
         "demo/vendor/N22_Test_Demo",
         "demo/vendor/common/common",
-        "demo/vendor/common/tl753x/calibration",
-        "demo/vendor/common/tl753x/exception.c",
-        "demo/vendor/common/tl753x/exception_n22.c"
+        "demo/vendor/common/tl753x/calibration"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -2044,7 +2316,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl753x/drivers/lib"
@@ -2063,15 +2336,16 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl753x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   N22_Test_Demo_Booloader_By_DMA"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl753x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl753x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   N22_Test_Demo_Booloader_By_DMA   TL_PLATFORM_SDK_753X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl753x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -2103,9 +2377,7 @@
         "common/usb_dbg",
         "demo/vendor/N22_Test_Demo",
         "demo/vendor/common/common",
-        "demo/vendor/common/tl753x/calibration",
-        "demo/vendor/common/tl753x/exception.c",
-        "demo/vendor/common/tl753x/exception_n22.c"
+        "demo/vendor/common/tl753x/calibration"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -2180,7 +2452,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl753x/drivers/lib"
@@ -2199,15 +2472,16 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl753x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   N22_Test_Demo_Booloader_By_N22_MCU"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl753x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl753x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   N22_Test_Demo_Booloader_By_N22_MCU   TL_PLATFORM_SDK_753X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl753x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -2239,9 +2513,7 @@
         "common/usb_dbg",
         "demo/vendor/N22_Timer_BB_Demo",
         "demo/vendor/common/common",
-        "demo/vendor/common/tl753x/calibration",
-        "demo/vendor/common/tl753x/exception.c",
-        "demo/vendor/common/tl753x/exception_n22.c"
+        "demo/vendor/common/tl753x/calibration"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -2316,7 +2588,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl753x/drivers/lib"
@@ -2335,15 +2608,16 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl753x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   N22_Timer_BB_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl753x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl753x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   N22_Timer_BB_Demo   TL_PLATFORM_SDK_753X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl753x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -2375,9 +2649,7 @@
         "common/usb_dbg",
         "demo/vendor/PKE_Demo/PKE_Demo_Telink_2023Q3-v1.1.9-a/PKE_Demo",
         "demo/vendor/common/common",
-        "demo/vendor/common/tl753x/calibration",
-        "demo/vendor/common/tl753x/exception.c",
-        "demo/vendor/common/tl753x/exception_n22.c"
+        "demo/vendor/common/tl753x/calibration"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -2453,7 +2725,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl753x/drivers/lib"
@@ -2472,15 +2745,16 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl753x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   PKE_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl753x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl753x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   PKE_Demo   TL_PLATFORM_SDK_753X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl753x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -2512,9 +2786,7 @@
         "common/usb_dbg",
         "demo/vendor/PWM_DEMO",
         "demo/vendor/common/common",
-        "demo/vendor/common/tl753x/calibration",
-        "demo/vendor/common/tl753x/exception.c",
-        "demo/vendor/common/tl753x/exception_n22.c"
+        "demo/vendor/common/tl753x/calibration"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -2590,7 +2862,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl753x/drivers/lib"
@@ -2609,15 +2882,16 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl753x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   PWM_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl753x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl753x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   PWM_Demo   TL_PLATFORM_SDK_753X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl753x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -2649,9 +2923,7 @@
         "common/usb_dbg",
         "demo/vendor/QDEC_Demo",
         "demo/vendor/common/common",
-        "demo/vendor/common/tl753x/calibration",
-        "demo/vendor/common/tl753x/exception.c",
-        "demo/vendor/common/tl753x/exception_n22.c"
+        "demo/vendor/common/tl753x/calibration"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -2727,7 +2999,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl753x/drivers/lib"
@@ -2746,15 +3019,16 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl753x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   QDEC_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl753x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl753x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   QDEC_Demo   TL_PLATFORM_SDK_753X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl753x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -2786,9 +3060,7 @@
         "common/usb_dbg",
         "demo/vendor/SKE_Demo/SKE_Demo_v1.1.9/SKE_Demo",
         "demo/vendor/common/common",
-        "demo/vendor/common/tl753x/calibration",
-        "demo/vendor/common/tl753x/exception.c",
-        "demo/vendor/common/tl753x/exception_n22.c"
+        "demo/vendor/common/tl753x/calibration"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -2864,7 +3136,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl753x/drivers/lib"
@@ -2883,15 +3156,16 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl753x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   SKE_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl753x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl753x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   SKE_Demo   TL_PLATFORM_SDK_753X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl753x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -2923,9 +3197,7 @@
         "common/usb_dbg",
         "demo/vendor/SPI_Demo/SPI_V1.1/SPI_Demo",
         "demo/vendor/common/common",
-        "demo/vendor/common/tl753x/calibration",
-        "demo/vendor/common/tl753x/exception.c",
-        "demo/vendor/common/tl753x/exception_n22.c"
+        "demo/vendor/common/tl753x/calibration"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -3001,7 +3273,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl753x/drivers/lib"
@@ -3020,15 +3293,16 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl753x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   SPI_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl753x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl753x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   SPI_Demo   TL_PLATFORM_SDK_753X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl753x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -3060,9 +3334,7 @@
         "common/usb_dbg",
         "demo/vendor/STimer_Demo",
         "demo/vendor/common/common",
-        "demo/vendor/common/tl753x/calibration",
-        "demo/vendor/common/tl753x/exception.c",
-        "demo/vendor/common/tl753x/exception_n22.c"
+        "demo/vendor/common/tl753x/calibration"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -3138,7 +3410,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl753x/drivers/lib"
@@ -3157,15 +3430,16 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl753x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   STIMER_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl753x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl753x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   STIMER_Demo   TL_PLATFORM_SDK_753X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl753x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -3197,9 +3471,7 @@
         "common/usb_dbg",
         "demo/vendor/Timer_Demo",
         "demo/vendor/common/common",
-        "demo/vendor/common/tl753x/calibration",
-        "demo/vendor/common/tl753x/exception.c",
-        "demo/vendor/common/tl753x/exception_n22.c"
+        "demo/vendor/common/tl753x/calibration"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -3275,7 +3547,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl753x/drivers/lib"
@@ -3294,15 +3567,16 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl753x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   TIMER_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl753x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl753x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   TIMER_Demo   TL_PLATFORM_SDK_753X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl753x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -3334,9 +3608,7 @@
         "common/usb_dbg",
         "demo/vendor/TRNG_Demo",
         "demo/vendor/common/common",
-        "demo/vendor/common/tl753x/calibration",
-        "demo/vendor/common/tl753x/exception.c",
-        "demo/vendor/common/tl753x/exception_n22.c"
+        "demo/vendor/common/tl753x/calibration"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -3412,7 +3684,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl753x/drivers/lib"
@@ -3431,15 +3704,16 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl753x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   TRNG_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl753x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl753x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   TRNG_Demo   TL_PLATFORM_SDK_753X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl753x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -3471,9 +3745,7 @@
         "common/usb_dbg",
         "demo/vendor/UART_DEMO/UART_V1.0",
         "demo/vendor/common/common",
-        "demo/vendor/common/tl753x/calibration",
-        "demo/vendor/common/tl753x/exception.c",
-        "demo/vendor/common/tl753x/exception_n22.c"
+        "demo/vendor/common/tl753x/calibration"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -3549,7 +3821,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl753x/drivers/lib"
@@ -3568,15 +3841,16 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl753x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   UART_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl753x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl753x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   UART_Demo   TL_PLATFORM_SDK_753X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl753x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -3606,9 +3880,7 @@
         "common",
         "demo/vendor/USB0_Demo",
         "demo/vendor/common/common",
-        "demo/vendor/common/tl753x/calibration",
-        "demo/vendor/common/tl753x/exception.c",
-        "demo/vendor/common/tl753x/exception_n22.c"
+        "demo/vendor/common/tl753x/calibration"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -3684,7 +3956,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl753x/drivers/lib"
@@ -3703,15 +3976,16 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl753x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   USB0_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl753x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl753x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   USB0_Demo   TL_PLATFORM_SDK_753X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl753x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"

@@ -157,6 +157,16 @@ void rf_emi_tx_burst_setup(rf_mode_e rf_mode, rf_power_level_e power_level, sign
 void rf_phy_test_prbs9(unsigned char *p, int n);
 
 /**
+ * @brief      Generate pseudo-random packets using PRBS11 (x^11 + x^9 + 1).
+ * @param[in] *p - the address of random packets.
+ * @param[in]  n - the number of random packets.
+ * @return     none
+ * @note       PRBS11 polynomial: x^11 + x^9 + 1 (LFSR taps: 11 and 9).
+ *             Initial state (seed) must be non-zero (default: 0x7FF).
+ */
+void rf_phy_test_prbs11(unsigned char *p, int n);
+
+/**
  * @brief      This function serves to generate random packets that need to be sent in burst mode
  * @param[in] *p - the address of random packets.
  * @param[in]  n - the number of random packets.

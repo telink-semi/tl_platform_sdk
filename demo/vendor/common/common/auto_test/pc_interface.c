@@ -21,7 +21,7 @@
  *          limitations under the License.
  *
  *******************************************************************************************************/
-#if !defined(MCU_CORE_TL523X)
+
 #include "pc_interface.h"
 #if COMMUNICATION_PROTOCOL == TEST_COMMUNICATION_PROTOCOL
 unsigned char command_buff[4 * COMMAND_BUFF_SIZE];
@@ -31,6 +31,9 @@ unsigned char command_buff[COMMAND_BUFF_CNT][COMMAND_BUFF_SIZE];
 unsigned char result_buff[RESULT_BUFF_CNT][RESULT_BUFF_SIZE];
 unsigned char para_buff[COMMAND_BUFF_SIZE];
 
+#if (defined(MCU_CORE_TL781X) || defined(MCU_CORE_TL325X) || defined(MCU_CORE_TL611X))
+#include "string.h"
+#endif
 volatile unsigned char par_addr[20] __attribute__((aligned(4)));
 
 #if defined(MCU_CORE_B91) || defined(MCU_CORE_B92)
@@ -193,6 +196,7 @@ int result_buff_write(unsigned char *data, unsigned char length)
 
     autotest_package_t_ptr para = (autotest_package_t_ptr)temp_buff;
     memcpy(para->payload, data, length);
+
     para->payload_length = length;
 
     unsigned short crc16 = crc_16(temp_buff, length);
@@ -215,4 +219,4 @@ int result_buff_write(unsigned char *data, unsigned char length)
         return i;
     }
 }
-#endif
+

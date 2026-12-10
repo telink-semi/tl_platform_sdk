@@ -382,10 +382,11 @@ for (i = 0; i < MULTITHREAD; i++) {
             coremark_result = default_num_contexts * results[0].iterations / time_in_secs(total_time);
 #else
         if (known_id==3) {
-            printf("CoreMark 1.0 : %d / %s %s",(default_num_contexts*results[0].iterations*1000)/(time_in_secs(total_time)*1000),COMPILER_VERSION,COMPILER_FLAGS);
+            /* no FPU: report the score scaled by 1000, e.g. 3333 means 3.333 */
+            coremark_result = (int)time_score_x1000(total_time, default_num_contexts * results[0].iterations);
 
-            coremark_result = (default_num_contexts*results[0].iterations*1000)/(time_in_secs(total_time)*1000);
-#endif
+            printf("CoreMark 1.0 : %d / %s %s",coremark_result,COMPILER_VERSION,COMPILER_FLAGS);
+    #endif
     #if defined(MEM_LOCATION) && !defined(MEM_LOCATION_UNSPEC)
             printf(" / %s", MEM_LOCATION);
     #else

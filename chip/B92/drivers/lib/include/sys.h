@@ -219,7 +219,16 @@ extern unsigned int g_chip_version;
  * @brief      This function reboot mcu.
  * @return     none
  */
-_attribute_text_sec_ void sys_reboot(void);
+_attribute_text_sec_ void tlk_sys_reboot(void);
+
+/*
+ * Backward-compatible alias: map the old name "sys_reboot" to "tlk_sys_reboot" so that the
+ * shared SDK/demo code which still calls sys_reboot() keeps building for B92.
+ * Remove this macro once all callers are updated to call tlk_sys_reboot() directly.
+ */
+#ifndef sys_reboot
+#define sys_reboot  tlk_sys_reboot
+#endif
 
 /**
  * @brief      This function reboot mcu.
@@ -246,6 +255,7 @@ _attribute_ram_code_sec_noinline_ void sys_reboot_ram(void);
  *              When this time is adjusted to meet the crystal oscillator requirements, it will not reboot.
  */
 void sys_init(power_mode_e power_mode, vbat_type_e vbat_v, gpio_voltage_e gpio_v, cap_typedef_e cap);
+
 /**
  * @brief      This function performs a series of operations of writing digital or analog registers
  *             according to a command table

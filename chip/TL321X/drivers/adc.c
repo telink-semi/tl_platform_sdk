@@ -259,6 +259,8 @@ void adc_power_on(void)
  */
 void adc_power_off(void)
 {
+    adc_dig_clk_dis();  
+    adc_reset();
     analog_write_reg8(areg_adc_pga_ctrl, (analog_read_reg8(areg_adc_pga_ctrl) | FLD_SAR_ADC_POWER_DOWN));
 }
 

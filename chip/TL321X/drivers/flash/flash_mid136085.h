@@ -25,7 +25,9 @@
 #define __MID136085_H__
 
 /*
- * @brief     MID = 0x136085 Flash include P25Q40SU.
+ * @brief     MID = 0x136085, shared by P25Q40SU and P25Q40TU (JEDEC ID 85h/60h/13h for both).
+ * @note      P25Q40TU is supported by this driver. On P25Q40TU the configure register bit2
+ *            (FLASH_WRITE_CONFIGURE_WPS_MID136085) is reserved/read-only, so writing it has no effect.
  */
 
 
@@ -118,7 +120,7 @@ typedef enum
  */
 typedef enum
 {
-    FLASH_WRITE_CONFIGURE_WPS_MID136085 = 0x04,
+    FLASH_WRITE_CONFIGURE_WPS_MID136085 = 0x04, //reserved bit on P25Q40TU, writing it has no effect
 } mid136085_write_config_bit_e;
 
 /**
@@ -149,6 +151,9 @@ unsigned short flash_read_status_mid136085(void);
  *              Risk description: When the chip power supply voltage is relatively low, due to the unstable power supply,
  *              there may be a risk of error in the operation of the flash (especially for the write and erase operations.
  *              If an abnormality occurs, the firmware and user data may be rewritten, resulting in the final Product failure)
+ *
+ *              Attention: The erase/write endurance of the status registers is 100,000 cycles, and read operations do not affect the endurance.
+ *              Exceeding this limit may cause the status register data to be stored incorrectly, please avoid unnecessary frequent writes.
  */
 unsigned char flash_write_status_mid136085(unsigned short data, unsigned int mask);
 
@@ -165,6 +170,9 @@ unsigned char flash_write_status_mid136085(unsigned short data, unsigned int mas
  *              Risk description: When the chip power supply voltage is relatively low, due to the unstable power supply,
  *              there may be a risk of error in the operation of the flash (especially for the write and erase operations.
  *              If an abnormality occurs, the firmware and user data may be rewritten, resulting in the final Product failure)
+ *
+ *              Attention: The erase/write endurance of the status registers is 100,000 cycles, and read operations do not affect the endurance.
+ *              Exceeding this limit may cause the status register data to be stored incorrectly, please avoid unnecessary frequent writes.
  */
 unsigned char flash_lock_mid136085(unsigned int data);
 
@@ -180,6 +188,9 @@ unsigned char flash_lock_mid136085(unsigned int data);
  *              Risk description: When the chip power supply voltage is relatively low, due to the unstable power supply,
  *              there may be a risk of error in the operation of the flash (especially for the write and erase operations.
  *              If an abnormality occurs, the firmware and user data may be rewritten, resulting in the final Product failure)
+ *
+ *              Attention: The erase/write endurance of the status registers is 100,000 cycles, and read operations do not affect the endurance.
+ *              Exceeding this limit may cause the status register data to be stored incorrectly, please avoid unnecessary frequent writes.
  */
 unsigned char flash_unlock_mid136085(void);
 

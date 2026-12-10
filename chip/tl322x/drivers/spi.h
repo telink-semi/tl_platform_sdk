@@ -1587,6 +1587,21 @@ void spi_slave_set_pin(sspi_pin_config_t *spi_pin_config);
 void spi_master_init(spi_sel_e spi_sel, unsigned short div_clock, spi_mode_type_e mode);
 
 /**
+ * @brief       This function serves to get the SPI clock actually configured in hardware.
+ * @param[in]   spi_sel     - the spi module.
+ * @return      the actual SPI clock in Hz; 0 means the clock divider is invalid.
+ * @note        - spi_clk = src_clk / div, all derived from registers, so it stays correct
+ *                even if the clock source is switched after spi_master_init().
+ *              - div_in_sel: 0:rc24m(24M) 1:xtl 24M 2:pll(sys_clk.pll_clk) 3:reserved
+ *              - rc24m is nominal 24M but inaccurate, calibrate it before relying on this value.
+ *              - div==0 means the divider is invalid -> return 0. It can not be used to tell
+ *                whether spi_master_init() has been called, because the reset value is not 0.
+ *              - Only meaningful for the master: for the slave the register holds the internal
+ *                module clock, while the SCLK is provided by the external master.
+ */
+unsigned int spi_get_baudrate(spi_sel_e spi_sel);
+
+/**
  * @brief       This function configures the clock and working mode for SPI interface.
  * @param[in]   spi_sel - the spi module.
  * @param[in]   mode    - the selected working mode of SPI module.

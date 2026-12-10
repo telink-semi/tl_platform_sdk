@@ -29,6 +29,17 @@ extern "C"
 #endif
 #include "driver.h"
 
+/*Unified interrupt controller operations: tl325x use a Nuclei core with a CLIC interrupt controller, the other chips use a PLIC. */
+#if defined(MCU_CORE_TL325X)
+    #define GPIO_IRQ_INIT()              clic_init()
+    #define GPIO_IRQ_ENABLE(irq)         clic_interrupt_enable(irq)
+    #define GPIO_ISR_REGISTER(func, irq) CLIC_ISR_REGISTER(func, irq)
+#else
+    #define GPIO_IRQ_INIT()
+    #define GPIO_IRQ_ENABLE(irq)         plic_interrupt_enable(irq)
+    #define GPIO_ISR_REGISTER(func, irq) PLIC_ISR_REGISTER(func, irq)
+#endif
+
 #define NORMAL_MODE 1
 #define TEST_MODE   2 // For internal testing, users need not care
 #define DEMO_MODE   NORMAL_MODE
@@ -48,7 +59,7 @@ extern "C"
  */
         #define GPIO_MODE GPIO_IRQ
 
-    #elif defined(MCU_CORE_TL321X) || defined(MCU_CORE_TL751X) || defined(MCU_CORE_TL322X) || defined(MCU_CORE_TL323X) || defined(MCU_CORE_TL521X) || defined(MCU_CORE_TL523X) || defined(MCU_CORE_TL753X)
+    #elif defined(MCU_CORE_TL321X) || defined(MCU_CORE_TL751X) || defined(MCU_CORE_TL322X) || defined(MCU_CORE_TL323X) || defined(MCU_CORE_TL521X) || defined(MCU_CORE_TL523X) || defined(MCU_CORE_TL753X) || defined(MCU_CORE_TL325X)
 
         //GPIO_MODE can be configured as GPIO_IRQ0~7, 8 interrupts can be used at the same time.
         #define GPIO_IRQ_NUM0 6

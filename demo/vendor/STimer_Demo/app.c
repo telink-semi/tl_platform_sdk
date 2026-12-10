@@ -37,7 +37,7 @@ volatile unsigned int stimer_cnt = 0;
 volatile unsigned int stimer_irq_cnt = 0;
 
 
-#if defined(MCU_CORE_TL721X) || defined(MCU_CORE_TL321X) || defined(MCU_CORE_TL322X) || defined(MCU_CORE_TL323X) || defined(MCU_CORE_TL521X)
+#if defined(MCU_CORE_TL721X) || defined(MCU_CORE_TL321X) || defined(MCU_CORE_TL322X) || defined(MCU_CORE_TL323X) || defined(MCU_CORE_TL521X) || defined(MCU_CORE_TL325X) || defined(MCU_CORE_TL781X)
     #define CAPT_DMA_CNT 200
 volatile unsigned int curr_capt_val                                                   = 0;
 volatile unsigned int last_capt_val                                                   = 0;
@@ -58,34 +58,15 @@ enum
     CLOCK_PWM_CLOCK_1US = (CLOCK_PWM_CLOCK_1S / 1000000),
 };
 
-    #if defined(MCU_CORE_TL322X)
 void stimer_set_pwm0(void)
 {
-    //PB0 A20---PWM1
-    write_reg8(GPIO_BASE_ADDR + 0x16, 0xfe);
-    write_reg8(GPIO_BASE_ADDR + 0xb8, 0x01);
-
-    write_reg8(REG_PWM_BASE + 0x10, 0x10);
-    write_reg8(REG_PWM_BASE + 0x11, 0x00);
-    write_reg8(REG_PWM_BASE + 0x12, 0x00);
-
-    write_reg16(REG_PWM_BASE + 0x30, 0x0099); //TCMP
-    write_reg16(REG_PWM_BASE + 0x32, 0x00ff); //TMAX
-    write_reg8(REG_PWM_BASE + 0x34, 0x20);    //PHASE
-
-    write_reg8(REG_PWM_BASE + 0x1c, 0xff);
-}
-    #else
-void stimer_set_pwm0(gpio_func_pin_e pin)
-{
-    pwm_set_pin(pin, PWM0);
+    pwm_set_pin(PWM0_PIN, PWM0_FUNC);
     pwm_set_clk((unsigned char)(sys_clk.pclk * 1000 * 1000 / PWM_PCLK_SPEED - 1));
     pwm_set_pwm0_mode(PWM_NORMAL_MODE);
     pwm_set_tcmp(PWM0_ID, 100 * CLOCK_PWM_CLOCK_1US);
     pwm_set_tmax(PWM0_ID, 800 * CLOCK_PWM_CLOCK_1US);
     pwm_start(FLD_PWM0_EN);
 }
-    #endif
 
 #endif
 
@@ -108,7 +89,6 @@ void user_init(void)
     gpio_set_low_level(LED3);
     gpio_set_low_level(LED4);
 
-
 #if N22_TEST
     sys_n22_init(N22_FW_DOWNLOAD_FLASH_ADDR);
     sys_n22_start();
@@ -118,7 +98,7 @@ void user_init(void)
     sys_dsp_start();
 #endif
 
-#if defined(MCU_CORE_TL721X) || defined(MCU_CORE_TL321X) || defined(MCU_CORE_TL322X) || defined(MCU_CORE_TL323X) || defined(MCU_CORE_TL521X)
+#if defined(MCU_CORE_TL721X) || defined(MCU_CORE_TL321X) || defined(MCU_CORE_TL322X) || defined(MCU_CORE_TL323X) || defined(MCU_CORE_TL521X) || defined(MCU_CORE_TL325X) || defined(MCU_CORE_TL781X)
     gpio_function_en(INPUT_CAPT_PIN);
     gpio_input_en(INPUT_CAPT_PIN);
     gpio_output_dis(INPUT_CAPT_PIN);
@@ -126,22 +106,32 @@ void user_init(void)
 
 #if (!(defined(MCU_CORE_TL7518) || defined(MCU_CORE_TL751X) || defined(MCU_CORE_TL322X) || defined(MCU_CORE_TL753X) || defined(MCU_CORE_TL522X))) && ((STIMER_MODE == STIMER_IRQ) || (STIMER_MODE == STIMER_TIMEOUT_IRQ))
     stimer_set_irq_capture(stimer_get_tick() + SYSTEM_TIMER_TICK_1S); //set capture tick
-    #if defined(MCU_CORE_TL721X) || defined(MCU_CORE_TL321X)|| defined(MCU_CORE_TL323X) || defined(MCU_CORE_TL521X)||defined(MCU_CORE_TL523X)
+    #if defined(MCU_CORE_TL721X) || defined(MCU_CORE_TL321X)|| defined(MCU_CORE_TL323X) || defined(MCU_CORE_TL521X)||defined(MCU_CORE_TL523X) || defined(MCU_CORE_TL325X) || defined(MCU_CORE_TL781X)
     stimer_set_irq_mask(FLD_SYSTEM_IRQ_MASK);                         //irq enable
     #else
     stimer_set_irq_mask(FLD_SYSTEM_IRQ);
     #endif
+#if defined(MCU_CORE_TL325X) || defined(MCU_CORE_TL781X)
+    clic_init();
+    clic_interrupt_enable(IRQ_SYSTIMER);
+#else
     plic_interrupt_enable(IRQ_SYSTIMER);
+#endif
     core_interrupt_enable();
 
-#elif ((defined(MCU_CORE_TL7518) || defined(MCU_CORE_TL751X) || defined(MCU_CORE_TL322X) || defined(MCU_CORE_TL753X) || defined(MCU_CORE_TL522X) ) && (STIMER_MODE == STIMER_IRQ_D25) || (STIMER_MODE == STIMER_TIMEOUT_IRQ))
+#elif ((defined(MCU_CORE_TL7518) || defined(MCU_CORE_TL751X) || defined(MCU_CORE_TL322X) || defined(MCU_CORE_TL753X) || defined(MCU_CORE_TL522X) || defined(MCU_CORE_TL652X) || defined(MCU_CORE_TL652XT) ) && (STIMER_MODE == STIMER_IRQ_D25) || (STIMER_MODE == STIMER_TIMEOUT_IRQ))
     stimer_set_irq_capture_d25f(stimer_get_tick() + SYSTEM_TIMER_TICK_1S); //set capture tick
     #if defined(MCU_CORE_TL322X)|| defined(MCU_CORE_TL753X) || defined(MCU_CORE_TL522X)
     stimer_set_irq_mask_d25f(FLD_SYSTEM_IRQ_MASK_D25F);
     #else
     stimer_set_irq_mask(FLD_SYSTEM_IRQ_D25F); //irq enable
     #endif
+#if defined(MCU_CORE_TL652X) || defined(MCU_CORE_TL652XT)
+    clic_init();
+    clic_interrupt_enable(IRQ_SYSTIMER);
+#else
     plic_interrupt_enable(IRQ_SYSTIMER);
+#endif
     core_interrupt_enable();
 
 #elif ((defined(MCU_CORE_TL7518) || defined(MCU_CORE_TL751X)|| defined(MCU_CORE_TL322X)|| defined(MCU_CORE_TL753X) || defined(MCU_CORE_TL522X)) && (STIMER_MODE == STIMER_IRQ_D25_N22_DSP))
@@ -171,13 +161,16 @@ void user_init(void)
 
 #elif (!defined(MCU_CORE_TL523X) && (STIMER_MODE == STIMER_SET_32K_TICK))
     clock_set_32k_tick(clock_get_32k_tick() + 32000); //1s
-    #if defined(MCU_CORE_B91)||defined(MCU_CORE_B92)||defined(MCU_CORE_TL322X)
+    #if defined(MCU_CORE_B91)||defined(MCU_CORE_B92)||defined(MCU_CORE_TL781X)||defined(MCU_CORE_TL325X)
     pm_clr_irq_status(WAKEUP_STATUS_ALL);
     #else
     pm_clr_irq_status(FLD_WAKEUP_STATUS_ALL);
     #endif
 
-    #if defined(MCU_CORE_B91)
+    #if defined(MCU_CORE_TL781X)||defined(MCU_CORE_TL325X)
+    clic_init();
+    clic_interrupt_enable(IRQ_PM_TM);
+    #elif defined(MCU_CORE_B91)
     plic_interrupt_enable(IRQ_PM_TM);
     #else
     plic_interrupt_enable(IRQ_PM_IRQ);
@@ -187,13 +180,18 @@ void user_init(void)
 #elif (!defined(MCU_CORE_B91)) && (STIMER_MODE == STIMER_SET_32K_TICK_LVL)
     clock_set_32k_tick(clock_get_32k_tick() + 32000); //1s
     pm_set_wakeup_src(PM_WAKEUP_TIMER);
-    #if defined(MCU_CORE_B92)||defined(MCU_CORE_TL322X)
+    #if defined(MCU_CORE_B92)
     pm_clr_irq_status(WAKEUP_STATUS_ALL);
     #else
     pm_clr_irq_status(FLD_WAKEUP_STATUS_ALL);
     #endif
 
+    #if defined(MCU_CORE_TL325X)||defined(MCU_CORE_TL781X)
+    clic_init();
+    clic_interrupt_enable(IRQ_PM_WKUP_SYNC);
+    #else
     plic_interrupt_enable(IRQ_PM_LVL);
+    #endif
     core_interrupt_enable();
 
 #elif (STIMER_MODE == STIMER_TRACK_32K_TICK)
@@ -204,21 +202,25 @@ void user_init(void)
     stimer_set_32k_track_cnt(STIMER_TRACK_32KCNT_16);
     stimer_track_32k_value = SYSTEM_TIMER_TICK_1MS / 32 * g_track_32kcnt;
     delay_ms(1000);
-    #if defined(MCU_CORE_TL721X)|| defined(MCU_CORE_TL321X)|| defined(MCU_CORE_TL323X) || defined(MCU_CORE_TL521X)|| defined(MCU_CORE_TL523X)
+    #if defined(MCU_CORE_TL721X)|| defined(MCU_CORE_TL321X)|| defined(MCU_CORE_TL323X) || defined(MCU_CORE_TL521X)|| defined(MCU_CORE_TL523X) || defined(MCU_CORE_TL325X) || defined(MCU_CORE_TL781X)
     stimer_set_irq_mask(FLD_SYSTEM_IRQ_32K_CAL_MASK);
     #elif defined(MCU_CORE_TL322X)|| defined(MCU_CORE_TL753X)
     stimer_set_irq_mask_d25f(FLD_SYSTEM_IRQ_32K_CAL_MASK);
     #else
     stimer_set_irq_mask(FLD_SYSTEM_32K_IRQ);
     #endif
-#if !defined(MCU_CORE_TL523X)
+#if defined(MCU_CORE_TL325X) || defined(MCU_CORE_TL781X)
+    clic_init();
+    clic_interrupt_enable(IRQ_SYSTIMER);
+#elif !defined(MCU_CORE_TL523X)
     plic_interrupt_enable(IRQ_SYSTIMER);
 #else
     plic_interrupt_enable(IRQ_SYSTEM_TIMER_OR);
 #endif
+
     core_interrupt_enable();
 
-#elif (defined(MCU_CORE_TL721X) || defined(MCU_CORE_TL321X) || defined(MCU_CORE_TL322X) || defined(MCU_CORE_TL323X) || defined(MCU_CORE_TL521X)) && (STIMER_MODE == STIMER_INPUT_CAPTURE)
+#elif (defined(MCU_CORE_TL721X) || defined(MCU_CORE_TL321X) || defined(MCU_CORE_TL322X) || defined(MCU_CORE_TL323X) || defined(MCU_CORE_TL521X) || defined(MCU_CORE_TL325X) || defined(MCU_CORE_TL781X)) && (STIMER_MODE == STIMER_INPUT_CAPTURE)
     stimer_set_input_capt_pin(INPUT_CAPT_PIN, CAPT_RISING_EDGE);
     #if defined(MCU_CORE_TL322X)
     stimer_set_irq_mask_d25f(FLD_SYSTEM_CAPT_IRQ_MASK | FLD_SYSTEM_OVERFLOW_IRQ_MASK);
@@ -226,20 +228,21 @@ void user_init(void)
     stimer_set_irq_mask(FLD_SYSTEM_CAPT_IRQ_MASK | FLD_SYSTEM_OVERFLOW_IRQ_MASK);
     #endif
 
+#if defined(MCU_CORE_TL325X) || defined(MCU_CORE_TL781X)
+    clic_init();
+    clic_interrupt_enable(IRQ_SYSTIMER);
+#else
     plic_interrupt_enable(IRQ_SYSTIMER);
+#endif
     core_interrupt_enable();
     stimer_set_input_capt_enable();
     /**
      * Select pwm0 as the trigger signal for the stimer input capture function.
      * The pwm output waveform passes through gpio, generating the gpio trigger signal, triggering the stimer input capture function.
      */
-    #if defined(MCU_CORE_TL322X)
     stimer_set_pwm0();
-    #else
-    stimer_set_pwm0(PWM0_PIN);
-    #endif
 
-#elif (defined(MCU_CORE_TL721X) || defined(MCU_CORE_TL321X) || defined(MCU_CORE_TL322X) || defined(MCU_CORE_TL323X) || defined(MCU_CORE_TL521X)) && (STIMER_MODE == STIMER_INPUT_CAPTURE_DMA)
+#elif (defined(MCU_CORE_TL721X) || defined(MCU_CORE_TL321X) || defined(MCU_CORE_TL322X) || defined(MCU_CORE_TL323X) || defined(MCU_CORE_TL521X) || defined(MCU_CORE_TL325X) || defined(MCU_CORE_TL781X)) && (STIMER_MODE == STIMER_INPUT_CAPTURE_DMA)
     /**
      * It is recommended to enable DMA before enabling capture.
      * Otherwise, the signal may be captured but not read by DMA, which could result in a data overflow.
@@ -247,21 +250,22 @@ void user_init(void)
     stimer_set_input_capt_dma_config(CAPT_DMA_CHN);
     stimer_set_input_capt_value_dma(CAPT_DMA_CHN, stimer_capt_dma_buff, CAPT_DMA_CNT * 4);
     dma_set_irq_mask(CAPT_DMA_CHN, TC_MASK);
+#if defined(MCU_CORE_TL325X) || defined(MCU_CORE_TL781X)
+    clic_init();
+    clic_interrupt_enable(IRQ_DMA);
+#else
     plic_interrupt_enable(IRQ_DMA);
+#endif
     core_interrupt_enable();
     stimer_set_input_capt_pin(INPUT_CAPT_PIN, CAPT_RISING_EDGE);
     stimer_set_input_capt_enable();
     /**
      * Select pwm0 as the trigger signal for the system timer input capture function.
      */
-    #if defined(MCU_CORE_TL322X)
     stimer_set_pwm0();
-    #else
-    stimer_set_pwm0(PWM0_PIN);
-    #endif
 
 
-#elif (defined(MCU_CORE_TL721X) || defined(MCU_CORE_TL321X) || defined(MCU_CORE_TL322X) || defined(MCU_CORE_TL323X) || defined(MCU_CORE_TL521X)) && (STIMER_MODE == STIMER_INPUT_CAPTURE_DMA_LLP_MODE)
+#elif (defined(MCU_CORE_TL721X) || defined(MCU_CORE_TL321X) || defined(MCU_CORE_TL322X) || defined(MCU_CORE_TL323X) || defined(MCU_CORE_TL521X) || defined(MCU_CORE_TL325X) || defined(MCU_CORE_TL781X)) && (STIMER_MODE == STIMER_INPUT_CAPTURE_DMA_LLP_MODE)
     /**
      * It is recommended to enable DMA before enabling capture.
      * Otherwise, the signal may be captured but not read by DMA, which could result in a data overflow.
@@ -269,7 +273,12 @@ void user_init(void)
      */
     dma_set_irq_mask(CAPT_DMA_CHN, TC_MASK);
     dma_set_llp_irq_mode(CAPT_DMA_CHN, DMA_INTERRUPT_MODE);
+#if defined(MCU_CORE_TL325X) || defined(MCU_CORE_TL781X)
+    clic_init();
+    clic_interrupt_enable(IRQ_DMA);
+#else
     plic_interrupt_enable(IRQ_DMA);
+#endif
     core_interrupt_enable();
     stimer_set_input_capt_dma_chain_llp(CAPT_DMA_CHN, stimer_capt_dma0_buff, CAPT_DMA_CNT * 4, &stimer_dma_chain_cfg[0]);
     stimer_input_capt_dma_add_list_element(CAPT_DMA_CHN, stimer_capt_dma1_buff, CAPT_DMA_CNT * 4, &stimer_dma_chain_cfg[0], &stimer_dma_chain_cfg[1]);
@@ -279,11 +288,7 @@ void user_init(void)
     /**
      * Select pwm0 as the trigger signal for the system timer input capture function.
      */
-    #if defined(MCU_CORE_TL322X)
     stimer_set_pwm0();
-    #else
-    stimer_set_pwm0(PWM0_PIN);
-    #endif
 
 #endif
 }
@@ -362,20 +367,24 @@ void main_loop(void)
 
 #endif
 }
-
 #if (!(defined(MCU_CORE_TL7518) || defined(MCU_CORE_TL751X) || defined(MCU_CORE_TL322X) || defined(MCU_CORE_TL753X) || defined(MCU_CORE_TL522X))) && ((STIMER_MODE == STIMER_IRQ) || (STIMER_MODE == STIMER_TIMEOUT_IRQ))
 _attribute_ram_code_sec_ void stimer_irq_handler(void)
 {
     if (stimer_get_irq_status(FLD_SYSTEM_IRQ)) {
         gpio_toggle(LED2);
+
         stimer_clr_irq_status(FLD_SYSTEM_IRQ); //clr irq
         stimer_set_irq_capture(stimer_get_tick() + SYSTEM_TIMER_TICK_1S);
     }
 
 }
+#if defined(MCU_CORE_TL325X) || defined(MCU_CORE_TL781X)
+CLIC_ISR_REGISTER(stimer_irq_handler, IRQ_SYSTIMER)
+#else
 PLIC_ISR_REGISTER(stimer_irq_handler, IRQ_SYSTIMER)
+#endif
 
-#elif (defined(MCU_CORE_TL7518) || defined(MCU_CORE_TL751X) || defined(MCU_CORE_TL322X) || defined(MCU_CORE_TL753X) || defined(MCU_CORE_TL522X)) && ((STIMER_MODE == STIMER_IRQ_D25) || (STIMER_MODE == STIMER_IRQ_D25_N22_DSP) || (STIMER_MODE == STIMER_TIMEOUT_IRQ))
+#elif (defined(MCU_CORE_TL7518) || defined(MCU_CORE_TL751X) || defined(MCU_CORE_TL322X) || defined(MCU_CORE_TL753X) || defined(MCU_CORE_TL522X) || defined(MCU_CORE_TL652X) || defined(MCU_CORE_TL652XT)) && ((STIMER_MODE == STIMER_IRQ_D25) || (STIMER_MODE == STIMER_IRQ_D25_N22_DSP) || (STIMER_MODE == STIMER_TIMEOUT_IRQ))
 _attribute_ram_code_sec_ void stimer_irq_handler(void)
 {
     #if defined(MCU_CORE_TL322X)|| defined(MCU_CORE_TL753X) || defined(MCU_CORE_TL522X)
@@ -393,7 +402,11 @@ _attribute_ram_code_sec_ void stimer_irq_handler(void)
         stimer_set_irq_capture_d25f(stimer_get_tick() + SYSTEM_TIMER_TICK_1S);
     }
 }
-PLIC_ISR_REGISTER(stimer_irq_handler, IRQ_SYSTIMER)
+#if defined(MCU_CORE_TL652X) || defined(MCU_CORE_TL652XT)
+    CLIC_ISR_REGISTER(stimer_irq_handler, IRQ_SYSTIMER)
+#else
+    PLIC_ISR_REGISTER(stimer_irq_handler, IRQ_SYSTIMER)
+#endif
 
 #elif (!defined(MCU_CORE_TL523X) && (STIMER_MODE == STIMER_SET_32K_TICK))
 _attribute_ram_code_sec_ void pm_irq_handler(void)
@@ -404,9 +417,11 @@ _attribute_ram_code_sec_ void pm_irq_handler(void)
     }
     analog_write_reg8(0x64, 0xff);
 }
-    #if defined(MCU_CORE_B91)
+    #if defined(MCU_CORE_TL781X) || defined(MCU_CORE_TL325X)
+CLIC_ISR_REGISTER(pm_irq_handler, IRQ_PM_TM)
+    #elif defined(MCU_CORE_B91)
 PLIC_ISR_REGISTER(pm_irq_handler, IRQ_PM_TM)
-    #elif !defined(MCU_CORE_B91)
+    #else
 PLIC_ISR_REGISTER(pm_irq_handler, IRQ_PM_IRQ)
     #endif
 
@@ -419,7 +434,11 @@ _attribute_ram_code_sec_ void pm_level_irq_handler(void)
     }
     analog_write_reg8(0x64, 0xff);
 }
+#if defined(MCU_CORE_TL325X) || defined(MCU_CORE_TL781X)
+CLIC_ISR_REGISTER(pm_level_irq_handler, IRQ_PM_WKUP_SYNC)
+#else
 PLIC_ISR_REGISTER(pm_level_irq_handler, IRQ_PM_LVL)
+#endif
 
 #elif (STIMER_MODE == STIMER_TRACK_32K_TICK)
 _attribute_ram_code_sec_ void stimer_irq_handler(void)
@@ -447,12 +466,14 @@ _attribute_ram_code_sec_ void stimer_irq_handler(void)
         stimer_cnt++;
     }
 }
-#if !defined(MCU_CORE_TL523X)
-PLIC_ISR_REGISTER(stimer_irq_handler, IRQ_SYSTIMER)
-#else
+#if defined(MCU_CORE_TL325X) || defined(MCU_CORE_TL781X)
+CLIC_ISR_REGISTER(stimer_irq_handler, IRQ_SYSTIMER)
+#elif defined(MCU_CORE_TL523X)
 PLIC_ISR_REGISTER(stimer_irq_handler, IRQ_SYSTEM_TIMER_OR)
+#else
+PLIC_ISR_REGISTER(stimer_irq_handler, IRQ_SYSTIMER)
 #endif
-#elif (defined(MCU_CORE_TL721X) || defined(MCU_CORE_TL321X) || defined(MCU_CORE_TL322X)|| defined(MCU_CORE_TL323X) || defined(MCU_CORE_TL521X)) && (STIMER_MODE == STIMER_INPUT_CAPTURE)
+#elif (defined(MCU_CORE_TL721X) || defined(MCU_CORE_TL321X) || defined(MCU_CORE_TL322X)|| defined(MCU_CORE_TL323X) || defined(MCU_CORE_TL521X) || defined(MCU_CORE_TL325X) || defined(MCU_CORE_TL781X)) && (STIMER_MODE == STIMER_INPUT_CAPTURE)
 _attribute_ram_code_sec_ void stimer_irq_handler(void)
 {
     gpio_toggle(LED1);
@@ -468,7 +489,7 @@ _attribute_ram_code_sec_ void stimer_irq_handler(void)
     #else
             stimer_clr_irq_status(FLD_SYSTEM_IRQ_CAPT);
     #endif
-    #if defined(MCU_CORE_TL721X) || defined(MCU_CORE_TL323X)
+    #if defined(MCU_CORE_TL721X) || defined(MCU_CORE_TL323X) || defined(MCU_CORE_TL325X) || defined(MCU_CORE_TL781X)
             gpio_clr_irq_status(FLD_GPIO_IRQ_GPIO2RISC0_CLR);
     #else
             gpio_clr_irq_status(GPIO_IRQ_IRQ1);
@@ -481,7 +502,7 @@ _attribute_ram_code_sec_ void stimer_irq_handler(void)
     #else
             stimer_clr_irq_status(FLD_SYSTEM_IRQ_CAPT);
     #endif
-    #if defined(MCU_CORE_TL721X)|| defined(MCU_CORE_TL323X)
+    #if defined(MCU_CORE_TL721X)|| defined(MCU_CORE_TL323X) || defined(MCU_CORE_TL325X) || defined(MCU_CORE_TL781X)
             gpio_clr_irq_status(FLD_GPIO_IRQ_GPIO2RISC0_CLR);
     #else
             gpio_clr_irq_status(GPIO_IRQ_IRQ1);
@@ -506,7 +527,7 @@ _attribute_ram_code_sec_ void stimer_irq_handler(void)
             stimer_clr_irq_status(FLD_SYSTEM_IRQ_CAPT);
             stimer_clr_irq_status(FLD_SYSTEM_IRQ_OVERFLOW);
     #endif
-    #if defined(MCU_CORE_TL721X)|| defined(MCU_CORE_TL323X)
+    #if defined(MCU_CORE_TL721X)|| defined(MCU_CORE_TL323X) || defined(MCU_CORE_TL325X) || defined(MCU_CORE_TL781X)
             gpio_clr_irq_status(FLD_GPIO_IRQ_GPIO2RISC0_CLR);
     #else
             gpio_clr_irq_status(GPIO_IRQ_IRQ1);
@@ -518,9 +539,13 @@ _attribute_ram_code_sec_ void stimer_irq_handler(void)
         stimer_cnt++;
     }
 }
+#if defined(MCU_CORE_TL325X) || defined(MCU_CORE_TL781X)
+CLIC_ISR_REGISTER(stimer_irq_handler, IRQ_SYSTIMER)
+#else
 PLIC_ISR_REGISTER(stimer_irq_handler, IRQ_SYSTIMER)
+#endif
 
-#elif (defined(MCU_CORE_TL721X) || defined(MCU_CORE_TL321X) || defined(MCU_CORE_TL322X)|| defined(MCU_CORE_TL323X) || defined(MCU_CORE_TL521X)) && (STIMER_MODE == STIMER_INPUT_CAPTURE_DMA)
+#elif (defined(MCU_CORE_TL721X) || defined(MCU_CORE_TL321X) || defined(MCU_CORE_TL322X)|| defined(MCU_CORE_TL323X) || defined(MCU_CORE_TL521X) || defined(MCU_CORE_TL325X) || defined(MCU_CORE_TL781X)) && (STIMER_MODE == STIMER_INPUT_CAPTURE_DMA)
 void dma_irq_handler(void)
 {
     if (dma_get_tc_irq_status(CAPT_DMA_STATUS)) {
@@ -532,9 +557,13 @@ void dma_irq_handler(void)
         stimer_set_input_capt_value_dma(CAPT_DMA_CHN, stimer_capt_dma_buff, CAPT_DMA_CNT * 4);
     }
 }
+#if defined(MCU_CORE_TL325X) || defined(MCU_CORE_TL781X)
+CLIC_ISR_REGISTER(dma_irq_handler, IRQ_DMA)
+#else
 PLIC_ISR_REGISTER(dma_irq_handler, IRQ_DMA)
+#endif
 
-#elif (defined(MCU_CORE_TL721X) || defined(MCU_CORE_TL321X) || defined(MCU_CORE_TL322X)|| defined(MCU_CORE_TL323X) || defined(MCU_CORE_TL521X)) && (STIMER_MODE == STIMER_INPUT_CAPTURE_DMA_LLP_MODE)
+#elif (defined(MCU_CORE_TL721X) || defined(MCU_CORE_TL321X) || defined(MCU_CORE_TL322X)|| defined(MCU_CORE_TL323X) || defined(MCU_CORE_TL521X) || defined(MCU_CORE_TL325X) || defined(MCU_CORE_TL781X)) && (STIMER_MODE == STIMER_INPUT_CAPTURE_DMA_LLP_MODE)
 void dma_irq_handler(void)
 {
     if (dma_get_tc_irq_status(CAPT_DMA_STATUS)) {
@@ -545,5 +574,9 @@ void dma_irq_handler(void)
         }
     }
 }
+#if defined(MCU_CORE_TL325X) || defined(MCU_CORE_TL781X)
+CLIC_ISR_REGISTER(dma_irq_handler, IRQ_DMA)
+#else
 PLIC_ISR_REGISTER(dma_irq_handler, IRQ_DMA)
+#endif
 #endif

@@ -28,7 +28,7 @@
 unsigned char rx_packet[128 * 4] __attribute__((aligned(4)));
 unsigned char ble_tx_packet[48] __attribute__((aligned(4))) = {3, 0, 0, 0, 0, 10, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8, 0x9, 0xa, 0xb, 0xc, 0xd, 0xc, 0xf};
 
-    #define ASYM_PHY_ENABLE 0  //chip support:TL521X/TL522X
+    #define ASYM_PHY_ENABLE 0  //chip support:TL521X/TL652X/TL652XT
     #define TX_FIRST        1
     #define RX_FIRST        2
     #define RF_STRX_MODE    RX_FIRST
@@ -47,17 +47,26 @@ unsigned char ble_tx_packet[48] __attribute__((aligned(4))) = {3, 0, 0, 0, 0, 10
         #define BLE_ACTIVE_PIN   PTA_BLE_ACTIVE_PE3
         #define BLE_STATUS_PIN   PTA_BLE_STATUS_PE4
         #define WLAN_DENY_PIN    PTA_WLAN_DENY_PE5
-    #elif defined(MCU_CORE_TL322X) || defined(MCU_CORE_TL323X)
+    #elif defined(MCU_CORE_TL322X) || defined(MCU_CORE_TL323X) || defined(MCU_CORE_TL321X)
         #define PTA_NONE         0
         #define PTA_2WIRE        1
         #define PTA_3WIRE        2
         #define PTA_MODE         PTA_3WIRE
+    #if defined(MCU_CORE_TL321X)
+        #define WLAN_ACTIVE_PIN  GPIO_FC_PE0
+
+        #define BLE_PRIORITY_PIN GPIO_FC_PE1
+        #define BLE_ACTIVE_PIN   GPIO_FC_PE1
+        #define BLE_STATUS_PIN   GPIO_FC_PE2
+        #define WLAN_DENY_PIN    GPIO_FC_PE3
+    #else
         #define WLAN_ACTIVE_PIN  GPIO_FC_PB0
 
         #define BLE_PRIORITY_PIN GPIO_FC_PB1
         #define BLE_ACTIVE_PIN   GPIO_FC_PB1
         #define BLE_STATUS_PIN   GPIO_FC_PB2
         #define WLAN_DENY_PIN    GPIO_FC_PB3
+    #endif
     #endif
 
     #define TX_PKT_PAYLOAD 15
@@ -121,7 +130,7 @@ _attribute_ram_code_sec_noinline_ void rf_irq_handler(void)
 
     rf_clr_irq_status(FLD_RF_IRQ_ALL);
 }
-    #if defined(MCU_CORE_TL751X_N22)
+    #if defined(MCU_CORE_TL751X_N22) || defined(MCU_CORE_TL652X) || defined(MCU_CORE_TL652XT)
 CLIC_ISR_REGISTER(rf_irq_handler, IRQ_ZB_RT)
     #else
 PLIC_ISR_REGISTER(rf_irq_handler, IRQ_ZB_RT);
@@ -154,7 +163,7 @@ void user_init(void)
     ble_tx_packet[0]           = rf_tx_dma_len & 0xff;
     rf_set_rx_dma(rx_packet, RX_FIFO_NUM - 1, RX_FIFO_DEP);
     rf_set_tx_dma(2, 128);
-    #if defined(MCU_CORE_B91) || defined(MCU_CORE_TL322X)|| defined(MCU_CORE_TL323X)
+    #if defined(MCU_CORE_B91) || defined(MCU_CORE_TL322X) || defined(MCU_CORE_TL323X)|| defined(MCU_CORE_TL321X)
         #if (PTA_MODE == PTA_2WIRE)
     rf_2wire_pta_init(BLE_PRIORITY_PIN, WLAN_ACTIVE_PIN, PTA_BLE_PRIORITY_TRX);
         #elif (PTA_MODE == PTA_3WIRE)
@@ -163,7 +172,7 @@ void user_init(void)
     #endif
     #if (RF_STRX_MODE == TX_FIRST)
     core_interrupt_enable();
-        #if defined(MCU_CORE_TL751X_N22)
+        #if defined(MCU_CORE_TL751X_N22) || defined(MCU_CORE_TL652X) || defined(MCU_CORE_TL652XT)
     clic_init();
     clic_interrupt_enable(IRQ_ZB_RT);
         #else
@@ -190,7 +199,7 @@ void user_init(void)
 
     #elif (RF_STRX_MODE == RX_FIRST)
     core_interrupt_enable();
-        #if defined(MCU_CORE_TL751X_N22)
+        #if defined(MCU_CORE_TL751X_N22) || defined(MCU_CORE_TL652X) || defined(MCU_CORE_TL652XT)
     clic_init();
     clic_interrupt_enable(IRQ_ZB_RT);
         #else
@@ -206,6 +215,7 @@ void user_init(void)
 
     #if (ASYM_PHY_ENABLE)
     rf_set_ble_2M_mode();
+    rf_set_crc_config(RF_CRC_CONFIG_DEFAULT_PTR(0));
     rf_phy_switch_asymmetric(ASYM_2M_TO_1M,1);
     #endif
 
@@ -218,7 +228,7 @@ void main_loop(void)
     //  reg_rf_rx_timeout = SRX_WAITTIME_US;
     rf_set_rx_timeout(0xffff);
     while (1) {
-        #if defined(MCU_CORE_B91) || defined(MCU_CORE_TL322X)|| defined(MCU_CORE_TL323X)
+        #if defined(MCU_CORE_B91) || defined(MCU_CORE_TL322X) || defined(MCU_CORE_TL323X)|| defined(MCU_CORE_TL321X)
             #if (PTA_MODE == PTA_2WIRE)
         while (gpio_get_level((gpio_pin_e)WLAN_ACTIVE_PIN))
             ;
@@ -247,7 +257,7 @@ void main_loop(void)
                 timeout_cnt++;
                 break;
             }
-        #if defined(MCU_CORE_B91) || defined(MCU_CORE_TL322X)|| defined(MCU_CORE_TL323X)
+        #if defined(MCU_CORE_B91) || defined(MCU_CORE_TL322X) || defined(MCU_CORE_TL323X) || defined(MCU_CORE_TL321X)
             #if (PTA_MODE == PTA_3WIRE)
             else if (rf_get_irq_status(FLD_RF_IRQ_WIFI_DENY)) {
                 rf_clr_irq_status(FLD_RF_IRQ_WIFI_DENY);
@@ -262,7 +272,7 @@ void main_loop(void)
     #elif (RF_STRX_MODE == RX_FIRST)
 
     while (1) {
-        #if defined(MCU_CORE_B91) || defined(MCU_CORE_TL322X)|| defined(MCU_CORE_TL323X)
+        #if defined(MCU_CORE_B91) || defined(MCU_CORE_TL322X) || defined(MCU_CORE_TL323X) || defined(MCU_CORE_TL321X)
             #if (PTA_MODE == PTA_2WIRE)
         while (gpio_get_level((gpio_pin_e)WLAN_ACTIVE_PIN))
             ;
@@ -290,7 +300,7 @@ void main_loop(void)
                 timeout_cnt++;
                 break;
             }
-        #if defined(MCU_CORE_B91) || defined(MCU_CORE_TL322X)|| defined(MCU_CORE_TL323X)
+        #if defined(MCU_CORE_B91) || defined(MCU_CORE_TL322X) || defined(MCU_CORE_TL323X) || defined(MCU_CORE_TL321X)
             #if (PTA_MODE == PTA_3WIRE)
             else if (rf_get_irq_status(FLD_RF_IRQ_WIFI_DENY)) {
                 rf_clr_irq_status(FLD_RF_IRQ_WIFI_DENY);

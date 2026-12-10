@@ -1,0 +1,85 @@
+/********************************************************************************************************
+ * @file    flash_write_ac.link
+ *
+ * @brief   Link file of the flash erase/write image, see flash.h.
+ *
+ * @author  Driver Group
+ * @date    2024
+ *
+ * @par     Copyright (c) 2024, Telink Semiconductor (Shanghai) Co., Ltd. ("TELINK")
+ *
+ *          Licensed under the Apache License, Version 2.0 (the "License");
+ *          you may not use this file except in compliance with the License.
+ *          You may obtain a copy of the License at
+ *
+ *              http://www.apache.org/licenses/LICENSE-2.0
+ *
+ *          Unless required by applicable law or agreed to in writing, software
+ *          distributed under the License is distributed on an "AS IS" BASIS,
+ *          WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ *          See the License for the specific language governing permissions and
+ *          limitations under the License.
+ *
+ *******************************************************************************************************/
+/*
+ * The image starts at FLASH_WRITE_AC_ADDR.  The table must be first (the bootloader reaches
+ * it by absolute address), everything else follows.
+ *
+ * The image must not contain a .bss: it is copied to RAM as a plain binary, an uninitialized
+ * variable would keep whatever the RAM held before the download.
+ */
+ENTRY(flash_write_ac)
+SECTIONS
+{
+    /* Comes from the project configuration: its "Other linker flags" carry
+     * -Wl,--defsym=FLASH_WRITE_AC_ADDR=..., the same value it passes to flash.h.
+     * Not written here on purpose: one value for the compile and the link. */
+    . = FLASH_WRITE_AC_ADDR;
+
+    .flash_write_ac :
+    {
+        KEEP(*(.flash_write_ac))
+    }
+
+    .text :
+    {
+        *(.text .text.*)
+    }
+
+    .rodata :
+    {
+        *(.rodata .rodata.* .srodata .srodata.*)
+    }
+
+    .data :
+    {
+        *(.data .data.* .sdata .sdata.* .sdata2 .sdata2.*)
+    }
+
+    .bss (NOLOAD) :
+    {
+        *(.bss .bss.* .sbss .sbss.*)
+        *(COMMON)
+    }
+
+    /* Last section on purpose: the bootloader proves that a download was complete by checking
+     * FLASH_WRITE_AC_TAIL_MAGIC at FLASH_WRITE_AC_ADDR + image_size - 4.  Keep it 4-byte aligned
+     * and last, and update nothing else: image_size is derived from the end symbol below. */
+    .flash_write_ac_tail :
+    {
+        . = ALIGN(4);
+        KEEP(*(.flash_write_ac_tail))
+    }
+
+    /DISCARD/ :
+    {
+        *(.comment)
+        *(.eh_frame)
+        *(.riscv.attributes)
+    }
+
+    _flash_write_ac_end = .;
+}
+
+ASSERT((SIZEOF(.bss)) == 0, "FLASH WRITE AC: uninitialized data would not be downloaded");
+ASSERT((_flash_write_ac_end - FLASH_WRITE_AC_ADDR) <= 0x1000, "FLASH WRITE AC IMAGE OVERFLOW");

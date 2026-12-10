@@ -29,8 +29,8 @@
 #include "reg_include/register.h"
 #include "lpc.h"
 
-extern volatile unsigned char g_sd_adc_divider;
-extern volatile unsigned short g_sd_adc_downsample_rate;
+extern _attribute_data_retention_sec_ volatile unsigned char g_sd_adc_divider;
+extern _attribute_data_retention_sec_ volatile unsigned short g_sd_adc_downsample_rate;
 /**
  * Since the voltage at the input P and N terminals, after voltage divider, must be <= 1.2V,
  * the detection ranges of the different modes are as follows:
@@ -192,6 +192,7 @@ typedef enum{
     SD_ADC_VOLTAGE_10X_MV,
     SD_ADC_VOLTAGE_MV,
     TEMP_VALUE,
+    TEMP_VALUE_10X,
 }sd_adc_result_type_e;
 
 /**
@@ -256,6 +257,25 @@ void sd_adc_set_diff_gpio_calib_vref(unsigned short vref, signed short offset);
  * @return none
  */
 void sd_adc_set_vbat_2v2_calib_vref(signed int gain_a, signed int gain_b, signed int offset_c);
+
+/**
+ * @brief Temperature sensor calibration validity range.
+ *        Both the ideal value and the sample value must fall within these bounds to be accepted.
+ */
+#define SD_ADC_TEMP_SENSOR_IDEAL_VAL_MIN   200
+#define SD_ADC_TEMP_SENSOR_IDEAL_VAL_MAX   300
+#define SD_ADC_TEMP_SENSOR_SAMPLE_VAL_MIN  -600
+#define SD_ADC_TEMP_SENSOR_SAMPLE_VAL_MAX  600
+
+/**
+ * @brief This function is used to calibrate the temperature sensor.
+ * @param[in] ideal_val - temperature sensor ideal calibration value.
+ * @param[in] sample_val - temperature sensor sample calibration value.
+ * @return none
+ * @note If you perform the calibration yourself, remember to check the range of the input parameters before calling this interface.
+ */
+void sd_adc_set_temp_sensor_calib(signed short ideal_val, signed short sample_val);
+
 /**
  * @brief      This function servers to clear the rx fifo.
  * @param[in]  none
@@ -399,12 +419,8 @@ static inline void sd_adc_clr_irq_status(void)
  */
 static inline void sd_adc_temp_sensor_power_on(void)
 {
-#if (PM_POWER_OPTIMIZATION)
     g_areg_aon_06 &= ~(FLD_PD_TEMP_SENSOR_3V);
     analog_write_reg8(areg_aon_0x06, g_areg_aon_06);
-#else
-    analog_write_reg8(areg_aon_0x06,analog_read_reg8(areg_aon_0x06) & (~BIT(2)));
-#endif
 }
 
 /**
@@ -414,12 +430,8 @@ static inline void sd_adc_temp_sensor_power_on(void)
  */
 static inline void sd_adc_temp_sensor_power_off(void)
 {
-#if (PM_POWER_OPTIMIZATION)
     g_areg_aon_06 |= FLD_PD_TEMP_SENSOR_3V;
     analog_write_reg8(areg_aon_0x06, g_areg_aon_06);
-#else
-    _0x06,analog_read_reg8(areg_aon_0x06) | BIT(2));
-#endif
 }
 
 /**
@@ -569,9 +581,11 @@ signed int sd_adc_calculate_voltage(signed int sd_adc_code,sd_adc_result_type_e 
 /**
  * @brief       This function is used to convert SD_ADC sample code to celsius value.
  * @param[in]   sd_adc_code    - the adc sample code.
+ * @param[in]   type       - sd_adc_result_type_e.
  * @return      Celsius value.
+ * @note        The areg_sel_ana_input_div register has no effect on temp sensor.
  */
-signed short sd_adc_calculate_temperature(signed int sd_adc_code);
+signed short sd_adc_calculate_temperature(signed int sd_adc_code, sd_adc_result_type_e type);
 
 
 /**

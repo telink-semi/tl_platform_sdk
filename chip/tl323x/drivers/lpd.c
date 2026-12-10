@@ -22,6 +22,7 @@
  *
  *******************************************************************************************************/
 #include "lpd.h"
+#include "lib/include/pm/pm.h"
 
 extern drv_api_status_e efuse_get_lpd_vbat_code(unsigned char *vol_code);
 static unsigned char g_lpd_vbat_efuse_code = 0; /*LPD TRIM CODE is used to determine the value of the lpd_vbat_threshold register (0x14<3:0>), which is used as the index value for the lpd_vbat_1p7_trim_tab array.*/
@@ -51,12 +52,15 @@ static unsigned char lpd_vbat_1p7_trim_tab[] = {1, 9, 2, 10, 3, 11, 0, 8};
  *              protect the flash during power-down of the chip .
  *             -# This feature is enabled by default, and the chip power supply voltage is limited to 2.1V to 4.5V.
  */
-void lpd_power_down_protect_ana_config(void)
+_attribute_ram_code_sec_noinline_ void lpd_power_down_protect_ana_config(void)
 {
     reg_rst1 |=  FLD_RST1_ALGM;
     reg_clk_en1 |= FLD_CLK1_ALGM_EN;
 
+    if (g_pm_status_info.mcu_status != MCU_STATUS_DEEPRET_BACK)
+    {
     lpd_set_vbat_threshold(LPD_FALLING_1P70V_RISING_1P80V);
+    }
     lpd_ana_enable();
 }
 
@@ -82,10 +86,11 @@ void lpd_power_down_protect_ana_config_for_deep_ret(void)
  * @note       -# A0 is not calibrated, so the register value is set to the default position of 1. 
  *              For future versions including A1, the g_lpd_vbat_efuse_code is read from the efuse, looked up in the lpd_vbat_1p7_trim_tab table, and the corresponding register value is set.
  */
-void lpd_set_vbat_threshold(lpd_threshold_vol_e thres_vol)
+_attribute_ram_code_sec_noinline_ void lpd_set_vbat_threshold(lpd_threshold_vol_e thres_vol)
 {
     if (CHIP_VERSION_A0 == g_chip_version) {
-        analog_write_reg8(0x14, (analog_read_reg8(0x14) & 0xf0) | thres_vol);
+        g_areg_aon_14 = (g_areg_aon_14 & (~FLD_ACTIVE_LPD_SEL)) | thres_vol;
+        analog_write_reg8(areg_aon_0x14, g_areg_aon_14);
     } else { // other version including A1
         unsigned char reg_val = 0;
         efuse_get_lpd_vbat_code(&g_lpd_vbat_efuse_code);
@@ -94,6 +99,7 @@ void lpd_set_vbat_threshold(lpd_threshold_vol_e thres_vol)
         } else {
             reg_val = 1;
         }
-        analog_write_reg8(0x14, (analog_read_reg8(0x14) & 0xf0) | reg_val);
+        g_areg_aon_14 = (g_areg_aon_14 & (~FLD_ACTIVE_LPD_SEL)) | reg_val;
+        analog_write_reg8(areg_aon_0x14, g_areg_aon_14);
     }
 }

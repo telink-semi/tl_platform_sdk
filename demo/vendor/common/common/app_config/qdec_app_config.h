@@ -32,8 +32,8 @@ extern "C"
 #define PULL_WAKEUP_SRC_PB7 GPIO_PIN_UP_DOWN_FLOAT
 #endif
 
-#if defined(MCU_CORE_TL521X)
-#define QDEC_MODULE QDEC0 // QDEC0 or QDEC1 for tl521x
+#if defined(MCU_CORE_TL521X) || defined(MCU_CORE_TL522X) || defined(MCU_CORE_TL322X)
+#define QDEC_MODULE QDEC0 // QDEC0 or QDEC1 for tl521x/tl522x/tl322x
 #endif
 #include "driver.h"
 

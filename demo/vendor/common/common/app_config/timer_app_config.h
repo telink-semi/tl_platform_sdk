@@ -45,6 +45,10 @@ extern "C"
 #if defined(MCU_CORE_TL751X)
     #define TIMER0_GPIO GPIO_PD0
     #define TIMER1_GPIO GPIO_PD1
+#elif defined(MCU_CORE_TL523X)
+    #define TIMER0_GPIO GPIO_PB6
+    #define TIMER1_GPIO GPIO_PB1
+    #define TIMER2_GPIO GPIO_PB2
 #else
     #define TIMER0_GPIO GPIO_PA0
     #define TIMER1_GPIO GPIO_PA1
@@ -53,6 +57,10 @@ extern "C"
 #if defined(MCU_CORE_TL751X)
     #define TIMER0_TRIG_PIN GPIO_PD2
     #define TIMER1_TRIG_PIN GPIO_PD3
+#elif defined(MCU_CORE_TL523X)
+    #define TIMER0_TRIG_PIN GPIO_PB7
+    #define TIMER1_TRIG_PIN GPIO_PB4
+    #define TIMER2_TRIG_PIN GPIO_PB5
 #else
     #define TIMER0_TRIG_PIN GPIO_PA2
     #define TIMER1_TRIG_PIN GPIO_PA3
@@ -60,7 +68,11 @@ extern "C"
 
 #define PWM_OUTPUT_PIN          GPIO_FC_PB0
 #define TIMER0_CAPT_PIN         GPIO_PA1
+#if defined(MCU_CORE_TL523X)
+#define TIMER1_CAPT_PIN         GPIO_PA4
+#else
 #define TIMER1_CAPT_PIN         GPIO_PA3
+#endif
 #define TIMER0_COMP_PIN         GPIO_FC_PC0
 #define TIMER1_COMP_PIN         GPIO_FC_PC1
 
@@ -69,11 +81,13 @@ extern "C"
 #define TIMER_GPIO_TRIGGER_MODE 2
 #define TIMER_GPIO_WIDTH_MODE   3
 #define TIMER_TICK_MODE         4
+#if !defined(MCU_CORE_TL325X)
 #define TIMER_WATCHDOG_MODE     5
+#endif
 #if !defined(MCU_CORE_B91)
     #define TIMER_32K_WATCHDOG_MODE 6
 #endif
-#if defined(MCU_CORE_TL721X)
+#if defined(MCU_CORE_TL721X) || defined(MCU_CORE_TL781X)
     #define TIMER_INPUT_CAPTURE_MODE              7
     #define TIMER_INPUT_CAPTURE_MODE_WITH_DMA     8
     #define TIMER_INPUT_CAPTURE_MODE_WITH_DMA_LLP 9

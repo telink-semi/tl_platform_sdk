@@ -37,7 +37,11 @@ extern "C" {
 #define  TARGET_RESET             6
 #define  GROUP_ADDRESS            7
 #define  MAPPED_ADDRESS           8
+#define  TMEP_SENSOR_TEST         9
 #define  I3C_MODE                 NO_DMA_MASTER
+
+
+#define I3C_CHN     0
 
 #if defined(MCU_CORE_TL322X)
    #define I3C_GPIO_SDA_PIN GPIO_FC_PE0
@@ -48,6 +52,14 @@ extern "C" {
 #elif defined(MCU_CORE_TL521X)
    #define I3C_GPIO_SDA_PIN GPIO_FC_PE0
    #define I3C_GPIO_SCL_PIN GPIO_FC_PE1
+#elif defined(MCU_CORE_TL781X)
+#if  (I3C_CHN    == 1)
+   #define I3C_GPIO_SDA_PIN GPIO_FC_PC7
+   #define I3C_GPIO_SCL_PIN GPIO_FC_PC6
+#elif(I3C_CHN == 0)
+   #define I3C_GPIO_SDA_PIN GPIO_FC_PC5
+   #define I3C_GPIO_SCL_PIN GPIO_FC_PC4
+#endif
 #endif
 
 #include "driver.h"

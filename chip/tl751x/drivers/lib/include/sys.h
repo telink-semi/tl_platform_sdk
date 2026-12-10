@@ -236,7 +236,16 @@ _attribute_ram_code_sec_noinline_ void sys_reboot_ram(void);
  * @brief      This function reboot mcu.
  * @return     none
  */
-_attribute_text_sec_ void sys_reboot(void);
+_attribute_text_sec_ void tlk_sys_reboot(void);
+
+/*
+ * Backward-compatible alias: map the old name "sys_reboot" to "tlk_sys_reboot" so that the
+ * shared SDK/demo code which still calls sys_reboot() keeps building for tl751x.
+ * Remove this macro once all callers are updated to call tlk_sys_reboot() directly.
+ */
+#ifndef sys_reboot
+#define sys_reboot  tlk_sys_reboot
+#endif
 
 /**
  * @brief       This function serves to initialize system.

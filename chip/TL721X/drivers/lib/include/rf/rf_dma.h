@@ -98,7 +98,7 @@ typedef struct
 * @return    none
 * @note      When a certain dma channel has not finished the transmission (bit 0 of reg_dma_ctr0(chn) is 1),need to disable dma before writing to the dma register.
 */
-static inline void rf_dma_config(rf_dma_chn_e chn, rf_dma_config_t *config)
+static _always_inline void rf_dma_config(rf_dma_chn_e chn, rf_dma_config_t *config)
 {
     reg_bb_dma_ctrl(chn) = (reg_bb_dma_ctrl(chn) & (~BIT_RNG(4, 31))) | (*(unsigned int *)config);
 }
@@ -109,7 +109,7 @@ static inline void rf_dma_config(rf_dma_chn_e chn, rf_dma_config_t *config)
 * @param[in]  src_addr - the address of source.
 * @note      When a certain dma channel has not finished the transmission (bit 0 of reg_dma_ctr0(chn) is 1),need to disable dma before writing to the dma register.
 **/
-static inline void rf_dma_set_src_address(rf_dma_chn_e chn, unsigned int src_addr)
+static _always_inline void rf_dma_set_src_address(rf_dma_chn_e chn, unsigned int src_addr)
 {
     reg_bb_dma_src_addr(chn) = (unsigned int)src_addr;
 }
@@ -120,7 +120,7 @@ static inline void rf_dma_set_src_address(rf_dma_chn_e chn, unsigned int src_add
 * @param[in]  dst_addr - the address of destination.
 * @note       When a certain dma channel has not finished the transmission (bit 0 of reg_dma_ctr0(chn) is 1),need to disable dma before writing to the dma register.
 **/
-static inline void rf_dma_set_dst_address(rf_dma_chn_e chn, unsigned int dst_addr)
+static _always_inline void rf_dma_set_dst_address(rf_dma_chn_e chn, unsigned int dst_addr)
 {
     reg_bb_dma_dst_addr(chn) = (unsigned int)dst_addr;
 }
@@ -133,7 +133,7 @@ static inline void rf_dma_set_dst_address(rf_dma_chn_e chn, unsigned int dst_add
 * @return    none
 * @note      When a certain dma channel has not finished the transmission (bit 0 of reg_dma_ctr0(chn) is 1),need to disable dma before writing to the dma register.
 */
-static inline void rf_dma_set_size(rf_dma_chn_e chn, unsigned int size_byte, rf_dma_transfer_width_e byte_width)
+static _always_inline void rf_dma_set_size(rf_dma_chn_e chn, unsigned int size_byte, rf_dma_transfer_width_e byte_width)
 {
     reg_bb_dma_size(chn) = ((size_byte + byte_width - 1) / byte_width) | ((size_byte % byte_width) << 22);
 }
@@ -154,7 +154,7 @@ static _always_inline void rf_dma_reset(void)
  * @param[in] chn - rf dma channel.
  * @return    none
  */
-static inline void rf_dma_chn_en(rf_dma_chn_e chn)
+static _always_inline void rf_dma_chn_en(rf_dma_chn_e chn)
 {
     BM_SET(reg_bb_dma_ctr0(chn), FLD_BB_DMA_CHANNEL_ENABLE);
     BM_SET(reg_bb_dma_ctr3(chn), FLD_BB_DMA_AUTO_ENABLE_EN);
@@ -165,7 +165,7 @@ static inline void rf_dma_chn_en(rf_dma_chn_e chn)
  * @param[in] chn - rf dma channel.
  * @return    none
  */
-static inline void rf_dma_chn_dis(rf_dma_chn_e chn)
+static _always_inline void rf_dma_chn_dis(rf_dma_chn_e chn)
 {
     BM_CLR(reg_bb_dma_ctr0(chn), FLD_BB_DMA_CHANNEL_ENABLE);
     BM_CLR(reg_bb_dma_ctr3(chn), FLD_BB_DMA_AUTO_ENABLE_EN);

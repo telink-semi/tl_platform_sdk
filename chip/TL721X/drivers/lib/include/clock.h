@@ -47,30 +47,15 @@
  *********************************************************************************************************************/
 /*
  * ALG_MODULE_MAX_CLK is configured to 30:
- *  -The alg clock source is pclk, with a default division of 1/2.
- *  - Whether it is 0.8v or 0.9v, the maximum is 30m,It is necessary to modify the frequency division based on the current size of the pclk.
+ * -The alg clock source is pclk, with a default division of 1/2.
+ * - Whether it is 0.8v or 0.9v, the maximum is 30m,It is necessary to modify the frequency division based on the current size of the pclk.
  */
 #define ALG_MODULE_MAX_CLK                30
-/**
- * @brief system clock type
- * |                                     |                                    |               |
- * | :-----------------------------------| :--------------------------------- | :------------ |:------------------------|
- * |             <4:0>                   |                 <7:5>              |    <15:8>     |  <22:21>                |
- * | analog_86<4:0> bbpll_240M_div_ratio | analog_84<7:5> bbpll_240M_vco_itrim|      clk      | analog_85<6:5> pre_div  |
- */
-typedef enum
-{
-    //PLL_CLK_192M    = (0x10 | (7 << 5) | (192 << 8)| (0x60<<16)),
-    PLL_CLK_240M    = (0x12 | (5 << 5) | (240 << 8)| (0x60<<16)),
-    //PLL_CLK_288M    = (0x14 | (1 << 5) | (288 << 8)| (0x60<<16)),
-} sys_pll_clk_e;
-
-#define PLL_CLK PLL_CLK_240M
 
 /**
  * The following chart lists the maximum operating frequency that each clock source can operate at different voltage levels.
  * (But if it is related to peripherals, this frequency will be related to the whole system, such as MSPI-->
- *  If it is built-in flash, the maximum speed of mspi is 64M,If it is an external flash, the maximum speed
+ *  If it is built-in flash, the maximum speed of mspi is 64M, If it is an external flash, the maximum speed
  *  of mspi needs to be based on the board test.)
  *
  * :-------------------------------- Voltage versus frequency table --------------------------------------------------------------------------
@@ -85,32 +70,32 @@ typedef enum
  */
 //clock_bbpll_config(PLL_CLK_240M);
 //core 0.9V
-#define PLL_240M_CCLK_240M_HCLK_120M_PCLK_120M_MSPI_48M clock_init(BASEBAND_PLL, CLK_DIV1, CCLK_DIV2_TO_HCLK_DIV2_TO_PCLK, CLK_DIV5)
+#define PLL_240M_CCLK_240M_HCLK_120M_PCLK_120M_MSPI_48M clock_init(CLK_BBPLL_240M, CLK_DIV1, CCLK_DIV2_TO_HCLK_DIV2_TO_PCLK, CLK_DIV5)
 
 //core 0.8V
-#define PLL_240M_CCLK_120M_HCLK_60M_PCLK_60M_MSPI_48M clock_init(BASEBAND_PLL, CLK_DIV2, CCLK_DIV2_TO_HCLK_DIV2_TO_PCLK, CLK_DIV5)
-#define PLL_240M_CCLK_120M_HCLK_60M_PCLK_30M_MSPI_48M clock_init(BASEBAND_PLL, CLK_DIV2, CCLK_DIV2_TO_HCLK_DIV4_TO_PCLK, CLK_DIV5)
-#define PLL_240M_CCLK_80M_HCLK_40M_PCLK_40M_MSPI_48M  clock_init(BASEBAND_PLL, CLK_DIV3, CCLK_DIV2_TO_HCLK_DIV2_TO_PCLK, CLK_DIV5)
-#define PLL_240M_CCLK_80M_HCLK_40M_PCLK_20M_MSPI_48M  clock_init(BASEBAND_PLL, CLK_DIV3, CCLK_DIV2_TO_HCLK_DIV4_TO_PCLK, CLK_DIV5)
-#define PLL_240M_CCLK_60M_HCLK_60M_PCLK_60M_MSPI_48M  clock_init(BASEBAND_PLL, CLK_DIV4, CCLK_DIV1_TO_HCLK_DIV1_TO_PCLK, CLK_DIV5)
-#define PLL_240M_CCLK_60M_HCLK_60M_PCLK_30M_MSPI_48M  clock_init(BASEBAND_PLL, CLK_DIV4, CCLK_DIV1_TO_HCLK_DIV2_TO_PCLK, CLK_DIV5)
-#define PLL_240M_CCLK_60M_HCLK_60M_PCLK_15M_MSPI_48M  clock_init(BASEBAND_PLL, CLK_DIV4, CCLK_DIV1_TO_HCLK_DIV4_TO_PCLK, CLK_DIV5)
-#define PLL_240M_CCLK_60M_HCLK_30M_PCLK_30M_MSPI_48M  clock_init(BASEBAND_PLL, CLK_DIV4, CCLK_DIV2_TO_HCLK_DIV2_TO_PCLK, CLK_DIV5)
-#define PLL_240M_CCLK_60M_HCLK_30M_PCLK_15M_MSPI_48M  clock_init(BASEBAND_PLL, CLK_DIV4, CCLK_DIV2_TO_HCLK_DIV4_TO_PCLK, CLK_DIV5)
-#define PLL_240M_CCLK_48M_HCLK_48M_PCLK_48M_MSPI_48M  clock_init(BASEBAND_PLL, CLK_DIV5, CCLK_DIV1_TO_HCLK_DIV1_TO_PCLK, CLK_DIV5)
-#define PLL_240M_CCLK_120M_HCLK_60M_PCLK_60M_MSPI_40M clock_init(BASEBAND_PLL, CLK_DIV2, CCLK_DIV2_TO_HCLK_DIV2_TO_PCLK, CLK_DIV6)
-#define PLL_240M_CCLK_120M_HCLK_60M_PCLK_30M_MSPI_40M clock_init(BASEBAND_PLL, CLK_DIV2, CCLK_DIV2_TO_HCLK_DIV4_TO_PCLK, CLK_DIV6)
-#define PLL_240M_CCLK_40M_HCLK_40M_PCLK_40M_MSPI_40M  clock_init(BASEBAND_PLL, CLK_DIV6, CCLK_DIV1_TO_HCLK_DIV1_TO_PCLK, CLK_DIV6)
+#define PLL_240M_CCLK_120M_HCLK_60M_PCLK_60M_MSPI_48M clock_init(CLK_BBPLL_240M, CLK_DIV2, CCLK_DIV2_TO_HCLK_DIV2_TO_PCLK, CLK_DIV5)
+#define PLL_240M_CCLK_120M_HCLK_60M_PCLK_30M_MSPI_48M clock_init(CLK_BBPLL_240M, CLK_DIV2, CCLK_DIV2_TO_HCLK_DIV4_TO_PCLK, CLK_DIV5)
+#define PLL_240M_CCLK_80M_HCLK_40M_PCLK_40M_MSPI_48M  clock_init(CLK_BBPLL_240M, CLK_DIV3, CCLK_DIV2_TO_HCLK_DIV2_TO_PCLK, CLK_DIV5)
+#define PLL_240M_CCLK_80M_HCLK_40M_PCLK_20M_MSPI_48M  clock_init(CLK_BBPLL_240M, CLK_DIV3, CCLK_DIV2_TO_HCLK_DIV4_TO_PCLK, CLK_DIV5)
+#define PLL_240M_CCLK_60M_HCLK_60M_PCLK_60M_MSPI_48M  clock_init(CLK_BBPLL_240M, CLK_DIV4, CCLK_DIV1_TO_HCLK_DIV1_TO_PCLK, CLK_DIV5)
+#define PLL_240M_CCLK_60M_HCLK_60M_PCLK_30M_MSPI_48M  clock_init(CLK_BBPLL_240M, CLK_DIV4, CCLK_DIV1_TO_HCLK_DIV2_TO_PCLK, CLK_DIV5)
+#define PLL_240M_CCLK_60M_HCLK_60M_PCLK_15M_MSPI_48M  clock_init(CLK_BBPLL_240M, CLK_DIV4, CCLK_DIV1_TO_HCLK_DIV4_TO_PCLK, CLK_DIV5)
+#define PLL_240M_CCLK_60M_HCLK_30M_PCLK_30M_MSPI_48M  clock_init(CLK_BBPLL_240M, CLK_DIV4, CCLK_DIV2_TO_HCLK_DIV2_TO_PCLK, CLK_DIV5)
+#define PLL_240M_CCLK_60M_HCLK_30M_PCLK_15M_MSPI_48M  clock_init(CLK_BBPLL_240M, CLK_DIV4, CCLK_DIV2_TO_HCLK_DIV4_TO_PCLK, CLK_DIV5)
+#define PLL_240M_CCLK_48M_HCLK_48M_PCLK_48M_MSPI_48M  clock_init(CLK_BBPLL_240M, CLK_DIV5, CCLK_DIV1_TO_HCLK_DIV1_TO_PCLK, CLK_DIV5)
+#define PLL_240M_CCLK_120M_HCLK_60M_PCLK_60M_MSPI_40M clock_init(CLK_BBPLL_240M, CLK_DIV2, CCLK_DIV2_TO_HCLK_DIV2_TO_PCLK, CLK_DIV6)
+#define PLL_240M_CCLK_120M_HCLK_60M_PCLK_30M_MSPI_40M clock_init(CLK_BBPLL_240M, CLK_DIV2, CCLK_DIV2_TO_HCLK_DIV4_TO_PCLK, CLK_DIV6)
+#define PLL_240M_CCLK_40M_HCLK_40M_PCLK_40M_MSPI_40M  clock_init(CLK_BBPLL_240M, CLK_DIV6, CCLK_DIV1_TO_HCLK_DIV1_TO_PCLK, CLK_DIV6)
 
-#define XTAL_24M_CCLK_24M_HCLK_24M_PCLK_24M_MSPI_24M  clock_init(XTAL_24M, CLK_DIV1, CCLK_DIV1_TO_HCLK_DIV1_TO_PCLK, CLK_DIV1)
+#define XTAL_24M_CCLK_24M_HCLK_24M_PCLK_24M_MSPI_24M  clock_init(CLK_XTAL_24M, CLK_DIV1, CCLK_DIV1_TO_HCLK_DIV1_TO_PCLK, CLK_DIV1)
 
-#define RC_24M_CCLK_24M_HCLK_24M_PCLK_24M_MSPI_24M    clock_init(RC_24M, CLK_DIV1, CCLK_DIV1_TO_HCLK_DIV1_TO_PCLK, CLK_DIV1)
+#define RC_24M_CCLK_24M_HCLK_24M_PCLK_24M_MSPI_24M    clock_init(CLK_RC_24M, CLK_DIV1, CCLK_DIV1_TO_HCLK_DIV1_TO_PCLK, CLK_DIV1)
 
 /**
  * -# If it is built-in flash, the maximum speed of mspi is 64M.
  */
 
-#define PLL_240M_CCLK_240M_HCLK_120M_PCLK_120M_MSPI_60M clock_init(BASEBAND_PLL, CLK_DIV1, CCLK_DIV2_TO_HCLK_DIV2_TO_PCLK, CLK_DIV4)//This frequency is only applicable to chips with built-in Flash
+#define PLL_240M_CCLK_240M_HCLK_120M_PCLK_120M_MSPI_60M clock_init(CLK_BBPLL_240M, CLK_DIV1, CCLK_DIV2_TO_HCLK_DIV2_TO_PCLK, CLK_DIV4)//This frequency is only applicable to chips with built-in Flash
 
 /**********************************************************************************************************************
  *                                          internal
@@ -119,9 +104,9 @@ typedef enum
  *                  This is just for internal debug purpose, users are prohibited from calling.
  *********************************************************************************************************************/
 //clock_bbpll_config(PLL_CLK_192M);
-#define PLL_192M_CCLK_96M_HCLK_48M_PCLK_48M_MSPI_48M clock_init(BASEBAND_PLL, CLK_DIV2, CCLK_DIV2_TO_HCLK_DIV2_TO_PCLK, CLK_DIV4)
+#define PLL_192M_CCLK_96M_HCLK_48M_PCLK_48M_MSPI_48M clock_init(CLK_BBPLL_240M, CLK_DIV2, CCLK_DIV2_TO_HCLK_DIV2_TO_PCLK, CLK_DIV4)
 
-#define PLL_192M_CCLK_48M_HCLK_48M_PCLK_48M_MSPI_48M clock_init(BASEBAND_PLL, CLK_DIV4, CCLK_DIV1_TO_HCLK_DIV1_TO_PCLK, CLK_DIV4)
+#define PLL_192M_CCLK_48M_HCLK_48M_PCLK_48M_MSPI_48M clock_init(CLK_BBPLL_240M, CLK_DIV4, CCLK_DIV1_TO_HCLK_DIV1_TO_PCLK, CLK_DIV4)
 
 /**********************************************************************************************************************
  *                                         global data type                                                           *
@@ -163,6 +148,30 @@ typedef enum
     BASEBAND_PLL = 0x20,
 } sys_clock_src_e;
 
+typedef enum
+{
+    PLL_240M = 0,
+} pll_bb_clk_e;
+
+typedef struct
+{
+    unsigned short     clk;
+    unsigned int       clk_config;
+} sys_pll_bb_config_t;
+
+typedef struct
+{
+    pll_bb_clk_e index;
+    sys_pll_bb_config_t cfg;
+} sys_pll_bb_clk_t;
+
+typedef enum
+{
+    CLK_RC_24M      = RC_24M ,
+    CLK_XTAL_24M    = XTAL_24M,
+    CLK_BBPLL_240M  = BASEBAND_PLL | (PLL_240M << 8),
+} sys_clk_src_config_e;
+
 /**
  * @brief system clock power up status.
  */
@@ -174,7 +183,7 @@ typedef enum
                           //so no relevant processing is done here.
     MODULE_LSPI = BIT(3), //The driver does not provide an interface for selecting 24M RC,
                           //so no relevant processing is done here.
-} clk_src_24m_rc_use_modules_e;
+} clk_src_use_modules_e;
 
 /**
  * @brief 32K clock type.
@@ -258,7 +267,7 @@ extern unsigned char  g_bbpll_is_used;
  *              because during the clock switching process, the system clock will be
  *              suspended for a period of time, which may cause data loss
  */
-_attribute_ram_code_sec_noinline_ void clock_init(sys_clock_src_e             src,
+_attribute_ram_code_sec_noinline_ void clock_init(sys_clk_src_config_e        src,
                                                   sys_clock_div_e             cclk_div,
                                                   sys_cclk_div_to_hclk_pclk_e hclk_pclk_div,
                                                   sys_clock_div_e             mspi_clk_div);
@@ -283,6 +292,7 @@ unsigned char clock_kick_32k_xtal(unsigned char xtal_times);
  *            The 24M RC needs to be calibrated before the pm_sleep_wakeup function,
  *            because this clock will be used to kick 24m xtal start after wake up,
  *            The more accurate this time, the faster the crystal will start.Calibration cycle depends on usage
+ * @note      When the system clock is set to 24M RC, the 24M RC calibration (clock_cal_24m_rc) cannot be invoked.
  * @return    none.
  */
 _attribute_ram_code_sec_noinline_ void clock_cal_24m_rc(void);
@@ -306,25 +316,12 @@ _attribute_ram_code_sec_optimize_o2_noinline_ unsigned int clock_get_32k_tick(vo
  */
 _attribute_ram_code_sec_optimize_o2_noinline_ void clock_set_32k_tick(unsigned int tick);
 
-/**
- * @brief       This function use to configure the mspi clock source.
- * @param[in]   src - the mspi clk source
- * @param[in]   div - the mspi clk source divider
- * @return      none.
- */
-_attribute_ram_code_sec_optimize_o2_noinline_ void clock_mspi_clk_config(sys_clock_src_e src, sys_clock_div_e div);
-
-/**
- * @brief       This function used to configure the frequency of CCLK/HCLK/PCLK when the PLL is 240M.
- *              You need to wait until all the peripherals that use these clocks are idle before you can switch frequencies.
- * @param[in]   src - clock source.
- * @param[in]   cclk_div - divider of CCLK.
- * @param[in]   hclk_div - divider of HCLK.
- * @param[in]   pclk_div - divider of PCLK.
- * @return      none
- */
-_attribute_ram_code_sec_optimize_o2_noinline_ void clock_cclk_hclk_pclk_config(sys_clock_src_e src, sys_clock_div_e cclk_div, sys_cclk_div_to_hclk_pclk_e hclk_pclk_div);
-
+/********************************************************************************************************
+ *                                          internal
+ *******************************************************************************************************/
+/********************************************************************************************************
+ *              This is just for internal use, users are prohibited from calling.
+ *******************************************************************************************************/
 /**
  * @brief       This function use to set all clock to default. 
  * @return      none.
@@ -350,23 +347,5 @@ _attribute_ram_code_sec_optimize_o2_noinline_ void clock_save_clock_config(void)
  * @note        This function needs to be used in conjunction with clock_save_clock_config().
  */
 _attribute_ram_code_sec_optimize_o2_noinline_ void clock_restore_clock_config(void);
-
-/********************************************************************************************************
- *                                          internal
- *******************************************************************************************************/
-/********************************************************************************************************
- *              This is just for internal debug purpose, users are prohibited from calling.
- *******************************************************************************************************/
-/**
- * @brief       This function use to configuer baseband pll clk.
- * @param[in]   pll_clk - the BBPLL clock.
- *                        Currently, PLL_CLK_240M is used by default in the driver. Setting other frequencies is invalid.
- *                        (Because the pll clock source has a large range of influence and is relatively dispersed,
- *                        240M can also meet the existing demand, so frequency switching is not considered for the time being.)
- * @return      none.
- * @note        Before invoking this interface, you need to make sure that you are not using PLL as the clock source,
- *              otherwise the clock waveform is messy and may cause unknown problems.
- */
-_attribute_ram_code_sec_optimize_o2_noinline_ void clock_bbpll_config(sys_pll_clk_e pll_clk);
 
 #endif

@@ -23,6 +23,7 @@
  *******************************************************************************************************/
 #include "common.h"
 
+
 extern void user_init(void);
 extern void main_loop(void);
 
@@ -40,6 +41,5 @@ int main(void)
     while (1) {
         main_loop();
     }
-
     return 0;
 }

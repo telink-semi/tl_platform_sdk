@@ -32,7 +32,7 @@
 
 /**
  * @brief these analog register can store data in deep sleep mode or deep sleep with SRAM retention mode.
- *        Reset these analog registers by watchdog, software reboot (sys_reboot()), RESET Pin, power cycle, 32k watchdog, vbus detect.
+ *        Reset these analog registers by watchdog, software reboot (tlk_sys_reboot()), RESET Pin, power cycle, 32k watchdog, vbus detect.
  */
 #define PM_ANA_REG_WD_CLR_BUF1 0x36 // initial value 0x00.
 #define PM_ANA_REG_WD_CLR_BUF2 0x37 // initial value 0x00.
@@ -45,6 +45,24 @@
  */
 #define PM_ANA_REG_POWER_ON_CLR_BUF1 0x3b // initial value 0x00.
 #define PM_ANA_REG_POWER_ON_CLR_BUF2 0x3c // initial value 0xff.
+
+/**
+ * @brief peak_btr_trim<2:0>
+ * @note  Best performance is achieved when the peak current is selected between 100 mA and 200 mA
+ *        (a trade-off between efficiency and ripple).
+ *        For example, with a 6.8uH inductor, use levels 3/4/5;
+ *        with a 4.7uH inductor, levels 4/5/6 are recommended.
+ */
+typedef enum                    /*     i_peak/mA       */
+{                               /* L=6.8uH  |  L=3.3uH */
+    PEAK_BTR_TRIM_001 = 1,      /* 399.60   |  765.42  */
+    PEAK_BTR_TRIM_002,          /* 219.70   |  427.52  */
+    PEAK_BTR_TRIM_003,          /* 155.10   |  300.19  */
+    PEAK_BTR_TRIM_004,          /* 124.00   |  239.99  */ /**< peak_btr_trim (default) */
+    PEAK_BTR_TRIM_005,          /* 103.20   |  198.29  */
+    PEAK_BTR_TRIM_006,          /* 89.15    |  170.71  */
+    PEAK_BTR_TRIM_007,          /* 79.12    |  149.33  */
+} pm_peak_btr_trim_e;
 
 /**
  * @brief   gpio wakeup level definition
@@ -101,6 +119,8 @@ typedef enum
                                             2.When entering sleep, keep the input voltage and reference voltage difference must be greater than 30mV, otherwise can not enter sleep normally, crash occurs.
                                           */
     PM_WAKEUP_SHUTDOWN   = BIT(7),
+    PM_WAKEUP_FILTER     = BIT(8),
+    PM_WAKEUP_PAD_FILTER = PM_WAKEUP_PAD | PM_WAKEUP_FILTER, /**< pad wakeup with filter. The filter is also enabled when PM_WAKEUP_TIMER is selected. */
 } pm_sleep_wakeup_src_e;
 
 /**
@@ -135,7 +155,7 @@ typedef enum
     MCU_HW_REBOOT_TIMER_WATCHDOG = BIT(5), /**< If determine whether is 32k watchdog/timer watchdog,can also use the interface wd_32k_get_status()/wd_get_status() to determine. */
     MCU_HW_REBOOT_32K_WATCHDOG   = BIT(6), /**< - When the 32k watchdog/timer watchdog status is set to 1, if it is not cleared:
                                               - power cyele/vbus detect/reset pin come back, the status is lost;
-                                              - but software reboot(sys_reboot())/deep/deepretation/32k watchdog come back,the status remains;
+                                              - but software reboot(tlk_sys_reboot())/deep/deepretation/32k watchdog come back,the status remains;
                                               */
 
     MCU_STATUS_POWER_ON          = MCU_POWER_ON,
@@ -203,19 +223,60 @@ typedef struct
 
 extern _attribute_aligned_(4) pm_status_info_s g_pm_status_info;
 
-extern unsigned char                                g_areg_aon_7f;
-extern unsigned char                                g_areg_aon_35;
-extern unsigned char                                g_areg_aon_3a;
+/**
+ * @brief       This function serves to get whether the last wakeup was triggered by pad.
+ * @return      non-zero if the last wakeup was triggered by pad, otherwise 0.
+ */
+static _always_inline unsigned char pm_get_is_pad_wakeup(void)
+{
+    return g_pm_status_info.is_pad_wakeup;
+}
+
+/**
+ * @brief       This function serves to get the wakeup source of the last sleep.
+ * @return      wakeup source, refer to pm_wakeup_status_e.
+ * @note        The wakeup source is sampled in the sleep-wakeup flow and cached in g_pm_status_info.
+ */
+static _always_inline pm_wakeup_status_e pm_get_wakeup_src_status(void)
+{
+    return ((pm_wakeup_status_e)g_pm_status_info.wakeup_src);
+}
+
+/**
+ * @brief       This function serves to get the mcu status of the last boot.
+ * @return      mcu status, refer to pm_mcu_status.
+ */
+static _always_inline pm_mcu_status pm_get_mcu_status(void)
+{
+    return ((pm_mcu_status)g_pm_status_info.mcu_status);
+}
+
+/**
+ * @brief       This function serves to check whether the last boot is a wakeup from
+ *              deep sleep with retention.
+ * @return      MCU_STATUS_DEEPRET_BACK if the last boot is a deep-retention wakeup, otherwise 0.
+ * @note        The return value is g_pm_status_info.mcu_status masked with MCU_STATUS_DEEPRET_BACK,
+ *              so it is usually used as a boolean condition.
+ */
+static _always_inline pm_mcu_status pm_get_is_mcu_status_deepret_wakeup(void)
+{
+    return ((pm_mcu_status)g_pm_status_info.mcu_status & MCU_STATUS_DEEPRET_BACK);
+}
+
 extern _attribute_data_retention_sec_ unsigned char g_pm_vbat_v;
 extern _attribute_data_retention_sec_ unsigned char g_pm_active_power_cfg;
-extern _attribute_data_retention_sec_ unsigned char g_areg_aon_0a;
-#if (PM_POWER_OPTIMIZATION)
-extern _attribute_data_retention_sec_ volatile unsigned char g_areg_aon_06;
-extern _attribute_data_retention_sec_ volatile unsigned char g_areg_aon_05;
-extern _attribute_data_retention_sec_ volatile unsigned char g_areg_0x100;
-extern _attribute_data_retention_sec_ volatile unsigned char g_areg_0x101;
-extern _attribute_data_retention_sec_ volatile unsigned char g_areg_0x102;
-#endif
+
+/**
+ * @brief       This function serves to change the on time of PMOS switch
+ *              and shorten it as the value of control bit increases.
+ *              The smaller the inductance value is,the larger the value needs to be set
+ * @param[in]   peak_btr_trim - peak_btr_current
+ * @return      none
+ */
+static _always_inline void pm_set_peak_btr_current(pm_peak_btr_trim_e peak_btr_trim)
+{
+    analog_write_reg8(0x01, (analog_read_reg8(0x01) & 0xf8) | peak_btr_trim);
+}
 
 /**
  * @brief       This function serves to get wakeup source.
@@ -406,14 +467,6 @@ _attribute_ram_code_sec_noinline_ void pm_update_status_info(unsigned char clr_e
  *              4.If the check configuration fails, reboot.
  */
 _attribute_ram_code_sec_noinline_ drv_api_status_e pm_set_dvdd(pm_dig_vol_mode_e vol, unsigned int dma_timeout_us);
-
-/**
- * @brief      This function servers to get calibration value from EFUSE for retention LDO voltage.
- * @param[in]  none
- * @return     DRV_API_SUCCESS - the calibration value update, DRV_API_INVALID_PARAM - the calibration value is not valid,
- *             DRV_API_TIMEOUT - efuse read timeout.
- */
-drv_api_status_e pm_efuse_calib_ret_ldo_voltage(void);
 
 /********************************************************************************************************
  *                                          internal

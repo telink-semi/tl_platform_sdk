@@ -108,215 +108,344 @@ void can_set_pin(can_chn_e chn, gpio_func_pin_e tx_pin, gpio_func_pin_e rx_pin)
  * @param[in]  bit_rate      - The classical CAN speed in bps defined by user, should be less than or equal to 1Mbps.
  * @param[in]  pclk          - The Source clock frequency in Hz.
  * @param[in]  timing_config - TimingConfig Pointer to the CAN timing configuration structure.
- * @return     1- if timing configuration found, 0- if failed to find configuration.
+ * @return     0- if timing configuration found, 1- if failed to find configuration.
  */
-_Bool can_cal_timing_config(can_chn_e chn,unsigned int bit_rate, unsigned int pclk,can_timing_config_t* timing_config,float sampling_rate){
+_Bool can_cal_timing_config(can_chn_e chn,can_baud_rate_t* rate_cfg, unsigned int pclk,can_timing_config_t* timing_config){
      (void)chn;
     unsigned int  best_prescaler = 0;
     unsigned char  best_ts1 = 0;
     unsigned char  best_ts2 = 0;
+    unsigned char best_ts1_1 =0;
+    unsigned char best_ts2_1=0;
+    unsigned int best_prescaler_1=0;
 
-    for (unsigned char ts1_val = MAX_PROPSEG_MAX_PSEG1; ts1_val >= MIN_TIME_SEGMENT1; ts1_val--) {
+    unsigned int g_timing_cfg=0;
+    unsigned int g_timing_cfg1=0;
+    for (unsigned char ts1_val = MIN_TIME_SEGMENT1 ; ts1_val <= MAX_PROPSEG_MAX_PSEG1; ts1_val++) {
         for (unsigned char ts2_val = MAX_PSEG2; ts2_val >= MIN_TIME_SEGMENT2; ts2_val--) {
             unsigned char time_segments_total = ts1_val + ts2_val + 4;
             // Prescaler
-            unsigned int calculated_prescaler = pclk / (bit_rate * time_segments_total) -1;
+            unsigned int calculated_prescaler = pclk / (rate_cfg->nominal_bit_rate * time_segments_total) -1;
             // actual rate
             unsigned int actual_baudrate = pclk / ((calculated_prescaler+1) * time_segments_total);
             // err
             unsigned int error;
-            if(bit_rate>actual_baudrate){
-                error = bit_rate - actual_baudrate;
+            if(rate_cfg->nominal_bit_rate>actual_baudrate){
+                error = rate_cfg->nominal_bit_rate - actual_baudrate;
             }else{
-                error = actual_baudrate -bit_rate ;
+                error = actual_baudrate -rate_cfg->nominal_bit_rate ;
             }
             float timing_total= time_segments_total;
             float timing_seg1 = ts1_val+3;
             float caiyang_lv = timing_seg1/timing_total;
-            if ((error ==0)&&(calculated_prescaler<MAX_PRESDIV)&&(caiyang_lv>=sampling_rate)&&(time_segments_total>=CAN_MIN_TIME_QUANTA)) {
-                best_prescaler = calculated_prescaler;
-                best_ts1 = ts1_val;
-                best_ts2 = ts2_val;
-                timing_config->phase_seg2 = best_ts2;
-                timing_config->presdiv = best_prescaler;
-                if(best_ts1>(MAX_PSEG1+MIN_TIME_SEGMENT2-1)){
-                    timing_config->prop_seg = best_ts1-7;
-                    timing_config->phase_seg1 =7;
-                }else{
-                    timing_config->prop_seg= 1;
-                    timing_config->phase_seg1 =best_ts1-1;
-                }
-                return 0;
+            if(g_timing_cfg == 0){
+               if ((error ==0)&&(calculated_prescaler<MAX_PRESDIV)&&((caiyang_lv>=rate_cfg->nominal_sampling_rate_min)&&(caiyang_lv<=rate_cfg->nominal_sampling_rate_max))&&(time_segments_total>=CAN_MIN_TIME_QUANTA)) {
+                   best_prescaler = calculated_prescaler;
+                   best_ts1 = ts1_val;
+                   best_ts2 = ts2_val;
+                   g_timing_cfg=1;
+               }
+            }
+            if ((error ==0)&&(calculated_prescaler<MAX_PRESDIV)&&(caiyang_lv==rate_cfg->nominal_sampling_rate)&&(time_segments_total>=CAN_MIN_TIME_QUANTA)) {
+                best_prescaler_1 = calculated_prescaler;
+                best_ts1_1 = ts1_val;
+                best_ts2_1 = ts2_val;
+                g_timing_cfg1=1;
+                break;
             }
         }
     }
-
+    if(g_timing_cfg1 ==1){
+        timing_config->phase_seg2 = best_ts2_1;
+        timing_config->presdiv = best_prescaler_1;
+        timing_config->prop_seg= best_ts1_1 - best_ts1_1/2;
+        timing_config->phase_seg1 = best_ts1_1/2;
+         return 0;
+    }else if(g_timing_cfg==1){
+        timing_config->phase_seg2 = best_ts2;
+        timing_config->presdiv = best_prescaler;
+        timing_config->prop_seg = best_ts1-best_ts1/2;
+        timing_config->phase_seg1 = best_ts1/2;
+        return 0;
+    }
   return 1;
-
 }
 
-static _Bool canfd_cal_fdcbt_header_timing_config(can_fd_baud_rate_t* rate_cfg,unsigned int pclk,unsigned int pclk_div,can_timing_config_t* timing_config,float Sampling_rate){
+static _Bool canfd_cal_fdcbt_header_timing_config(can_fd_baud_rate_t* rate_cfg,unsigned int pclk,can_timing_config_t* timing_config){
    unsigned char  best_ts1 = 0;
    unsigned char  best_ts2 = 0;
-   unsigned int   min_error = 0;
-   for (unsigned char ts2_val = MAX_EPSEG2; ts2_val >= MIN_TIME_SEGMENT2; ts2_val--) {
-         for (unsigned char ts1_val = (MAX_EPROPSEG+MAX_EPSEG1); ts1_val >= MIN_TIME_SEGMENT1; ts1_val--) {
+   unsigned int best_prescaler=0;
+   unsigned char best_ts1_1 =0;
+   unsigned char best_ts2_1=0;
+   unsigned int best_prescaler_1=0;
+
+   unsigned int g_timing_cfg=0;
+   unsigned int g_timing_cfg1=0;
+
+   for (unsigned char ts2_val = MAX_EPSEG2; ts2_val >= MIN_TIME_FD_SEGMENT2; ts2_val--) {
+         for (unsigned char ts1_val = MIN_TIME_SEGMENT1; ts1_val <= (MAX_EPROPSEG+MAX_EPSEG1); ts1_val++) {
 
            unsigned char time_segments_total = ts1_val + ts2_val + 4;
+           //
+           unsigned int calculated_prescaler = pclk / (rate_cfg->nominal_bit_rate * time_segments_total) -1;
            // actual rate
-           unsigned int actual_baudrate = pclk / ((pclk_div+1) * time_segments_total);
+           unsigned int actual_baudrate = pclk / ((calculated_prescaler+1) * time_segments_total);
            // err
            unsigned int error;
-           if(rate_cfg->bit_rate>actual_baudrate){
-            error = rate_cfg->bit_rate - actual_baudrate;
+           if(rate_cfg->nominal_bit_rate>actual_baudrate){
+            error = rate_cfg->nominal_bit_rate - actual_baudrate;
            }else{
-            error = actual_baudrate -rate_cfg->bit_rate ;
+            error = actual_baudrate -rate_cfg->nominal_bit_rate ;
            }
            float timing_total= time_segments_total;
            float timing_seg1 = ts1_val+3;
            float caiyang_lv = timing_seg1/timing_total;
-           if ((error ==min_error)&&(caiyang_lv>=Sampling_rate)&&(time_segments_total>=CBT_MIN_TIME_QUANTA)) {
-               best_ts1 = ts1_val;
-               best_ts2 = ts2_val;
-               timing_config->phase_seg2 = best_ts2;
-               timing_config->presdiv = pclk_div;
-               if((best_ts1/2)>MAX_EPSEG1){
-                    timing_config->prop_seg = best_ts1-MAX_EPSEG1;
-                    timing_config->phase_seg1 =MAX_EPSEG1;
-               }else{
-                    timing_config->prop_seg= best_ts1/2;
-                    timing_config->phase_seg1 =best_ts1-best_ts1/2;
+
+           if(g_timing_cfg == 0){
+               if ((error ==0)&&( calculated_prescaler< MAX_ENPRESDIV)&&((caiyang_lv>=rate_cfg->nominal_sampling_rate_min)&&(caiyang_lv <= rate_cfg->nominal_sampling_rate_max))&&(time_segments_total>=CBT_MIN_TIME_QUANTA)) {
+                   best_ts1 = ts1_val;
+                   best_ts2 = ts2_val;
+                   best_prescaler = calculated_prescaler;
+                   g_timing_cfg=1;
                }
-               return 0;
            }
-       }
+           if ((error ==0)&&( calculated_prescaler< MAX_ENPRESDIV)&&(caiyang_lv== rate_cfg->nominal_sampling_rate)&&(time_segments_total>=CBT_MIN_TIME_QUANTA)) {
+               best_ts1_1 = ts1_val;
+               best_ts2_1 = ts2_val;
+               best_prescaler_1 = calculated_prescaler;
+               g_timing_cfg1=1;
+               break;
+           }
+         }
    }
+   if(g_timing_cfg1 ==1){
+      timing_config->phase_seg2 = best_ts2_1;
+      timing_config->presdiv = best_prescaler_1;
+      if((best_ts1_1/2)>MAX_EPSEG1){
+           timing_config->prop_seg = best_ts1_1-MAX_EPSEG1;
+           timing_config->phase_seg1 = MAX_EPSEG1;
+      }else{
+           timing_config->prop_seg = best_ts1_1-best_ts1_1/2;
+           timing_config->phase_seg1 = best_ts1_1/2;
+      }
+      return 0;
+   }else if(g_timing_cfg==1){
+      timing_config->phase_seg2 = best_ts2;
+      timing_config->presdiv = best_prescaler;
+      if((best_ts1/2)>MAX_EPSEG1){
+           timing_config->prop_seg = best_ts1-MAX_EPSEG1;
+           timing_config->phase_seg1 = MAX_EPSEG1;
+      }else{
+           timing_config->prop_seg = best_ts1-best_ts1/2;
+           timing_config->phase_seg1 = best_ts1/2;
+      }
+      return 0;
+   }
+
    return 1;
 
 }
 
 
-static _Bool canfd_cal_fdcbt_data_timing_config(can_fd_baud_rate_t* rate_cfg,unsigned int pclk,can_timing_config_t* timing_config,float Sampling_rate){
-    static unsigned int   best_prescaler = 0;
-    static unsigned char  best_ts1 = 0;
-    static unsigned char  best_ts2 = 0;
-    for (unsigned char ts2_val = MAX_FPSEG2; ts2_val >= MIN_TIME_SEGMENT2; ts2_val--) {
-         for (unsigned char ts1_val = (MAX_FPROPSEG+MAX_FPSEG1); ts1_val >= MIN_TIME_SEGMENT1; ts1_val--) {
-            unsigned int time_segments_total = ts1_val + ts2_val + 3;
-
-            // Prescaler
-            unsigned int calculated_prescaler = pclk / (rate_cfg->bit_rate_fd * time_segments_total) -1;
-            // actual_baudrate
-            unsigned int actual_baudrate = pclk / ((calculated_prescaler+1) * time_segments_total);
-            // err
-            unsigned int error;
-            if(rate_cfg->bit_rate_fd>actual_baudrate){
-                error = rate_cfg->bit_rate_fd - actual_baudrate;
-            }else{
-                error = actual_baudrate -rate_cfg->bit_rate_fd ;
-            }
-
-            float timing_total= time_segments_total;
-            float timing_seg1 = ts1_val+2;
-            float caiyang_lv = timing_seg1/timing_total;
-
-            if ((error ==0)&&(calculated_prescaler<MAX_FPRESDIV)&&(caiyang_lv>=Sampling_rate)&&(time_segments_total>=FDCBT_MIN_TIME_QUANTA)&&(ts1_val<=(MAX_TIME_FD_SEGMENT1*2)&&(ts2_val<=MAX_TIME_FD_SEGMENT2))) {
-                best_prescaler = calculated_prescaler;
-                best_ts1 = ts1_val;
-                best_ts2 = ts2_val;
-
-                if(!canfd_cal_fdcbt_header_timing_config(rate_cfg,pclk,best_prescaler,timing_config,Sampling_rate)){
-
-                    timing_config->fd_phase_seg2 = best_ts2;
-                    timing_config->fd_presdiv = best_prescaler;
-
-                    if((best_ts1/2)>MAX_FPSEG1){
-                        timing_config->fd_prop_seg = best_ts1-MAX_FPSEG1;
-                        timing_config->fd_phase_seg1 =MAX_FPSEG1;
-                    }else{
-                        timing_config->fd_prop_seg= best_ts1/2;
-                        timing_config->fd_phase_seg1 =best_ts1-best_ts1/2;
-                    }
-
-                    return 0;
-                }
-            }
-        }
-    }
-
-  return 1;
-}
-
-static _Bool canfd_cal_edcbt_header_timing_config(can_fd_baud_rate_t* rate_cfg,unsigned int pclk,unsigned int pclk_div,can_timing_config_t* timing_config,float Sampling_rate){
-
-   unsigned char  best_ts1 = 0;
-   unsigned char  best_ts2 = 0;
-   unsigned int   min_error = 0;
-
-   for (volatile unsigned char ts1_val = (MAX_NTSEG1); ts1_val >= MIN_TIME_SEGMENT1; ts1_val--) {
-       for (volatile unsigned char ts2_val = MAX_NTSEG2; ts2_val >= MIN_TIME_SEGMENT2; ts2_val--) {
-           unsigned int time_segments_total = ts1_val + ts2_val + 3;
-
-           // actual_baudrate
-           unsigned int actual_baudrate = pclk / ((pclk_div+1) * time_segments_total);
-           //err
-           unsigned int error;
-           if(rate_cfg->bit_rate>actual_baudrate){
-            error = rate_cfg->bit_rate - actual_baudrate;
-           }else{
-            error = actual_baudrate -rate_cfg->bit_rate ;
-           }
-           float timing_total= time_segments_total;
-           float timing_seg1 = ts1_val+2;
-           float caiyang_lv = timing_seg1/timing_total;
-           if ((error ==min_error)&&(caiyang_lv>=Sampling_rate)&&(time_segments_total>=ENCBT_MIN_TIME_QUANTA)) {
-               best_ts1 = ts1_val;
-               best_ts2 = ts2_val;
-               timing_config->phase_seg2 = best_ts2;
-               timing_config->presdiv = pclk_div;
-               timing_config->phase_seg1 = best_ts1;
-               return 0;
-           }
-       }
-   }
-   return 1;
-
-}
-
-static _Bool canfd_cal_edcbt_data_timing_config(can_fd_baud_rate_t* rate_cfg,unsigned int pclk,can_timing_config_t* timing_config,float Sampling_rate){
+static _Bool canfd_cal_fdcbt_data_timing_config(can_fd_baud_rate_t* rate_cfg,unsigned int pclk,can_timing_config_t* timing_config){
     unsigned int   best_prescaler = 0;
     unsigned char  best_ts1 = 0;
     unsigned char  best_ts2 = 0;
 
-    for (unsigned char ts1_val = (MAX_DTSEG1); ts1_val >= MIN_TIME_SEGMENT1; ts1_val--) {
-        for (unsigned char ts2_val = MAX_DTSEG2; ts2_val >= MIN_TIME_SEGMENT2; ts2_val--) {
+    unsigned int best_prescaler_1=0;
+    unsigned char best_ts1_1=0;
+    unsigned char best_ts2_1=0;
+
+    unsigned char g_timing_cfg=0;
+    unsigned char g_timing_cfg1=0;
+
+    for (unsigned char ts2_val = MAX_FPSEG2; ts2_val >= MIN_TIME_FD_SEGMENT2; ts2_val--) {
+         for (unsigned char ts1_val = MIN_TIME_FD_SEGMENT1; ts1_val <= (MAX_FPROPSEG+MAX_FPSEG1); ts1_val++) {
+            unsigned int time_segments_total = ts1_val + ts2_val + 3;
+
+            // Prescaler
+            unsigned int calculated_prescaler = pclk / (rate_cfg->data_bit_rate * time_segments_total) -1;
+            // actual_baudrate
+            unsigned int actual_baudrate = pclk / ((calculated_prescaler+1) * time_segments_total);
+            // err
+            unsigned int error;
+            if(rate_cfg->data_bit_rate>actual_baudrate){
+                error = rate_cfg->data_bit_rate - actual_baudrate;
+            }else{
+                error = actual_baudrate -rate_cfg->data_bit_rate ;
+            }
+
+            float timing_total= time_segments_total;
+            float timing_seg1 = ts1_val+2;
+            float caiyang_lv = timing_seg1/timing_total;
+
+            if(g_timing_cfg ==0){
+                if ((error ==0)&&(calculated_prescaler<MAX_FPRESDIV)&&(caiyang_lv>=rate_cfg->data_sampling_rate_min)&&(caiyang_lv<=rate_cfg->data_sampling_rate_max)&&(time_segments_total>=FDCBT_MIN_TIME_QUANTA)) {
+                    best_prescaler = calculated_prescaler;
+                    best_ts1 = ts1_val;
+                    best_ts2 = ts2_val;
+                    g_timing_cfg=1;
+                }
+            }
+
+            if ((error ==0)&&(calculated_prescaler<MAX_FPRESDIV)&&(caiyang_lv==rate_cfg->data_sampling_rate)&&(time_segments_total>=FDCBT_MIN_TIME_QUANTA)) {
+                best_prescaler_1 = calculated_prescaler;
+                best_ts1_1 = ts1_val;
+                best_ts2_1 = ts2_val;
+                g_timing_cfg1=1;
+                break;
+            }
+         }
+    }
+    if(g_timing_cfg1 == 1){
+        timing_config->fd_phase_seg2 = best_ts2_1;
+        timing_config->fd_presdiv = best_prescaler_1;
+
+        if((best_ts1_1/2)>MAX_FPSEG1){
+            timing_config->fd_prop_seg = best_ts1_1-MAX_FPSEG1;
+            timing_config->fd_phase_seg1 = MAX_FPSEG1;
+        }else{
+            timing_config->fd_prop_seg = best_ts1_1-best_ts1_1/2;
+            timing_config->fd_phase_seg1 = best_ts1_1/2;
+        }
+        return canfd_cal_fdcbt_header_timing_config(rate_cfg,pclk,timing_config);
+    }else if(g_timing_cfg ==1){
+        timing_config->fd_phase_seg2 = best_ts2;
+        timing_config->fd_presdiv = best_prescaler;
+
+        if((best_ts1/2)>MAX_FPSEG1){
+            timing_config->fd_prop_seg = best_ts1-MAX_FPSEG1;
+            timing_config->fd_phase_seg1 = MAX_FPSEG1;
+        }else{
+            timing_config->fd_prop_seg = best_ts1 - best_ts1/2;
+            timing_config->fd_phase_seg1 = best_ts1/2;
+        }
+        return canfd_cal_fdcbt_header_timing_config(rate_cfg,pclk,timing_config);
+    }
+    return 1;
+}
+
+static _Bool canfd_cal_edcbt_header_timing_config(can_fd_baud_rate_t* rate_cfg,unsigned int pclk,can_timing_config_t* timing_config){
+   unsigned char  best_ts1 = 0;
+   unsigned char  best_ts2 = 0;
+   unsigned int best_prescaler=0;
+   //unsigned int   min_error = 0;
+
+   unsigned char best_ts1_1 =0;
+   unsigned char best_ts2_1=0;
+   unsigned int best_prescaler_1=0;
+
+   unsigned int g_timing_cfg=0;
+   unsigned int g_timing_cfg1=0;
+
+   for (volatile unsigned char ts1_val = (MAX_NTSEG1); ts1_val >= MIN_TIME_NT_SEGMENT1; ts1_val--) {
+       for (volatile unsigned char ts2_val = MIN_TIME_NT_SEGMENT2; ts2_val <= MAX_NTSEG2; ts2_val++) {
+           unsigned int time_segments_total = ts1_val + ts2_val + 3;
+
+           unsigned int calculated_prescaler = pclk / (rate_cfg->nominal_bit_rate * time_segments_total) -1;
+
+           // actual_baudrate
+           unsigned int actual_baudrate = pclk / ((calculated_prescaler+1) * time_segments_total);
+           //err
+           unsigned int error;
+           if(rate_cfg->nominal_bit_rate>actual_baudrate){
+            error = rate_cfg->nominal_bit_rate - actual_baudrate;
+           }else{
+            error = actual_baudrate -rate_cfg->nominal_bit_rate ;
+           }
+           float timing_total= time_segments_total;
+           float timing_seg1 = ts1_val+2;
+           float caiyang_lv = timing_seg1/timing_total;
+           if(g_timing_cfg == 0){
+               if ((error ==0)&&( calculated_prescaler< MAX_ENPRESDIV)&&((caiyang_lv>=rate_cfg->nominal_sampling_rate_min)&&(caiyang_lv <= rate_cfg->nominal_sampling_rate_max))&&(time_segments_total>=ENCBT_MIN_TIME_QUANTA)) {
+                 best_ts1 = ts1_val;
+                 best_ts2 = ts2_val;
+                 best_prescaler = calculated_prescaler;
+                 g_timing_cfg=1;
+               }
+           }
+           if ((error ==0)&&(calculated_prescaler < MAX_ENPRESDIV)&&(caiyang_lv==rate_cfg->nominal_sampling_rate)&&(time_segments_total>=ENCBT_MIN_TIME_QUANTA)) {
+               best_ts1_1 = ts1_val;
+               best_ts2_1 = ts2_val;
+               best_prescaler_1 = calculated_prescaler;
+               g_timing_cfg1=1;
+               break;
+           }
+       }
+   }
+
+   if(g_timing_cfg1 ==1){
+       timing_config->phase_seg2 = best_ts2_1;
+       timing_config->presdiv = best_prescaler_1;
+       timing_config->phase_seg1 = best_ts1_1;
+       return 0;
+   }else if(g_timing_cfg==1){
+       timing_config->phase_seg2 = best_ts2;
+       timing_config->presdiv = best_prescaler;
+       timing_config->phase_seg1 = best_ts1;
+       return 0;
+   }
+   return 1;
+
+}
+
+static _Bool canfd_cal_edcbt_data_timing_config(can_fd_baud_rate_t* rate_cfg,unsigned int pclk,can_timing_config_t* timing_config){
+    unsigned int   best_prescaler = 0;
+    unsigned char  best_ts1 = 0;
+    unsigned char  best_ts2 = 0;
+
+    unsigned int best_prescaler_1=0;
+    unsigned char best_ts1_1=0;
+    unsigned char best_ts2_1=0;
+
+    unsigned char g_timing_cfg=0;
+    unsigned char g_timing_cfg1=0;
+
+    for (unsigned char ts1_val = (MAX_DTSEG1); ts1_val >= MIN_TIME_NT_SEGMENT1; ts1_val--) {
+        for (unsigned char ts2_val = MIN_TIME_NT_SEGMENT2; ts2_val <= MAX_DTSEG2; ts2_val++) {
             unsigned int time_segments_total = ts1_val + ts2_val + 3;
             // Prescaler
-            unsigned int calculated_prescaler = pclk / (rate_cfg->bit_rate_fd * time_segments_total) -1;
+            unsigned int calculated_prescaler = pclk / (rate_cfg->data_bit_rate* time_segments_total) -1;
             // actual_baudrate
             unsigned int actual_baudrate = pclk / ((calculated_prescaler+1) * time_segments_total);
             // error
             unsigned int error;
-            if(rate_cfg->bit_rate_fd>actual_baudrate){
-                error = rate_cfg->bit_rate_fd - actual_baudrate;
+            if(rate_cfg->data_bit_rate>actual_baudrate){
+                error = rate_cfg->data_bit_rate - actual_baudrate;
             }else{
-                error = actual_baudrate -rate_cfg->bit_rate_fd ;
+                error = actual_baudrate -rate_cfg->data_bit_rate ;
             }
             float timing_total= time_segments_total;
             float timing_seg1 = ts1_val+2;
             float caiyang_lv = timing_seg1/timing_total;
-            if ((error ==0)&&(calculated_prescaler<MAX_EDPRESDIV)&&(caiyang_lv>=Sampling_rate)&&(time_segments_total>=EDCBT_MIN_TIME_QUANTA)) {
-                best_prescaler = calculated_prescaler;
-                best_ts1 = ts1_val;
-                best_ts2 = ts2_val;
-                if(!canfd_cal_edcbt_header_timing_config(rate_cfg,pclk,best_prescaler,timing_config,Sampling_rate)){
-                    timing_config->fd_phase_seg2 = best_ts2;
-                    timing_config->fd_presdiv = best_prescaler;
-                    timing_config->fd_phase_seg1 = best_ts1;
-                    return 0;
-                }
+            if(g_timing_cfg ==0){
+                 if ((error ==0)&&(calculated_prescaler<MAX_EDPRESDIV)&&((caiyang_lv>=rate_cfg->data_sampling_rate_min)&&(caiyang_lv<=rate_cfg->data_sampling_rate_max))&&(time_segments_total>=EDCBT_MIN_TIME_QUANTA)) {
+                     best_ts2 = ts2_val;
+                     best_ts1 = ts1_val;
+                     best_prescaler = calculated_prescaler;
+                     g_timing_cfg=1;
+                 }
+            }
+
+            if ((error ==0)&&(calculated_prescaler<MAX_EDPRESDIV)&&(caiyang_lv==rate_cfg->data_sampling_rate)&&(time_segments_total>=EDCBT_MIN_TIME_QUANTA)) {
+                best_prescaler_1 = calculated_prescaler;
+                best_ts1_1 = ts1_val;
+                best_ts2_1 = ts2_val;
+                g_timing_cfg1=1;
+                break;
             }
         }
+    }
+    if(g_timing_cfg1==1){
+        timing_config->fd_phase_seg2 = best_ts2_1;
+        timing_config->fd_presdiv = best_prescaler_1;
+        timing_config->fd_phase_seg1 = best_ts1_1;
+        return canfd_cal_edcbt_header_timing_config(rate_cfg,pclk,timing_config);
+    }else if(g_timing_cfg ==1){
+        timing_config->fd_phase_seg2 = best_ts2;
+        timing_config->fd_presdiv = best_prescaler;
+        timing_config->fd_phase_seg1 = best_ts1;
+        return canfd_cal_edcbt_header_timing_config(rate_cfg,pclk,timing_config);
     }
 
   return 1;
@@ -328,20 +457,20 @@ static _Bool canfd_cal_edcbt_data_timing_config(can_fd_baud_rate_t* rate_cfg,uns
  * @param[in]  rate_cfg      - the bit rate cfg
  * @param[in]  pclk          - The Source clock frequency in Hz.
  * @param[in]  timing_config - TimingConfig Pointer to the CAN timing configuration structure.
- * @return     1- if timing configuration found, 0- if failed to find configuration.
+ * @return     0- if timing configuration found, 1- if failed to find configuration.
  */
-_Bool canfd_cal_timing_config(can_chn_e chn,can_fd_baud_rate_t* rate_cfg,unsigned int pclk,can_timing_config_t* timing_config,float sampling_rate){
+_Bool canfd_cal_timing_config(can_chn_e chn,can_fd_baud_rate_t* rate_cfg,unsigned int pclk,can_timing_config_t* timing_config){
     (void)chn;
     if(rate_cfg->canfd_timing_mode == CANFD_EDCBT){
         timing_config->canfd_timing_mode = CANFD_EDCBT;
-        if(canfd_cal_edcbt_data_timing_config(rate_cfg,pclk,timing_config,sampling_rate)){
+        if(canfd_cal_edcbt_data_timing_config(rate_cfg,pclk,timing_config)){
             return 1;
         }
 
 
    }else if(rate_cfg->canfd_timing_mode == CANFD_FDCBT){
        timing_config->canfd_timing_mode = CANFD_FDCBT;
-      if( canfd_cal_fdcbt_data_timing_config(rate_cfg,pclk,timing_config,sampling_rate)){
+      if( canfd_cal_fdcbt_data_timing_config(rate_cfg,pclk,timing_config)){
           return 1;
       }
 
@@ -370,13 +499,13 @@ void can_init(can_chn_e chn,can_timing_config_t* timing_config,can_mb_cfg_t* mb_
     reg_can_ctrl1_2(chn)  =  (reg_can_ctrl1_2(chn)&(~FLD_CAN_PSEG1))|((timing_config->phase_seg1)<<3);
     reg_can_ctrl1_2(chn)  =  (reg_can_ctrl1_2(chn)&(~FLD_CAN_PSEG2))|(timing_config->phase_seg2);
     reg_can_ctrl1_3(chn) = (timing_config->presdiv);
-    reg_can_ctrl1_2(chn)  =  (reg_can_ctrl1_2(chn)&(~FLD_CAN_RJW))|((0x01)<<6);
+    reg_can_ctrl1_2(chn)  =  (reg_can_ctrl1_2(chn)&(~FLD_CAN_RJW))|((timing_config->nsjw)<<6);
     //mb_cfg
     reg_can_mcr0(chn) = (reg_can_mcr0(chn) &(~FLD_CAN_MAXMB))|(mb_cfg->mb_max - 1);
     reg_can_fdctrl_2(chn) = (reg_can_fdctrl_2(chn) &(~ FLD_CAN_MBDSR0))|(mb_cfg->mb_data_size);
     reg_can_fdctrl_2(chn) = (reg_can_fdctrl_2(chn) &(~ FLD_CAN_MBDSR1))|((mb_cfg->mb_data_size)<<3);
     reg_can_fdctrl_2(chn) = (reg_can_fdctrl_2(chn) &(~ FLD_CAN_MBDSR2))|((mb_cfg->mb_data_size)<<6);
-    reg_can_fdctrl_3(chn) = (reg_can_fdctrl_2(chn) &(~ FLD_CAN_MBDSR3))|((mb_cfg->mb_data_size)<<1);
+    reg_can_fdctrl_3(chn) = (reg_can_fdctrl_3(chn) &(~ FLD_CAN_MBDSR3))|((mb_cfg->mb_data_size)<<1);
 
     for(unsigned char i=0;i<mb_cfg->mb_max;i++){
         can[chn]->MB[i].cs =0;
@@ -455,16 +584,16 @@ void canfd_init(can_chn_e chn,can_timing_config_t* timing_config,can_mb_cfg_t* m
         reg_can_encbt_1(chn)  =  (reg_can_encbt_1(chn)&(~FLD_CAN_NTSEG2_0))|(((timing_config->phase_seg2)&0xf)<<4);
         reg_can_encbt_2(chn)  =  (reg_can_encbt_2(chn)&(~FLD_CAN_NTSEG2_1))|(((timing_config->phase_seg2)>>4));
         reg_can_eprs_0(chn) = (timing_config->presdiv);
-        reg_can_encbt_2(chn)  =  (reg_can_encbt_2(chn)&(~FLD_CAN_NRJW_0))|(((0x01)&0x03)<<6);
-        reg_can_encbt_3(chn)  =  (reg_can_encbt_3(chn)&(~FLD_CAN_NRJW_1))|(((0x01)>>2&0x1f));
+        reg_can_encbt_2(chn)  =  (reg_can_encbt_2(chn)&(~FLD_CAN_NRJW_0))|(((timing_config->nsjw)&0x03)<<6);
+        reg_can_encbt_3(chn)  =  (reg_can_encbt_3(chn)&(~FLD_CAN_NRJW_1))|(((timing_config->nsjw)>>2&0x1f));
 
         //data
         reg_can_edcbt_0(chn)  =  (reg_can_edcbt_0(chn)&(~FLD_CAN_DTSEG1))|((timing_config->fd_phase_seg1));
         reg_can_edcbt_1(chn)  =  (reg_can_edcbt_1(chn)&(~FLD_CAN_DTSEG2))|((timing_config->fd_phase_seg2)<<4);
         reg_can_eprs_2(chn) = (timing_config->fd_presdiv);
 
-        reg_can_edcbt_2(chn)  =  (reg_can_edcbt_2(chn)&(~FLD_CAN_DRJW_0))|(((0x01)&0x03)<<6);
-        reg_can_edcbt_3(chn)  =  (reg_can_edcbt_3(chn)&(~FLD_CAN_DRJW_1))|(((0x01)>>2&0x3));
+        reg_can_edcbt_2(chn)  =  (reg_can_edcbt_2(chn)&(~FLD_CAN_DRJW_0))|(((timing_config->dsjw)&0x03)<<6);
+        reg_can_edcbt_3(chn)  =  (reg_can_edcbt_3(chn)&(~FLD_CAN_DRJW_1))|(((timing_config->dsjw)>>2&0x3));
 
 
 
@@ -478,7 +607,7 @@ void canfd_init(can_chn_e chn,can_timing_config_t* timing_config,can_mb_cfg_t* m
         reg_can_cbt_2(chn)  =  (reg_can_cbt_2(chn)&(~FLD_CAN_EPRESDIV_1))|(((timing_config->presdiv)&0x7)<<5);
         reg_can_cbt_3(chn)  =  (reg_can_cbt_3(chn)&(~FLD_CAN_EPRESDIV_2))|((((timing_config->presdiv)>>3)));
 
-        reg_can_cbt_2(chn)  =  (reg_can_cbt_2(chn)&(~FLD_CAN_ERJW))|(0x01);
+        reg_can_cbt_2(chn)  =  (reg_can_cbt_2(chn)&(~FLD_CAN_ERJW))|(timing_config->nsjw);
 
 
         //data
@@ -489,7 +618,7 @@ void canfd_init(can_chn_e chn,can_timing_config_t* timing_config,can_mb_cfg_t* m
         reg_can_fdcbt_2(chn)  =  (reg_can_fdcbt_2(chn)&(~FLD_CAN_FPRESDIV_0))|(((timing_config->fd_presdiv) &0xf)<<4);
         reg_can_fdcbt_3(chn)  =  (reg_can_fdcbt_3(chn)&(~FLD_CAN_FPRESDIV_1))|((((timing_config->fd_presdiv)>>4 )&0x1f));
 
-        reg_can_fdcbt_2(chn)  =  (reg_can_fdcbt_2(chn)&(~FLD_CAN_FRJW))|(0x01);
+        reg_can_fdcbt_2(chn)  =  (reg_can_fdcbt_2(chn)&(~FLD_CAN_FRJW))|(timing_config->dsjw);
 
         reg_can_cbt_3(chn) |=FLD_CAN_BTF;
     }
@@ -513,7 +642,6 @@ void canfd_init(can_chn_e chn,can_timing_config_t* timing_config,can_mb_cfg_t* m
             }
         }else if(timing_config->canfd_timing_mode == CANFD_FDCBT){
             reg_can_fdctrl_1(chn) |=FLD_CAN_TDCEN;
-            reg_can_etdc_3(chn) |= FLD_CAN_TDMDIS;
             if(((timing_config->fd_prop_seg + timing_config->fd_phase_seg1+2)*(timing_config->fd_presdiv+1))< 0x1f){
                 reg_can_fdctrl_1(chn) = (reg_can_fdctrl_1(chn)&(~FLD_CAN_TDCOFF))|((timing_config->fd_prop_seg + timing_config->fd_phase_seg1+2)*(timing_config->fd_presdiv+1));
             }else{
@@ -531,7 +659,7 @@ void canfd_init(can_chn_e chn,can_timing_config_t* timing_config,can_mb_cfg_t* m
     reg_can_fdctrl_2(chn) = (reg_can_fdctrl_2(chn) &(~ FLD_CAN_MBDSR0))|(mb_cfg->mb_data_size);
     reg_can_fdctrl_2(chn) = (reg_can_fdctrl_2(chn) &(~ FLD_CAN_MBDSR1))|((mb_cfg->mb_data_size)<<3);
     reg_can_fdctrl_2(chn) = (reg_can_fdctrl_2(chn) &(~ FLD_CAN_MBDSR2))|((mb_cfg->mb_data_size)<<6);
-    reg_can_fdctrl_3(chn) = (reg_can_fdctrl_2(chn) &(~ FLD_CAN_MBDSR3))|((mb_cfg->mb_data_size)<<1);
+    reg_can_fdctrl_3(chn) = (reg_can_fdctrl_3(chn) &(~ FLD_CAN_MBDSR3))|((mb_cfg->mb_data_size)<<1);
 
     //clear all mb cs to zero
 
@@ -574,6 +702,14 @@ void canfd_init(can_chn_e chn,can_timing_config_t* timing_config,can_mb_cfg_t* m
      can_self_reception_disable(chn);
      can_listen_only_disable(chn);
      can_loop_back_disable(chn);
+}
+
+void canfd_set_tdco(can_chn_e chn,can_timing_config_t* timing_config,unsigned char tdco_cfg){
+    if(timing_config->canfd_timing_mode ==CANFD_EDCBT ){
+        reg_can_etdc_2(chn) = tdco_cfg;
+    }else if(timing_config->canfd_timing_mode ==CANFD_FDCBT ){
+        reg_can_fdctrl_1(chn) = (reg_can_fdctrl_1(chn)&(~FLD_CAN_TDCOFF))|(tdco_cfg);
+    }
 }
 
 /*!
@@ -804,7 +940,7 @@ unsigned char can_set_legacy_rxfifo_cfg(can_chn_e chn,can_rx_fifo_config_t *rxfi
 
     if(enable){
         //get the setup_mb value
-        setup_mb = reg_can_mcr0(chn)| FLD_CAN_MAXMB;
+        setup_mb = reg_can_mcr0(chn)& FLD_CAN_MAXMB;
         //determine rffn value
         for(i=0;i<=0x0f;i++){
             if((8* (i + 1)) >= rxfifo_config->id_filter_num){
@@ -1029,7 +1165,7 @@ void can_set_pn_config(can_chn_e chn, can_pn_config_t* pn_cfg){
     reg_can_pl1_hi(chn) = pn_cfg->lower_word1;
     reg_can_pl2_plmask_lo(chn)=pn_cfg->upper_word0;
     reg_can_pl2_plmask_hi(chn)=pn_cfg->upper_word1;
-    reg_can_mcr1(chn) = FLD_CAN_PNET_EN;
+    reg_can_mcr1(chn)  |= FLD_CAN_PNET_EN;
 }
 
 /*!
@@ -1294,7 +1430,7 @@ void can_read_enhanced_rxfifo(can_chn_e chn, can_fd_frame_t *frame)
      * message which is being read. */
     (void)memcpy((void *)frame, (void *)(unsigned int *)can_enhanced_rx_fifo_addr_start(chn) , sizeof(unsigned int) * (id_hit_off+1));
     frame->idhit = frame->data_word[id_hit_off - 3];
-    if(!(reg_can_ctrl2_0(chn)|(FLD_CAN_TIME_STAMP_CAP_POINT))){
+    if(!(reg_can_ctrl2_0(chn)&(FLD_CAN_TIME_STAMP_CAP_POINT))){
          frame->hr_time_stamp= frame->data_word[id_hit_off-3+1];
     }
     /* Clear the unused frame data. */
@@ -1315,7 +1451,7 @@ void can_enhanced_rxfifo_dma_reset_idhit(can_chn_e chn,can_fd_frame_t* frame){
     /* Enhanced Rx FIFO ID HIT offset is changed dynamically according to data length code (DLC) . */
     id_hit_off = ((DLC_LENGTH_DECODE(frame->length)) + 3) / 4 + 3;
     frame->idhit =frame->data_word[id_hit_off - 3];
-    if(!(reg_can_ctrl2_0(chn)|(FLD_CAN_TIME_STAMP_CAP_POINT))){
+    if(!(reg_can_ctrl2_0(chn)&(FLD_CAN_TIME_STAMP_CAP_POINT))){
          frame->hr_time_stamp= frame->data_word[id_hit_off-3+1];
     }else{
          frame->hr_time_stamp= 0x00;

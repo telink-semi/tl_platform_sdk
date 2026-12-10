@@ -37,6 +37,7 @@ extern "C"
 #define PEM_MSPI         0
 #define PEM_LSPI         1
 #define PEM_GSPI         2
+#define PEM_OSR_IP       3
 #define PEM_GPIO         4
 #define PEM_DMA          5
 #define PEM_QDEC         6
@@ -58,6 +59,16 @@ extern "C"
 #define PEM_USB          22
 #define PEM_ZB           23
 #define PEM_MISC         24
+#define PEM_GSPI2        25
+#define PEM_GSPI3        26
+#define PEM_GSPI4        27
+#define PEM_UART4        28
+#define PEM_I2C1         29
+#define PEM_LIN0         30
+#define PEM_LIN1         31
+#define PEM_HSPI         32
+#define PEM_DMA1         33
+#define PEM_RZ1          34
 #define PEM_NONE         50
 
 #define PEM_EVENT_MODE   PEM_STIMER
@@ -175,6 +186,11 @@ extern int  pem_event_adc_start(unsigned char adc_sel);
     #define LED2_TOGGLE     PA2_TOGGLE
     #define LED3_TOGGLE     PA3_TOGGLE
     #define LED4_TOGGLE     PA4_TOGGLE
+#elif defined(MCU_CORE_TL522X)
+    #define LED1_TOGGLE     PD0_TOGGLE
+    #define LED2_TOGGLE     PD1_TOGGLE
+    #define LED3_TOGGLE     PD2_TOGGLE
+    #define LED4_TOGGLE     PD3_TOGGLE
 #endif
 
 extern void pem_task_gpio_init(unsigned char pem_id, unsigned int gpio_sel);

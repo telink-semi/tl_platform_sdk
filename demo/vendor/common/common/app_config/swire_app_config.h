@@ -44,6 +44,9 @@ extern "C"
     #define GPIO_SWM GPIO_FC_PA1
 #elif defined(MCU_CORE_TL753X)
     #define GPIO_SWM GPIO_FC_PA1
+#elif defined(MCU_CORE_TL325X)
+    /* SWM_IO(1) is muxed on PE3, see phoenix_gpio_lookuptable.xlsx */
+    #define GPIO_SWM GPIO_FC_PF2
 #endif
 #include "driver.h"
 

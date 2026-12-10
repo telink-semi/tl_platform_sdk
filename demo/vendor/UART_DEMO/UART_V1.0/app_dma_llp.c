@@ -46,7 +46,7 @@
     #if defined(MCU_CORE_TL7518) || defined(MCU_CORE_TL751X) || defined(MCU_CORE_TL753X) || defined(MCU_CORE_TL711X)
         #define UART2_MODULE 2 //UART2
         #define UART3_MODULE 3 //UART3
-    #elif defined(MCU_CORE_TL322X) || defined(MCU_CORE_TL323X) || defined(MCU_CORE_TL521X) || defined(MCU_CORE_TL522X)
+    #elif defined(MCU_CORE_TL322X) || defined(MCU_CORE_TL323X) || defined(MCU_CORE_TL521X) || defined(MCU_CORE_TL522X) || defined(MCU_CORE_TL652X) || defined(MCU_CORE_TL652XT)
         #define UART2_MODULE 2 //UART2
         #define UART3_MODULE 3 //UART3
         #define UART4_MODULE 4 //UART4
@@ -66,7 +66,7 @@
     #define DMA_LLP_MODE         2
     #if defined(MCU_CORE_B92)
         #define DMA_REV_LEN 0xFFFFFC
-    #elif defined(MCU_CORE_TL7518) || defined(MCU_CORE_TL721X) || defined(MCU_CORE_TL321X) || defined(MCU_CORE_TL322X) || defined(MCU_CORE_TL323X) || defined(MCU_CORE_TL521X) || defined(MCU_CORE_TL522X) || defined(MCU_CORE_TL751X) || defined(MCU_CORE_TL753X) || defined(MCU_CORE_TL711X)
+    #elif defined(MCU_CORE_TL7518) || defined(MCU_CORE_TL721X) || defined(MCU_CORE_TL321X) || defined(MCU_CORE_TL322X) || defined(MCU_CORE_TL323X) || defined(MCU_CORE_TL521X) || defined(MCU_CORE_TL522X) || defined(MCU_CORE_TL751X) || defined(MCU_CORE_TL753X) || defined(MCU_CORE_TL711X) || defined(MCU_CORE_TL652X) || defined(MCU_CORE_TL652XT)
         #define DMA_REV_LEN BUFF_DATA_LEN
     #endif
 
@@ -99,25 +99,32 @@ void user_init(void)
     uart_set_pin(UART_MODULE_SEL, UART0_TX_PIN, UART0_RX_PIN);
     #elif (UART_MODULE_SEL == UART1_MODULE)
     uart_set_pin(UART_MODULE_SEL, UART1_TX_PIN, UART1_RX_PIN);
-    #elif (defined(MCU_CORE_TL7518) || defined(MCU_CORE_TL322X) || defined(MCU_CORE_TL323X) || defined(MCU_CORE_TL521X) || defined(MCU_CORE_TL522X) || defined(MCU_CORE_TL751X) || defined(MCU_CORE_TL753X) || defined(MCU_CORE_TL711X)) && (UART_MODULE_SEL == UART2_MODULE)
+    #elif (defined(MCU_CORE_TL7518) || defined(MCU_CORE_TL322X) || defined(MCU_CORE_TL323X) || defined(MCU_CORE_TL521X) || defined(MCU_CORE_TL522X) || defined(MCU_CORE_TL751X) || defined(MCU_CORE_TL753X) || defined(MCU_CORE_TL711X) || defined(MCU_CORE_TL652X) || defined(MCU_CORE_TL652XT)) && (UART_MODULE_SEL == UART2_MODULE)
     uart_set_pin(UART_MODULE_SEL, UART2_TX_PIN, UART2_RX_PIN);
-    #elif (defined(MCU_CORE_TL7518) || defined(MCU_CORE_TL322X) || defined(MCU_CORE_TL323X) || defined(MCU_CORE_TL521X) || defined(MCU_CORE_TL522X) || defined(MCU_CORE_TL751X) || defined(MCU_CORE_TL753X) || defined(MCU_CORE_TL711X)) && (UART_MODULE_SEL == UART3_MODULE)
+    #elif (defined(MCU_CORE_TL7518) || defined(MCU_CORE_TL322X) || defined(MCU_CORE_TL323X) || defined(MCU_CORE_TL521X) || defined(MCU_CORE_TL522X) || defined(MCU_CORE_TL751X) || defined(MCU_CORE_TL753X) || defined(MCU_CORE_TL711X) || defined(MCU_CORE_TL652X) || defined(MCU_CORE_TL652XT)) && (UART_MODULE_SEL == UART3_MODULE)
     uart_set_pin(UART_MODULE_SEL, UART3_TX_PIN, UART3_RX_PIN);
     #elif (defined(MCU_CORE_TL322X) || defined(MCU_CORE_TL323X) || defined(MCU_CORE_TL521X) || defined(MCU_CORE_TL522X)) && (UART_MODULE_SEL == UART4_MODULE))
     uart_set_pin(UART_MODULE_SEL, UART4_TX_PIN, UART3_RX_PIN);
-    #elif (defined(MCU_CORE_TL721X) || defined(MCU_CORE_TL321X) || defined(MCU_CORE_TL751X) || defined(MCU_CORE_TL753X) || defined(MCU_CORE_TL711X)) && (UART_MODULE_SEL == UART2_MODULE)
+    #elif (defined(MCU_CORE_TL721X) || defined(MCU_CORE_TL321X) || defined(MCU_CORE_TL751X) || defined(MCU_CORE_TL753X) || defined(MCU_CORE_TL652X) || defined(MCU_CORE_TL711X)) && (UART_MODULE_SEL == UART2_MODULE)
     uart_set_pin(UART_MODULE_SEL, UART2_TX_PIN, UART2_RX_PIN);
     #endif
     uart_cal_div_and_bwpc(115200, sys_clk.pclk * 1000 * 1000, &div, &bwpc);
     #if defined(MCU_CORE_B92)
     uart_set_rx_timeout(UART_MODULE_SEL, bwpc, 12, UART_BW_MUL2);
-    #elif defined(MCU_CORE_TL7518) || defined(MCU_CORE_TL721X) || defined(MCU_CORE_TL321X) || defined(MCU_CORE_TL322X) || defined(MCU_CORE_TL323X) || defined(MCU_CORE_TL521X) || defined(MCU_CORE_TL522X) || defined(MCU_CORE_TL751X) || defined(MCU_CORE_TL753X) || defined(MCU_CORE_TL711X)
+    #elif defined(MCU_CORE_TL7518) || defined(MCU_CORE_TL721X) || defined(MCU_CORE_TL321X) || defined(MCU_CORE_TL322X) || defined(MCU_CORE_TL323X) || defined(MCU_CORE_TL521X) || defined(MCU_CORE_TL522X) || defined(MCU_CORE_TL751X) || defined(MCU_CORE_TL753X) || defined(MCU_CORE_TL711X) || defined(MCU_CORE_TL652X) || defined(MCU_CORE_TL652XT) 
     uart_set_rx_timeout_with_exp(UART_MODULE_SEL, bwpc, 12, UART_BW_MUL2, 0);
     #endif
     uart_init(UART_MODULE_SEL, div, bwpc, UART_PARITY_NONE, UART_STOP_BIT_ONE);
     dma_set_llp_irq_mode(UART_DMA_CHANNEL_RX, DMA_INTERRUPT_MODE);
     dma_set_irq_mask(UART_DMA_CHANNEL_RX, TC_MASK);
+    #if defined(MCU_CORE_TL652X) || defined(MCU_CORE_TL652XT)
+    clic_init();
+    #endif
+    #if defined(MCU_CORE_TL652X) || defined(MCU_CORE_TL652XT)   
+    clic_interrupt_enable(IRQ_DMA);
+    #else
     plic_interrupt_enable(IRQ_DMA);
+    #endif
     core_interrupt_enable();
     uart_set_tx_dma_config(UART_MODULE_SEL, UART_DMA_CHANNEL_TX);
     /*
@@ -180,7 +187,10 @@ void dma_irq_handler(void)
         rx_done_flag = 1;
     }
 }
-
+    #if defined(MCU_CORE_TL652X) || defined(MCU_CORE_TL652XT)   
+CLIC_ISR_REGISTER(dma_irq_handler, IRQ_DMA)
+    #else
 PLIC_ISR_REGISTER(dma_irq_handler, IRQ_DMA)
+    #endif
 
 #endif

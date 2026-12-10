@@ -180,6 +180,11 @@
 			<locationURI>PARENT-3-PROJECT_LOC/demo/vendor/QDEC_Demo</locationURI>
 		</link>
 		<link>
+			<name>vendor/RF_Certification</name>
+			<type>2</type>
+			<locationURI>PARENT-3-PROJECT_LOC/demo/vendor/RF_Certification</locationURI>
+		</link>
+		<link>
 			<name>vendor/RF_DEMO</name>
 			<type>2</type>
 			<locationURI>PARENT-3-PROJECT_LOC/demo/vendor/RF_DEMO</locationURI>
@@ -232,7 +237,7 @@
 		<link>
 			<name>vendor/s7816_Demo</name>
 			<type>2</type>
-			<locationURI>PARENT-3-PROJECT_LOC/demo/vendor/s7816_Demo</locationURI>
+			<locationURI>PARENT-3-PROJECT_LOC/demo/vendor/s7816_Demo/s7816_V1.0</locationURI>
 		</link>
 		<link>
 			<name>vendor/Mbedtls_Demo/mbedtls</name>
@@ -243,16 +248,6 @@
 			<name>vendor/common/calibration</name>
 			<type>2</type>
 			<locationURI>PARENT-3-PROJECT_LOC/demo/vendor/common/tl751x/calibration</locationURI>
-		</link>
-		<link>
-			<name>vendor/common/exception.c</name>
-			<type>1</type>
-			<locationURI>PARENT-3-PROJECT_LOC/demo/vendor/common/tl751x/exception.c</locationURI>
-		</link>
-		<link>
-			<name>vendor/common/exception_n22.c</name>
-			<type>1</type>
-			<locationURI>PARENT-3-PROJECT_LOC/demo/vendor/common/tl751x/exception_n22.c</locationURI>
 		</link>
 	</linkedResources>
 	<variableList>

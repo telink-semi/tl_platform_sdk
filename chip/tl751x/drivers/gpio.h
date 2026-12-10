@@ -948,4 +948,21 @@ void gpio_ds_en(gpio_pin_e pin);
  * @return     none.
  */
 void gpio_ds_dis(gpio_pin_e pin);
+
+/**
+ * @brief     This function set jtag or sdp function.
+ * @param[in] pin
+ * @return    none.
+ */
+void jtag_sdp_set_pin(gpio_pin_e pin);
+
+/**
+ * @brief     This function serves to set jtag(4 wires) pin . Where, PB[4]; PB[3]; PB[2]; PB[1] correspond to TDI; TDO; TMS; TCK functions mux respectively.
+ * @param[in] none
+ * @return    none.
+ * @note      Power-on or hardware reset will detect the level of PB0 (reboot will not detect it), detecting a low level is configured as jtag,
+               detecting a high level is configured as sdp.  the level of PB0 can not be configured internally by the software, and can only be input externally.
+ */
+void jtag_set_pin_en(void);
+
 #endif

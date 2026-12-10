@@ -30,8 +30,8 @@
  * 1.The rec_buff_Len value is a multiple of 16     (16 * n)
  * 2.The length of the receive data is less than (16 * n -4)
  */
-#define rec_buff_Len    16
-#define trans_buff_Len  16
+#define rec_buff_Len    DATA_LENGTH
+#define trans_buff_Len  DATA_LENGTH
 
 
 #define TX     1
@@ -64,7 +64,7 @@ void user_init(void)
     uart_reset(UART_MODULE_SEL);  //uart module power-on again.
 
     //baud rate: 115200
-    uart_init_baudrate(UART_MODULE_SEL,115200,CLOCK_SYS_CLOCK_HZ,PARITY_NONE, STOP_BIT_ONE);
+    uart_init_baudrate(UART_MODULE_SEL,115200,(unsigned int)sys_clk.cclk * 1000000,PARITY_NONE, STOP_BIT_ONE);
     uart_dma_enable(UART_MODULE_SEL,1, 1);     //uart data in hardware buffer moved by dma, so we need enable them first
 
 #if(UART_DMA_INT_TYPE == UART_RXDMA_IRQ)
@@ -82,7 +82,7 @@ void user_init(void)
     uart_mask_error_irq_enable(UART_MODULE_SEL);// open uart_error_mask,when stop bit error or parity error,it will enter error_interrupt.
 
 #if (UART_MODULE_SEL == UART0_MODULE)
-    plic_interrupt_enable(IRQ_UART);// uart_tx use uart_txdone irq
+    plic_interrupt_enable(IRQ_UART0);// uart_tx use uart_txdone irq
 #elif (UART_MODULE_SEL == UART1_MODULE)
     plic_interrupt_enable(IRQ_UART1);// uart_tx use uart_txdone irq
 #endif

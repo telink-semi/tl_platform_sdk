@@ -167,6 +167,14 @@ enum
     FLD_RST3_ALG    = BIT(7),
 };
 
+#define reg_ram_crc REG_ADDR8(SC_BASE_ADDR + 0x32)
+enum
+{
+    FLD_RST_ALL_STATUS       = BIT(4),
+    FLD_WATCHDOG_RST_STATUS  = BIT(5),
+    FLD_RST_MCU_STATUS       = BIT(6),
+};
+
 #define reg_rst_1 REG_ADDR32(SC_BASE_ADDR + 0x40)
 #define reg_rst4  REG_ADDR8(SC_BASE_ADDR + 0x40)
 

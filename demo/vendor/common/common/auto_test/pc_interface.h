@@ -66,9 +66,20 @@
     #define PARA_BASE_ADDR 0x00000004
 #elif defined(MCU_CORE_TL521X)
     #define PARA_BASE_ADDR 0x00000004
+#elif defined(MCU_CORE_TL781X)
+    #define PARA_BASE_ADDR 0x00000004
+#elif defined(MCU_CORE_TL611X)
+    #define PARA_BASE_ADDR 0x00000004
+#elif defined(MCU_CORE_TL325X)
+    #define PARA_BASE_ADDR 0x00000004
 #elif defined(MCU_CORE_TL711X)
     #define PARA_BASE_ADDR 0x00020004 // D25
 // #define PARA_BASE_ADDR    0x50020004    // N22
+#elif defined(MCU_CORE_TL652X) || defined(MCU_CORE_TL652XT)
+    #define PARA_BASE_ADDR 0x00020004 // D25
+// #define PARA_BASE_ADDR    0x50020004    // N22
+#elif defined(MCU_CORE_TL523X)
+    #define PARA_BASE_ADDR 0x00840004
 #endif
 /*
  * Since data conflicts occur on the B85M in the form of fixed addresses,

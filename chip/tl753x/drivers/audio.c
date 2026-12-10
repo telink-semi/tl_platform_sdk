@@ -246,37 +246,58 @@ void audio_codec_ldo_ana_cdc_enable(unsigned char en)
 }
 
 /**
- * @brief       This function temporarily turns off AVDD2 or BK1 with a 50us interval and reopen.
+ * @brief       This function temporarily turns off AVDD2 or BK1 with a 50ms interval and reopen.
  * @param[in]   none.
  * @return      none.
  */
-_attribute_ram_code_sec_noinline_ void pm_close_avdd2_50us_restore(void)
+_attribute_ram_code_sec_noinline_ void pm_close_avdd2_50ms_restore(void)
 {
-    unsigned char flag = 0;
+    DISABLE_BTB;
+    mspi_stop_xip();
 
-    if(g_areg_aon_07&0x2) { //bk1 cntr enable
-        //just need close one bit here to disable dcdc bk1, the delay between configure two bit is also not needed here, confirmed by ze.wang, add by nanshun.ouyang 20260724
-        g_areg_aon_07 &= ~0x2;
+    unsigned char flag = 0;
+    if(g_areg_aon_07&0x2) { //bk1 cntr enable  dcdc
+        // dcdc 0x7<1:0>=00 0x0d<3>=1
+        g_areg_aon_07 &= ~0x3;
         analog_write_reg8(0x07, g_areg_aon_07);
         flag = 1;
-    } else if((g_areg_aon_08&0x2) == 0) { //avdd2 enable
-        g_areg_aon_08 |= 0x2;
+    } else if((g_areg_aon_08&0x2) == 0) { //avdd2 enable ldo
+        g_areg_aon_08 |= 0x22;
         analog_write_reg8(0x08, g_areg_aon_08);
         flag = 2;
     } else { //error
         while(1) {};
     }
+    analog_write_reg8(0x0d, analog_read_reg8(0x0d) | 0x8);
 
+    /*BK1 for audio needs to drop below 1.6 V.*/
     core_cclk_delay_tick((unsigned long long)((int)sys_clk.cclk_d25f_dsp * 50000)); //50ms
 
-    if(flag == 1) { //restore bk1
-        g_areg_aon_07 |= 0x2;
+    analog_write_reg8(0x0d, analog_read_reg8(0x0d) & ~(0x8));
+    if(flag == 1) { //restore bk1 dcdc
+        g_areg_aon_07 |= 0x3;
         analog_write_reg8(0x07, g_areg_aon_07);
+    } else if (flag == 2) { //restore avdd2 ldo
+        /**
+         * The LC LDO is turned on first because the HP LDO itself has relatively large current pulses, which pull down VBAT and also produce current pulses.
+         * At this stage, the soft-start function is not enabled.
+         * (confirmed by ze.wang, add by fan.zhang 20261118)
+         */
+        /*use lc_ldo to start*/
+        g_areg_aon_08 &= ~0x20;
+        analog_write_reg8(0x08, g_areg_aon_08);
+        /*wait bk1 stable to about 2V*/
         core_cclk_delay_tick((unsigned long long)((int)sys_clk.cclk_d25f_dsp * 500));
-    } else if (flag == 2) { //restore avdd2
+        /*switch to hp ldo*/
         g_areg_aon_08 &= ~0x2;
+        g_areg_aon_08 |= 0x20;
         analog_write_reg8(0x08, g_areg_aon_08);
     }
+    /*The BK1 recovery time should meet the TVSL time of the flash.*/
+    core_cclk_delay_tick((unsigned long long)((int)sys_clk.cclk_d25f_dsp * 2000)); // XM25LU64D Tvsl=1.5ms.
+
+    mspi_set_xip_en();
+    ENABLE_BTB;
 }
 
 /**
@@ -295,7 +316,7 @@ _attribute_ram_code_sec_noinline_ void audio_codec_pre_init(void)
     reg_audio_codec_dac_cfg3 |= FLD_CODEC_BGR_ENP;
     //BGR should be enabled before 2.0V Power(LDO:AVDD2 or DCDC:BK1), so close and reopen 2.0V here.
     //add by jiawei.shi 20260724
-    pm_close_avdd2_50us_restore();
+    pm_close_avdd2_50ms_restore();
 
     BM_CLR(reg_clk_en2, FLD_CLK2_AUDIO_EN);
     BM_CLR(reg_audio_clk_en_0, FLD_CLK_ACLK_EN);
@@ -355,8 +376,11 @@ _attribute_ram_code_sec_noinline_ void audio_init(pll_audio_clk_e  clk)
     case PLL0_AUDIO_CLK_192M:       /*audio clck = 192MHz/4 = 48MHz*/
         aclk_div = 4;
         break;
-    case PLL0_AUDIO_CLK_240M:       /*audio clck = 240MHz/5 = 48MHz*/
+    case PLL0_AUDIO_CLK_240M_ACLK48M:       /*audio clck = 240MHz/5 = 48MHz*/
         aclk_div = 5;
+        break;
+    case PLL0_AUDIO_CLK_240M_ACLK40M:       /*audio clck = 240MHz/6 = 40MHz*/
+        aclk_div = 6;
         break;
     case PLL0_AUDIO_CLK_288M:       /*audio clck = 288MHz/6 = 48MHz*/
         aclk_div = 6;
@@ -1335,8 +1359,11 @@ unsigned int audio_codec_clk_get(audio_sample_rate_e fs)
     else if(g_audio_clk_index == PLL0_AUDIO_CLK_192M) {
         index = AUDIO_CLK_TABLE_PLL0_192_START;
     }
-    else if(g_audio_clk_index == PLL0_AUDIO_CLK_240M) {
-        index = AUDIO_CLK_TABLE_PLL0_240_START;
+    else if(g_audio_clk_index == PLL0_AUDIO_CLK_240M_ACLK48M) {
+        index = AUDIO_CLK_TABLE_PLL0_240_ACLK48M_START;
+    }
+    else if(g_audio_clk_index == PLL0_AUDIO_CLK_240M_ACLK40M) {
+        index = AUDIO_CLK_TABLE_PLL0_240_ACLK40M_START;
     }
     else if(g_audio_clk_index == PLL0_AUDIO_CLK_288M) {
         index = AUDIO_CLK_TABLE_PLL0_288_START;
@@ -1380,7 +1407,10 @@ void audio_codec_adc_clk_set(unsigned int clk)
     case PLL0_AUDIO_CLK_192M:
         div = 192000000 / clk;
         break;
-    case PLL0_AUDIO_CLK_240M:
+    case PLL0_AUDIO_CLK_240M_ACLK48M:
+        div = 240000000 / clk;
+        break;
+    case PLL0_AUDIO_CLK_240M_ACLK40M:
         div = 240000000 / clk;
         break;
     case PLL0_AUDIO_CLK_288M:
@@ -1422,7 +1452,10 @@ void audio_codec_dac_clk_set(unsigned int clk)
     case PLL0_AUDIO_CLK_192M:
         div = 192000000 / clk;
         break;
-    case PLL0_AUDIO_CLK_240M:
+    case PLL0_AUDIO_CLK_240M_ACLK48M:
+        div = 240000000 / clk;
+        break;
+    case PLL0_AUDIO_CLK_240M_ACLK40M:
         div = 240000000 / clk;
         break;
     case PLL0_AUDIO_CLK_288M:
@@ -1980,10 +2013,10 @@ void audio_codec_output_init(audio_codec_output_config_t *output_config)
     audio_codec_dac_dem_mute_set(0);
     audio_codec_dac_autx_mute_enable(output_config->output_dst, 0);
 
-#if (CODEC_DAC_MODE == DRV_CODEC_DAC_DSS_ENABLE)
+//#if (DRV_CODEC_DAC_DSS_ENABLE == 1)
 
     reg_audio_codec_dac_cfg0 = (reg_audio_codec_dac_cfg0 & ~FLD_CODEC_I_CFG_ED_DSS_THRESH)
-        | MASK_VAL(FLD_CODEC_I_CFG_ED_DSS_THRESH, 56);
+        | MASK_VAL(FLD_CODEC_I_CFG_ED_DSS_THRESH, 70);
 
     reg_audio_codec_dac_cfg1 = (reg_audio_codec_dac_cfg1 & ~(FLD_CODEC_I_CFG_ED_DSS_ZCD_TIMER_ENA | FLD_CODEC_I_CFG_ED_DSS_ZCD_ENA))
         | (FLD_CODEC_I_CFG_ED_DSS_ZCD_TIMER_ENA | FLD_CODEC_I_CFG_ED_DSS_ZCD_ENA);
@@ -2000,8 +2033,8 @@ void audio_codec_output_init(audio_codec_output_config_t *output_config)
 
     reg_audio_codec_dac_cfg0 = (reg_audio_codec_dac_cfg0 & ~FLD_CODEC_I_CFG_ED_DSS_ENA)
         | FLD_CODEC_I_CFG_ED_DSS_ENA;
-
-#elif (CODEC_DAC_MODE == DRV_CODEC_DAC_NG_ENABLE)
+//#endif
+//#if (DRV_CODEC_DAC_NG_ENABLE == 1)
     reg_audio_codec_dac_cfg1 = (reg_audio_codec_dac_cfg1 &~(FLD_CODEC_I_CFG_ED_NG_THRESH | FLD_CODEC_I_CFG_ED_NG_RLS_TIME | FLD_CODEC_I_CFG_ED_NG_ZCD_TIMER_ENA | FLD_CODEC_I_CFG_ED_NG_ZCD_ENA | FLD_CODEC_I_CFG_ED_NG_ZCD_TIMER_SEL | FLD_CODEC_I_CFG_ED_NG_ENA))
         | MASK_VAL(FLD_CODEC_I_CFG_ED_NG_THRESH, 113)
         | MASK_VAL(FLD_CODEC_I_CFG_ED_NG_RLS_TIME, 1)
@@ -2010,7 +2043,7 @@ void audio_codec_output_init(audio_codec_output_config_t *output_config)
         | FLD_CODEC_I_CFG_ED_NG_ZCD_ENA
         | FLD_CODEC_I_CFG_ED_NG_ENA;
 
-#endif
+//#endif
 }
 
 /**
@@ -2763,7 +2796,7 @@ void audio_i2s_config_init(audio_i2s_config_t *i2s_config)
         audio_i2s_tdm_config(i2s_config->tdm_mode, i2s_config->tdm_slot_width, (i2s_config->sample_rate[3] / (16 + i2s_config->tdm_slot_width * 8)), i2s_config->sample_rate[4] / (16 + i2s_config->tdm_slot_width * 8));
     }
     reg_audio_clk_en_0 |= BIT(1 + i2s_config->i2s_select);
-//    audio_i2s_clk_en(i2s_config->i2s_select);
+    audio_i2s_clk_en(i2s_config->i2s_select);
 
 }
 

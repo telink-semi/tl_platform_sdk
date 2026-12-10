@@ -4,9 +4,9 @@
  * @brief   This is the source file for Telink RISC-V MCU
  *
  * @author  Driver Group
- * @date    2019
+ * @date    2026
  *
- * @par     Copyright (c) 2019, Telink Semiconductor (Shanghai) Co., Ltd. ("TELINK")
+ * @par     Copyright (c) 2026, Telink Semiconductor (Shanghai) Co., Ltd. ("TELINK")
  *
  *          Licensed under the Apache License, Version 2.0 (the "License");
  *          you may not use this file except in compliance with the License.
@@ -50,7 +50,7 @@ void user_init(void)
     gpio_function_en(QDEC_CHB);
     gpio_output_dis(QDEC_CHB);
     gpio_input_en(QDEC_CHB);
-#if defined(MCU_CORE_TL521X)
+#if defined(MCU_CORE_TL521X) || defined(MCU_CORE_TL522X) || defined(MCU_CORE_TL322X)
     qdec_clk_en(QDEC_MODULE);
     qdec_set_mode(QDEC_MODULE, COMMON_MODE);
     qdec_set_pin(QDEC_MODULE, QDEC_CHN_PB6, QDEC_CHN_PB7);
@@ -67,7 +67,7 @@ void user_init(void)
 
 void main_loop(void)
 {
-#if defined(MCU_CORE_TL521X)
+#if defined(MCU_CORE_TL521X)||defined(MCU_CORE_TL522X)||defined(MCU_CORE_TL322X)
     qdec_count = qdec_get_count_value(QDEC_MODULE);
 #else
     qdec_count = qdec_get_count_value();

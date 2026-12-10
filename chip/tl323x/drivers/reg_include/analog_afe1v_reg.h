@@ -25,13 +25,16 @@
 #define ANALOG_AFE1V_REG_H
 #include "soc.h"
 
-#define areg_0x101 0x101
+#define areg_0x100 0x100
 
+#define areg_0x101 0x101
 enum
 {
     FLD_ENABLE_LOCK_DET_BBPLL        = BIT(5),
     FLD_POWER_ON_BBPLL_SUPPLY_SWITCH = BIT(7),
 };
+
+#define areg_0x102 0x102
 
 #define areg_0x108 0x108
 

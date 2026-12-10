@@ -162,6 +162,22 @@ typedef void (*puart_callback_t)(struct __uart_handle_t *huart); /*!< pointer to
 extern drv_status_t drv_uart_init(uart_handle_t *huart);
 
 /**
+ * @brief  Get the actual baud rate of UART.
+ * @param  huart Pointer to a uart_handle_t structure that contains
+ *               the configuration information for the specified UART module.
+ * @retval {uint32_t} the actual baud rate(unit: bps); 0 means the divisor latch(DLL/DLH) is 0,
+ *         i.e. the baud clock is disabled(drv_uart_init() has not been called with a valid baudrate).
+ * @note
+ *         -# baud rate = uart clock frequency/(16*divisor), the divisor is read back from
+ *            DLH(bits[15:8]) and DLL(bits[7:0]) with LCR.DLAB set, so the actual baud rate may not
+ *            be exactly equal to the configured one;
+ *         -# the uart clock frequency is obtained from huart->uart_get_freq, if it is not bound by
+ *            hal_uart_init(), the default frequency(24MHz) is used;
+ *         -# the return value is an integer division result, there may be a rounding error.
+ */
+extern uint32_t drv_uart_get_baudrate(uart_handle_t *huart);
+
+/**
  * @brief  DeInitializes the UART peripheral.
  * @param  {uart_handle_t} *huart, Pointer to a uart_handle_t structure that contains
  *          the configuration information for the specified UART module.

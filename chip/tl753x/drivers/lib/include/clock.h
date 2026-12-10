@@ -162,10 +162,13 @@
 #define PLL_336M_D25F_DSP_336M_HCLK_168M_PCLK_84M_MSPI_48M_N22_84M \
     clock_init(CLK_BASEBAND_PLL_336M, CLK_DIV1, CCLK_DIV2_TO_HCLK_DIV4_TO_PCLK, PLL_DIV7_TO_MSPI_CLK, CLK_DIV4);
 
+#define PLL_360M_D25F_DSP_360M_HCLK_180M_PCLK_90M_MSPI_45M_N22_90M \
+    clock_init(CLK_BASEBAND_PLL_360M, CLK_DIV1, CCLK_DIV2_TO_HCLK_DIV4_TO_PCLK, PLL_DIV8_TO_MSPI_CLK, CLK_DIV4);
+
 #define PLL_384M_D25F_DSP_384M_HCLK_192M_PCLK_96M_MSPI_48M_N22_96M \
     clock_init(CLK_BASEBAND_PLL_384M, CLK_DIV1, CCLK_DIV2_TO_HCLK_DIV4_TO_PCLK, PLL_DIV8_TO_MSPI_CLK, CLK_DIV4);
 
-#define PLL_408M_D25F_DSP_408M_HCLK_204M_PCLK_102M_MSPI_48M_N22_102M \
+#define PLL_408M_D25F_DSP_408M_HCLK_204M_PCLK_102M_MSPI_51M_N22_102M \
     clock_init(CLK_BASEBAND_PLL_408M, CLK_DIV1, CCLK_DIV2_TO_HCLK_DIV4_TO_PCLK, PLL_DIV8_TO_MSPI_CLK, CLK_DIV4);
 
 #define PLL_432M_D25F_DSP_432M_HCLK_216M_PCLK_108M_MSPI_48M_N22_108M \
@@ -220,6 +223,9 @@ typedef enum
     PLL_288M,
 #if (INTERNAL_PLL_CLK_TEST)
     PLL_300M,
+    PLL_312M,
+    PLL_336M,
+    PLL_360M,
     PLL_384M,
     PLL_408M,
     PLL_432M,
@@ -253,7 +259,8 @@ typedef enum
 
     PLL0_AUDIO_CLK_96M,
     PLL0_AUDIO_CLK_192M,
-    PLL0_AUDIO_CLK_240M,
+    PLL0_AUDIO_CLK_240M_ACLK48M,//auido clock 48M
+    PLL0_AUDIO_CLK_240M_ACLK40M,//auido clock 40M
     PLL0_AUDIO_CLK_288M,
 } pll_audio_clk_e;
 
@@ -293,6 +300,9 @@ typedef enum
     CLK_BASEBAND_PLL_288M  = BASEBAND_PLL | (PLL_288M << 8), 
 #if (INTERNAL_PLL_CLK_TEST)
     CLK_BASEBAND_PLL_300M  = BASEBAND_PLL | (PLL_300M << 8),
+    CLK_BASEBAND_PLL_312M  = BASEBAND_PLL | (PLL_312M << 8),
+    CLK_BASEBAND_PLL_336M  = BASEBAND_PLL | (PLL_336M << 8),
+    CLK_BASEBAND_PLL_360M  = BASEBAND_PLL | (PLL_360M << 8),
     CLK_BASEBAND_PLL_384M  = BASEBAND_PLL | (PLL_384M << 8),
     CLK_BASEBAND_PLL_408M  = BASEBAND_PLL | (PLL_408M << 8),
     CLK_BASEBAND_PLL_432M  = BASEBAND_PLL | (PLL_432M << 8),
@@ -518,6 +528,7 @@ unsigned char clock_kick_32k_xtal(unsigned char xtal_times);
  *            The 24M RC needs to be calibrated before the pm_sleep_wakeup function,
  *            because this clock will be used to kick 24m xtal start after wake up,
  *            The more accurate this time, the faster the crystal will start.Calibration cycle depends on usage
+ * @note      When the system clock is set to 24M RC, the 24M RC calibration (clock_cal_24m_rc) cannot be invoked.
  * @return    none.
  */
 _attribute_ram_code_sec_noinline_ void clock_cal_24m_rc(void);

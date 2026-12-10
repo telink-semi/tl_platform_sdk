@@ -57,6 +57,13 @@ sdm_pin_config_t sdm_pin_config = {
     .sdm1_p_pin = GPIO_FC_PC5,
     .sdm1_n_pin = GPIO_FC_PC4,
 };
+    #elif defined(MCU_CORE_TL325X)
+    sdm_pin_config_t sdm_pin_config = {
+    .sdm0_p_pin = SDM0_P_PA2,
+    .sdm0_n_pin = SDM0_N_PA1,
+    .sdm1_p_pin = SDM1_P_PA4,
+    .sdm1_n_pin = SDM1_N_PA3,
+};
     #endif
 
     #if ((AUDIO_MODE == LINE_INPUT_TO_BUF_TO_LINEOUT) || (AUDIO_MODE == AMIC_INPUT_TO_BUF_TO_LINEOUT) || (AUDIO_MODE == DMIC_INPUT_TO_BUF_TO_LINEOUT) || (AUDIO_MODE == DMA_IRQ_TEST))

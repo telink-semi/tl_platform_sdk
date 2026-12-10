@@ -54,10 +54,12 @@ extern "C"
 
 #define USB_MOUSE       1
 #define USB_KEYBOARD    2
-#define USB_MICROPHONE  3 /* TL7518 this version is not support microphone data->SRAM, it will be added later. */
-#define USB_SPEAKER     4 /* TL7518 this version is not support SRAM data->speaker, it will be added later. */
-#define USB_CDC         5
+#define USB_CDC         3
+#if !defined(MCU_CORE_TL523X)
+#define USB_MICROPHONE  4 /* TL7518 this version is not support microphone data->SRAM, it will be added later. */
+#define USB_SPEAKER     5 /* TL7518 this version is not support SRAM data->speaker, it will be added later. */
 #define USB_MIC_SPEAKER 6 /* TL7518 this version is not support microphone data->SRAM and SRAM data->speaker, it will be added later. */
+#endif
 #if defined(MCU_CORE_B91)
     #define USB_MASS_STORAGE 7
 #endif
@@ -70,15 +72,17 @@ extern "C"
     #define USB_MOUSE_ENABLE 1
 #elif (USB_DEMO_TYPE == USB_KEYBOARD)
     #define USB_KEYBOARD_ENABLE 1
+#if !defined(MCU_CORE_TL523X)
 #elif (USB_DEMO_TYPE == USB_MICROPHONE)
     #define USB_MIC_ENABLE 1
 #elif (USB_DEMO_TYPE == USB_SPEAKER)
     #define USB_SPEAKER_ENABLE 1
-#elif (USB_DEMO_TYPE == USB_CDC)
-    #define USB_CDC_ENABLE 1
 #elif (USB_DEMO_TYPE == USB_MIC_SPEAKER)
     #define USB_MIC_ENABLE     1
     #define USB_SPEAKER_ENABLE 1
+#endif
+#elif (USB_DEMO_TYPE == USB_CDC)
+    #define USB_CDC_ENABLE 1
 #elif (USB_DEMO_TYPE == USB_PRINT)
     #define USB_PRINTER_ENABLE 1
 #endif

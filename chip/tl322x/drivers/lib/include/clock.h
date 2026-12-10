@@ -77,6 +77,14 @@
  *    -# One of PB[1:7] must be reserved for this feature.
  *    -# One of PEM must be reserved for this feature.
  *    -# One of DMA0-7 must be reserved for this feature.
+ *    -# pem_init() MUST be called once before lpc_pem_flash_prot_config(). After the LPC protection is
+ *       enabled, do NOT call pem_init() again(such as when using other PEM channels), otherwise the whole
+ *       PEM module will be reset and the power-down protection will fail.
+ *   -# The DMA source data is stored at the fixed RAM address(LPC_FLASH_PROT_VALUE_ADDR,
+ *       reserved by the ".word" in cstartup_flash.S/cstartup_nvm.S/cstartup_ram.S), so all
+ *       firmwares in the multi-boot chain must reserve the same address.
+ *    -# It is recommended to call this function as early as possible, so that the flash is
+ *       protected as soon as possible.
  *    -# Before enabling this feature, activate the 32k watchdog or timer watchdog to prevent the LPC from triggering due to power supply voltage fluctuations.
  *    This prevents the MCU from stalling and the chip from being unable to reset for an extended period.
  */
@@ -297,6 +305,7 @@ unsigned char clock_kick_32k_xtal(unsigned char xtal_times);
  *            The 24M RC needs to be calibrated before the pm_sleep_wakeup function,
  *            because this clock will be used to kick 24m xtal start after wake up,
  *            The more accurate this time, the faster the crystal will start.Calibration cycle depends on usage
+ * @note      When the system clock is set to 24M RC, the 24M RC calibration (clock_cal_24m_rc) cannot be invoked.
  * @return    none.
  */
 _attribute_ram_code_sec_noinline_ void clock_cal_24m_rc(void);

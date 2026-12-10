@@ -40,7 +40,14 @@
     Define to 1 if the platform supports floating point.
 */
 #ifndef HAS_FLOAT
-    #define HAS_FLOAT 0
+    #if defined(MCU_CORE_TL523X)
+        /* TL523X is built with rv32imac (no F extension), so it has no hardware FPU.
+         * Report the result as an integer scaled by 1000 instead of using float/%f.
+         */
+        #define HAS_FLOAT 0
+    #else
+        #define HAS_FLOAT 1
+    #endif
 #endif
 /* Configuration : HAS_TIME_H
     Define to 1 if platform has the time.h header file,

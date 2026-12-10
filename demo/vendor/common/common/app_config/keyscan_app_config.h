@@ -38,7 +38,7 @@ extern "C"
 
 #define KEYSCAN_ROW_COL_MODE     KEYSCAN_ROW_COL_6X20
 
-#if defined(MCU_CORE_TL322X) || defined(MCU_CORE_TL521X)
+#if defined(MCU_CORE_TL322X) || defined(MCU_CORE_TL521X) || defined(MCU_CORE_TL522X) || defined(MCU_CORE_TL523X)
 
     #define KEYSCAN_TEST_SUSPEND 0
 
@@ -56,7 +56,8 @@ extern "C"
 
 #define KEYSCAN_AUTO_MODE      0
 #define KEYSCAN_MANUAL_MODE    1
-#define KEYCAN_MODE_TEST        KEYSCAN_AUTO_MODE
+
+#define KEYSCAN_MODE_TEST        KEYSCAN_AUTO_MODE
 #include "driver.h"
 /* Disable C linkage for C++ Compilers: */
 #if defined(__cplusplus)

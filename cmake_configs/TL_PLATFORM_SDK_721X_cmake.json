@@ -17,7 +17,6 @@
         "common",
         "demo/vendor/ADC_Demo/ADC_V1.1/ADC_Demo",
         "demo/vendor/common/TL721X/calibration",
-        "demo/vendor/common/TL721X/exception.c",
         "demo/vendor/common/common",
         "tools/secure_boot_tool/config/TL721X/secure_boot_tool_cfg.ini"
       ],
@@ -95,7 +94,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers/lib"
@@ -114,17 +114,18 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ADC_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ADC_Demo   TL_PLATFORM_SDK_721X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -154,7 +155,6 @@
         "common",
         "demo/vendor/ALG_REG_Demo",
         "demo/vendor/common/TL721X/calibration",
-        "demo/vendor/common/TL721X/exception.c",
         "demo/vendor/common/common",
         "tools/secure_boot_tool/config/TL721X/secure_boot_tool_cfg.ini"
       ],
@@ -232,7 +232,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers/lib"
@@ -251,17 +252,18 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ALG_REG_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ALG_REG_Demo   TL_PLATFORM_SDK_721X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -291,7 +293,6 @@
         "common",
         "demo/vendor/AUDIO_Demo/AUDIO_V1.3/AUDIO_Demo",
         "demo/vendor/common/TL721X/calibration",
-        "demo/vendor/common/TL721X/exception.c",
         "demo/vendor/common/common",
         "tools/secure_boot_tool/config/TL721X/secure_boot_tool_cfg.ini"
       ],
@@ -369,7 +370,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers/lib"
@@ -388,17 +390,18 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   AUDIO_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   AUDIO_Demo   TL_PLATFORM_SDK_721X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -429,7 +432,6 @@
         "demo/vendor/RF_Certification/BQB_Demo",
         "demo/vendor/RF_Certification/common",
         "demo/vendor/common/TL721X/calibration",
-        "demo/vendor/common/TL721X/exception.c",
         "demo/vendor/common/common",
         "tools/secure_boot_tool/config/TL721X/secure_boot_tool_cfg.ini"
       ],
@@ -511,7 +513,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers/lib"
@@ -530,17 +533,18 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   BQB_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   BQB_Demo   TL_PLATFORM_SDK_721X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -570,7 +574,6 @@
         "common",
         "demo/aiot_dk1/Camera_Demo",
         "demo/vendor/common/TL721X/calibration",
-        "demo/vendor/common/TL721X/exception.c",
         "demo/vendor/common/common",
         "tools/secure_boot_tool/config/TL721X/secure_boot_tool_cfg.ini"
       ],
@@ -649,7 +652,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers/lib"
@@ -668,17 +672,18 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   Camera_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   Camera_Demo   TL_PLATFORM_SDK_721X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -708,7 +713,6 @@
         "common",
         "demo/vendor/CHACHA20_POLY1305_Demo/CHACHA20_POLY1305_Demo_v1.0.2/CHACHA20_POLY1305_Demo",
         "demo/vendor/common/TL721X/calibration",
-        "demo/vendor/common/TL721X/exception.c",
         "demo/vendor/common/common",
         "tools/secure_boot_tool/config/TL721X/secure_boot_tool_cfg.ini"
       ],
@@ -786,7 +790,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers/lib"
@@ -805,17 +810,18 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   CHACHA20_POLY1305_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   CHACHA20_POLY1305_Demo   TL_PLATFORM_SDK_721X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -845,7 +851,6 @@
         "common",
         "demo/aiot_dk1/Codec_Demo",
         "demo/vendor/common/TL721X/calibration",
-        "demo/vendor/common/TL721X/exception.c",
         "demo/vendor/common/common",
         "tools/secure_boot_tool/config/TL721X/secure_boot_tool_cfg.ini"
       ],
@@ -923,7 +928,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers/lib"
@@ -942,17 +948,18 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   Codec_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   Codec_Demo   TL_PLATFORM_SDK_721X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -982,7 +989,6 @@
         "common",
         "demo/vendor/Coremark_demo",
         "demo/vendor/common/TL721X/calibration",
-        "demo/vendor/common/TL721X/exception.c",
         "demo/vendor/common/common",
         "tools/secure_boot_tool/config/TL721X/secure_boot_tool_cfg.ini"
       ],
@@ -1045,7 +1051,8 @@
         "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/link/flash_boot_ramcode.link",
         "-nostartfiles",
         "-mcpu=d25f",
-        "-mext-dsp"
+        "-mext-dsp",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers/lib"
@@ -1064,17 +1071,18 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   COREMARK"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   COREMARK   TL_PLATFORM_SDK_721X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -1104,7 +1112,6 @@
         "common",
         "demo/vendor/Debug_Demo",
         "demo/vendor/common/TL721X/calibration",
-        "demo/vendor/common/TL721X/exception.c",
         "demo/vendor/common/common",
         "tools/secure_boot_tool/config/TL721X/secure_boot_tool_cfg.ini"
       ],
@@ -1182,7 +1189,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers/lib"
@@ -1201,17 +1209,18 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   Debug_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   Debug_Demo   TL_PLATFORM_SDK_721X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -1241,7 +1250,6 @@
         "common",
         "demo/vendor/Dhrystone_Demo",
         "demo/vendor/common/TL721X/calibration",
-        "demo/vendor/common/TL721X/exception.c",
         "demo/vendor/common/common",
         "tools/secure_boot_tool/config/TL721X/secure_boot_tool_cfg.ini"
       ],
@@ -1299,7 +1307,8 @@
         "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/link/flash_boot_ramcode.link",
         "-nostartfiles",
         "-mcpu=d25f",
-        "-mext-dsp"
+        "-mext-dsp",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers/lib"
@@ -1318,17 +1327,18 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   DHRYSTONE"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   DHRYSTONE   TL_PLATFORM_SDK_721X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -1358,7 +1368,6 @@
         "common",
         "demo/vendor/DUT_Demo",
         "demo/vendor/common/TL721X/calibration",
-        "demo/vendor/common/TL721X/exception.c",
         "demo/vendor/common/common",
         "tools/secure_boot_tool/config/TL721X/secure_boot_tool_cfg.ini"
       ],
@@ -1438,7 +1447,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers/lib"
@@ -1457,17 +1467,18 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   DUT_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   DUT_Demo   TL_PLATFORM_SDK_721X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -1497,7 +1508,6 @@
         "common",
         "demo/vendor/EMI_BQB_Demo",
         "demo/vendor/common/TL721X/calibration",
-        "demo/vendor/common/TL721X/exception.c",
         "demo/vendor/common/common",
         "tools/secure_boot_tool/config/TL721X/secure_boot_tool_cfg.ini"
       ],
@@ -1577,7 +1587,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers/lib"
@@ -1596,17 +1607,18 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   EMI_BQB_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   EMI_BQB_Demo   TL_PLATFORM_SDK_721X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -1637,7 +1649,6 @@
         "demo/vendor/RF_Certification/EMI_Demo",
         "demo/vendor/RF_Certification/common",
         "demo/vendor/common/TL721X/calibration",
-        "demo/vendor/common/TL721X/exception.c",
         "demo/vendor/common/common",
         "tools/secure_boot_tool/config/TL721X/secure_boot_tool_cfg.ini"
       ],
@@ -1719,7 +1730,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers/lib"
@@ -1738,17 +1750,18 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   EMI_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   EMI_Demo   TL_PLATFORM_SDK_721X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -1778,7 +1791,6 @@
         "common",
         "demo/vendor/Flash_Demo",
         "demo/vendor/common/TL721X/calibration",
-        "demo/vendor/common/TL721X/exception.c",
         "demo/vendor/common/common",
         "tools/secure_boot_tool/config/TL721X/secure_boot_tool_cfg.ini"
       ],
@@ -1856,7 +1868,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers/lib"
@@ -1875,17 +1888,18 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   Flash_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   Flash_Demo   TL_PLATFORM_SDK_721X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -1915,7 +1929,6 @@
         "common",
         "demo/vendor/GPIO_Demo",
         "demo/vendor/common/TL721X/calibration",
-        "demo/vendor/common/TL721X/exception.c",
         "demo/vendor/common/common",
         "tools/secure_boot_tool/config/TL721X/secure_boot_tool_cfg.ini"
       ],
@@ -1993,7 +2006,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers/lib"
@@ -2012,17 +2026,18 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   GPIO_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   GPIO_Demo   TL_PLATFORM_SDK_721X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -2052,7 +2067,6 @@
         "common",
         "demo/vendor/HASH_Demo/HASH_Demo_v1.0.2/HASH_Demo",
         "demo/vendor/common/TL721X/calibration",
-        "demo/vendor/common/TL721X/exception.c",
         "demo/vendor/common/common",
         "tools/secure_boot_tool/config/TL721X/secure_boot_tool_cfg.ini"
       ],
@@ -2130,7 +2144,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers/lib"
@@ -2149,17 +2164,18 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   HASH_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   HASH_Demo   TL_PLATFORM_SDK_721X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -2189,7 +2205,6 @@
         "common",
         "demo/vendor/I2C_Demo/I2C_V1.0",
         "demo/vendor/common/TL721X/calibration",
-        "demo/vendor/common/TL721X/exception.c",
         "demo/vendor/common/common",
         "tools/secure_boot_tool/config/TL721X/secure_boot_tool_cfg.ini"
       ],
@@ -2267,7 +2282,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers/lib"
@@ -2286,17 +2302,18 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   I2C_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   I2C_Demo   TL_PLATFORM_SDK_721X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -2326,7 +2343,6 @@
         "common",
         "demo/vendor/IR_LEARN_Demo",
         "demo/vendor/common/TL721X/calibration",
-        "demo/vendor/common/TL721X/exception.c",
         "demo/vendor/common/common",
         "tools/secure_boot_tool/config/TL721X/secure_boot_tool_cfg.ini"
       ],
@@ -2404,7 +2420,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers/lib"
@@ -2423,17 +2440,18 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   IR_LEARN_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   IR_LEARN_Demo   TL_PLATFORM_SDK_721X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -2463,7 +2481,6 @@
         "common",
         "demo/vendor/LPC_Demo",
         "demo/vendor/common/TL721X/calibration",
-        "demo/vendor/common/TL721X/exception.c",
         "demo/vendor/common/common",
         "tools/secure_boot_tool/config/TL721X/secure_boot_tool_cfg.ini"
       ],
@@ -2541,7 +2558,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers/lib"
@@ -2560,17 +2578,18 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   LPC_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   LPC_Demo   TL_PLATFORM_SDK_721X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -2600,7 +2619,6 @@
         "common",
         "demo/vendor/PEM_Demo",
         "demo/vendor/common/TL721X/calibration",
-        "demo/vendor/common/TL721X/exception.c",
         "demo/vendor/common/common",
         "tools/secure_boot_tool/config/TL721X/secure_boot_tool_cfg.ini"
       ],
@@ -2678,7 +2696,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers/lib"
@@ -2697,17 +2716,18 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   PEM_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   PEM_Demo   TL_PLATFORM_SDK_721X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -2737,7 +2757,6 @@
         "common",
         "demo/vendor/PKE_Demo/PKE_Demo_v1.0.2/PKE_Demo",
         "demo/vendor/common/TL721X/calibration",
-        "demo/vendor/common/TL721X/exception.c",
         "demo/vendor/common/common",
         "tools/secure_boot_tool/config/TL721X/secure_boot_tool_cfg.ini"
       ],
@@ -2815,7 +2834,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers/lib"
@@ -2834,17 +2854,18 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   PKE_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   PKE_Demo   TL_PLATFORM_SDK_721X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -2874,7 +2895,6 @@
         "common",
         "demo/vendor/PM_DEMO",
         "demo/vendor/common/TL721X/calibration",
-        "demo/vendor/common/TL721X/exception.c",
         "demo/vendor/common/common",
         "tools/secure_boot_tool/config/TL721X/secure_boot_tool_cfg.ini"
       ],
@@ -2952,7 +2972,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers/lib"
@@ -2971,17 +2992,18 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   PM_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   PM_Demo   TL_PLATFORM_SDK_721X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -3011,7 +3033,6 @@
         "common",
         "demo/vendor/PMP_Demo",
         "demo/vendor/common/TL721X/calibration",
-        "demo/vendor/common/TL721X/exception.c",
         "demo/vendor/common/common",
         "tools/secure_boot_tool/config/TL721X/secure_boot_tool_cfg.ini"
       ],
@@ -3089,7 +3110,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers/lib"
@@ -3108,17 +3130,18 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   PMP_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   PMP_Demo   TL_PLATFORM_SDK_721X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -3148,7 +3171,6 @@
         "common",
         "demo/vendor/PWM_DEMO",
         "demo/vendor/common/TL721X/calibration",
-        "demo/vendor/common/TL721X/exception.c",
         "demo/vendor/common/common",
         "tools/secure_boot_tool/config/TL721X/secure_boot_tool_cfg.ini"
       ],
@@ -3226,7 +3248,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers/lib"
@@ -3245,17 +3268,18 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   PWM_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   PWM_Demo   TL_PLATFORM_SDK_721X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -3285,7 +3309,6 @@
         "common",
         "demo/vendor/QDEC_Demo",
         "demo/vendor/common/TL721X/calibration",
-        "demo/vendor/common/TL721X/exception.c",
         "demo/vendor/common/common",
         "tools/secure_boot_tool/config/TL721X/secure_boot_tool_cfg.ini"
       ],
@@ -3363,7 +3386,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers/lib"
@@ -3382,17 +3406,18 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   QDEC_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   QDEC_Demo   TL_PLATFORM_SDK_721X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -3422,7 +3447,6 @@
         "common",
         "demo/vendor/RF_DEMO",
         "demo/vendor/common/TL721X/calibration",
-        "demo/vendor/common/TL721X/exception.c",
         "demo/vendor/common/common",
         "tools/secure_boot_tool/config/TL721X/secure_boot_tool_cfg.ini"
       ],
@@ -3500,7 +3524,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers/lib"
@@ -3519,17 +3544,18 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   RF_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   RF_Demo   TL_PLATFORM_SDK_721X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -3559,7 +3585,6 @@
         "common",
         "demo/vendor/Debug_Demo",
         "demo/vendor/common/TL721X/calibration",
-        "demo/vendor/common/TL721X/exception.c",
         "demo/vendor/common/common",
         "tools/secure_boot_tool/config/TL721X/secure_boot_tool_cfg.ini"
       ],
@@ -3637,7 +3662,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers/lib"
@@ -3656,18 +3682,19 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   Secure_Boot_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   Secure_Boot_Demo   TL_PLATFORM_SDK_721X",
-        "../../../../tools/secure_boot_tool/secure_boot_tool.sh ../../../../tools/secure_boot_tool ../../../../tools/secure_boot_tool/config/TL721X/secure_boot_tool_cfg.ini ./Secure_Boot_Demo.bin ./Secure_Boot_Demo_run_desc.bin"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}",
+        "${CMAKE_CURRENT_SOURCE_DIR}/tools/secure_boot_tool/secure_boot_tool.sh ${CMAKE_CURRENT_SOURCE_DIR}/tools/secure_boot_tool ${CMAKE_CURRENT_SOURCE_DIR}/tools/secure_boot_tool/config/TL721X/secure_boot_tool_cfg.ini ./${TARGET_NAME}.bin ./${TARGET_NAME}_run_desc.bin"
       ],
       "print_size": [
         "-t"
@@ -3697,7 +3724,6 @@
         "common",
         "demo/aiot_dk1/Sensor_Lcd_Demo",
         "demo/vendor/common/TL721X/calibration",
-        "demo/vendor/common/TL721X/exception.c",
         "demo/vendor/common/common",
         "tools/secure_boot_tool/config/TL721X/secure_boot_tool_cfg.ini"
       ],
@@ -3775,7 +3801,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers/lib"
@@ -3794,17 +3821,18 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   Sensor_Lcd_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   Sensor_Lcd_Demo   TL_PLATFORM_SDK_721X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -3834,7 +3862,6 @@
         "common",
         "demo/vendor/SKE_Demo/SKE_Demo_v1.1.9/SKE_Demo",
         "demo/vendor/common/TL721X/calibration",
-        "demo/vendor/common/TL721X/exception.c",
         "demo/vendor/common/common",
         "tools/secure_boot_tool/config/TL721X/secure_boot_tool_cfg.ini"
       ],
@@ -3912,7 +3939,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers/lib"
@@ -3931,17 +3959,18 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   SKE_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   SKE_Demo   TL_PLATFORM_SDK_721X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -3971,7 +4000,6 @@
         "common",
         "demo/vendor/SPI_Demo/SPI_V1.1/SPI_Demo",
         "demo/vendor/common/TL721X/calibration",
-        "demo/vendor/common/TL721X/exception.c",
         "demo/vendor/common/common",
         "tools/secure_boot_tool/config/TL721X/secure_boot_tool_cfg.ini"
       ],
@@ -4049,7 +4077,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers/lib"
@@ -4068,17 +4097,18 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   SPI_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   SPI_Demo   TL_PLATFORM_SDK_721X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -4108,7 +4138,6 @@
         "common",
         "demo/vendor/STimer_Demo",
         "demo/vendor/common/TL721X/calibration",
-        "demo/vendor/common/TL721X/exception.c",
         "demo/vendor/common/common",
         "tools/secure_boot_tool/config/TL721X/secure_boot_tool_cfg.ini"
       ],
@@ -4186,7 +4215,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers/lib"
@@ -4205,17 +4235,18 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   STIMER_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   STIMER_Demo   TL_PLATFORM_SDK_721X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -4245,7 +4276,6 @@
         "common",
         "demo/vendor/Timer_Demo",
         "demo/vendor/common/TL721X/calibration",
-        "demo/vendor/common/TL721X/exception.c",
         "demo/vendor/common/common",
         "tools/secure_boot_tool/config/TL721X/secure_boot_tool_cfg.ini"
       ],
@@ -4323,7 +4353,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers/lib"
@@ -4342,17 +4373,18 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   TIMER_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   TIMER_Demo   TL_PLATFORM_SDK_721X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -4382,7 +4414,6 @@
         "common",
         "demo/vendor/TRAP_Demo",
         "demo/vendor/common/TL721X/calibration",
-        "demo/vendor/common/TL721X/exception.c",
         "demo/vendor/common/common",
         "tools/secure_boot_tool/config/TL721X/secure_boot_tool_cfg.ini"
       ],
@@ -4460,7 +4491,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers/lib"
@@ -4479,17 +4511,18 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   TRAP_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   TRAP_Demo   TL_PLATFORM_SDK_721X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -4519,7 +4552,6 @@
         "common",
         "demo/vendor/TRNG_Demo",
         "demo/vendor/common/TL721X/calibration",
-        "demo/vendor/common/TL721X/exception.c",
         "demo/vendor/common/common",
         "tools/secure_boot_tool/config/TL721X/secure_boot_tool_cfg.ini"
       ],
@@ -4597,7 +4629,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers/lib"
@@ -4616,17 +4649,18 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   TRNG_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   TRNG_Demo   TL_PLATFORM_SDK_721X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -4656,7 +4690,6 @@
         "common",
         "demo/vendor/UART_DEMO/UART_V1.0",
         "demo/vendor/common/TL721X/calibration",
-        "demo/vendor/common/TL721X/exception.c",
         "demo/vendor/common/common",
         "tools/secure_boot_tool/config/TL721X/secure_boot_tool_cfg.ini"
       ],
@@ -4734,7 +4767,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers/lib"
@@ -4753,17 +4787,18 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   UART_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   UART_Demo   TL_PLATFORM_SDK_721X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -4793,7 +4828,6 @@
         "common",
         "demo/vendor/USB_Demo",
         "demo/vendor/common/TL721X/calibration",
-        "demo/vendor/common/TL721X/exception.c",
         "demo/vendor/common/common",
         "tools/secure_boot_tool/config/TL721X/secure_boot_tool_cfg.ini"
       ],
@@ -4871,7 +4905,8 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers/lib"
@@ -4890,17 +4925,18 @@
         "-std=c99",
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
-        "-fuse-ld=bfd"
+        "-fuse-ld=bfd",
+        "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   USB_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   USB_Demo   TL_PLATFORM_SDK_721X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"

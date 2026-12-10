@@ -24,7 +24,7 @@
 #include "common.h"
 
 extern unsigned int audio_sample_rate_value[AUDIO_ASCL_RATE_SIZE];
-
+#if !defined(MCU_CORE_TL325X)
 /**
  * @brief       This function serves to configure audio data fade in
  * @param[in]   source          - audio channel select.
@@ -112,3 +112,4 @@ void audio_stream0_fade_dig_gain(codec_in_path_digital_gain_e gain)
         }
     }
 }
+#endif

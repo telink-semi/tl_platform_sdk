@@ -26,7 +26,9 @@
     //#include "../../drivers.h"
     #include "myudb.h"
     #include "myudb_usbdesc.h"
-
+#if (defined(MCU_CORE_TL781X) || defined(MCU_CORE_TL325X) || defined(MCU_CORE_TL611X))
+    #include "string.h"
+#endif
 // request parameters
 /** Language descriptor structure. This descriptor, located in FLASH memory, is returned when the host requests
  *  the string descriptor with index 0 (the first index). It is actually an array of 16-bit integers, which indicate

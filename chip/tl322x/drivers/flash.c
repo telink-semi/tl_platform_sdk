@@ -41,6 +41,7 @@ _attribute_data_retention_sec_ flash_handler_t flash_write_page = flash_page_pro
  */
 _attribute_data_retention_sec_ flash_handler_t            flash_write_page_encrypt      = flash_page_program_encrypt;
 _attribute_data_retention_sec_ flash_read_check_handler_t flash_read_page_decrypt_check = flash_dread_decrypt_check;
+_attribute_data_retention_sec_ flash_erase_handler_t      flash_erase_by_sector         = flash_erase_sector;
 
 
 _attribute_data_retention_sec_ preempt_config_t s_flash_preempt_config =
@@ -54,7 +55,9 @@ _attribute_data_retention_sec_ preempt_config_t s_flash_preempt_config =
  ******************************************************************************************************************/
 /**
  * @brief       This function serves to set priority threshold. When the interrupt priority is greater than the maximum of the current interrupt threshold and the given interrupt threshold, flash process will disturb by interrupt.
- * @param[in]   preempt_en  - 1 can disturb by interrupt, 0 can disturb by interrupt.
+ * @param[in]   preempt_en  - 1: the flash operation can be interrupted by an interrupt whose priority is
+ *                               above the threshold.
+ *                            0: global interrupts are disabled until the flash operation finishes.
  * @param[in]   threshold   - priority Threshold.
  * @return      none.
  * @note
@@ -76,7 +79,8 @@ void flash_plic_preempt_config(unsigned char preempt_en, unsigned char threshold
  * @brief       This function serves to erase a sector.
  * @param[in]   addr    - slave base address + the access address of flash(must be 0 or a multiple of 0x1000).The base address of device0 is 0.
  *                      If there are multiple devices, the base address of other devices is determined by the mspi_slave_device_addr_space_config() function.
- * @return      none.
+ * @return      flash_erase_sector():    none.
+ *              flash_erase_sector_ex(): DRV_API_SUCCESS / DRV_API_TIMEOUT.
  * @note        Attention: The block erase takes a long time, please pay attention to feeding the dog in advance.
  *              The maximum block erase time is listed at the beginning of this document and is available for viewing.
  *
@@ -89,12 +93,24 @@ void flash_plic_preempt_config(unsigned char preempt_en, unsigned char threshold
  *              Risk description: When the chip power supply voltage is relatively low, due to the unstable power supply,
  *              there may be a risk of error in the operation of the flash (especially for the write and erase operations.
  *              If an abnormality occurs, the firmware and user data may be rewritten, resulting in the final Product failure)
+ *
+ *              Attention: The erase/write endurance of the flash data area is 100,000 cycles, and read operations do not affect the endurance.
+ *              For applications that frequently update data, please adopt a wear-leveling strategy to avoid a single area exceeding the endurance limit.
  */
+_attribute_text_sec_ drv_api_status_e flash_erase_sector_ex(unsigned long addr)
+{
+    int ret;
+
+    DISABLE_BTB;
+    ret = flash_mspi_write_ram(FLASH_SECT_ERASE_CMD, addr, 0, 0, FLASH_WRITE_ENABLE_CMD, FLASH_READ_STATUS_CMD_LOWBYTE);
+    ENABLE_BTB;
+
+    return (ret == 0) ? DRV_API_SUCCESS : DRV_API_TIMEOUT;
+}
+
 _attribute_text_sec_ void flash_erase_sector(unsigned long addr)
 {
-    DISABLE_BTB;
-    flash_mspi_write_ram(FLASH_SECT_ERASE_CMD, addr, 0, 0, FLASH_WRITE_ENABLE_CMD, FLASH_READ_STATUS_CMD_LOWBYTE);
-    ENABLE_BTB;
+    (void)flash_erase_sector_ex(addr);      /* legacy API: no status reporting */
 }
 
 /**
@@ -212,12 +228,16 @@ _attribute_text_sec_ unsigned char flash_4read_decrypt_check(unsigned long addr,
  *              because xip function was disabled during spi flash access.
  *              to avoid this issue, a sram moving operation was added if the buf pointer passed in is flash addr, and the stack cost was defined by STACK_SIZE_FOR_FLASH_DATA.
  *              once the passed buffer len is larger than STACK_SIZE_FOR_FLASH_DATA, the program stalled for user debug.
- * @return      none.
+ *
+ *              Attention: The erase/write endurance of the flash data area is 100,000 cycles, and read operations do not affect the endurance.
+ *              For applications that frequently update data, please adopt a wear-leveling strategy to avoid a single area exceeding the endurance limit.
+ * @return      0 on success, -1 on the first busy timeout.
  */
-_attribute_text_sec_ static void flash_write(unsigned long addr, unsigned long len, unsigned char *buf, flash_command_e cmd)
+_attribute_text_sec_ static int flash_write(unsigned long addr, unsigned long len, unsigned char *buf, flash_command_e cmd)
 {
     unsigned int ns = PAGE_SIZE - (addr & (PAGE_SIZE - 1));
     int          nw = 0;
+    int          ret = 0;
     unsigned int is_flash_addr = (((unsigned int)buf & FLASH_ADDR_MASK) == FLASH_ADDR_BASE) ? 1 : 0;
 
     while (len > 0) {
@@ -230,14 +250,18 @@ _attribute_text_sec_ static void flash_write(unsigned long addr, unsigned long l
             
             memcpy(const_buf, buf, nw);
             DISABLE_BTB;
-            flash_mspi_write_ram(cmd, addr, const_buf, nw, FLASH_WRITE_ENABLE_CMD, FLASH_READ_STATUS_CMD_LOWBYTE);
+            ret = flash_mspi_write_ram(cmd, addr, const_buf, nw, FLASH_WRITE_ENABLE_CMD, FLASH_READ_STATUS_CMD_LOWBYTE);
             ENABLE_BTB;
         }
         else
         {
             DISABLE_BTB;
-            flash_mspi_write_ram(cmd, addr, buf, nw, FLASH_WRITE_ENABLE_CMD, FLASH_READ_STATUS_CMD_LOWBYTE);
+            ret = flash_mspi_write_ram(cmd, addr, buf, nw, FLASH_WRITE_ENABLE_CMD, FLASH_READ_STATUS_CMD_LOWBYTE);
             ENABLE_BTB;
+        }
+
+        if (ret != 0) {
+            return ret;                     /* stop programming on the first timeout */
         }
 
         ns = PAGE_SIZE;
@@ -245,6 +269,8 @@ _attribute_text_sec_ static void flash_write(unsigned long addr, unsigned long l
         buf += nw;
         len -= nw;
     }
+
+    return 0;
 }
 
 /**
@@ -256,7 +282,8 @@ _attribute_text_sec_ static void flash_write(unsigned long addr, unsigned long l
  *                      If there are multiple devices, the base address of other devices is determined by the mspi_slave_device_addr_space_config() function.
  * @param[in]   len     - the length(in byte, must be above 0) of content needs to write into the flash.
  * @param[in]   buf     - the start address of the content needs to write into(ram address).
- * @return      none.
+ * @return      flash_page_program():    none.
+ *              flash_page_program_ex(): DRV_API_SUCCESS / DRV_API_TIMEOUT.
  * @note        cmd:1x, addr:1x, data:1x
  *              the function support cross-page writing,which means the len of buf can bigger than 256.
  *
@@ -269,10 +296,18 @@ _attribute_text_sec_ static void flash_write(unsigned long addr, unsigned long l
  *              Risk description: When the chip power supply voltage is relatively low, due to the unstable power supply,
  *              there may be a risk of error in the operation of the flash (especially for the write and erase operations.
  *              If an abnormality occurs, the firmware and user data may be rewritten, resulting in the final Product failure)
+ *
+ *              Attention: The erase/write endurance of the flash data area is 100,000 cycles, and read operations do not affect the endurance.
+ *              For applications that frequently update data, please adopt a wear-leveling strategy to avoid a single area exceeding the endurance limit.
  */
+_attribute_text_sec_ drv_api_status_e flash_page_program_ex(unsigned long addr, unsigned long len, unsigned char *buf)
+{
+    return (flash_write(addr, len, buf, FLASH_WRITE_CMD) == 0) ? DRV_API_SUCCESS : DRV_API_TIMEOUT;
+}
+
 _attribute_text_sec_ void flash_page_program(unsigned long addr, unsigned long len, unsigned char *buf)
 {
-    flash_write(addr, len, buf, FLASH_WRITE_CMD);
+    (void)flash_page_program_ex(addr, len, buf);   /* legacy API: no status reporting */
 }
 
 /**
@@ -297,10 +332,13 @@ _attribute_text_sec_ void flash_page_program(unsigned long addr, unsigned long l
  *              Risk description: When the chip power supply voltage is relatively low, due to the unstable power supply,
  *              there may be a risk of error in the operation of the flash (especially for the write and erase operations.
  *              If an abnormality occurs, the firmware and user data may be rewritten, resulting in the final Product failure)
+ *
+ *              Attention: The erase/write endurance of the flash data area is 100,000 cycles, and read operations do not affect the endurance.
+ *              For applications that frequently update data, please adopt a wear-leveling strategy to avoid a single area exceeding the endurance limit.
  */
 _attribute_text_sec_ void flash_quad_page_program(unsigned long addr, unsigned long len, unsigned char *buf)
 {
-    flash_write(addr, len, buf, FLASH_QUAD_PAGE_PROGRAM_CMD);
+    (void)flash_write(addr, len, buf, FLASH_QUAD_PAGE_PROGRAM_CMD);
 }
 
 /**
@@ -424,6 +462,9 @@ _attribute_text_sec_ unsigned char flash_read_status(mspi_slave_device_num_e dev
  *              Risk description: When the chip power supply voltage is relatively low, due to the unstable power supply,
  *              there may be a risk of error in the operation of the flash (especially for the write and erase operations.
  *              If an abnormality occurs, the firmware and user data may be rewritten, resulting in the final Product failure)
+ *
+ *              Attention: The erase/write endurance of the status registers is 100,000 cycles, and read operations do not affect the endurance.
+ *              Exceeding this limit may cause the status register data to be stored incorrectly, please avoid unnecessary frequent writes.
  */
 _attribute_text_sec_ void flash_write_status(mspi_slave_device_num_e device_num, flash_status_typedef_e type, unsigned short data)
 {
@@ -433,12 +474,12 @@ _attribute_text_sec_ void flash_write_status(mspi_slave_device_num_e device_num,
     buf[1] = data >> 8;
     DISABLE_BTB;
     if (type == FLASH_TYPE_8BIT_STATUS) {
-        flash_mspi_write_ram(FLASH_WRITE_STATUS_CMD_LOWBYTE, g_slave_base_addr[device_num], buf, 1, FLASH_WRITE_ENABLE_CMD, FLASH_READ_STATUS_CMD_LOWBYTE);
+        (void)flash_mspi_write_ram(FLASH_WRITE_STATUS_CMD_LOWBYTE, g_slave_base_addr[device_num], buf, 1, FLASH_WRITE_ENABLE_CMD, FLASH_READ_STATUS_CMD_LOWBYTE);
     } else if (type == FLASH_TYPE_16BIT_STATUS_ONE_CMD) {
-        flash_mspi_write_ram(FLASH_WRITE_STATUS_CMD_LOWBYTE, g_slave_base_addr[device_num], buf, 2, FLASH_WRITE_ENABLE_CMD, FLASH_READ_STATUS_CMD_LOWBYTE);
+        (void)flash_mspi_write_ram(FLASH_WRITE_STATUS_CMD_LOWBYTE, g_slave_base_addr[device_num], buf, 2, FLASH_WRITE_ENABLE_CMD, FLASH_READ_STATUS_CMD_LOWBYTE);
     } else if (type == FLASH_TYPE_16BIT_STATUS_TWO_CMD) {
-        flash_mspi_write_ram(FLASH_WRITE_STATUS_CMD_LOWBYTE, g_slave_base_addr[device_num], (unsigned char *)&buf[0], 1, FLASH_WRITE_ENABLE_CMD, FLASH_READ_STATUS_CMD_LOWBYTE);
-        flash_mspi_write_ram(FLASH_WRITE_STATUS_CMD_HIGHBYTE, g_slave_base_addr[device_num], (unsigned char *)&buf[1], 1, FLASH_WRITE_ENABLE_CMD, FLASH_READ_STATUS_CMD_LOWBYTE);
+        (void)flash_mspi_write_ram(FLASH_WRITE_STATUS_CMD_LOWBYTE, g_slave_base_addr[device_num], (unsigned char *)&buf[0], 1, FLASH_WRITE_ENABLE_CMD, FLASH_READ_STATUS_CMD_LOWBYTE);
+        (void)flash_mspi_write_ram(FLASH_WRITE_STATUS_CMD_HIGHBYTE, g_slave_base_addr[device_num], (unsigned char *)&buf[1], 1, FLASH_WRITE_ENABLE_CMD, FLASH_READ_STATUS_CMD_LOWBYTE);
     }
     ENABLE_BTB;
 }
@@ -492,7 +533,7 @@ _attribute_text_sec_ void flash_write_otp(mspi_slave_device_num_e device_num, un
     while (len > 0) {
         nw = len > ns ? ns : len;
         DISABLE_BTB;
-        flash_mspi_write_ram(FLASH_WRITE_SECURITY_REGISTERS_CMD, g_slave_base_addr[device_num] + addr, buf, nw, FLASH_WRITE_ENABLE_CMD, FLASH_READ_STATUS_CMD_LOWBYTE);
+        (void)flash_mspi_write_ram(FLASH_WRITE_SECURITY_REGISTERS_CMD, g_slave_base_addr[device_num] + addr, buf, nw, FLASH_WRITE_ENABLE_CMD, FLASH_READ_STATUS_CMD_LOWBYTE);
         ENABLE_BTB;
         ns = PAGE_SIZE_OTP;
         addr += nw;
@@ -520,7 +561,7 @@ _attribute_text_sec_ void flash_write_otp(mspi_slave_device_num_e device_num, un
 _attribute_text_sec_ void flash_erase_otp(mspi_slave_device_num_e device_num, unsigned long addr)
 {
     DISABLE_BTB;
-    flash_mspi_write_ram(FLASH_ERASE_SECURITY_REGISTERS_CMD, g_slave_base_addr[device_num] + addr, 0, 0, FLASH_WRITE_ENABLE_CMD, FLASH_READ_STATUS_CMD_LOWBYTE);
+    (void)flash_mspi_write_ram(FLASH_ERASE_SECURITY_REGISTERS_CMD, g_slave_base_addr[device_num] + addr, 0, 0, FLASH_WRITE_ENABLE_CMD, FLASH_READ_STATUS_CMD_LOWBYTE);
     ENABLE_BTB;
 }
 
@@ -626,7 +667,7 @@ _attribute_text_sec_ void flash_set_wr_xip_config_with_device_num(mspi_slave_dev
 _attribute_text_sec_ void flash_write_config(mspi_slave_device_num_e device_num, unsigned long addr, unsigned int cmd, unsigned char data)
 {
     DISABLE_BTB;
-    flash_mspi_write_ram(cmd, g_slave_base_addr[device_num] + addr, &data, 1, FLASH_WRITE_ENABLE_CMD, FLASH_READ_STATUS_CMD_LOWBYTE);
+    (void)flash_mspi_write_ram(cmd, g_slave_base_addr[device_num] + addr, &data, 1, FLASH_WRITE_ENABLE_CMD, FLASH_READ_STATUS_CMD_LOWBYTE);
     ENABLE_BTB;
 }
 
@@ -711,11 +752,14 @@ flash_capacity_e flash_get_capacity(unsigned int flash_mid)
  *              Risk description: When the chip power supply voltage is relatively low, due to the unstable power supply,
  *              there may be a risk of error in the operation of the flash (especially for the write and erase operations.
  *              If an abnormality occurs, the firmware and user data may be rewritten, resulting in the final Product failure)
+ *
+ *              Attention: The erase/write endurance of the flash data area is 100,000 cycles, and read operations do not affect the endurance.
+ *              For applications that frequently update data, please adopt a wear-leveling strategy to avoid a single area exceeding the endurance limit.
  */
 _attribute_text_sec_ void flash_erase_block_32k(unsigned long addr)
 {
     DISABLE_BTB;
-    flash_mspi_write_ram(FLASH_32K_BLOCK_ERASE_CMD, addr, 0, 0, FLASH_WRITE_ENABLE_CMD, FLASH_READ_STATUS_CMD_LOWBYTE);
+    (void)flash_mspi_write_ram(FLASH_32K_BLOCK_ERASE_CMD, addr, 0, 0, FLASH_WRITE_ENABLE_CMD, FLASH_READ_STATUS_CMD_LOWBYTE);
     ENABLE_BTB;
 }
 
@@ -735,12 +779,147 @@ _attribute_text_sec_ void flash_erase_block_32k(unsigned long addr)
  *              Risk description: When the chip power supply voltage is relatively low, due to the unstable power supply,
  *              there may be a risk of error in the operation of the flash (especially for the write and erase operations.
  *              If an abnormality occurs, the firmware and user data may be rewritten, resulting in the final Product failure)
+ *
+ *              Attention: The erase/write endurance of the flash data area is 100,000 cycles, and read operations do not affect the endurance.
+ *              For applications that frequently update data, please adopt a wear-leveling strategy to avoid a single area exceeding the endurance limit.
  */
 _attribute_text_sec_ void flash_erase_block_64k(unsigned long addr)
 {
     DISABLE_BTB;
-    flash_mspi_write_ram(FLASH_64K_BLOCK_ERASE_CMD, addr, 0, 0, FLASH_WRITE_ENABLE_CMD, FLASH_READ_STATUS_CMD_LOWBYTE);
+    (void)flash_mspi_write_ram(FLASH_64K_BLOCK_ERASE_CMD, addr, 0, 0, FLASH_WRITE_ENABLE_CMD, FLASH_READ_STATUS_CMD_LOWBYTE);
     ENABLE_BTB;
 }
 
+#if FLASH_ERASE_SUSPEND_ENABLE
+/********************************************************************************************************
+ *                                          Erase Suspend/Resume
+ *
+ * When to use, supported models, callable interfaces, example and restrictions:
+ * refer to the "Erase Suspend/Resume" section in flash.h.
+ *******************************************************************************************************/
+
+/**
+ * @brief       This function serves to check whether the flash erase operation is in suspend state.
+ * @retval      1  -  the erase suspended by flash_erase_suspend() is still in progress and has not
+ *              been resumed yet.
+ * @retval      0  -  no erase is suspended by the driver.
+ * @note        It reports the driver state (g_suspend_in_process), not the device state: it is set
+ *              only after flash_erase_suspend() returned DRV_API_SUCCESS, and it is cleared by a
+ *              successful flash_erase_resume(). After a reset it reads 0 even if the device is still
+ *              suspended, use flash_check_suspend_and_recover() at start-up in that case.
+ */
+_attribute_ram_code_sec_ _Bool flash_is_suspend(void)
+{
+    return g_suspend_in_process;
+}
+
+/**
+ * @brief       This function serves to suspend the ongoing flash erase operation.
+ * @param[in]   device_num  - the number of slave device.
+ * @retval      DRV_API_SUCCESS      -  the erase operation is suspended successfully (SUS1 = 1, WIP = 0),
+ *              the flash can be read and flash code can be fetched again. This call owns the suspend.
+ * @retval      DRV_API_FAILURE      -  nothing is suspended. It is returned when there is no erase in
+ *              process, when the erase is already suspended by another caller, or when the flash is
+ *              still erasing and did not accept the suspend command (SUS1 = 0, WIP = 1). The first
+ *              two cases send no command and leave XIP untouched, so flash access is still allowed
+ *              when it was allowed before the call; only the last case leaves XIP disabled. In that
+ *              case the call can be retried from RAM code.
+ * @retval      DRV_API_TIMEOUT      -  the suspend command is accepted (SUS1 is set), but the flash
+ *              stayed busy beyond the driver's internal poll limit, so the flash cannot be read
+ *              normally and XIP stays disabled. The flash vendor guarantees that this case does not
+ *              occur; if it does happen, check the flash status and reset the flash.
+ * @retval      DRV_API_ALREADY_DONE -  the erase finished before the suspend took effect, nothing is
+ *              suspended, so no resume is needed, and flash code can be fetched again.
+ * @note        -# No extra XIP handling is needed before this call, the erase interface has already
+ *                  disabled XIP.
+ *              -# The caller, including the interrupt handler and every function it calls, must be
+ *                  located in RAM, and must not access flash once XIP is disabled (the erase
+ *                  rejected the suspend command, or TIMEOUT).
+ *              -# The suspend has to be issued while flash_erase_sector() or flash_erase_block_32k()/
+ *                  flash_erase_block_64k() is still running, normally from an interrupt. Only an
+ *                  erase can be suspended, a program can not.
+ *              -# Call flash_erase_resume() only when this call returns DRV_API_SUCCESS, and let at
+ *                  least 100us elapse between a resume and the next suspend.
+ *              -# The suspend takes effect within 20us at most, and during the suspend period all erase
+ *                  commands and status register write commands are forbidden. Refer to the
+ *                  "Erase Suspend/Resume" section in flash.h for the complete restrictions and notes.
+ */
+_attribute_ram_code_sec_noinline_ drv_api_status_e flash_erase_suspend(mspi_slave_device_num_e device_num)
+{
+    drv_api_status_e status;
+
+    /* XIP is already disabled by the erase interface and mspi_stop_xip() is idempotent, so the
+     * command is sent directly. "Erase in process / already suspended" is checked inside
+     * flash_erase_suspend_ram(), it is not repeated here. */
+    status = flash_erase_suspend_ram(device_num);
+    if (status == DRV_API_SUCCESS || status == DRV_API_ALREADY_DONE) {
+        /* XIP is on again (the erase is either suspended or already finished), so the interrupt can
+         * fetch code and read flash normally. On FAILURE/TIMEOUT with a command sent the erase is
+         * still running and XIP must stay off, exactly as it was before this call; on FAILURE from
+         * the "no erase / already suspended" checks no command is sent and XIP is left untouched. */
+        ENABLE_BTB;
+    }
+
+    return status;
+}
+
+/**
+ * @brief       This function serves to resume the suspended flash erase operation.
+ * @param[in]   device_num  - the number of slave device.
+ * @retval      DRV_API_SUCCESS      -  the resume command is accepted, SUS1 is cleared and the erase
+ *              continues. XIP is disabled, so go back to the erase polling loop and run RAM code only
+ *              until the erase call returns.
+ * @retval      DRV_API_FAILURE      -  nothing is resumed, either because the erase is not in suspend
+ *              state (no command is sent, there is nothing to retry) or because SUS1 was not cleared.
+ *              XIP is also turned off in this case, so do not access flash; when the erase is still
+ *              suspended the call can be retried from RAM code.
+ * @note        -# XIP is set to off by this call and stays off, so the caller must run RAM code only
+ *                  and must not read flash until the erase call returns.
+ *              -# Call this interface only after flash_erase_suspend() returned DRV_API_SUCCESS.
+ *              -# The caller, including the interrupt handler and every function it calls, must be
+ *                  located in RAM, and must return to the erase polling loop after this call.
+ *              -# At least 100us must elapse between this resume and the next suspend. Refer to the
+ *                  "Erase Suspend/Resume" section in flash.h for the complete restrictions and notes.
+ */
+_attribute_ram_code_sec_noinline_ drv_api_status_e flash_erase_resume(mspi_slave_device_num_e device_num)
+{
+    drv_api_status_e status;
+
+    /* Only a suspended erase needs XIP off to send the resume command. In any other state the flag
+     * is also checked inside flash_erase_resume_ram(), so skip BTB here and let it report the failure. */
+    if (g_suspend_in_process) {
+        DISABLE_BTB;
+    }
+    status = flash_erase_resume_ram(device_num);
+
+    return status;
+}
+
+/**
+ * @brief       This function serves to check whether the flash is suspended and recover it.
+ * @param[in]   device_num  - the number of slave device.
+ * @param[in]   retry_times - how many extra resume commands are sent when the first one times
+ *                           out; 0 means only one resume is sent.
+ * @retval      DRV_API_SUCCESS      -  the flash is not suspended, or the suspended erase is resumed
+ *              and completed.
+ * @retval      DRV_API_FAILURE      -  the resume command failed within the driver's retry limit, XIP
+ *              stays disabled.
+ * @retval      DRV_API_TIMEOUT      -  the erase is not completed after the resume, XIP stays disabled.
+ * @note        The caller, including the interrupt handler and every function it calls, must be
+ *              located in RAM. When the flash is in suspend state, many flash commands cannot be
+ *              executed. Call this interface in advance before issuing any command that is not
+ *              allowed in suspend state.
+ */
+_attribute_ram_code_sec_noinline_ drv_api_status_e flash_check_suspend_and_recover(mspi_slave_device_num_e device_num, unsigned char retry_times)
+{
+    drv_api_status_e status;
+    DISABLE_BTB;
+    status = flash_check_suspend_and_recover_ram(device_num, retry_times);
+    if (status == DRV_API_SUCCESS) {
+        ENABLE_BTB;
+    }
+    return status;
+}
+
+#endif /* FLASH_ERASE_SUSPEND_ENABLE */
 #endif

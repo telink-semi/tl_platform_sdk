@@ -37,7 +37,9 @@ void user_init(void)
     gpio_output_en(LED3);
     gpio_output_en(LED4);
 
+#if !defined(MCU_CORE_TL322X) && !defined(MCU_CORE_TL522X)
     timer_bb_init(); //Must be placed before timer_bb configuration.
+#endif
 
 #if (TIMER_BB_MODE == TIMER_BB_SYS_CLOCK_MODE)
     clic_interrupt_vector_en(IRQ_TIMER_BB);
@@ -45,11 +47,18 @@ void user_init(void)
     core_interrupt_enable();
 
     timer_bb_set_init_tick(TIMER_BB0, 0);
-    timer_bb_set_cap_tick(TIMER_BB0, 50 * sys_clk.n22_clk * 1000);
     timer_bb_set_init_tick(TIMER_BB1, 0);
-    timer_bb_set_cap_tick(TIMER_BB1, 50 * sys_clk.n22_clk * 1000);
     timer_bb_set_init_tick(TIMER_BB2, 0);
+
+#if defined(MCU_CORE_TL322X) || defined(MCU_CORE_TL522X)
+    timer_bb_set_cap_tick(TIMER_BB0, 50 * sys_clk.hclk_n22 * 1000);
+    timer_bb_set_cap_tick(TIMER_BB1, 50 * sys_clk.hclk_n22 * 1000);
+    timer_bb_set_cap_tick(TIMER_BB2, 50 * sys_clk.hclk_n22 * 1000);
+#else
+    timer_bb_set_cap_tick(TIMER_BB0, 50 * sys_clk.n22_clk * 1000);
+    timer_bb_set_cap_tick(TIMER_BB1, 50 * sys_clk.n22_clk * 1000);
     timer_bb_set_cap_tick(TIMER_BB2, 50 * sys_clk.n22_clk * 1000);
+#endif
 
     timer_bb_set_mode(TIMER_BB0, TIMER_BB_MODE_SYSCLK);
     timer_bb_set_mode(TIMER_BB1, TIMER_BB_MODE_SYSCLK);

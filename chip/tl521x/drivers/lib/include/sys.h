@@ -193,7 +193,17 @@ typedef enum
  *                                     global variable declaration                                                    *
  *********************************************************************************************************************/
 
-// extern unsigned int g_chip_version;
+extern unsigned int g_chip_version;
+extern _attribute_data_retention_sec_ volatile unsigned char g_areg_aon_05;
+extern _attribute_data_retention_sec_ volatile unsigned char g_areg_aon_06;
+extern _attribute_data_retention_sec_ volatile unsigned char g_areg_aon_09;
+extern _attribute_data_retention_sec_ volatile unsigned char g_areg_aon_0a;
+extern _attribute_data_retention_sec_ volatile unsigned char g_areg_aon_0c;
+extern _attribute_data_retention_sec_ volatile unsigned char g_areg_aon_10;
+extern _attribute_data_retention_sec_ volatile unsigned char g_areg_aon_13;
+extern _attribute_data_retention_sec_ volatile unsigned char g_areg_0x101;
+extern _attribute_data_retention_sec_ volatile unsigned char g_areg_0x102;
+extern volatile unsigned char                                g_areg_aon_7f;
 
 /**********************************************************************************************************************
  *                                      global function prototype                                                     *
@@ -202,7 +212,16 @@ typedef enum
  * @brief      This function reboot mcu.
  * @return     none
  */
-_attribute_text_sec_ void sys_reboot(void);
+_attribute_text_sec_ void tlk_sys_reboot(void);
+
+/*
+ * Backward-compatible alias: map the old name "sys_reboot" to "tlk_sys_reboot" so that the
+ * shared SDK/demo code which still calls sys_reboot() keeps building for tl521x.
+ * Remove this macro once all callers are updated to call tlk_sys_reboot() directly.
+ */
+#ifndef sys_reboot
+#define sys_reboot  tlk_sys_reboot
+#endif
 
 /**
  * @brief      This function reboot mcu.

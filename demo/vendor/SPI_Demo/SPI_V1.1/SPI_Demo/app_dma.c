@@ -62,11 +62,17 @@
         #define GSPI1_MODULE 2
         #define HSPI_MODULE 3
     #endif
-    #if defined(MCU_CORE_TL322X)||defined(MCU_CORE_TL522X)
+    #if defined(MCU_CORE_TL322X)
         #define GSPI1_MODULE 2
         #define GSPI2_MODULE 3
         #define GSPI3_MODULE 4
         #define GSPI4_MODULE 5
+    #elif defined(MCU_CORE_TL522X)
+        #define HSPI_MODULE  2
+        #define GSPI1_MODULE 3
+        #define GSPI2_MODULE 4
+        #define GSPI3_MODULE 5
+        #define GSPI4_MODULE 6
     #endif
 
     #if defined(MCU_CORE_TL521X)
@@ -126,7 +132,7 @@
  *********************************************************************************************************************/
 
     #if (SPI_MODULE_SEL == GSPI_MODULE)
-        #if defined(MCU_CORE_B92) || defined(MCU_CORE_TL721X) || defined(MCU_CORE_TL321X) || defined(MCU_CORE_TL323X)
+        #if defined(MCU_CORE_B92) || defined(MCU_CORE_TL721X) || defined(MCU_CORE_TL321X) || defined(MCU_CORE_TL323X) || defined(MCU_CORE_TL781X)
 gspi_pin_config_t gspi_pin_config = {
     .spi_csn_pin      = GPIO_FC_PA0,
     .spi_clk_pin      = GPIO_FC_PA1,
@@ -360,6 +366,36 @@ gspi_pin_config_t gspi1_pin_config = {
     .spi_io3_pin      = GPIO_FC_PC2, //quad  mode is required, otherwise it is NONE_PIN.
 };
        #endif
+       #if (SPI_MODULE_SEL == LSPI_MODULE)
+    lspi_pin_config_t lspi_pin_config = {
+    .spi_csn_pin      = GPIO_FC_PA1,
+    .spi_clk_pin      = GPIO_FC_PA2,
+    .spi_mosi_io0_pin = GPIO_FC_PA3,
+    .spi_miso_io1_pin = GPIO_FC_PA4,   //3line mode is required, otherwise it is NONE_PIN.
+//    .spi_io2_pin      = GPIO_FC_PA4,   //quad  mode is required, otherwise it is NONE_PIN.
+//    .spi_io3_pin      = GPIO_FC_PA5,   //quad  mode is required, otherwise it is NONE_PIN.
+//    .spi_io4_pin      = GPIO_FC_PA6,   //octal mode is required, otherwise it is NONE_PIN.
+//    .spi_io5_pin      = GPIO_FC_PB0,   //octal mode is required, otherwise it is NONE_PIN.
+//    .spi_io6_pin      = GPIO_FC_PB1,   //octal mode is required, otherwise it is NONE_PIN.
+//    .spi_io7_pin      = GPIO_FC_PB2,   //octal mode is required, otherwise it is NONE_PIN.
+//    .spi_dm_pin       = GPIO_FC_PA1,   //opi psram is required,otherwise it is NONE_PIN.
+};
+       #endif
+       #if (SPI_MODULE_SEL == HSPI_MODULE)
+    hspi_pin_config_t hspi_pin_config = {
+    .spi_csn_pin      = GPIO_FC_PA1,
+    .spi_clk_pin      = GPIO_FC_PA2,
+    .spi_mosi_io0_pin = GPIO_FC_PA3,
+    .spi_miso_io1_pin = GPIO_FC_PA4,
+//    .spi_io2_pin      = GPIO_FC_PG0,   //quad  mode is required, otherwise it is NONE_PIN.
+//    .spi_io3_pin      = GPIO_FC_PG1,   //quad  mode is required, otherwise it is NONE_PIN.
+//    .spi_io4_pin      = GPIO_FC_PG2,   //octal mode is required, otherwise it is NONE_PIN.
+//    .spi_io5_pin      = GPIO_FC_PG3,   //octal mode is required, otherwise it is NONE_PIN.
+//    .spi_io6_pin      = GPIO_FC_PG4,   //octal mode is required, otherwise it is NONE_PIN.
+//    .spi_io7_pin      = GPIO_FC_PG5,   //octal mode is required, otherwise it is NONE_PIN.
+//    .spi_dm_pin       = GPIO_NONE_PIN, //opi psram is required,otherwise it is NONE_PIN.
+};
+   #endif
    #endif
     #if (SPI_SLAVE_NUM == MULTI_SLAVE)
         #if defined(MCU_CORE_B92)
@@ -372,7 +408,7 @@ gpio_func_pin_e slave_csn_pin[SLAVE_CSN_PIN_NUM] = {GPIO_FC_PA0, GPIO_FC_PA4, GP
             #define SLAVE_CSN_PIN_NUM 4
 gspi_pin_def_e slave_csn_pin[SLAVE_CSN_PIN_NUM] = {GSPI_CSN0_PA0_PIN, GSPI_CSN0_PB7_PIN, GSPI_CSN0_PG1_PIN, GSPI_CSN0_PJ2_PIN};
         #endif
-        #if defined(MCU_CORE_TL321X) || defined(MCU_CORE_TL322X) || defined(MCU_CORE_TL721X)
+        #if defined(MCU_CORE_TL321X) || defined(MCU_CORE_TL322X) || defined(MCU_CORE_TL721X) || defined(MCU_CORE_TL781X)
             // MCU_CORE_TL321X have 37 GPIOs,MCU_CORE_TL322X have 60 GPIOs and MCU_CORE_TL721X have 42 GPIOs can be multiplexed as PIN for GSPI_CSN0_IO function.Only a part of IO is listed here.
             #define SLAVE_CSN_PIN_NUM 8
 gpio_func_pin_e slave_csn_pin[SLAVE_CSN_PIN_NUM] = {
@@ -574,7 +610,12 @@ void user_init(void)
 
         #if (SPI_MODULE_SEL == GSPI_MODULE)
     gspi_set_pin(&gspi_pin_config);
+            #if defined(MCU_CORE_TL781X)
+    clic_init();
+    clic_interrupt_enable(IRQ_GSPI);
+            #else
     plic_interrupt_enable(IRQ_GSPI);
+            #endif
         #endif
         #if defined(MCU_CORE_TL521X)
             #if (SPI_MODULE_SEL == GSPI1_MODULE)
@@ -610,6 +651,12 @@ void user_init(void)
     plic_interrupt_enable(IRQ_GSPI4);
             #endif
         #endif
+        #if defined(MCU_CORE_TL522X)
+            #if (SPI_MODULE_SEL == HSPI_MODULE)
+    hspi_set_pin(&hspi_pin_config);
+    plic_interrupt_enable(IRQ_HSPI);
+            #endif
+        #endif
 #if !defined(MCU_CORE_TL323X) && !defined(MCU_CORE_TL321X) && !defined(MCU_CORE_TL521X)
             #if (SPI_MODULE_SEL == LSPI_MODULE)
     lspi_set_pin(&lspi_pin_config);
@@ -629,7 +676,11 @@ void user_init(void)
         #endif
 
     dma_set_irq_mask(SPI_RX_DMA_CHN, TC_MASK);
+    #if defined(MCU_CORE_TL781X)
+    clic_interrupt_enable(IRQ_DMA);
+    #else
     plic_interrupt_enable(IRQ_DMA);
+    #endif
     core_interrupt_enable();
 }
         #if (SPI_SLAVE_READY_TEST == 1)
@@ -748,7 +799,7 @@ void main_loop(void)
     for (unsigned char i = 0; i < DATA_BYTE_LEN; i++) {
         if (spi_tx_buff.data[3 + i] != (spi_rx_buff[i])) {
             gpio_set_high_level(LED2); //LED on indicate data error
-            //while (1)
+            while (1)
                 ;
         }
     }
@@ -818,7 +869,12 @@ _attribute_ram_code_sec_noinline_ void gspi_irq_handler(void)
                 _attribute_ram_code_sec_noinline_ void gspi4_irq_handler(void)
             #endif
         #endif
-       #if !defined(MCU_CORE_TL323X) && !defined(MCU_CORE_TL321X) && !defined(MCU_CORE_TL521X)
+        #if defined(MCU_CORE_TL522X)
+           #if (SPI_MODULE_SEL == HSPI_MODULE)
+    _attribute_ram_code_sec_noinline_ void hspi_irq_handler(void)
+           #endif
+        #endif
+        #if !defined(MCU_CORE_TL323X) && !defined(MCU_CORE_TL321X) && !defined(MCU_CORE_TL521X)
             #if (SPI_MODULE_SEL == LSPI_MODULE)
                     _attribute_ram_code_sec_noinline_ void lspi_irq_handler(void)
             #endif
@@ -832,7 +888,11 @@ _attribute_ram_code_sec_noinline_ void gspi_irq_handler(void)
 
 
         #if (SPI_MODULE_SEL == GSPI_MODULE)
+            #if defined(MCU_CORE_TL781X)
+CLIC_ISR_REGISTER(gspi_irq_handler, IRQ_GSPI)
+            #else
 PLIC_ISR_REGISTER(gspi_irq_handler, IRQ_GSPI)
+            #endif
         #endif
         #if defined(MCU_CORE_TL753X)
             #if (SPI_MODULE_SEL == GSPI1_MODULE)
@@ -861,6 +921,11 @@ PLIC_ISR_REGISTER(gspi3_irq_handler, IRQ_GSPI3)
 PLIC_ISR_REGISTER(gspi4_irq_handler, IRQ_GSPI4)
             #endif
         #endif
+        #if defined(MCU_CORE_TL522X)
+           #if (SPI_MODULE_SEL == HSPI_MODULE)
+PLIC_ISR_REGISTER(hspi_irq_handler, IRQ_HSPI)
+           #endif
+        #endif
 
     #if !defined(MCU_CORE_TL323X) && !defined(MCU_CORE_TL321X) && !defined(MCU_CORE_TL521X)
             #if (SPI_MODULE_SEL == LSPI_MODULE)
@@ -874,7 +939,11 @@ _attribute_ram_code_sec_noinline_ void dma_irq_handler(void)
         rx_dma_flag = 1;
     }
 }
+        #if defined(MCU_CORE_TL781X)
+CLIC_ISR_REGISTER(dma_irq_handler, IRQ_DMA)
+        #else
 PLIC_ISR_REGISTER(dma_irq_handler, IRQ_DMA)
+        #endif
     /**********************************************************************************************************************
     *                                         SPI slave setting                                                           *
     *********************************************************************************************************************/
@@ -932,10 +1001,19 @@ void user_init(void)
     spi_set_transmode(SPI_MODULE_SEL, SPI_MODE_READ_ONLY);   
             #endif
     dma_set_irq_mask(SPI_RX_DMA_CHN, TC_MASK);
+                #if defined(MCU_CORE_TL781X)
+    clic_init();
+    clic_interrupt_enable(IRQ_DMA);
+                #else
     plic_interrupt_enable(IRQ_DMA);
+                #endif
             #if (SPI_MODULE_SEL == GSPI_MODULE)
     gspi_set_pin(&gspi_pin_config);
+                #if defined(MCU_CORE_TL781X)
+    clic_interrupt_enable(IRQ_GSPI);
+                #else
     plic_interrupt_enable(IRQ_GSPI);
+                #endif
             #endif
             #if defined(MCU_CORE_TL753X)
                 #if (SPI_MODULE_SEL == GSPI1_MODULE)
@@ -969,8 +1047,14 @@ void user_init(void)
                 #if (SPI_MODULE_SEL == GSPI4_MODULE)
     gspi4_set_pin(&gspi4_pin_config);
     plic_interrupt_enable(IRQ_GSPI4);
+                #endif
             #endif
-        #endif
+            #if defined(MCU_CORE_TL522X)
+                #if (SPI_MODULE_SEL == HSPI_MODULE)
+    hspi_set_pin(&hspi_pin_config);
+    plic_interrupt_enable(IRQ_HSPI);
+                #endif
+            #endif
 
 #if !defined(MCU_CORE_TL323X) && !defined(MCU_CORE_TL321X) && !defined(MCU_CORE_TL521X)
             #if (SPI_MODULE_SEL == LSPI_MODULE)
@@ -1049,6 +1133,12 @@ _attribute_ram_code_sec_noinline_ void gspi_irq_handler(void)
                 _attribute_ram_code_sec_noinline_ void gspi4_irq_handler(void)
             #endif
         #endif
+        #if defined(MCU_CORE_TL522X)
+           #if (SPI_MODULE_SEL == HSPI_MODULE)
+      _attribute_ram_code_sec_noinline_ void hspi_irq_handler(void)
+           #endif
+       #endif
+
        #if !defined(MCU_CORE_TL323X) && !defined(MCU_CORE_TL321X) && !defined(MCU_CORE_TL521X)
             #if (SPI_MODULE_SEL == LSPI_MODULE)
                     _attribute_ram_code_sec_noinline_ void lspi_irq_handler(void)
@@ -1060,7 +1150,7 @@ _attribute_ram_code_sec_noinline_ void gspi_irq_handler(void)
         case SPI_WRITE_DATA_SINGLE_CMD:
         case SPI_WRITE_DATA_DUAL_CMD:
         case SPI_WRITE_DATA_QUAD_CMD:
-        #if defined(MCU_CORE_TL7518) || defined(MCU_CORE_TL751X) || defined(MCU_CORE_TL753X)
+        #if defined(MCU_CORE_TL7518) || defined(MCU_CORE_TL751X) || defined(MCU_CORE_TL753X) || defined(MCU_CORE_TL522X)
         case SPI_WRITE_DATA_OCTAL_CMD:
         #endif
         #if defined(MCU_CORE_B92)
@@ -1075,7 +1165,7 @@ _attribute_ram_code_sec_noinline_ void gspi_irq_handler(void)
         case SPI_READ_DATA_SINGLE_CMD:
         case SPI_READ_DATA_DUAL_CMD:
         case SPI_READ_DATA_QUAD_CMD:
-        #if defined(MCU_CORE_TL7518) || defined(MCU_CORE_TL751X) || defined(MCU_CORE_TL753X)
+        #if defined(MCU_CORE_TL7518) || defined(MCU_CORE_TL751X) || defined(MCU_CORE_TL753X) || defined(MCU_CORE_TL522X)
         case SPI_READ_DATA_OCTAL_CMD:
         #endif
        #if defined(MCU_CORE_TL322X)||defined(MCU_CORE_TL522X)
@@ -1104,7 +1194,11 @@ _attribute_ram_code_sec_noinline_ void gspi_irq_handler(void)
 }
 
         #if (SPI_MODULE_SEL == GSPI_MODULE)
+            #if defined(MCU_CORE_TL781X)
+CLIC_ISR_REGISTER(gspi_irq_handler, IRQ_GSPI)
+            #else
 PLIC_ISR_REGISTER(gspi_irq_handler, IRQ_GSPI)
+            #endif
         #endif
         #if defined(MCU_CORE_TL753X)
             #if (SPI_MODULE_SEL == GSPI1_MODULE)
@@ -1133,6 +1227,11 @@ PLIC_ISR_REGISTER(gspi3_irq_handler, IRQ_GSPI3)
 PLIC_ISR_REGISTER(gspi4_irq_handler, IRQ_GSPI4)
             #endif
         #endif
+        #if defined(MCU_CORE_TL522X)
+            #if (SPI_MODULE_SEL == HSPI_MODULE)
+PLIC_ISR_REGISTER(hspi_irq_handler, IRQ_HSPI)
+            #endif
+         #endif
          #if !defined(MCU_CORE_TL323X) && !defined(MCU_CORE_TL321X) && !defined(MCU_CORE_TL521X)
             #if (SPI_MODULE_SEL == LSPI_MODULE)
 PLIC_ISR_REGISTER(lspi_irq_handler, IRQ_LSPI)
@@ -1159,7 +1258,11 @@ _attribute_ram_code_sec_noinline_ void dma_irq_handler(void)
 #endif
   }
 }
+        #if defined(MCU_CORE_TL781X)
+CLIC_ISR_REGISTER(dma_irq_handler, IRQ_DMA)
+        #else
 PLIC_ISR_REGISTER(dma_irq_handler, IRQ_DMA)
+        #endif
 #endif
     #endif
 #endif

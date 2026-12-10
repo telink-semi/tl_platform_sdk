@@ -345,6 +345,7 @@ void adc_power_on(adc_num_e sar_adc_num)
 void adc_power_off(adc_num_e sar_adc_num)
 {
     adc_dig_clk_dis(sar_adc_num);
+    adc_reset(sar_adc_num);
     g_adc_pga_ctrl_shadow[sar_adc_num] |= FLD_SAR_ADC_POWER_DOWN;
     power_adc_protected_mode(PROTECT_VOLTAGE_PROTECT_MODE);
     analog_write_reg8(areg_adc_pga_ctrl(sar_adc_num), g_adc_pga_ctrl_shadow[sar_adc_num]);

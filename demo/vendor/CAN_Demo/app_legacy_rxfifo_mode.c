@@ -36,7 +36,9 @@
 #define DMA_REV_LEN          0xFFFFFC    //0xFFFFFC
 
 #define FILTER_CNT     4
-can_timing_config_t timing_cfg;
+can_timing_config_t timing_cfg={
+        .nsjw =1,
+};
 can_mb_cfg_t mb_cfg;
 
 can_rx_fifo_config_t rxfifo_config;
@@ -69,7 +71,12 @@ dma_chain_config_t rx_dma_list[4];
 
 #define TXMB_START_INDEX         8
 
-#define CAN_BIT_RATE        1000000
+can_baud_rate_t  rate_cfg={
+    .nominal_bit_rate = 1000000,
+    .nominal_sampling_rate = 0.8,
+    .nominal_sampling_rate_min=0.78,
+    .nominal_sampling_rate_max=0.82,
+};
 void user_init(void)
 {
     //io
@@ -90,7 +97,7 @@ void user_init(void)
     can_module_en(CAN_MODULE_SEL);
     can_enter_freeze_mode(CAN_MODULE_SEL);
     //init
-    can_cal_timing_config(CAN_MODULE_SEL,CAN_BIT_RATE,sys_clk.pclk * 1000000,&timing_cfg,0.75);
+    can_cal_timing_config(CAN_MODULE_SEL,&rate_cfg,sys_clk.pclk * 1000000,&timing_cfg);
     mb_cfg.mb_max         =  16;
     mb_cfg.mb_data_size   =  CAN_8BYTE_PERMB;
     can_init(CAN_MODULE_SEL,&timing_cfg,&mb_cfg,1,0);
@@ -116,11 +123,19 @@ void user_init(void)
     can_set_rx_dma_config(CAN_MODULE_SEL, CAN_DMA_CHA_RX);
     can_receive_dma(CAN_MODULE_SEL,CAN_DMA_CHA_RX,CAN_LEGACY_RXFIFO,((unsigned char*)(&(rx_dma_frame->frame))), DMA_REV_LEN);
     dma_set_irq_mask(CAN_DMA_CHA_RX, TC_MASK);
+#if defined(MCU_CORE_TL325X)
+    clic_interrupt_enable(IRQ_DMA);
+#else
     plic_interrupt_enable(IRQ_DMA);
+#endif
 #elif(CAN_RX_MODE ==  CAN_RX_DMA_CHAIN)
     dma_set_llp_irq_mode(CAN_DMA_CHA_RX,DMA_INTERRUPT_MODE);
     dma_set_irq_mask(CAN_DMA_CHA_RX, TC_MASK);
+#if defined(MCU_CORE_TL325X)
+    clic_interrupt_enable(IRQ_DMA);
+#else
     plic_interrupt_enable(IRQ_DMA);
+#endif
     can_set_dma_chain_llp(CAN_MODULE_SEL,CAN_DMA_CHA_RX,CAN_LEGACY_RXFIFO,((unsigned char*)(&(rx_dma_frame->frame))),DMA_REV_LEN,&rx_dma_list[0]);
     can_rx_dma_add_list_element(CAN_MODULE_SEL,CAN_DMA_CHA_RX,CAN_LEGACY_RXFIFO,&rx_dma_list[0],&rx_dma_list[1],(unsigned char*)(&(rx_dma_frame+1)->frame),DMA_REV_LEN);
     can_rx_dma_add_list_element(CAN_MODULE_SEL,CAN_DMA_CHA_RX,CAN_LEGACY_RXFIFO,&rx_dma_list[1],&rx_dma_list[2],(unsigned char*)(&(rx_dma_frame+2)->frame),DMA_REV_LEN);
@@ -131,7 +146,12 @@ void user_init(void)
     can_set_mb_irq_mask(CAN_MODULE_SEL,TXMB_START_INDEX);
     can_set_err_irq_mask(CAN_MODULE_SEL,CAN_ERR_MASK|FLD_CAN_BUS_OFF_MASK);
     can_set_err_irq_mask(CAN_MODULE_SEL,CAN_BUS_OFF_DONE_MASK);
+#if defined(MCU_CORE_TL325X)
+    clic_init();
+    clic_interrupt_enable(IRQ_CAN0);
+#else
     plic_interrupt_enable(IRQ_CAN0);
+#endif
     core_interrupt_enable();
     can_exit_freeze_mode(CAN_MODULE_SEL);
 }
@@ -186,8 +206,13 @@ _attribute_ram_code_sec_ void can0_irq_handler(void){
     }
 }
 
+#if defined(MCU_CORE_TL325X)
+CLIC_ISR_REGISTER(dma_irq_handler, IRQ_DMA)
+CLIC_ISR_REGISTER(can0_irq_handler, IRQ_CAN0)
+#else
 PLIC_ISR_REGISTER(dma_irq_handler, IRQ_DMA)
 PLIC_ISR_REGISTER(can0_irq_handler, IRQ_CAN0)
+#endif
 #endif
 
 

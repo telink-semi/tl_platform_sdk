@@ -118,39 +118,51 @@ void fs_get_value(void)
 {
     #if defined(MCU_CORE_B91) || defined(MCU_CORE_B92)
     rf_set_ble_500K_mode();
+    rf_set_crc_config(RF_CRC_CONFIG_DEFAULT_PTR(0));
     rf_fast_settle_get_val(TX_SETTLE_TIME_50US, RX_SETTLE_TIME_45US, &fs_cv_s2);
 
     rf_set_ble_125K_mode();
+    rf_set_crc_config(RF_CRC_CONFIG_DEFAULT_PTR(0));
     rf_fast_settle_get_val(TX_SETTLE_TIME_50US, RX_SETTLE_TIME_45US, &fs_cv_s8);
 
     rf_set_ble_1M_NO_PN_mode();
+    rf_set_crc_config(RF_CRC_CONFIG_DEFAULT_PTR(0));
     rf_fast_settle_get_val(TX_SETTLE_TIME_50US, RX_SETTLE_TIME_45US, &fs_cv_1m);
 
     rf_set_ble_2M_NO_PN_mode();
+    rf_set_crc_config(RF_CRC_CONFIG_DEFAULT_PTR(0));
     rf_fast_settle_get_val(TX_SETTLE_TIME_50US, RX_SETTLE_TIME_45US, &fs_cv_2m);
     #elif defined(MCU_CORE_TL721X) || defined(MCU_CORE_TL321X)
     rf_set_ble_500K_mode();
+    rf_set_crc_config(RF_CRC_CONFIG_DEFAULT_PTR(0));
     rf_fast_settle_get_val(TX_SETTLE_TIME_23US, RX_SETTLE_TIME_15US, &fs_cv_s2);
 
     rf_set_ble_125K_mode();
+    rf_set_crc_config(RF_CRC_CONFIG_DEFAULT_PTR(0));
     rf_fast_settle_get_val(TX_SETTLE_TIME_23US, RX_SETTLE_TIME_15US, &fs_cv_s8);
 
     rf_set_ble_1M_NO_PN_mode();
+    rf_set_crc_config(RF_CRC_CONFIG_DEFAULT_PTR(0));
     rf_fast_settle_get_val(TX_SETTLE_TIME_23US, RX_SETTLE_TIME_15US, &fs_cv_1m);
 
     rf_set_ble_2M_NO_PN_mode();
+    rf_set_crc_config(RF_CRC_CONFIG_DEFAULT_PTR(0));
     rf_fast_settle_get_val(TX_SETTLE_TIME_23US, RX_SETTLE_TIME_15US, &fs_cv_2m);
     #elif defined(MCU_CORE_TL322X)
     rf_set_ble_500K_mode();
+    rf_set_crc_config(RF_CRC_CONFIG_DEFAULT_PTR(0));
     rf_fast_settle_get_val(TX_SETTLE_TIME_15US, RX_SETTLE_TIME_15US, &fs_cv_s2);
 
     rf_set_ble_125K_mode();
+    rf_set_crc_config(RF_CRC_CONFIG_DEFAULT_PTR(0));
     rf_fast_settle_get_val(TX_SETTLE_TIME_15US, RX_SETTLE_TIME_15US, &fs_cv_s8);
 
     rf_set_ble_1M_NO_PN_mode();
+    rf_set_crc_config(RF_CRC_CONFIG_DEFAULT_PTR(0));
     rf_fast_settle_get_val(TX_SETTLE_TIME_15US, RX_SETTLE_TIME_15US, &fs_cv_1m);
 
     rf_set_ble_2M_NO_PN_mode();
+    rf_set_crc_config(RF_CRC_CONFIG_DEFAULT_PTR(0));
     rf_fast_settle_get_val(TX_SETTLE_TIME_15US, RX_SETTLE_TIME_15US, &fs_cv_2m);
     #endif
 }
@@ -362,6 +374,7 @@ void bqb_serviceloop(void)
                 }
                 rf_set_tx_rx_off_auto_mode();
                 rf_set_ble_1M_NO_PN_mode();
+                rf_set_crc_config(RF_CRC_CONFIG_DEFAULT_PTR(0));
     #if (RF_FAST_SETTLE)
         #if defined(MCU_CORE_B91) || defined(MCU_CORE_B92)
                 rf_fast_settle_set_val(TX_SETTLE_TIME_50US, RX_SETTLE_TIME_45US, &fs_cv_1m);
@@ -385,6 +398,7 @@ void bqb_serviceloop(void)
                 if (para == 1) //BLE 1M
                 {
                     rf_set_ble_1M_NO_PN_mode();
+                    rf_set_crc_config(RF_CRC_CONFIG_DEFAULT_PTR(0));
     #if (RF_FAST_SETTLE)&&(!defined(MCU_CORE_TL751X))
         #if defined(MCU_CORE_B91) || defined(MCU_CORE_B92)
                     rf_fast_settle_set_val(TX_SETTLE_TIME_50US, RX_SETTLE_TIME_45US, &fs_cv_1m);
@@ -398,6 +412,7 @@ void bqb_serviceloop(void)
                 } else if (para == 2) //BLE 2M
                 {
                     rf_set_ble_2M_NO_PN_mode();
+                    rf_set_crc_config(RF_CRC_CONFIG_DEFAULT_PTR(0));
 #if defined(MCU_CORE_TL323X)||defined(MCU_CORE_TL322X)
                     rf_ble_hp_set_modem_sync_byte_len(0x05);
 #endif
@@ -413,6 +428,7 @@ void bqb_serviceloop(void)
                 } else if (para == 3) //s=8
                 {
                     rf_set_ble_125K_mode();
+                    rf_set_crc_config(RF_CRC_CONFIG_DEFAULT_PTR(0));
     #if (RF_FAST_SETTLE)&&(!defined(MCU_CORE_TL751X))
         #if defined(MCU_CORE_B91) || defined(MCU_CORE_B92)
                     rf_fast_settle_set_val(TX_SETTLE_TIME_50US, RX_SETTLE_TIME_45US, &fs_cv_s8);
@@ -424,6 +440,7 @@ void bqb_serviceloop(void)
                 } else if (para == 4) //s=2
                 {
                     rf_set_ble_500K_mode();
+                    rf_set_crc_config(RF_CRC_CONFIG_DEFAULT_PTR(0));
     #if (RF_FAST_SETTLE)&&(!defined(MCU_CORE_TL751X))
         #if defined(MCU_CORE_B91) || defined(MCU_CORE_B92)
                     rf_fast_settle_set_val(TX_SETTLE_TIME_50US, RX_SETTLE_TIME_45US, &fs_cv_s2);
@@ -557,6 +574,7 @@ void bqb_serviceloop(void)
                 extern unsigned char g_single_tong_freqoffset;
                 g_single_tong_freqoffset = 1;
                 rf_set_zigbee_250K_mode();
+                rf_set_crc_config(RF_CRC_CONFIG_DEFAULT_PTR(2));
                 rf_set_ble_chn(freq);
                 rf_set_power_level_singletone(rf_power_Level_list[uPrivateStatus.tStatus.parameter]);
                 rf_set_txmode();
@@ -692,6 +710,7 @@ void bqbtest_init()
     t0 = stimer_get_tick();
     rf_mode_init();
     rf_set_ble_1M_NO_PN_mode();
+    rf_set_crc_config(RF_CRC_CONFIG_DEFAULT_PTR(0));
     rf_phy_test_prbs9(bqbtest_pkt + 6, 37);
     reg_rf_ll_ctrl_1 &= ~FLD_RF_RX_FIRST_TIMEOUT_EN; //disable first timeout
 

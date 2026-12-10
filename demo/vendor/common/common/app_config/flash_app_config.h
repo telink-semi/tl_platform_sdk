@@ -41,8 +41,15 @@ extern "C"
 
 #else
 
-#define FLASH_TEST_MODE         1
-#define FLASH_LPC_PROTECT_MODE  2
+#define FLASH_TEST_MODE          1
+#define FLASH_LPC_PROTECT_MODE   2
+
+/* Erase suspend/resume is only provided by the TL322X flash driver, so the test item only exists
+ * on that chip. Select it by changing FLASH_DEMO_MODE below. */
+#if defined(MCU_CORE_TL322X)
+#define FLASH_SUSPEND_TEST_MODE  3
+#endif
+
 #define FLASH_DEMO_MODE         FLASH_TEST_MODE
 
 

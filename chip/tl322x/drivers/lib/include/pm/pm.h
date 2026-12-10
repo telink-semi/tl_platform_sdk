@@ -34,7 +34,7 @@
 
 /**
  * @brief these analog register can store data in deep sleep mode or deep sleep with SRAM retention mode.
- *        Reset these analog registers by watchdog, software reboot (sys_reboot()), RESET Pin, power cycle, 32k watchdog, vbus detect.
+ *        Reset these analog registers by watchdog, software reboot (tlk_sys_reboot()), RESET Pin, power cycle, 32k watchdog, vbus detect.
  */
 #define PM_ANA_REG_WD_CLR_BUF1 0x36 // initial value 0x00.
 #define PM_ANA_REG_WD_CLR_BUF2 0x37 // initial value 0x00.
@@ -101,6 +101,8 @@ typedef enum
                                             2.When entering sleep, keep the input voltage and reference voltage difference must be greater than 30mV, otherwise can not enter sleep normally, crash occurs.
                                           */
 //   PM_WAKEUP_SHUTDOWN     = BIT(7),
+    PM_WAKEUP_FILTER     = BIT(8),
+    PM_WAKEUP_PAD_FILTER = PM_WAKEUP_PAD | PM_WAKEUP_FILTER, /**< pad wakeup with filter. The filter is also enabled when PM_WAKEUP_TIMER is selected. */
 } pm_sleep_wakeup_src_e;
 
 /**
@@ -136,7 +138,7 @@ typedef enum
     MCU_HW_REBOOT_TIMER_WATCHDOG = BIT(5), /**< If determine whether is 32k watchdog/timer watchdog,can also use the interface wd_32k_get_status()/wd_get_status() to determine. */
     MCU_HW_REBOOT_32K_WATCHDOG   = BIT(6), /**< - When the 32k watchdog/timer watchdog status is set to 1, if it is not cleared:
                                               - power cyele/vbus detect/reset pin come back, the status is lost;
-                                              - but software reboot(sys_reboot())/deep/deepretation/32k watchdog come back,the status remains;
+                                              - but software reboot(tlk_sys_reboot())/deep/deepretation/32k watchdog come back,the status remains;
                                               */
 
 //    MCU_STATUS_POWER_ON          = MCU_POWER_ON,
@@ -226,6 +228,46 @@ typedef enum
 
 
 extern _attribute_aligned_(4) pm_status_info_s g_pm_status_info;
+
+/**
+ * @brief       This function serves to get whether the last wakeup was triggered by pad.
+ * @return      non-zero if the last wakeup was triggered by pad, otherwise 0.
+ */
+static _always_inline unsigned char pm_get_is_pad_wakeup(void)
+{
+    return g_pm_status_info.is_pad_wakeup;
+}
+
+/**
+ * @brief       This function serves to get the wakeup source of the last sleep.
+ * @return      wakeup source, refer to pm_wakeup_status_e.
+ * @note        The wakeup source is sampled in the sleep-wakeup flow and cached in g_pm_status_info.
+ */
+static _always_inline pm_wakeup_status_e pm_get_wakeup_src_status(void)
+{
+    return ((pm_wakeup_status_e)g_pm_status_info.wakeup_src);
+}
+
+/**
+ * @brief       This function serves to get the mcu status of the last boot.
+ * @return      mcu status, refer to pm_mcu_status.
+ */
+static _always_inline pm_mcu_status pm_get_mcu_status(void)
+{
+    return ((pm_mcu_status)g_pm_status_info.mcu_status);
+}
+
+/**
+ * @brief       This function serves to check whether the last boot is a wakeup from
+ *              deep sleep with retention.
+ * @return      MCU_STATUS_DEEPRET_BACK if the last boot is a deep-retention wakeup, otherwise 0.
+ * @note        The return value is g_pm_status_info.mcu_status masked with MCU_STATUS_DEEPRET_BACK,
+ *              so it is usually used as a boolean condition.
+ */
+static _always_inline pm_mcu_status pm_get_is_mcu_status_deepret_wakeup(void)
+{
+    return ((pm_mcu_status)g_pm_status_info.mcu_status & MCU_STATUS_DEEPRET_BACK);
+}
 
 extern unsigned char                                g_areg_aon_7f;
 extern unsigned char                                g_areg_aon_35;

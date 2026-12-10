@@ -801,6 +801,80 @@ void spi_master_init(spi_sel_e spi_sel, unsigned short div_clock, spi_mode_type_
 }
 
 /**
+ * @brief       This function serves to get the SPI clock actually configured in hardware.
+ * @param[in]   spi_sel     - the spi module.
+ * @return      the actual SPI clock in Hz; 0 means the clock divider is invalid.
+ * @note        - spi_clk = src_clk / div, all derived from registers, so it stays correct
+ *                even if the clock source is switched after spi_master_init().
+ *              - div_in_sel: 0:rc24m(24M) 1:xtl 24M 2:pll(sys_clk.pll_clk) 3:reserved
+ *              - rc24m is nominal 24M but inaccurate, calibrate it before relying on this value.
+ *              - div==0 means the divider is invalid -> return 0. It can not be used to tell
+ *                whether spi_master_init() has been called, because the reset value is not 0.
+ *              - Only meaningful for the master: for the slave the register holds the internal
+ *                module clock, while the SCLK is provided by the external master.
+ */
+unsigned int spi_get_baudrate(spi_sel_e spi_sel)
+{
+    unsigned int  clk_set;
+    unsigned char div_in_sel;
+    unsigned int  div;
+    unsigned int  src_clk;
+
+    switch (spi_sel) {
+    case LSPI_MODULE:
+        clk_set    = reg_lspi_clk_set;
+        div        = clk_set & FLD_LSPI_CLK_MOD;
+        div_in_sel = (clk_set & FLD_LSPI_DIV_IN_SEL) >> 4;
+        break;
+    case GSPI_MODULE:
+        clk_set    = reg_gspi_clk_set;
+        div        = clk_set & FLD_GSPI_CLK_MOD;
+        div_in_sel = (clk_set & FLD_GSPI_DIV_IN_SEL) >> 8;
+        break;
+    case GSPI1_MODULE:
+        clk_set    = reg_gspi1_clk_set;
+        div        = clk_set & FLD_GSPI1_CLK_MOD;
+        div_in_sel = (clk_set & FLD_GSPI1_DIV_IN_SEL) >> 8;
+        break;
+    case GSPI2_MODULE:
+        clk_set    = reg_gspi2_clk_set;
+        div        = clk_set & FLD_GSPI2_CLK_MOD;
+        div_in_sel = (clk_set & FLD_GSPI2_DIV_IN_SEL) >> 8;
+        break;
+    case GSPI3_MODULE:
+        clk_set    = reg_gspi3_clk_set;
+        div        = clk_set & FLD_GSPI3_CLK_MOD;
+        div_in_sel = (clk_set & FLD_GSPI3_DIV_IN_SEL) >> 8;
+        break;
+    case GSPI4_MODULE:
+        clk_set    = reg_gspi4_clk_set;
+        div        = clk_set & FLD_GSPI4_CLK_MOD;
+        div_in_sel = (clk_set & FLD_GSPI4_DIV_IN_SEL) >> 8;
+        break;
+    default:
+        return 0;
+    }
+
+    if (div == 0) {
+        return 0;
+    }
+
+    switch (div_in_sel) {
+    case 0:
+    case 1:
+        src_clk = 24000000;      // rc24m or xtl 24m
+        break;
+    case 2:
+        src_clk = (unsigned int)sys_clk.pll_clk * 1000000; // pll, pll_clk is in MHz
+        break;
+    default:
+        return 0;                   // reserved
+    }
+
+    return src_clk / div;
+}
+
+/**
  * @brief       This function configures the clock and working mode for SPI interface.
  * @param[in]   spi_sel - the spi module.
  * @param[in]   mode    - the selected working mode of SPI module.

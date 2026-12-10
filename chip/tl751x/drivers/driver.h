@@ -43,6 +43,7 @@
 #include "lib/include/ske/ske.h"
 #include "lib/include/ske/ske_algorithm.h"
 
+#include "lib/include/emi.h"
 #if defined(MCU_CORE_TL751X_N22)
     #include "lib/include/clic.h"
 #endif

@@ -90,18 +90,33 @@ void user_init(void)
 void main_loop(void)
 {
 #if (TIMER_BB_MODE == TIMER_BB_TICK_MODE)
-    if (timer_bb_get_tick(TIMER_BB0) > 500 * N22_CLK_MHZ * 1000) {
+#if defined(MCU_CORE_TL322X) || defined(MCU_CORE_TL522X)
+    if (timer_bb_get_tick(TIMER_BB0) > (unsigned int)(500 * sys_clk.hclk_n22 * 1000)) {
         timer_bb_set_tick(TIMER_BB0, 0);
         gpio_toggle(LED2);
     }
-    if (timer_bb_get_tick(TIMER_BB1) > 500 * N22_CLK_MHZ * 1000) {
+    if (timer_bb_get_tick(TIMER_BB1) > (unsigned int)(500 * sys_clk.hclk_n22 * 1000)) {
         timer_bb_set_tick(TIMER_BB1, 0);
         gpio_toggle(LED3);
     }
-    if (timer_bb_get_tick(TIMER_BB2) > 500 * N22_CLK_MHZ * 1000) {
+    if (timer_bb_get_tick(TIMER_BB2) > (unsigned int)(500 * sys_clk.hclk_n22 * 1000)) {
         timer_bb_set_tick(TIMER_BB2, 0);
         gpio_toggle(LED4);
     }
+#elif defined(MCU_CORE_TL751X) || defined(MCU_CORE_TL753X)
+    if (timer_bb_get_tick(TIMER_BB0) > (unsigned int)(500 * sys_clk.n22_clk * 1000)) {
+        timer_bb_set_tick(TIMER_BB0, 0);
+        gpio_toggle(LED2);
+    }
+    if (timer_bb_get_tick(TIMER_BB1) > (unsigned int)(500 * sys_clk.n22_clk * 1000)) {
+        timer_bb_set_tick(TIMER_BB1, 0);
+        gpio_toggle(LED3);
+    }
+    if (timer_bb_get_tick(TIMER_BB2) > (unsigned int)(500 * sys_clk.n22_clk * 1000)) {
+        timer_bb_set_tick(TIMER_BB2, 0);
+        gpio_toggle(LED4);
+    }
+#endif
 #endif
 
     delay_ms(500);

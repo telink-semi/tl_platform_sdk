@@ -24,8 +24,7 @@
 #include "i2c.h"
 
 static unsigned char i2c_dma_tx_chn;
-static unsigned char i2c_master_dma_rx_chn;
-static unsigned char i2c_slave_dma_rx_chn;
+static unsigned char i2c_dma_rx_chn;
 
 dma_config_t i2c_tx_dma_config = {
     .dst_req_sel    = DMA_REQ_I2C_TX,     //tx req
@@ -80,6 +79,16 @@ void i2c_master_send_stop(unsigned char en)
     } else {
         g_i2c_stop_en = 0x00;
     }
+}
+
+/**
+ * @brief      This function serves to launch a stop cycle immediately.
+ * @return     none.
+ * @note       It is used to terminate the current transfer when an abnormal condition occurs(e.g. the master receives a NACK).
+ */
+void i2c_master_trigger_stop(void)
+{
+    reg_i2c_sct1 = (FLD_I2C_LS_STOP);
 }
 
 /**
@@ -195,6 +204,8 @@ static inline unsigned char i2c_master_data_nack_detect(void)
  */
 unsigned char i2c_master_write(unsigned char id, unsigned char *data, unsigned int len)
 {
+    reg_i2c_ctrl2 &= ~FLD_MANUAL_TX_STOP_HIT;
+
     i2c_clr_irq_status(I2C_TX_BUF_STATUS);
     reg_i2c_id   = id & (~FLD_I2C_WRITE_READ_BIT); //BIT(0):R:High  W:Low
     reg_i2c_sct1 = (FLD_I2C_LS_ID | FLD_I2C_LS_START);
@@ -202,6 +213,12 @@ unsigned char i2c_master_write(unsigned char id, unsigned char *data, unsigned i
         ;
     if (i2c_master_id_nack_detect()) {
         return 0;
+    }
+
+    if (len == 0) {
+            reg_i2c_ctrl2 |= FLD_MANUAL_TX_STOP_HIT;
+            reg_i2c_sct1 &= ~FLD_I2C_LS_STOP;
+            reg_i2c_sct1 = (g_i2c_stop_en); //launch stop cycle
     }
     i2c_master_set_len(len);
     unsigned int cnt = 0;
@@ -350,10 +367,10 @@ void i2c_master_read_dma(unsigned char id, unsigned char *rx_data, unsigned int 
     reg_i2c_id = id | FLD_I2C_WRITE_READ_BIT; //BIT(0):R:High  W:Low
     reg_i2c_ctrl3 |= FLD_I2C_RNCK_EN;         //i2c rnck enable.
 
-    dma_set_wnum_dis(i2c_master_dma_rx_chn);  //The data received by the master is the same length as the data sent, so there is no need for a writer_num.
-    dma_set_size(i2c_master_dma_rx_chn, len, DMA_WORD_WIDTH);
-    dma_set_address(i2c_master_dma_rx_chn, reg_i2c_data_buf0_addr, (unsigned int)(rx_data));
-    dma_chn_en(i2c_master_dma_rx_chn);
+    dma_set_wnum_dis(i2c_dma_rx_chn);  //The data received by the master is the same length as the data sent, so there is no need for a writer_num.
+    dma_set_size(i2c_dma_rx_chn, len, DMA_WORD_WIDTH);
+    dma_set_address(i2c_dma_rx_chn, reg_i2c_data_buf0_addr, (unsigned int)(rx_data));
+    dma_chn_en(i2c_dma_rx_chn);
 
     i2c_master_set_len(len);
     reg_i2c_sct1 &= ~FLD_I2C_LS_STOP;
@@ -391,11 +408,11 @@ void i2c_slave_set_tx_dma(unsigned char *data, unsigned int len)
 */
 void i2c_slave_set_rx_dma(unsigned char *data, unsigned int len)
 {
-    dma_chn_dis(i2c_slave_dma_rx_chn);
+    dma_chn_dis(i2c_dma_rx_chn);
     i2c_clr_irq_status(I2C_RX_BUF_STATUS);
-    dma_set_address(i2c_slave_dma_rx_chn, reg_i2c_data_buf0_addr, (unsigned int)(data));
-    dma_set_size(i2c_slave_dma_rx_chn, len, DMA_WORD_WIDTH);
-    dma_chn_en(i2c_slave_dma_rx_chn);
+    dma_set_address(i2c_dma_rx_chn, reg_i2c_data_buf0_addr, (unsigned int)(data));
+    dma_set_size(i2c_dma_rx_chn, len, DMA_WORD_WIDTH);
+    dma_chn_en(i2c_dma_rx_chn);
 }
 
 //logs the current read position in the fifo.
@@ -456,7 +473,7 @@ void i2c_set_tx_dma_config(dma_chn_e chn)
  */
 void i2c_set_rx_dma_config(dma_chn_e chn)
 {
-    i2c_master_dma_rx_chn = chn;
+    i2c_dma_rx_chn = chn;
     dma_config(chn, &i2c_rx_dma_config);
 }
 
@@ -489,7 +506,7 @@ i2c_slave_wr_e i2c_slave_get_cmd(void)
  */
 i2c_master_wr_e i2c_get_master_wr_status(void)
 {
-    return (reg_i2c_sct1 & FLD_I2C_LS_ID_R);
+    return (reg_i2c_sct1 & FLD_I2C_LS_ID_R) ? I2C_MASTER_READ : I2C_MASTER_WRITE;
 }
 
 /********************************************************************************************

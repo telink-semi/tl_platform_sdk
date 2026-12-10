@@ -29,13 +29,13 @@ extern void main_loop(void);
 
 /**
  * @brief       This is main function
+ * @param[in]   none
  * @return      none
  */
 int main(void)
 {
     PLATFORM_INIT;
     CLOCK_INIT;
-
     user_init();
 
     while (1) {

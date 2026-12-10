@@ -170,7 +170,12 @@ void dhrystone_run_score(void)
     reg_clk_en_1 = 0x00000244;
     
     dhry_main();
+#if defined(MCU_CORE_TL523X)
+    /* TL523X has no FPU: Dhrystone_DMIPS_Per_MHz is already scaled by 1000, e.g. 1403 means 1.403 */
     printf("\r\n[dhrystone] : %d\r\n", Dhrystone_DMIPS_Per_MHz);
+#else
+    printf("\r\n[dhrystone] : %d.%02d\r\n", (int)Dhrystone_DMIPS_Per_MHz, (int)((Dhrystone_DMIPS_Per_MHz - (int)Dhrystone_DMIPS_Per_MHz) * 100));
+#endif
 }
 
 /**
@@ -388,6 +393,5 @@ void main_loop(void)
         pc_data_handle();
     }
 }
-
 #endif
 #endif

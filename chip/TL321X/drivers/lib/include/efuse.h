@@ -59,11 +59,4 @@ drv_api_status_e efuse_get_chip_id(unsigned char *chip_id_buff);
  */
 drv_api_status_e efuse_get_ieee_addr(unsigned char *buf);
 
-/**
- * @brief        This function serves to check protection code according SDK version.
- * @param[in]    sdk_version, 0:driver sdk  0xff:sdk_version_ignore
- * @return       none.
- */
-void efuse_check_protection_code(unsigned char sdk_version);
-
 #endif

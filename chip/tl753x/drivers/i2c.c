@@ -4,7 +4,7 @@
  * @brief   This is the source file for tl753x
  *
  * @author  Driver Group
- * @date    2023
+ * @date    2026
  *
  * @par     Copyright (c) 2021, Telink Semiconductor (Shanghai) Co., Ltd. ("TELINK")
  *
@@ -24,8 +24,7 @@
 #include "i2c.h"
 
 static unsigned char i2c_dma_tx_chn;
-static unsigned char i2c_master_dma_rx_chn;
-static unsigned char i2c_slave_dma_rx_chn;
+static unsigned char i2c_dma_rx_chn;
 
 dma_config_t i2c_tx_dma_config = {
     .dst_req_sel    = DMA_REQ_I2C_TX,     //tx req
@@ -83,6 +82,16 @@ void i2c_master_send_stop(unsigned char en)
 }
 
 /**
+ * @brief      This function serves to launch a stop cycle immediately.
+ * @return     none.
+ * @note       It is used to terminate the current transfer when an abnormal condition occurs(e.g. the master receives a NACK).
+ */
+void i2c_master_trigger_stop(void)
+{
+    reg_i2c_sct1 = (FLD_I2C_LS_STOP);
+}
+
+/**
  * @brief      This function selects a pin port for I2C interface.
  * @param[in]  sda_pin - the pin port selected as I2C sda pin port.
  * @param[in]  scl_pin - the pin port selected as I2C scl pin port.
@@ -135,7 +144,7 @@ void i2c_set_master_clk(unsigned char clock)
 
 /**
  * @brief      This function serves to enable slave mode.
- * @param[in]  id - the id of slave device.it contains write or read bit,the laster bit is write or read bit.
+ * @param[in]  id - the id of slave device.it contains write or read bit,the last bit is write or read bit.
  *                       ID|0x01 indicate read. ID&0xfe indicate write.
  * @return     none
  */
@@ -195,6 +204,8 @@ static inline unsigned char i2c_master_data_nack_detect(void)
  */
 unsigned char i2c_master_write(unsigned char id, unsigned char *data, unsigned int len)
 {
+    reg_i2c_ctrl2 &= ~FLD_MANUAL_TX_STOP_HIT;
+
     i2c_clr_irq_status(I2C_TX_BUF_STATUS);
     reg_i2c_id   = id & (~FLD_I2C_WRITE_READ_BIT); //BIT(0):R:High  W:Low
     reg_i2c_sct1 = (FLD_I2C_LS_ID | FLD_I2C_LS_START);
@@ -202,6 +213,12 @@ unsigned char i2c_master_write(unsigned char id, unsigned char *data, unsigned i
         ;
     if (i2c_master_id_nack_detect()) {
         return 0;
+    }
+
+    if (len == 0) {
+            reg_i2c_ctrl2 |= FLD_MANUAL_TX_STOP_HIT;
+            reg_i2c_sct1 &= ~FLD_I2C_LS_STOP;
+            reg_i2c_sct1 = (g_i2c_stop_en); //launch stop cycle
     }
     i2c_master_set_len(len);
     unsigned int cnt = 0;
@@ -316,7 +333,7 @@ unsigned char i2c_master_write_read(unsigned char id, unsigned char *wr_data, un
  * @param[in]  id   - to set the slave ID.
  * @param[in]  data - The data to be sent,must be aligned by word (4 bytes).
  * @param[in]  len  - This length is the total length, including both the length of the slave RAM address and the length of the data to be sent,
- *                    the maximum transmission length of DMA is 0xFFFFFC bytes, so dont'n over this length.
+ *                    the maximum transmission length of DMA is 0xFFFFFC bytes, so don't over this length.
  * @return     none.
  * @note       After the DMA transfer is complete, the interface needs to be re-invoked to write the next batch of data.
  */
@@ -340,7 +357,7 @@ void i2c_master_write_dma(unsigned char id, unsigned char *data, unsigned int le
  *             but if a nack exception is received in id phase, during exception handling, a stop signal will be sent.
  * @param[in]  id      - to set the slave ID.
  * @param[in]  rx_data - Store the read data,must be aligned by word (4 bytes).
- * @param[in]  len     - The total length of the data read back,the maximum transmission length of DMA is 0xFFFFFC bytes, so dont'n over this length.
+ * @param[in]  len     - The total length of the data read back,the maximum transmission length of DMA is 0xFFFFFC bytes, so don't over this length.
  * @return     none
  * @note       After the DMA transfer is complete, the interface needs to be re-invoked to read the next batch of data.
  */
@@ -350,10 +367,10 @@ void i2c_master_read_dma(unsigned char id, unsigned char *rx_data, unsigned int 
     reg_i2c_id = id | FLD_I2C_WRITE_READ_BIT; //BIT(0):R:High  W:Low
     reg_i2c_ctrl3 |= FLD_I2C_RNCK_EN;         //i2c rnck enable.
 
-    dma_set_wnum_dis(i2c_master_dma_rx_chn);  //The data received by the master is the same length as the data sent, so there is no need for a writer_num.
-    dma_set_size(i2c_master_dma_rx_chn, len, DMA_WORD_WIDTH);
-    dma_set_address(i2c_master_dma_rx_chn, reg_i2c_data_buf0_addr, (unsigned int)(rx_data));
-    dma_chn_en(i2c_master_dma_rx_chn);
+    dma_set_wnum_dis(i2c_dma_rx_chn);  //The data received by the master is the same length as the data sent, so there is no need for a writer_num.
+    dma_set_size(i2c_dma_rx_chn, len, DMA_WORD_WIDTH);
+    dma_set_address(i2c_dma_rx_chn, reg_i2c_data_buf0_addr, (unsigned int)(rx_data));
+    dma_chn_en(i2c_dma_rx_chn);
 
     i2c_master_set_len(len);
     reg_i2c_sct1 &= ~FLD_I2C_LS_STOP;
@@ -391,11 +408,11 @@ void i2c_slave_set_tx_dma(unsigned char *data, unsigned int len)
 */
 void i2c_slave_set_rx_dma(unsigned char *data, unsigned int len)
 {
-    dma_chn_dis(i2c_slave_dma_rx_chn);
+    dma_chn_dis(i2c_dma_rx_chn);
     i2c_clr_irq_status(I2C_RX_BUF_STATUS);
-    dma_set_address(i2c_slave_dma_rx_chn, reg_i2c_data_buf0_addr, (unsigned int)(data));
-    dma_set_size(i2c_slave_dma_rx_chn, len, DMA_WORD_WIDTH);
-    dma_chn_en(i2c_slave_dma_rx_chn);
+    dma_set_address(i2c_dma_rx_chn, reg_i2c_data_buf0_addr, (unsigned int)(data));
+    dma_set_size(i2c_dma_rx_chn, len, DMA_WORD_WIDTH);
+    dma_chn_en(i2c_dma_rx_chn);
 }
 
 //logs the current read position in the fifo.
@@ -456,13 +473,13 @@ void i2c_set_tx_dma_config(dma_chn_e chn)
  */
 void i2c_set_rx_dma_config(dma_chn_e chn)
 {
-    i2c_master_dma_rx_chn = chn;
+    i2c_dma_rx_chn = chn;
     dma_config(chn, &i2c_rx_dma_config);
 }
 
 /**
  * @brief     This function serves to configure the master i2c send and receive byte length,the hardware needs to know what the length is.
- * @param[in] len - the maximum transmission length of i2c is 0xffffff bytes, so dont'n over this length.
+ * @param[in] len - the maximum transmission length of i2c is 0xffffff bytes, so don't over this length.
  * @return    none
  */
 void i2c_master_set_len(unsigned int len)
@@ -489,7 +506,7 @@ i2c_slave_wr_e i2c_slave_get_cmd(void)
  */
 i2c_master_wr_e i2c_get_master_wr_status(void)
 {
-    return (reg_i2c_sct1 & FLD_I2C_LS_ID_R);
+    return (reg_i2c_sct1 & FLD_I2C_LS_ID_R) ? I2C_MASTER_READ : I2C_MASTER_WRITE;
 }
 
 /********************************************************************************************
@@ -565,7 +582,7 @@ void i2c1_m_set_master_clk(unsigned char clock)
     reg_i2c1_m_sp = clock;
 
     //set enable flag.
-    reg_clk_en0 |= FLD_CLK0_I2C_EN;
+    reg_clk_en2 |= FLD_CLK2_I2C1_EN;
 }
 
 /**
@@ -615,7 +632,7 @@ unsigned char i2c1_m_master_write(unsigned char id, unsigned char *data_buf, uns
  * @brief      This function serves to read a packet of data.
  * @param[in]  id      - to set the slave ID.
  * @param[in]  data_buf - the first address of SRAM buffer master store data in.
- * @param[in]  data_len - the length of data master read from slave.
+ * @param[in]  data_len - the length of data master read from slave, must be greater than 0.
  * @return     0:During sending id, the master receives the nack returned by the slave, and stops sending.
  *             1:Master receive data successfully.
  */
@@ -632,7 +649,8 @@ unsigned char i2c1_m_master_read(unsigned char id, unsigned char *data_buf, unsi
             ;
         return 0;
     }
-    //read data
+    //read the first (data_len - 1) bytes; data_len must be greater than 0.
+    //the last byte is read outside the loop so that its ACK config and the stop signal can be issued together.
     unsigned int cnt = 0;
     while (--data_len) {
         reg_i2c1_m_ctrl = (FLD_I2C1_M_LS_DATAR | FLD_I2C1_M_LS_ID_R);

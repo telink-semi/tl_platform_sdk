@@ -178,6 +178,13 @@ enum
     FLD_PROBE_CLK_SEL = BIT_RNG(0, 4),
 };
 
+#define reg_adcdig_mode   REG_ADDR8(SC_BASE_ADDR+0x1b)
+enum
+{
+    FLD_ADC_DIG_CLK_MOD    = BIT_RNG(0, 3),
+    FLD_ADC_DIG_DIV_IN_SEL = BIT_RNG(4, 5), //0:rc24m;   1:xtl24m;  2:pll0;  3:pll1
+};
+
 /************************************** reset registers: SC_BASE_ADDR + 0x20 ***********************************/
 #define reg_rst  REG_ADDR32(SC_BASE_ADDR + 0x20)
 #define reg_rst0 REG_ADDR8(SC_BASE_ADDR + 0x20)
@@ -464,6 +471,24 @@ enum
 {
     FLD_CLK_NPE_MOD        = BIT_RNG(0, 3),
     FLD_CLK_NPE_DIV_IN_SEL = BIT_RNG(4, 5),
+};
+
+#define reg_lpd_ctrl REG_ADDR8(SC_BASE_ADDR + 0x58)
+enum
+{
+    FLD_LPD_FLASH_SEL = BIT(0),
+    FLD_LPD_FLASH_POL = BIT(1),
+    FLD_LPD_FLASH_EN = BIT(2),
+    FLD_LPD_FLASH_MASK = BIT(3),
+    FLD_LPD_FLASH_RST_MCU = BIT(4),
+};
+
+#define reg_lpd_int_status REG_ADDR8(SC_BASE_ADDR + 0x59)
+enum
+{
+    FLD_LPD_FLASH_STATUS = BIT(0),
+    FLD_CMP_RESULT  = BIT(1),
+    FLD_LPD_RESULT = BIT(2),
 };
 
 #define reg_boot_idcode(i)     REG_ADDR8(SC_BASE_ADDR + 0x5c + (i)) /* i[0-8] */

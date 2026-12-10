@@ -99,20 +99,21 @@ void rf_set_pri_1M_mode(void);
  * @return    none.
  */
 void rf_set_pri_2M_mode(void);
-#if 0
+
 /**
  * @brief     This function serves to set pri_4M  mode of RF.
  * @return    none.
- * @note      TODO:This function interface is not available at this time, and will be updated in subsequent releases.(unverified)
  */
 void rf_set_pri_4M_mode(void);
 
 /**
  * @brief     This function serves to set pri_6M  mode of RF.
  * @return    none.
- * @note      TODO:This function interface is not available at this time, and will be updated in subsequent releases.(unverified)
  */
 void rf_set_pri_6M_mode(void);
+
+#if 0
+
 
 /**
  * @brief     This function serves to set pri_generic_250K  mode of RF.

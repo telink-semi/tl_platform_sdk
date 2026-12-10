@@ -81,7 +81,7 @@ enum
     //RSVD
     FLD_PD_VDD_DCORE = BIT(7), //power down the supply to dcore
 };
-
+#define areg_aon_0x09 0x09
 #define areg_aon_0x0a 0x0a  //When using, please remember to update the variable g_areg_aon_0a.
 #define areg_aon_0x0b 0x0b
 
@@ -102,6 +102,8 @@ enum
 
 #define areg_aon_0x0e 0x0e
 #define areg_aon_0x0f 0x0f
+#define areg_aon_0x10 0x10
+#define areg_aon_0x13 0x13
 
 #define areg_aon_0x27 0x27
 enum
@@ -123,8 +125,6 @@ enum
     FLD_DCDC_TRIM_1V25 = BIT_RNG(0, 3),
 } ;
 
-#define areg_aon_0x13 0x13
-
 /**
  * Customers cannot use analog register 0x35 because driver and chip functions are occupied, details are as follows:
  * [Bit0]: If this bit is 1, it means that reboot or power on has occurred. If this bit is 0, it means that sleep has occurred.
@@ -135,7 +135,6 @@ enum
 
 enum
 {
-    POWERON_FLAG = BIT(0),
     DVDD_LEVEL   = BIT(1),
 };
 
@@ -143,15 +142,14 @@ enum
  * Customers cannot use analog register 0x3a because driver and chip functions are occupied, details are as follows:
  * [Bit0]: If this bit is 1, it means that reboot has occurred.
  * REBOOT_MANUAL, it means that manually invoke the reboot interface.
- * REBOOT_XTAL_UNSTABLE, it means that the software calls the function sys_reboot() when the crystal oscillator does not start up normally.
- * REBOOT_PM_CLR_PLIC_REQUEST_FAIL, it means that the pm_sleep_wakeup function failed to clear the PM wake flag bit when using the deep wake source, and the software called sys_reboot().
+ * REBOOT_XTAL_UNSTABLE, it means that the software calls the function tlk_sys_reboot() when the crystal oscillator does not start up normally.
+ * REBOOT_PM_CLR_PLIC_REQUEST_FAIL, it means that the pm_sleep_wakeup function failed to clear the PM wake flag bit when using the deep wake source, and the software called tlk_sys_reboot().
  * Bit0 has been used and can no longer be used, any combination of other bits can be used.
  */
 #define PM_ANA_REG_POWER_ON_CLR_BUF0 0x3a // initial value 0x00.
 
 typedef enum
 {
-    REBOOT_FLAG      = BIT(0),
     SW_REBOOT_REASON = BIT_RNG(1, 7),
 } pm_poweron_clr_buf0_e;
 

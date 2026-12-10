@@ -917,7 +917,7 @@ void usb_handle_irq(void)
     }
 
     if (usb_g_feature == 1) {
-        delay_us(1000);
+        // delay_ms(1); /**TODO */
         usb_g_feature = 0;
     } //for Chapter 8 test
 

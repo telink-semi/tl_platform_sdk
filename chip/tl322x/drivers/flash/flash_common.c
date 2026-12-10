@@ -22,9 +22,21 @@
  *
  *******************************************************************************************************/
 #include "flash_common.h"
+#include "lib/include/flash_base.h"
 
 /**
-   # If add flash type, need pay attention to the read uid command and the bit number of status register.
+   # Add flash check list (confirm every item with the datasheet before a new MID is added):
+     1. uid CMD / MID / tRES1                                -> table below
+     2. status register layout: QE bit                       -> flash_qe_mask
+     3. erase suspend/resume: only evaluated for the projects that use this optional feature,
+        whether it is supported and the SUS1 bit of status register 2
+                                                             -> FLASH_STATUS_SUS1 (flash.h)
+     4. lock/BP table                                        -> the corresponding mid file
+     5. max time of page program / 4KB sector erase / 32KB block erase / 64KB block erase
+                                                             -> FLASH_BUSY_TIMEOUT_LOOPS (flash_base.c)
+     6. single status-poll time, measured with the release compiler options on the fastest and the
+        slowest clock that a project uses, record the result and the clock conditions in the comment
+                                                             -> the comment of FLASH_BUSY_TIMEOUT_LOOPS (flash_base.c)
 
     +--------------+------------+---------+----------+---------+---------------------------------+--------------------------------------+
     | Package Type | Flash Type | uid CMD |   MID    | Company |         tRES1                   |            Sector Erase Time         |
@@ -40,6 +52,12 @@
     Note:
     1 If tRES1 > 25us, update the delay of EFUSE_LOAD_AND_FLASH_WAKEUP_LOOP_NUM in the S file.
       If tRES1 > 150us, this flash model cannot be used, because the chip hardware boot program only waits for 150us.
+    2 FLASH_BUSY_TIMEOUT_LOOPS in flash_base.c is shared by every MID and holds the maximum of the models
+      listed above, a slower new flash must update it, otherwise a normal operation is reported as timeout.
+    3 Erase suspend/resume is optional and used by a few projects only, it is not part of the normal
+      new-flash evaluation. SUS1 is status register 2 bit 7 and is read by command 0x35, confirmed on
+      GD25LQ16E and GD25LQ80E only. A project that uses this feature must re-evaluate it when the
+      flash model changes.
  **/
 const flash_hal_handler_t flash_list[] = {
     // 1M

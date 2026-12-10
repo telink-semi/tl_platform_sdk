@@ -1901,8 +1901,8 @@ enum
 
 enum
 {
-    FLD_RF_BYPASS_RCCAL           = BIT(0),
-    FLD_RF_RCCAL_OVERWRITE        = BIT_RNG(1, 5),
+    // FLD_RF_BYPASS_RCCAL           = BIT(0),
+    FLD_RF_RCCAL_OVERWRITE        = BIT_RNG(0, 5),
     FLD_RF_CBPF_CCODE_BYPASS      = BIT(6),
     FLD_RF_CBPF_CCODE_OVERWRITE_L = BIT(7),
 };
@@ -1926,15 +1926,15 @@ enum
 
 enum
 {
-    FLD_RF_RCCAL_CODE   = BIT_RNG(0, 4),
-    FLD_RF_CBPF_CCODE_L = BIT_RNG(5, 7),
+    FLD_RF_RCCAL_CODE   = BIT_RNG(0, 5),
+    FLD_RF_CBPF_CCODE_L = BIT_RNG(6, 7),
 };
 
 #define reg_rf_rccal_rdbk_1 REG_ADDR8(REG_TL_RADIO_BASE_ADDR + 0xcb)
 
 enum
 {
-    FLD_RF_CBPF_CCODE_H = BIT_RNG(0, 3),
+    FLD_RF_CBPF_CCODE_H = BIT_RNG(0, 4),
 };
 
 #define reg_rf_dcoc_bypass_adc_0 REG_ADDR8(REG_TL_RADIO_BASE_ADDR + 0xce)

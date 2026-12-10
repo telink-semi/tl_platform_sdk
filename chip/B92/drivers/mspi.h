@@ -482,6 +482,32 @@ _attribute_ram_code_sec_ static inline void mspi_set_xip_addr_offset(unsigned ch
 }
 
 /**
+ * @brief       This function serves to get the firmware image size used in multi-address boot.
+ * @param[in]   none.
+ * @return      the program space size (reg_mspi_set_h, unit: 4K) configured for multi-address boot.
+ * @note        In multi-address boot, the firmware is not located at the flash base address, so
+ *              the boot flow configures both the image offset and size. This interface returns
+ *              the size part ((mspi_set_h + 1) * 4K).
+ */
+_attribute_ram_code_sec_ static inline unsigned short mspi_get_multi_addr_size(void)
+{
+    return (reg_mspi_set_h & FLD_MSPI_XIP_SET_H);
+}
+
+/**
+ * @brief       This function serves to get the firmware image offset used in multi-address boot.
+ * @param[in]   none.
+ * @return      the multiboot address offset option (reg_mspi_set_l), refer to FLD_MSPI_XIP_SET_L.
+ * @note        In multi-address boot, the firmware is not located at the flash base address, so
+ *              the boot flow configures both the image offset and size. This interface returns
+ *              the offset option part.
+ */
+_attribute_ram_code_sec_ static inline unsigned short mspi_get_multi_addr_offset(void)
+{
+    return (reg_mspi_set_l & FLD_MSPI_XIP_SET_L);
+}
+
+/**
  * @brief       This function serve to get txfifo entries.
  * @param[in]   none.
  * @return      txfifo entries.

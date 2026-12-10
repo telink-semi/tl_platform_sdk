@@ -54,12 +54,14 @@ void calibration_func(void)
     unsigned char flash_mid[4];
     unsigned char flash_uid[16];
     unsigned char flash_mid_sure = 0;
-    unsigned int  ieee_flash_pos = 0, cap_value_addr = 0;
+    unsigned int  ieee_flash_pos = 0, cap_value_addr = 0, temp_calib_addr = 0;
     unsigned char ieee_addr[8];
 
     /******get sd_adc calibration value from EFUSE********/
    extern drv_api_status_e efuse_calib_sd_adc_vref(void);
    efuse_calib_sd_adc_vref();
+
+   extern drv_api_status_e efuse_calib_sd_adc_temp_sensor(void);
 
     /******check for flash mid********/
     flash_mid_sure = flash_read_mid_uid_with_check((unsigned int *)flash_mid, flash_uid);
@@ -70,34 +72,47 @@ void calibration_func(void)
         case FLASH_SIZE_64K:
             cap_value_addr = FLASH_CAP_VALUE_ADDR_64K;
             ieee_flash_pos = FLASH_IEEE_ADDR_LOCATION_64K;
+            temp_calib_addr = FLASH_TEMP_CALIB_ADDR_LOCATION_64K;
             break;
         case FLASH_SIZE_128K:
             cap_value_addr = FLASH_CAP_VALUE_ADDR_128K;
             ieee_flash_pos = FLASH_IEEE_ADDR_LOCATION_128K;
+            temp_calib_addr = FLASH_TEMP_CALIB_ADDR_LOCATION_128K;
+            break;
+        case FLASH_SIZE_256K:
+            cap_value_addr = FLASH_CAP_VALUE_ADDR_256K;
+            ieee_flash_pos = FLASH_IEEE_ADDR_LOCATION_256K;
+            temp_calib_addr = FLASH_TEMP_CALIB_ADDR_LOCATION_256K;
             break;
         case FLASH_SIZE_512K:
             cap_value_addr = FLASH_CAP_VALUE_ADDR_512K;
             ieee_flash_pos = FLASH_IEEE_ADDR_LOCATION_512K;
+            temp_calib_addr = FLASH_TEMP_CALIB_ADDR_LOCATION_512K;
             break;
         case FLASH_SIZE_1M:
             cap_value_addr = FLASH_CAP_VALUE_ADDR_1M;
             ieee_flash_pos = FLASH_IEEE_ADDR_LOCATION_1M;
+            temp_calib_addr = FLASH_TEMP_CALIB_ADDR_LOCATION_1M;
             break;
         case FLASH_SIZE_2M:
             cap_value_addr = FLASH_CAP_VALUE_ADDR_2M;
             ieee_flash_pos = FLASH_IEEE_ADDR_LOCATION_2M;
+            temp_calib_addr = FLASH_TEMP_CALIB_ADDR_LOCATION_2M;
             break;
         case FLASH_SIZE_4M:
             cap_value_addr = FLASH_CAP_VALUE_ADDR_4M;
             ieee_flash_pos = FLASH_IEEE_ADDR_LOCATION_4M;
+            temp_calib_addr = FLASH_TEMP_CALIB_ADDR_LOCATION_4M;
             break;
         case FLASH_SIZE_8M:
             cap_value_addr = FLASH_CAP_VALUE_ADDR_8M;
             ieee_flash_pos = FLASH_IEEE_ADDR_LOCATION_8M;
+            temp_calib_addr = FLASH_TEMP_CALIB_ADDR_LOCATION_8M;
             break;
         case FLASH_SIZE_16M:
             cap_value_addr = FLASH_CAP_VALUE_ADDR_16M;
             ieee_flash_pos = FLASH_IEEE_ADDR_LOCATION_16M;
+            temp_calib_addr = FLASH_TEMP_CALIB_ADDR_LOCATION_16M;
             break;
         default:
             break;
@@ -109,8 +124,32 @@ void calibration_func(void)
             user_get_ieee_addr(ieee_flash_pos, ieee_addr);
         }
 
+        /**
+         * Note:
+         * 1) Temperature sensor calibration: not available on all chips, currently only tl323x is used.
+         * 2) Calibration value priority: flash > efuse.
+         */
+        if (temp_calib_addr) {
+            sd_adc_temp_calib_t flash_temp_calib = {0};
+            flash_read_page(temp_calib_addr, sizeof(flash_temp_calib), (unsigned char *)&flash_temp_calib);
+            /**
+             * Erased flash reads 0xffff, which decodes to -1 for both fields,
+             * so a fully or partially erased record must fall back to efuse.
+             */
+            if (flash_temp_calib.temp_sensor_sample_val == -1 ||
+                flash_temp_calib.temp_sensor_ideal_val < SD_ADC_TEMP_SENSOR_IDEAL_VAL_MIN || flash_temp_calib.temp_sensor_ideal_val > SD_ADC_TEMP_SENSOR_IDEAL_VAL_MAX ||
+                flash_temp_calib.temp_sensor_sample_val < SD_ADC_TEMP_SENSOR_SAMPLE_VAL_MIN || flash_temp_calib.temp_sensor_sample_val > SD_ADC_TEMP_SENSOR_SAMPLE_VAL_MAX) {
+                efuse_calib_sd_adc_temp_sensor();
+            } else {
+                sd_adc_set_temp_sensor_calib(flash_temp_calib.temp_sensor_ideal_val, flash_temp_calib.temp_sensor_sample_val);
+            }
+        } else {
+            efuse_calib_sd_adc_temp_sensor();
+        }
+
     } else {
         user_get_ieee_addr(0, ieee_addr);
+        efuse_calib_sd_adc_temp_sensor();
     }
 
     pm_efuse_calib_vdd1v8_voltage();

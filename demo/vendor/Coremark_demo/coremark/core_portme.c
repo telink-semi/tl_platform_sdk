@@ -126,6 +126,21 @@ secs_ret time_in_secs(CORE_TICKS ticks)
     return retval;
 }
 
+#if !HAS_FLOAT
+/* Function : time_score_x1000
+    Platforms without FPU report the score as an integer scaled by 1000 (e.g. 3333 means 3.333).
+    Compute it straight from the tick counter, otherwise the integer seconds of
+    time_in_secs() would lose too much resolution.
+*/
+ee_u32 time_score_x1000(CORE_TICKS ticks, ee_u32 iters)
+{
+    if (ticks == 0) {
+        return 0;
+    }
+    return (ee_u32)(((unsigned long long)iters * 1000ULL * (unsigned long long)EE_TICKS_PER_SEC) / (unsigned long long)ticks);
+}
+#endif
+
 ee_u32 default_num_contexts = 1;
 
 /* Function : portable_init

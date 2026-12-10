@@ -33,8 +33,11 @@ extern "C"
 #define PWM_IR       3
 #define PWM_IR_FIFO  4
 #define PWM_IR_DMA   5
+#if defined(MCU_CORE_TL523X) || defined(MCU_CORE_TL522X)
+#define PWM_IR_FIFO_DMA_AUTO   6
+#endif
 #if !defined(MCU_CORE_B91)
-    #define PWM_CENTER_ALIGNED 6
+    #define PWM_CENTER_ALIGNED 7
 #endif
 #define SET_PWM_MODE   PWM_CONTINUE
 
@@ -72,6 +75,22 @@ extern "C"
 
 
 #include "driver.h"
+
+/*
+ * tl781x uses a Nuclei core with a CLIC interrupt controller, the other chips use a PLIC.
+ * note: clic_init() enables the vector mode of every CLIC interrupt source, without it the
+ *       interrupt jumps to the weak trap_entry() and the program stalls there.
+ */
+#if defined(MCU_CORE_TL781X)
+    #define PWM_IRQ_INIT()             clic_init()
+    #define PWM_IRQ_ENABLE(irq)        clic_interrupt_enable(irq)
+    #define PWM_ISR_REGISTER(isr, irq) CLIC_ISR_REGISTER(isr, irq)
+#else
+    #define PWM_IRQ_INIT()
+    #define PWM_IRQ_ENABLE(irq)        plic_interrupt_enable(irq)
+    #define PWM_ISR_REGISTER(isr, irq) PLIC_ISR_REGISTER(isr, irq)
+#endif
+
 /* Disable C linkage for C++ Compilers: */
 #if defined(__cplusplus)
 }

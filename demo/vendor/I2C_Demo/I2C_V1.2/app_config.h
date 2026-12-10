@@ -22,7 +22,6 @@
  *
  *******************************************************************************************************/
 #pragma once
-#include "driver.h"
 #include "common.h"
 /* Enable C linkage for C++ Compilers: */
 #if defined(__cplusplus)
@@ -40,14 +39,14 @@ extern "C" {
 //#include "sys_clock.h"
 
 #if (MCU_CORE_TL523X)
-#define I2C_GPIO_SDA            GPIO_PC7
-#define I2C_GPIO_SCL            GPIO_PA0
+#define I2C_GPIO_SDA            GPIO_PD0
+#define I2C_GPIO_SCL            GPIO_PD2
 #endif
 
 #define I2C_DMA_MODE                1
 #define I2C_MAPPING_MODE            2
 
-#define I2C_MODE                    1
+#define I2C_MODE                    I2C_DMA_MODE
 
 /* Disable C linkage for C++ Compilers: */
 #if defined(__cplusplus)

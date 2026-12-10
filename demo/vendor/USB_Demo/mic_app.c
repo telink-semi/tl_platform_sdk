@@ -22,6 +22,7 @@
  *
  *******************************************************************************************************/
 #include "common.h"
+#if !defined(MCU_CORE_TL523X)
 #if (USB_DEMO_TYPE == USB_MICROPHONE)
     #include "usb_default.h"
     #include "application/usbstd/usb.h"
@@ -954,4 +955,5 @@ void main_loop(void)
     }
 }
     #endif
+#endif
 #endif

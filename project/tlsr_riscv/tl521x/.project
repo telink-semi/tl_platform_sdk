@@ -229,11 +229,6 @@
 			<type>2</type>
 			<locationURI>PARENT-3-PROJECT_LOC/demo/vendor/common/tl521x/calibration</locationURI>
 		</link>
-		<link>
-			<name>vendor/common/exception.c</name>
-			<type>1</type>
-			<locationURI>PARENT-3-PROJECT_LOC/demo/vendor/common/tl521x/exception.c</locationURI>
-		</link>
 	</linkedResources>
 	<variableList>
 		<variable>

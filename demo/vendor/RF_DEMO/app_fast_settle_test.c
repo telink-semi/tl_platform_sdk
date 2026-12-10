@@ -52,6 +52,7 @@ volatile unsigned int                           tx_cnt = 0;
 void user_init(void)
 {
     rf_set_ble_1M_NO_PN_mode();
+    rf_set_crc_config(RF_CRC_CONFIG_DEFAULT_PTR(0));
     rf_set_power_level(RF_POWER);
     rf_access_code_comm(ACCESS_CODE);
 
@@ -205,7 +206,7 @@ void rf_fast_settle_setup(rf_tx_fast_settle_time_e tx_settle_us, rf_rx_fast_sett
     rf_clr_irq_status(FLD_RF_IRQ_ALL);
 #elif defined(MCU_CORE_TL323X) || defined(MCU_CORE_TL521X)|| defined(MCU_CORE_TL322X) || defined(MCU_CORE_TL721X) || defined(MCU_CORE_TL321X)
     rf_set_rx_settle_time(93); //adjust RX settle time
-    // for (unsigned char f_chn = 0; f_chn <= 80; f_chn++) {
+    for (unsigned char f_chn = 0; f_chn <= 80; f_chn++) {
         rf_set_chn(0);
         rf_set_rxmode();
         delay_us(93); //Wait for the rx packetization action to complete
@@ -226,6 +227,27 @@ void rf_fast_settle_setup(rf_tx_fast_settle_time_e tx_settle_us, rf_rx_fast_sett
  */
 void rf_fast_settle_get_val(rf_tx_fast_settle_time_e tx_settle_us, rf_rx_fast_settle_time_e rx_settle_us, rf_fast_settle_t *fs_cv)
 {
+    //rx
+#if defined(MCU_CORE_B91) || defined(MCU_CORE_B92)
+    rf_set_rx_settle_time(85); //adjust RX settle time
+    rf_set_rxmode();
+    delay_us(85); //Wait for the rx packetization action to complete
+    rf_rx_fast_settle_get_cal_val(rx_settle_us, 0, fs_cv);
+    rf_set_tx_rx_off(); //STOP_RF_STATE_MACHINE;
+    rf_clr_irq_status(FLD_RF_IRQ_ALL);
+#elif defined(MCU_CORE_TL323X) || defined(MCU_CORE_TL521X)||defined(MCU_CORE_TL322X) || defined(MCU_CORE_TL721X) || defined(MCU_CORE_TL321X)
+    rf_set_rx_settle_time(150); //adjust RX settle time
+    for (unsigned char f_chn = 0; f_chn <= 80; f_chn++) {
+        rf_set_chn(f_chn);
+        rf_set_rxmode();
+        delay_us(150); //Wait for the rx packetization action to complete
+        rf_rx_fast_settle_get_cal_val(rx_settle_us, f_chn, fs_cv);
+
+        rf_set_tx_rx_off(); //STOP_RF_STATE_MACHINE;
+        rf_clr_irq_status(FLD_RF_IRQ_ALL);
+    }
+#endif
+
     //tx
 #if defined(MCU_CORE_B91) || defined(MCU_CORE_B92)
     rf_set_tx_rx_off(); //STOP_RF_STATE_MACHINE;
@@ -251,27 +273,6 @@ void rf_fast_settle_get_val(rf_tx_fast_settle_time_e tx_settle_us, rf_rx_fast_se
         rf_set_txmode();
         delay_us(150); //Wait for calibration to stabilize
         rf_tx_fast_settle_get_cal_val(tx_settle_us, f_chn, fs_cv);
-
-        rf_set_tx_rx_off(); //STOP_RF_STATE_MACHINE;
-        rf_clr_irq_status(FLD_RF_IRQ_ALL);
-    }
-#endif
-
-    //rx
-#if defined(MCU_CORE_B91) || defined(MCU_CORE_B92)
-    rf_set_rx_settle_time(85); //adjust RX settle time
-    rf_set_rxmode();
-    delay_us(85); //Wait for the rx packetization action to complete
-    rf_rx_fast_settle_get_cal_val(rx_settle_us, 0, fs_cv);
-    rf_set_tx_rx_off(); //STOP_RF_STATE_MACHINE;
-    rf_clr_irq_status(FLD_RF_IRQ_ALL);
-#elif defined(MCU_CORE_TL323X) || defined(MCU_CORE_TL521X)||defined(MCU_CORE_TL322X) || defined(MCU_CORE_TL721X) || defined(MCU_CORE_TL321X)
-    rf_set_rx_settle_time(93); //adjust RX settle time
-    for (unsigned char f_chn = 0; f_chn <= 80; f_chn++) {
-        rf_set_chn(f_chn);
-        rf_set_rxmode();
-        delay_us(93); //Wait for the rx packetization action to complete
-        rf_rx_fast_settle_get_cal_val(rx_settle_us, f_chn, fs_cv);
 
         rf_set_tx_rx_off(); //STOP_RF_STATE_MACHINE;
         rf_clr_irq_status(FLD_RF_IRQ_ALL);

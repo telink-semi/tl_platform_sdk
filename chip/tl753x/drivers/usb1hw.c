@@ -31,9 +31,12 @@
 void usb1hw_init(void)
 {
 #if (PM_7D_POWER_DEBUG == 0)
-    pm_set_dig_module_power_switch(FLD_PD_USB_EN, PM_POWER_UP);
-    pm_set_dig_module_power_switch(FLD_PD_USB_EN, PM_POWER_DOWN);
-    pm_set_dig_module_power_switch(FLD_PD_USB_EN, PM_POWER_UP);
+    if(analog_read_reg8(areg_aon_0x7d) & FLD_PD_USB_EN)
+    {
+        pm_set_dig_module_power_switch(FLD_PD_USB_EN, PM_POWER_UP);
+        pm_set_dig_module_power_switch(FLD_PD_USB_EN, PM_POWER_DOWN);
+        pm_set_dig_module_power_switch(FLD_PD_USB_EN, PM_POWER_UP);
+    }
 #endif
     BM_SET(reg_rst5, FLD_RST5_USB1);
     BM_SET(reg_clk_en5, FLD_CLK5_USB1_EN);

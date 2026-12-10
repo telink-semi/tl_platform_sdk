@@ -176,9 +176,15 @@ extern "C"
 #define NVM_LIFE_ATE_TEST           75
 #endif
 
+#define TEST_HTOL_TL521X_MODE       76
+
 #define TEST_INIT_CUR               77
 
-#define TEST_MODE                   TEST_HTOL_TL753X_MODE
+#if defined(MCU_CORE_TL523X)
+#define TEST_HTOL_TL523X_MODE       78
+#endif
+
+#define TEST_MODE                   TEST_INIT_CUR
 
 #if defined(MCU_CORE_B91)
 #define PM_TICK_STIMER          PM_TICK_STIMER_16M
@@ -273,6 +279,13 @@ volatile unsigned char KEY2;
 #define TEST_LED3               GPIO_PD2
 #define TEST_LED4               GPIO_PD3
 
+#elif defined(MCU_CORE_TL523X)
+
+#define TEST_LED1               GPIO_PB2
+#define TEST_LED2               GPIO_PB3
+#define TEST_LED3               GPIO_PB4
+#define TEST_LED4               GPIO_PB5
+
 #elif defined(MCU_CORE_TL751X)
 
 #define  PM_TL7519X_128PIN      1
@@ -319,6 +332,13 @@ volatile unsigned char KEY2;
 #define TEST_LED4               GPIO_PF6
 #endif
 
+#endif
+
+#if defined(MCU_CORE_TL521X)
+#define TEST_LED1               GPIO_PE5
+#define TEST_LED2               GPIO_PD0
+#define TEST_LED3               GPIO_PD1
+#define TEST_LED4               GPIO_PA4
 #endif
 
 #if(TEST_MODE == FLASH_QUALITY_TEST)

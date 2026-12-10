@@ -23,7 +23,7 @@
  *******************************************************************************************************/
 #include "common.h"
 
-#if ((defined(MCU_CORE_TL721X) || defined(MCU_CORE_TL321X) || defined(MCU_CORE_TL323X) || defined(MCU_CORE_TL521X)) && (RF_MODE == RF_PRI_GENERIC_1M || RF_MODE == RF_PRI_GENERIC_2M || RF_MODE == RF_PRI_GENERIC_250K || RF_MODE == RF_PRI_GENERIC_500K))
+#if ((defined(MCU_CORE_TL721X) || defined(MCU_CORE_TL321X) || defined(MCU_CORE_TL323X) || defined(MCU_CORE_TL521X) || defined(MCU_CORE_TL652X) || defined(MCU_CORE_TL652XT)) && (RF_MODE == RF_PRI_GENERIC_1M || RF_MODE == RF_PRI_GENERIC_2M || RF_MODE == RF_PRI_GENERIC_250K || RF_MODE == RF_PRI_GENERIC_500K))
 
 
 unsigned char rx_packet[128 * 4] __attribute__((aligned(4)));
@@ -60,6 +60,7 @@ unsigned char         h0_size     = 0;//must be 0
 unsigned char         h1_size     = 8;//must be 8
 unsigned char         length_size = 8;//must be 8
 unsigned char         h1_val      = 13;
+unsigned short        h0_val      = 0;
 
     #else
 volatile unsigned int rx_cnt      = 0;
@@ -126,11 +127,11 @@ void user_init(void)
         #if defined(MCU_CORE_TL323X) && (PRI_GENERIC_3BIT_HEADWE_EN)
     rf_set_pri_generic_length_adj(1);
 
-    rf_set_crc_config(&rf_crc_config[3]);
+    rf_set_crc_config(RF_CRC_CONFIG_DEFAULT_PTR(3));
 
     rf_set_pri_generic_3bit_header_en();
         #elif defined(MCU_CORE_TL323X) && (!PRI_GENERIC_3BIT_HEADWE_EN)
-    rf_set_crc_config(&rf_crc_config[1]);
+    rf_set_crc_config(RF_CRC_CONFIG_DEFAULT_PTR(1));
     rf_set_pri_generic_3bit_header_dis();
     rf_set_pri_generic_length_adj(2);
         #else
@@ -189,7 +190,9 @@ void main_loop(void)
             ;
         rf_clr_irq_status(FLD_RF_IRQ_TX);
         rf_start_stx(Private_generic_tx_packet, rf_stimer_get_tick());
-        gpio_toggle(LED4);
+        if (0 == tx_cnt % 20) {
+            gpio_toggle(LED4);
+        }
         //delay_ms(100);
         tx_cnt++;
     }
@@ -202,7 +205,9 @@ void main_loop(void)
     while (1) {
         if (rf_get_irq_status(FLD_RF_IRQ_RX)) {
             if (!rf_get_crc_err()) {
-                gpio_toggle(LED4);
+                if (0 == rx_cnt % 40) {
+                    gpio_toggle(LED3);
+                }
                 rx_cnt++;
                 //              delay_ms(10);
             }
@@ -228,11 +233,11 @@ void user_init(void)
         #if defined(MCU_CORE_TL323X) && (PRI_GENERIC_3BIT_HEADWE_EN)
     rf_set_pri_generic_length_adj(1);
 
-    rf_set_crc_config(&rf_crc_config[3]);
+    rf_set_crc_config(RF_CRC_CONFIG_DEFAULT_PTR(3));
 
     rf_set_pri_generic_3bit_header_en();
         #elif defined(MCU_CORE_TL323X) && (!PRI_GENERIC_3BIT_HEADWE_EN)
-    rf_set_crc_config(&rf_crc_config[1]);
+    rf_set_crc_config(RF_CRC_CONFIG_DEFAULT_PTR(1));
     rf_set_pri_generic_3bit_header_dis();
     rf_set_pri_generic_length_adj(2);
         #else

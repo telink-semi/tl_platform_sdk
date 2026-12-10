@@ -48,7 +48,7 @@
 
 /**
  * @brief these analog register can store data in deep sleep mode or deep sleep with SRAM retention mode.
- *        Reset these analog registers by watchdog, software reboot (sys_reboot()), RESET Pin, power cycle
+ *        Reset these analog registers by watchdog, software reboot (tlk_sys_reboot()), RESET Pin, power cycle
  */
 /**
  * Customers cannot use analog register 0x38 because driver and chip functions are occupied, details are as follows:
@@ -66,7 +66,7 @@
  * [Bit0]: If this bit is 1, it means that reboot has occurred. This bit will be 1 for any reboot caused by any reason.
  * [Bit1]: If this bit is 1, it means that a deep sleep has occurred after reboot. After reboot, there will be a deep to resolve clock problem, 
  *          so this bit is used to distinguish between regular deep and deep after reboot.
- * [Bit2]: If this bit is 1, it means that the software calls the function sys_reboot() when the crystal oscillator does not start up normally.
+ * [Bit2]: If this bit is 1, it means that the software calls the function tlk_sys_reboot() when the crystal oscillator does not start up normally.
  * [Bit3~7]: These bits are used by the driver and cannot be used by the customer.
  */
 #define PM_ANA_REG_POWER_ON_CLR_BUF0 0x39 // initial value 0x00
@@ -187,7 +187,7 @@ typedef enum
                                                        therefore, users need to use MCU_STATUS_REBOOT_DEEP_BACK to determine whether reboot has occurred,MCU_STATUS_REBOOT_BACK cannot be used,
                                                        because the user layer cannot see it.
                                                 <p>
-                                                     2.The reboot is classified into two types: timer watchdog reboot and software reboot(sys_reboot()),
+                                                     2.The reboot is classified into two types: timer watchdog reboot and software reboot(tlk_sys_reboot()),
                                                        If want to know which reboot it is, can use the wd_get_status() interface to determine before calling sys_init().
                                                    */
     MCU_STATUS_DEEPRET_BACK     = BIT(3),
@@ -249,6 +249,46 @@ typedef struct pm_clock_drift
 extern pm_clock_drift_t pmcd;
 extern _attribute_aligned_(4) pm_status_info_s g_pm_status_info;
 extern _attribute_data_retention_sec_ unsigned char g_pm_vbat_v;
+
+/**
+ * @brief       This function serves to get whether the last wakeup was triggered by pad.
+ * @return      non-zero if the last wakeup was triggered by pad, otherwise 0.
+ */
+static inline unsigned char pm_get_is_pad_wakeup(void)
+{
+    return g_pm_status_info.is_pad_wakeup;
+}
+
+/**
+ * @brief       This function serves to get the wakeup source of the last sleep.
+ * @return      wakeup source, refer to pm_wakeup_status_e.
+ * @note        The wakeup source is sampled in the sleep-wakeup flow and cached in g_pm_status_info.
+ */
+static inline pm_wakeup_status_e pm_get_wakeup_src_status(void)
+{
+    return (pm_wakeup_status_e)g_pm_status_info.wakeup_src;
+}
+
+/**
+ * @brief       This function serves to get the mcu status of the last boot.
+ * @return      mcu status, refer to pm_mcu_status.
+ */
+static inline pm_mcu_status pm_get_mcu_status(void)
+{
+    return (pm_mcu_status)g_pm_status_info.mcu_status;
+}
+
+/**
+ * @brief       This function serves to check whether the last boot is a wakeup from
+ *              deep sleep with retention.
+ * @return      MCU_STATUS_DEEPRET_BACK if the last boot is a deep-retention wakeup, otherwise 0.
+ * @note        The return value is g_pm_status_info.mcu_status masked with MCU_STATUS_DEEPRET_BACK,
+ *              so it is usually used as a boolean condition.
+ */
+static inline pm_mcu_status pm_get_is_mcu_status_deepret_wakeup(void)
+{
+    return (pm_mcu_status)(g_pm_status_info.mcu_status & MCU_STATUS_DEEPRET_BACK);
+}
 
 /**
  * @brief       This function servers to set the match value for MDEC wakeup.

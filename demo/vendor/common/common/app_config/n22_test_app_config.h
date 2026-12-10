@@ -38,6 +38,8 @@ extern "C"
     #if !defined(MCU_CORE_TL322X)
         #define MAILBOX_N22_DSP     0
     #endif
+
+    #define MAILBOX_CORE1_CORE0     1       //TL652x
 #endif
 
 #define TEST_STALL                  0

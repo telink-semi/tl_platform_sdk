@@ -24,6 +24,7 @@
 #ifndef AUDIO_COMMON_H
 #define AUDIO_COMMON_H
 
+#if !defined(MCU_CORE_TL325X)
 /**
   * @brief       This function serves to configure audio data fade in
   * @param[in]   source          - audio channel select.
@@ -42,6 +43,7 @@ void audio_linear_fade_in_config(audio_channel_select_e source, audio_codec_wl_m
  */
 void audio_fade_pga_gain(codec_in_pga_gain_e gain);
 
+#endif
 /**
  * @brief       This function serves to fade stream digital gain
  * @param[in]   gain          - audio channel select.

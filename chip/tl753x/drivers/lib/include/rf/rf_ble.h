@@ -93,11 +93,12 @@ void rf_set_ble_125K_mode(void);
 
 void rf_set_ble_4M_mode(void);
 #endif 
+
 /**
  * @brief    This function serves to set CRC advantage.
  * @return   none.
  */
-static inline void rf_set_ble_crc_adv(void)
+static _always_inline void rf_set_ble_crc_adv(void)
 {
     write_reg32(0xd4170114, 0x555555);
 }

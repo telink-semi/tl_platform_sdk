@@ -127,12 +127,8 @@ _RESET_ENTRY:
 /* in the original configuration, set bit[22] to 1, enable timeout:
  * when xip reaches a certain time without fetching instructions, cs will not be pulled down, saving power consumption.
  */
-    .word (0x030027a8)               //READ:    cmd:1x, addr:1x, data:1x, dummy:8
-    //.word (0x3B0097A9)             //DREAD:   cmd:1x, addr:1x, data:2x, dummy:8
-    //.word (0xBB0093B9)             //X2READ:  cmd:1x, addr:2x, data:2x, dummy:4
-    //.word (0x6B0097AA)             //QREAD:   cmd:1x, addr:1x, data:4x, dummy:8
-    //.word (0xEB0493BA)               //X4READ:  cmd:1x, addr:4x, data:4x, token:0x00, dummy:4
-    //.word (0xCB449EBB)             //X8READ:  cmd:1x, addr:8x, data:8x, token:1, dummy:15
+    .word (0x3B4097A9)             //DREAD:   cmd:1x, addr:1x, data:2x, dummy:8
+    //.word (0xEB0493BA)           //X4READ:  cmd:1x, addr:4x, data:4x, dummy:4
 
 
 

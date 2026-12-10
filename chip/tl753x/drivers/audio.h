@@ -34,11 +34,9 @@
 #include "driver.h"
 #include "reg_include/register.h"
 
-#define DRV_CODEC_DAC_NONE            (0)
-#define DRV_CODEC_DAC_DSS_ENABLE      (1)
-#define DRV_CODEC_DAC_NG_ENABLE       (2)
+//#define DRV_CODEC_DAC_DSS_ENABLE      (1)
+//#define DRV_CODEC_DAC_NG_ENABLE       (1)
 
-#define CODEC_DAC_MODE                DRV_CODEC_DAC_NONE
 
 /**********************************************************************************************************************
  *                                                Audio anc enum/struct                                               *
@@ -505,8 +503,9 @@ typedef struct {
 #define AUDIO_CLK_TABLE_PLL1_START  0
 #define AUDIO_CLK_TABLE_PLL0_96_START   11
 #define AUDIO_CLK_TABLE_PLL0_192_START  22
-#define AUDIO_CLK_TABLE_PLL0_240_START  33
-#define AUDIO_CLK_TABLE_PLL0_288_START  44
+#define AUDIO_CLK_TABLE_PLL0_240_ACLK48M_START  33
+#define AUDIO_CLK_TABLE_PLL0_240_ACLK40M_START  44
+#define AUDIO_CLK_TABLE_PLL0_288_START  55
 
 static const codec_clk_config_t audio_codec_clk_config_table[] = {
     /* AUDIO SOURCE SELECT PLL1 */
@@ -554,8 +553,8 @@ static const codec_clk_config_t audio_codec_clk_config_table[] = {
     { AUDIO_16K,   1021276 },
     { AUDIO_8K,     510638 },
 
-    /* AUDIO SOURCE SELECT PLL0 */
-    { AUDIO_CLK_TABLE_PLL0_240_START, 0 },
+    /* AUDIO SOURCE SELECT PLL0 ACLK48M*/
+    { AUDIO_CLK_TABLE_PLL0_240_ACLK48M_START, 0 },
     /* normal power mode */
     { AUDIO_48K,   6000000 },
     { AUDIO_44P1K, 6000000 },
@@ -568,6 +567,21 @@ static const codec_clk_config_t audio_codec_clk_config_table[] = {
     { AUDIO_32K,   2000000 },
     { AUDIO_16K,   1000000 },
     { AUDIO_8K,     500000 },
+
+    /* AUDIO SOURCE SELECT PLL0 ACLK48M*/
+    { AUDIO_CLK_TABLE_PLL0_240_ACLK40M_START, 0 },
+    /* normal power mode */
+    { AUDIO_48K,   5714285 },
+    { AUDIO_44P1K, 5714285 },
+    { AUDIO_96K,   5714285 },
+    { AUDIO_192K,  5714285 },
+    { AUDIO_384K,  5714285 },
+    { AUDIO_768K,  5714285 },
+    /* low power mode */
+    { AUDIO_48K_L, 2857142 },
+    { AUDIO_32K,   1904761 },
+    { AUDIO_16K,   952380  },
+    { AUDIO_8K,    476190  },
 
       /* AUDIO SOURCE SELECT PLL0 */
     { AUDIO_CLK_TABLE_PLL0_288_START, 0 },
@@ -2998,13 +3012,14 @@ static inline void audio_hac_set_in_data_addr(audio_hac_chn_e hac_chn, unsigned 
  * @return     none
  * @note
  *             - If the data coming from matrix itself has a fixed sample rate, then there is no need for the HAC to control the input sample rate, then you need to write 0 to the above registers.
+ *             - rate_div must be greater than 0. When rate_div is 1, the HAC data rate is controlled by the incoming source.
  */
 static inline void audio_hac_set_in_data_rate(audio_hac_chn_e hac_chn, unsigned short rate_div)
 {
     if(hac_chn <= HAC_CH3_ASRC1) {
-        reg_audio_hac_eq_asrc_rd_num(hac_chn) = rate_div;
+        reg_audio_hac_eq_asrc_rd_num(hac_chn) = (rate_div - 1) & FLD_HAC_RD_NUM;
     } else {
-        reg_audio_hac_eq2_rd_num = rate_div;
+        reg_audio_hac_eq2_rd_num = (rate_div - 1) & FLD_HAC_RD_NUM;
     }
 }
 
@@ -3064,11 +3079,12 @@ static inline void audio_hac_set_in_data_rate(audio_hac_chn_e hac_chn, unsigned 
  * @return     none
  * @note
  *             - If the HAC data is output via AHB_MST, then there is no need to match this register, when txfifo will read away the output as soon as the AHB_MST is not empty.
+ *             - rate_div must be greater than 0. When rate_div is 1, hac data is output as soon as it is not empty.
  */
-//static inline void audio_hac_set_out_data_rate(audio_hac_chn_e hac_chn, unsigned int rate_div)
-//{
-//    reg_audio_hac_txfifo_rd_num(hac_chn) = (rate_div - 1) & FLD_HAC_TXFIFO_RD_NUM;
-//}
+static inline void audio_hac_set_out_data_rate(audio_hac_chn_e hac_chn, unsigned int rate_div)
+{
+    reg_audio_hac_txfifo_rd_num(hac_chn) = (rate_div - 1) & FLD_HAC_TXFIFO_RD_NUM;
+}
 
 /**
  * @brief      This function servers to clear hac fifo cnt.

@@ -454,7 +454,6 @@ void spi_master_init(spi_sel_e spi_sel, unsigned short div_clock, spi_mode_type_
         reg_rst0 |= FLD_RST0_LSPI;
         reg_clk_en0 |= FLD_CLK0_LSPI_EN;
         if (div_clock > 15) { //LSPI clock source select pll_clk when div_clock <= 15,select xtl 24m when div_clock > 15.
-            clock_bbpll_config(PLL_CLK);
             reg_lspi_clk_set = ((FLD_LSPI_CLK_MOD & (unsigned char)(div_clock * 24 / (sys_clk.pll_clk))) | (1 << 4));
         } else {
             reg_lspi_clk_set = ((FLD_LSPI_CLK_MOD & (unsigned char)div_clock) | (2 << 4));
@@ -464,7 +463,6 @@ void spi_master_init(spi_sel_e spi_sel, unsigned short div_clock, spi_mode_type_
         reg_rst1 |= FLD_RST1_GSPI;
         reg_clk_en1 |= FLD_CLK1_GSPI_EN;
         if (div_clock > 255) { //GSPI clock source select pll_clk when div_clock <= 255,select xtl 24m when div_clock > 255.
-            clock_bbpll_config(PLL_CLK);
             reg_gspi_clk_set = ((FLD_GSPI_CLK_MOD & (unsigned char)(div_clock * 24 / (sys_clk.pll_clk))) | (1 << 8));
         } else {
             reg_gspi_clk_set = ((FLD_GSPI_CLK_MOD & (unsigned char)div_clock) | (2 << 8));

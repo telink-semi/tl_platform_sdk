@@ -125,8 +125,6 @@
     CLOCK_DLY_10_CYC;    \
     CLOCK_DLY_4_CYC
 
-#define     FPGA               1
-
 /**********************************************************************************************************************
  *                                         global data type                                                           *
  *********************************************************************************************************************/
@@ -197,6 +195,13 @@ typedef enum
  *********************************************************************************************************************/
 
 extern unsigned int g_chip_version;
+extern _attribute_data_retention_sec_ volatile unsigned char g_areg_aon_05;
+extern _attribute_data_retention_sec_ volatile unsigned char g_areg_aon_06;
+extern _attribute_data_retention_sec_ volatile unsigned char g_areg_aon_0a;
+extern _attribute_data_retention_sec_ volatile unsigned char g_areg_aon_14;
+extern _attribute_data_retention_sec_ volatile unsigned char g_areg_0x101;
+extern _attribute_data_retention_sec_ volatile unsigned char g_areg_0x102;
+extern volatile unsigned char                                g_areg_aon_7f;
 
 /**********************************************************************************************************************
  *                                      global function prototype                                                     *
@@ -205,7 +210,16 @@ extern unsigned int g_chip_version;
  * @brief      This function reboot mcu.
  * @return     none
  */
-_attribute_text_sec_ void sys_reboot(void);
+_attribute_text_sec_ void tlk_sys_reboot(void);
+
+/*
+ * Backward-compatible alias: map the old name "sys_reboot" to "tlk_sys_reboot" so that the
+ * shared SDK/demo code which still calls tlk_sys_reboot() keeps building for tl323x.
+ * Remove this macro once all callers are updated to call tlk_sys_reboot() directly.
+ */
+#ifndef sys_reboot
+#define sys_reboot  tlk_sys_reboot
+#endif
 
 /**
  * @brief      This function reboot mcu.
@@ -235,4 +249,9 @@ _attribute_ram_code_sec_noinline_ void sys_init(power_mode_e power_mode, vbat_ty
  */
 _attribute_ram_code_sec_optimize_o2_noinline_ void crystal_manual_settle(void);
 
+/**
+ * @brief      This function serves to reset and hold mcu.
+ * @return     none
+ */
+_attribute_ram_code_sec_optimize_o2_noinline_ void sys_mcu_reset_hold(void);
 #endif

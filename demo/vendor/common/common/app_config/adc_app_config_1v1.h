@@ -45,9 +45,14 @@ extern "C"
     #define GPIO_M_CHN_SAMPLE_PIN ADC_GPIO_PB0
     #define GPIO_L_CHN_SAMPLE_PIN ADC_GPIO_PB1
     #define GPIO_R_CHN_SAMPLE_PIN ADC_GPIO_PB2
+#elif defined(MCU_CORE_TL753X)
+    #define  GPIO_M_CHNP_SAMPLE_SIGNAL     ADC_GPIO_PD1P
+    #define  GPIO_M_CHNN_SAMPLE_SIGNAL     ADC_GPIO_PD2N
+    #define  GPIO_L_CHNP_SAMPLE_SIGNAL     ADC_GPIO_PD3P
+    #define  GPIO_L_CHNN_SAMPLE_SIGNAL     ADC_GPIO_PD4N
+    #define  GPIO_R_CHNP_SAMPLE_SIGNAL     ADC_GPIO_PD5P
+    #define  GPIO_R_CHNN_SAMPLE_SIGNAL     ADC_GPIO_PD6N
 #endif
-
-
 
 
 #include "driver.h"
@@ -64,7 +69,7 @@ extern "C"
 #define ADC_NDMA_MODE        2
 
 #define ADC_GPIO_SAMPLE      1
-/* 
+/* Except for TL753X:
  * 1. When performing vbat adc sampling,discard the first data as much as possible 
  *    because the vbat channel is weak and the first data may deviate from the actual value by a large amount.
  * 2. When the vbat adc acquisition voltage range is 3.6V~4.2V, 
@@ -93,6 +98,10 @@ extern "C"
 #define DMA_M_L_2_CHN_EN   2 //When using two channels in DMA mode, only M and L channels can be selected.//tl721X A2, tl751, tl321x not available.
 #define DMA_M_L_R_3_CHN_EN 3 //tl721X A2, tl751, tl321x not available.
 
+#if defined(MCU_CORE_TL753X) && INTERNAL_TEST_FUNC_EN
+#define NDMA_M_L_2_CHN_EN    2
+#define NDMA_M_L_R_3_CHN_EN  3
+#endif
 /**********************************************************************************************************************
  *                                         Users can modify macros                                                    *
  *********************************************************************************************************************/
@@ -112,6 +121,10 @@ extern "C"
 #else
     #define ADC_SAMPLE_CHN_CNT NDMA_M_1_CHN_EN
     #define ADC_SAMPLE_MODE    ADC_GPIO_SAMPLE
+#if defined(MCU_CORE_TL753X) && INTERNAL_TEST_FUNC_EN
+    #define ADC_L_CHN_SAMPLE_MODE ADC_VBAT_SAMPLE
+    #define ADC_R_CHN_SAMPLE_MODE ADC_GPIO_SAMPLE
+#endif
 #endif
 
 /* Disable C linkage for C++ Compilers: */

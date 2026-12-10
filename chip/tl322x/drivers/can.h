@@ -28,10 +28,14 @@
 #include "lib/include/core.h"
 
 /* TSEG1 corresponds to the sum of xPROPSEG and xPSEG1, TSEG2 corresponds to the xPSEG2 value. */
-#define MIN_TIME_SEGMENT1 (2)
-#define MIN_TIME_SEGMENT2 (2)
-#define MAX_TIME_FD_SEGMENT1    (8)
-#define MAX_TIME_FD_SEGMENT2     (8)
+#define MIN_TIME_SEGMENT1 (0)
+#define MIN_TIME_SEGMENT2 (1)
+
+#define MIN_TIME_FD_SEGMENT1 (1)
+#define MIN_TIME_FD_SEGMENT2 (1)
+
+#define MIN_TIME_NT_SEGMENT1 (1)
+#define MIN_TIME_NT_SEGMENT2 (1)
 
 /* Define the max value of bit timing segments when use different timing register. */
 //can
@@ -50,9 +54,10 @@
 #define CBT_MIN_TIME_QUANTA (8)
 
 #define MAX_FPROPSEG          (0x1f)
+#define MAX_FPRESDIV          (0x3ff)
 #define MAX_FPSEG1            (0x07)
 #define MAX_FPSEG2            (0x07)
-#define MAX_FPRESDIV          (0x3ff)
+
 #define FDCBT_MAX_TIME_QUANTA (1 + MAX_FPROPSEG + 0 + MAX_FPSEG1 + 1 + MAX_FPSEG2 + 1)
 #define FDCBT_MIN_TIME_QUANTA (5)
 
@@ -102,14 +107,27 @@ typedef struct
    volatile unsigned char  phase_seg1;   /*!< classic can or can fd nominal phase segment 1. */
    volatile unsigned char  phase_seg2;   /*!< classic can or can fd nominal phase segment 2. */
    volatile unsigned char  prop_seg;     /*!< classic can or can fd nominal phase propagation segment. */
+   volatile unsigned int nsjw;           /*!< NSJW: Nominal Resynchronization Jump Width. */
 //canfd data phase
-
    volatile unsigned short fd_presdiv;      /*!< can fd data phase bit rate prescaler. */
    volatile unsigned char  fd_phase_seg1;   /*!< can fd data phase phase segment 1. */
    volatile unsigned char  fd_phase_seg2;   /*!< can fd data phase phase segment 2. */
    volatile unsigned char  fd_prop_seg;     /*!< can fd data phase propagation segment. */
+   unsigned int dsjw;                       /*!< DSJW: Data Resynchronization Jump Width. */
    volatile can_fd_protocol_timing_e canfd_timing_mode;
 }can_timing_config_t;
+
+/*
+ * @brief can baud rate configuration
+ */
+typedef struct
+{
+    unsigned int nominal_bit_rate;
+    float nominal_sampling_rate;
+    float nominal_sampling_rate_min;
+    float nominal_sampling_rate_max;
+}can_baud_rate_t;
+
 
 /*
  * @brief can fd baud rate configuration
@@ -117,8 +135,14 @@ typedef struct
 typedef struct
 {
     can_fd_protocol_timing_e canfd_timing_mode;
-    unsigned int bit_rate;
-    unsigned int bit_rate_fd;
+    unsigned int nominal_bit_rate;
+    float nominal_sampling_rate;
+    float nominal_sampling_rate_min;
+    float nominal_sampling_rate_max;
+    unsigned int data_bit_rate;
+    float data_sampling_rate;
+    float data_sampling_rate_min;
+    float data_sampling_rate_max;
 }can_fd_baud_rate_t;
 
 /*!
@@ -280,7 +304,7 @@ union {                                               /* offset: 0x80 */
       unsigned int  id;                               /**< Message Buffer 0 ID Register..Message Buffer 63 ID Register, array offset: 0x84, array step: 0x10 */
       unsigned int  word0;                            /**< Message Buffer 0 WORD0 Register..Message Buffer 63 WORD0 Register, array offset: 0x88, array step: 0x10 */
       unsigned int  word1;                            /**< Message Buffer 0 WORD1 Register..Message Buffer 63 WORD1 Register, array offset: 0x8C, array step: 0x10 */
-    } MB[127];
+    } MB[128];
   };
 }mailbox_allocate_t;
 
@@ -604,7 +628,7 @@ typedef enum
      ((CAN_ID_EXT(id) & 0x1FFF8000) >>                                     \
       15)) /*!< Extend Rx FIFO Mask helper macro Type B lower part helper macro. */
 #define CAN_RX_FIFO_EXT_MASK_TYPE_C_HIGH(id) \
-    (CAN_ID_EXT(id) & 0x1FE00000) << 3) /*!< Extend Rx FIFO Mask helper macro Type C upper part helper macro. */
+    ((CAN_ID_EXT(id) & 0x1FE00000) << 3) /*!< Extend Rx FIFO Mask helper macro Type C upper part helper macro. */
 #define CAN_RX_FIFO_EXT_MASK_TYPE_C_MID_HIGH(id) \
     ((CAN_ID_EXT(id) & 0x1FE00000) >>            \
      5) /*!< Extend Rx FIFO Mask helper macro Type C mid-upper part helper macro. */
@@ -1088,6 +1112,28 @@ static inline void can_listen_only_disable(can_chn_e chn){
 }
 
 /**
+ *  @brief      This function serves to enable entire frame arbitration field comparison.
+ *              When enabled, both IDE and RTR bits of an Rx mailbox filter are compared
+ *              with the corresponding bits of the incoming frame (mask bits apply).
+ *  @param[in]  chn - can_chn_e
+ *  @return     none
+ */
+static inline void can_entire_arbitration_enable(can_chn_e chn){
+    reg_can_ctrl2_2(chn) |= FLD_CAN_EACEN;
+}
+
+/**
+ *  @brief      This function serves to disable entire frame arbitration field comparison.
+ *              When disabled, the IDE bit of an Rx mailbox filter is always compared and
+ *              the RTR bit is never compared, regardless of mask bits.
+ *  @param[in]  chn - can_chn_e
+ *  @return     none
+ */
+static inline void can_entire_arbitration_disable(can_chn_e chn){
+    reg_can_ctrl2_2(chn) &= ~FLD_CAN_EACEN;
+}
+
+/**
  *  @brief      This function serves to enable error irq mask.
  *  @param[in]  chn  - can_chn_e
  *  @param[in]  mask - can_err_irq_mask_e
@@ -1519,9 +1565,9 @@ void can_set_pin(can_chn_e chn, gpio_func_pin_e tx_pin, gpio_func_pin_e rx_pin);
  * @param[in]  bit_rate      - The classical CAN speed in bps defined by user, should be less than or equal to 1Mbps.
  * @param[in]  pclk          - The Source clock frequency in Hz.
  * @param[in]  timing_config - TimingConfig Pointer to the CAN timing configuration structure.
- * @return     1- if timing configuration found, 0- if failed to find configuration.
+ * @return     0- if timing configuration found, 1- if failed to find configuration.
  */
-_Bool can_cal_timing_config(can_chn_e chn,unsigned int bit_rate, unsigned int pclk,can_timing_config_t* timing_config,float sampling_rate);
+_Bool can_cal_timing_config(can_chn_e chn,can_baud_rate_t* rate_cfg, unsigned int pclk,can_timing_config_t* timing_config);
 
 /*!
  * @brief This function use to calculates the CAN FD timing values according to the given nominal phase bit rate and data phase bit rate
@@ -1529,9 +1575,9 @@ _Bool can_cal_timing_config(can_chn_e chn,unsigned int bit_rate, unsigned int pc
  * @param[in]  rate_cfg      - the bit rate cfg
  * @param[in]  pclk          - The Source clock frequency in Hz.
  * @param[in]  timing_config - TimingConfig Pointer to the CAN timing configuration structure.
- * @return     1- if timing configuration found, 0- if failed to find configuration.
+ * @return     0- if timing configuration found, 1- if failed to find configuration.
  */
-_Bool canfd_cal_timing_config(can_chn_e chn,can_fd_baud_rate_t* rate_cfg,unsigned int pclk,can_timing_config_t* timing_config,float sampling_rate);
+_Bool canfd_cal_timing_config(can_chn_e chn,can_fd_baud_rate_t* rate_cfg,unsigned int pclk,can_timing_config_t* timing_config);
 
 /*!
  * @brief This function initializes the CAN module.
@@ -1563,7 +1609,7 @@ void can_init(can_chn_e chn,can_timing_config_t* timing_config,can_mb_cfg_t* mb_
  * @return     none
  */
 void canfd_init(can_chn_e chn,can_timing_config_t* timing_config,can_mb_cfg_t* mb_cfg, unsigned char brs,unsigned char irmq_en,unsigned char tx_is_lprio_en);
-
+void canfd_set_tdco(can_chn_e chn,can_timing_config_t* timing_config,unsigned char tdco_cfg);
 /*!
  * @brief  This function aborts the previous transmission, cleans the Message Buffer, and configures it as a Transmit Message Buffer.
  * @param[in]  chn      - can_chn_e

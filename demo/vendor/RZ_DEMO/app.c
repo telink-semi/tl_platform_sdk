@@ -80,9 +80,9 @@ void user_init(void)
     rz_set_tsrh_tsrl_time(0, 9000, RZ_NUM); //0*1000/sys_clk.pclk=0us,9000*1000/sys_clk.pclk=250000ns
     rz_set_pixel_ic_num(8, RZ_NUM);
     rz_data_bit_num_per_pixel(24, RZ_NUM);
-    reg_rz_mask(RZ_NUM) |= BIT(4);
+    reg_rz_mask(RZ_NUM) |= FLD_RZ_EOF_EN;
     rz_set_eofh_eofl_time(50, 50, RZ_NUM);
-    reg_rz_mask(RZ_NUM) |= BIT(5);
+    reg_rz_mask(RZ_NUM) |= FLD_RZ_ADAPTIVE_EN;
     rz_set_adah_adal_time(80, 80, RZ_NUM);
 #endif
     /**
@@ -155,8 +155,10 @@ void user_init(void)
     rz_set_irq_mask(FLD_RZ_MASK_TXDONE, RZ_NUM);
     #if (RZ_NUM == RZ0)
     plic_interrupt_enable(IRQ_RZ);
+    core_interrupt_enable();
     #elif (RZ_NUM == RZ1)
     plic_interrupt_enable(IRQ_RZ1);
+    core_interrupt_enable();
     #endif
 #else
     rz_set_tx_config(&rz_tx_config);

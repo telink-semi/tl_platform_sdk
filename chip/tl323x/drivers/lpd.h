@@ -24,7 +24,28 @@
 #pragma once
 
 #include "lib/include/analog.h"
+#include "lib/include/plic.h"
 #include "lib/include/stimer.h"
+#include "reg_include/analog_afe3v_reg.h"
+
+/**
+ * LPD power-down protection mode switch:
+ * - 0: hardware trigger mode (default). The mspi and mcu resets are held by hardware, without software
+ *      participation. This is the safest scheme and is recommended to keep as default.
+ * - 1: interrupt mode.
+ *      There are limitations and risks to using lpd interrupt mode:
+ *      1) Risks:
+ *       - In the interrupt mode, after LPD trigger, the hardware first holds the mspi reset, and then triggers
+ *         the interrupt software to hold the mcu reset. Compared with the pure hardware scheme, the software
+ *         scheme has hysteresis and the risk increases.
+ *      2) Limitations:
+ *       - Interrupt preemption must be enabled and the LPD interrupt will be set as the only highest priority
+ *         interrupt that can interrupt any process.
+ *       - LPD interrupt priority(IRQ_LPD) > flash operation priority > other interrupt priority.
+ *       - core_interrupt_enable() must be called by the user, otherwise the function will not work
+ *         and must be called as soon as possible, which is better for chip security.
+ */
+#define  LPD_IRQ_ENABLE   0
 
 typedef enum
 {
@@ -49,36 +70,108 @@ typedef enum
 } lpd_threshold_vol_e;
 
 /**
- * @brief       This function is used to select the MSPI or MSPI and MCU that is reset hold(not release) when LPD is triggered.
- * @param[in]   mcu_reset_hold_en -Whether to enable MCU reset hold
+ * @brief       This function enables the LPD analog module.
  * @return      none.
- * @note        lpd_trigger_reset_config_and_enable() must be called at least 100 us after lpd_ana_enable().
+ * @note        The LPD analog configuration must be set before the LPD digital configuration.
+ */
+static _always_inline void lpd_ana_enable(void)
+{
+    g_areg_aon_14 &= (~FLD_PD_ACTIVE_LPD);
+    analog_write_reg8(areg_aon_0x14, g_areg_aon_14);//lpd analog configuration must be set before lpd digital configuration, otherwise lpd may be triggered abnormally.
+    g_areg_aon_14 |= FLD_RESET_SIGNAL;
+    analog_write_reg8(areg_aon_0x14, g_areg_aon_14);//hold the analog lpd reset signal to prevent accidental triggering
+
+}
+
+/**
+ * @brief       This function disables the LPD function.
+ * @return      none.
+ */
+static _always_inline void lpd_disable(void)
+{
+    reg_pvd_config &= ~(FLD_LPD_FLASH_SEL | FLD_LPD_FLASH_EN | FLD_LPD_FLASH_RST_MCU);//lpd digital disable
+    g_areg_aon_14 |= FLD_PD_ACTIVE_LPD;
+    analog_write_reg8(areg_aon_0x14, g_areg_aon_14);
+}
+
+/**
+ * @brief       This function sets the LPD interrupt mask.
+ * @return      none.
+ */
+static inline void lpd_set_irq_mask(void)
+{
+    reg_pvd_config |= FLD_LPD_INT_MASK;
+}
+
+/**
+ * @brief       This function gets the LPD interrupt status.
+ * @return      LPD interrupt status.
+ */
+static inline unsigned short lpd_get_irq_status(void)
+{
+    return (reg_lpd_int_status & FLD_LPD_FLASH_STATUS);
+}
+
+/**
+ * @brief       This function clears the LPD interrupt status.
+ * @return      none.
+ */
+static inline void lpd_clr_irq_status(void)
+{
+    reg_lpd_int_status |= FLD_LPD_FLASH_STATUS;
+}
+
+/**
+ * @brief       This function is used to select the MSPI or MSPI and MCU that is reset hold(not release) when LPD is triggered.
+ * @param[in]   mcu_reset_hold_en -Whether to enable MCU reset hold. It is only effective in hardware trigger mode
+ *              (LPD_IRQ_ENABLE == 0). In interrupt mode it is ignored, because the MCU reset is held by the LPD
+ *              interrupt handler instead.
+ * @return      none.
+ * @note        -# lpd_trigger_reset_config_and_enable() must be called at least 100 us after lpd_ana_enable().
  *              Otherwise, the LPD may be erroneously triggered during power-up or wake-up from sleep, causing the chip to crash.
+ *
+ *              There are limitations and risks to using lpd interrupts mode:
+ *              1) Risks:
+ *               -# In the interrupt mode, after LPD trigger, the hardware first holds the mspi reset, and then triggers the interrupt software to
+ *                  hold the mcu reset. Compared with the pure hardware scheme, the software scheme has hysteresis and the risk increases.
+ *              2) Limitations:
+ *              -# Interrupt preemption must be enabled and the LPD interrupt will be set as the only highest priority interrupt that can interrupt any process.
+ *              -# LPD interrupt priority(IRQ_LPD) > flash operation priority > other interrupt priority.
+ *              -# core_interrupt_enable() must be called by the user, otherwise the function will not work
+ *                 and must be called as soon as possible, which is better for chip security.
  */
 static _always_inline void lpd_trigger_reset_config_and_enable(unsigned char mcu_reset_hold_en)
 {
+#if LPD_IRQ_ENABLE
+    (void)mcu_reset_hold_en;
+    /**
+     * The flash preemption threshold defaults to 1 in flash.c (s_flash_preempt_config), so setting the LPD
+     * priority to the highest level ensures that the LPD interrupt can interrupt flash operations when flash
+     * preemption is enabled by flash_plic_preempt_config().
+     */
+    plic_set_priority(IRQ_LPD, IRQ_PRI_LEV3);//Setting the interrupt priority of LPD to highest IRQ_PRI_LEV3.
+    plic_preempt_feature_en(CORE_PREEMPT_PRI_MODE0);//enable preemptive priority interrupt feature.
+
+    reg_pvd_config = (reg_pvd_config & ~(FLD_LPD_FLASH_SEL | FLD_LPD_FLASH_POL | FLD_LPD_FLASH_RST_MCU)) | FLD_LPD_FLASH_SEL;//mspi reset must be selected, only mspi reset hold by hardware, not release
+    analog_write_reg8(areg_aon_0x14, (analog_read_reg8(areg_aon_0x14) & (~FLD_RESET_SIGNAL)));//release the analog lpd reset signal
+    reg_lpd_int_status |= FLD_LPD_FLASH_STATUS;//clear lpd irq status to prevent accidental triggering
+    reg_pvd_config = reg_pvd_config | FLD_LPD_FLASH_EN;//lpd digital enable
+    lpd_set_irq_mask();
+    plic_interrupt_enable(IRQ_LPD);
+
+#else
+
     if(mcu_reset_hold_en)
     {
-        reg_pvd_config = (reg_pvd_config & 0xee) | BIT(0) | BIT(4);//mspi and mcu reset hold, not release
+        reg_pvd_config = (reg_pvd_config & ~(FLD_LPD_FLASH_SEL | FLD_LPD_FLASH_POL | FLD_LPD_FLASH_RST_MCU)) | FLD_LPD_FLASH_SEL | FLD_LPD_FLASH_RST_MCU;//mspi and mcu reset hold by hardware, not release
     } else {
-        reg_pvd_config = reg_pvd_config  | BIT(0) ;//mspi reset hold, not release
+        reg_pvd_config = (reg_pvd_config & ~(FLD_LPD_FLASH_SEL | FLD_LPD_FLASH_POL | FLD_LPD_FLASH_RST_MCU)) | FLD_LPD_FLASH_SEL;//mspi reset must be selected, only mspi reset hold by hardware, not release
     }
-    analog_write_reg8(0x14, (analog_read_reg8(0x14) & (~BIT(5))));//release the analog lpd reset signal
+    g_areg_aon_14 &= (~FLD_RESET_SIGNAL);
+    analog_write_reg8(areg_aon_0x14, g_areg_aon_14);//release the analog lpd reset signal
     reg_lpd_int_status |= FLD_LPD_FLASH_STATUS;//clear lpd irq status to prevent accidental triggering
-    reg_pvd_config = reg_pvd_config | BIT(2) ;//lpd digital enable
-}
-
-static _always_inline void lpd_ana_enable(void)
-{
-    analog_write_reg8(0x14, (analog_read_reg8(0x14) & (~BIT(4))));//lpd analog configuration must be set before lpd digital configuration, otherwise lpd may be triggered abnormally.
-    analog_write_reg8(0x14, analog_read_reg8(0x14) | BIT(5));//hold the analog lpd reset signal to prevent accidental triggering
-
-}
-
-static _always_inline void lpd_disable(void)
-{
-    reg_pvd_config &= ~(BIT(0) | BIT(2) | BIT(4));//lpd digital disable
-    analog_write_reg8(0x14, (analog_read_reg8(0x14) | BIT(4)));
+    reg_pvd_config = reg_pvd_config | FLD_LPD_FLASH_EN;//lpd digital enable
+#endif
 }
 
 /**
@@ -87,7 +180,7 @@ static _always_inline void lpd_disable(void)
  * @note       -# A0 is not calibrated, so the register value is set to the default position of 1. 
  *              For future versions including A1, the g_lpd_vbat_efuse_code is read from the efuse, looked up in the lpd_vbat_1p7_trim_tab table, and the corresponding register value is set.
  */
-void lpd_set_vbat_threshold(lpd_threshold_vol_e thres_vol);
+_attribute_ram_code_sec_noinline_ void lpd_set_vbat_threshold(lpd_threshold_vol_e thres_vol);
 
 /**
  * @brief       This function serves to protect the flash during the chip power-down process.
@@ -96,7 +189,7 @@ void lpd_set_vbat_threshold(lpd_threshold_vol_e thres_vol);
  *              protect the flash during power-down of the chip .
  *             -# This feature is enabled by default, and the chip power supply voltage is limited to 2.1V to 4.5V.
  */
-void lpd_power_down_protect_ana_config(void);
+_attribute_ram_code_sec_noinline_ void lpd_power_down_protect_ana_config(void);
 
 
 /**

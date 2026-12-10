@@ -43,6 +43,13 @@ unsigned int           val_dsp_to_n22_word[2]      = {0};
 volatile unsigned char mailbox_dsp_to_n22_irq_flag = 0;
 volatile unsigned char mailbox_dsp_to_n22_cnt      = 0;
     #endif
+
+    #if (MAILBOX_CORE1_CORE0)
+unsigned int           val_core1_to_core0_word[2]     = {0x01234567, 0x89abcdef};
+unsigned int           val_core0_to_core1_word[2]     = {0};
+volatile unsigned char mailbox_core0_to_core1_irq_flag = 0;
+volatile unsigned char mailbox_core0_to_core1_cnt      = 0;
+    #endif
 #endif
 
 void user_init(void)
@@ -70,6 +77,13 @@ void user_init(void)
     core_interrupt_enable();
 
     mailbox_n22_set_dsp_msg(val_n22_to_dsp_word);
+    #endif
+
+    #if (MAILBOX_CORE1_CORE0)
+    mailbox_set_irq_mask(FLD_MAILBOX_M0_TO_M1_IRQ);
+    clic_init();
+    clic_interrupt_enable(IRQ_MAILBOX_N310M_TO_N310S);
+    core_interrupt_enable();
     #endif
 #endif
 }
@@ -109,6 +123,16 @@ void main_loop(void)
     }
     delay_ms(300);
     mailbox_n22_set_dsp_msg(val_n22_to_dsp_word);
+    #endif
+
+    #if (MAILBOX_CORE1_CORE0)
+    if (mailbox_core0_to_core1_irq_flag == 1) {
+        mailbox_core0_to_core1_irq_flag = 0;
+        if ((val_core0_to_core1_word[0] == val_core1_to_core0_word[0]) && (val_core0_to_core1_word[1] == val_core1_to_core0_word[1])) {
+            mailbox_core1_set_core0_msg(val_core1_to_core0_word);
+            gpio_toggle(LED2);
+        }
+    }
     #endif
 #else
     gpio_toggle(LED2); //D2F cannot go to toggle at the same time
@@ -154,5 +178,18 @@ _attribute_ram_code_sec_noinline_ void mailbox_dsp_to_n22_irq_handler(void)
     }
 }
 CLIC_ISR_REGISTER(mailbox_dsp_to_n22_irq_handler, IRQ_IRQ_MAILBOX_DSP_TO_N22)
+    #endif
+
+    #if defined(MAILBOX_CORE1_CORE0)
+_attribute_ram_code_sec_noinline_ void mailbox_core0_to_core1_irq_handler(void)
+{
+    if (mailbox_get_irq_status() & FLD_MAILBOX_M0_TO_M1_IRQ) {
+        mailbox_clr_irq_status(FLD_MAILBOX_M0_TO_M1_IRQ);
+        mailbox_core1_get_core0_msg(val_core0_to_core1_word);
+        mailbox_core0_to_core1_irq_flag = 1;
+        mailbox_core0_to_core1_cnt++;
+    }
+}
+CLIC_ISR_REGISTER(mailbox_core0_to_core1_irq_handler, IRQ_MAILBOX_N310M_TO_N310S)
     #endif
 #endif

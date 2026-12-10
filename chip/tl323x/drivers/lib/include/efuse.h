@@ -27,6 +27,22 @@
 #include "error_handler/error_handler.h"
 
 /**
+ * @brief Temperature sensor calibration values layout in flash/efuse (4 bytes, little-endian:
+ *        ideal value at offset 0, sample value at offset 2). Shared by the efuse reader
+ *        (efuse_calib_sd_adc_temp_sensor) and the flash reader (calibration_func) so that
+ *        the layout assumption lives in one place.
+ */
+typedef struct
+{
+    signed short  temp_sensor_ideal_val;
+    signed short  temp_sensor_sample_val;
+} sd_adc_temp_calib_t;
+
+/* Compile-time check: both readers cast this struct onto a raw 4-byte flash/efuse record,
+   so any layout change (extra field, type change, padding) must update the readers too. */
+typedef char sd_adc_temp_calib_t_size_check[(sizeof(sd_adc_temp_calib_t) == 4) ? 1 : -1];
+
+/**
 * @brief      This function servers to get chip id from EFUSE.
 * @param[in]  chip_id_buff - store chip id. Chip ID is 16 bytes.
 * @return     DRV_API_SUCCESS: operation successful.
@@ -41,4 +57,5 @@ drv_api_status_e efuse_get_chip_id(unsigned char *chip_id_buff);
  *             DRV_API_TIMEOUT: operation timeout.
  */
 drv_api_status_e efuse_get_ieee_addr(unsigned char *buf);
+
 #endif

@@ -141,12 +141,74 @@
  */
 typedef enum
 {
+    /* ---- three major power ---- */
     LDO_AVDD_LDO_DVDD   = 0x00, /**< AVDD-LDO  & DVDD-LDO  mode */
-    LDO_AVDD_DCDC_DVDD  = 0x01, /**< AVDD-LDO  & DVDD-DCDC mode , 128 pin use*/
-    DCDC_AVDD_DCDC_DVDD = 0x02, /**< AVDD-DCDC & DVDD-DCDC mode , 128 pin use*/
-    LDO_AVDD_DCDC_DVDD_NO_BK3 = 0x03, /**< AVDD-LDO  & DVDD-DCDC mode , 60/84 pin use*/
-    DCDC_AVDD_DCDC_DVDD_NO_BK3 = 0x04, /**< AVDD-DCDC & DVDD-DCDC mode , 60/84 pin use*/
+    LDO_AVDD_DCDC_DVDD  = 0x01, /**< AVDD-LDO  & DVDD-DCDC mode (128 pin, 50/40/50mA by default) */
+    DCDC_AVDD_DCDC_DVDD = 0x02, /**< AVDD-DCDC & DVDD-DCDC mode (128 pin, 50/40/50mA by default) */
+
+    /* ---- modifier bits (bit4: NO_BK3, bit5: MAX_CURRENT) ---- */
+    SYS_NO_BK3          = BIT(4), /**< 116/84 pin package, BK3 not present */
+    SYS_MAX_CURRENT     = BIT(5), /**< max current gear 130/60/90mA (default is 50/40/50mA) */
+
+    /* ---- LDO_AVDD_DCDC_DVDD combinations ---- */
+    LDO_AVDD_DCDC_DVDD_NO_BK3              = LDO_AVDD_DCDC_DVDD | SYS_NO_BK3,                    /**< 116/84 pin, 50/40/50mA */
+    LDO_AVDD_DCDC_DVDD_MAX_CURRENT         = LDO_AVDD_DCDC_DVDD | SYS_MAX_CURRENT,               /**< 128 pin, 130/60/90mA */
+    LDO_AVDD_DCDC_DVDD_NO_BK3_MAX_CURRENT  = LDO_AVDD_DCDC_DVDD | SYS_NO_BK3 | SYS_MAX_CURRENT,  /**< 116/84 pin, 130/60/90mA */
+
+    /* ---- DCDC_AVDD_DCDC_DVDD combinations ---- */
+    DCDC_AVDD_DCDC_DVDD_NO_BK3             = DCDC_AVDD_DCDC_DVDD | SYS_NO_BK3,                   /**< 116/84 pin, 50/40/50mA */
+    DCDC_AVDD_DCDC_DVDD_MAX_CURRENT        = DCDC_AVDD_DCDC_DVDD | SYS_MAX_CURRENT,              /**< 128 pin, 130/60/90mA */
+    DCDC_AVDD_DCDC_DVDD_NO_BK3_MAX_CURRENT = DCDC_AVDD_DCDC_DVDD | SYS_NO_BK3 | SYS_MAX_CURRENT, /**< 116/84 pin, 130/60/90mA */
 } power_mode_e;
+
+/* mask of the topology part of a power_mode_e value */
+#define SYS_MODE_TOPOLOGY_MASK   (0x0F)
+
+/*
+ * power_mode_e classification helpers.
+ * A power mode is composed of one topology (low nibble) plus optional modifier
+ * bits (SYS_NO_BK3 / SYS_MAX_CURRENT). Use these helpers to classify a mode.
+ */
+
+/**
+ * @brief   Whether the power mode is the all-LDO mode (neither AVDD nor DVDD uses DCDC).
+ */
+static _always_inline unsigned char sys_mode_is_ldo_ldo(power_mode_e mode)
+{
+    return ((mode & SYS_MODE_TOPOLOGY_MASK) == LDO_AVDD_LDO_DVDD);
+}
+
+/**
+ * @brief   Whether AVDD is supplied by DCDC.
+ */
+static _always_inline unsigned char sys_mode_is_ldo_dcdc(power_mode_e mode)
+{
+    return ((mode & SYS_MODE_TOPOLOGY_MASK) == LDO_AVDD_DCDC_DVDD);
+}
+
+/**
+ * @brief   Whether AVDD is supplied by DCDC.
+ */
+static _always_inline unsigned char sys_mode_is_dcdc_dcdc(power_mode_e mode)
+{
+    return ((mode & SYS_MODE_TOPOLOGY_MASK) == DCDC_AVDD_DCDC_DVDD);
+}
+
+/**
+ * @brief   Whether the package has no BK3 (116/84 pin).
+ */
+static _always_inline unsigned char sys_mode_is_no_bk3(power_mode_e mode)
+{
+    return ((mode & SYS_NO_BK3) != 0);
+}
+
+/**
+ * @brief   Whether the peak current gear is 130/60/90mA.
+ */
+static _always_inline unsigned char sys_mode_is_max_current(power_mode_e mode)
+{
+    return ((mode & SYS_MAX_CURRENT) != 0);
+}
 
 /**
  * @brief   This enumeration is used to select whether VBAT can be greater than 3.6V.
@@ -239,7 +301,16 @@ _attribute_ram_code_sec_noinline_ void sys_reboot_ram(void);
  * @brief      This function reboot mcu.
  * @return     none
  */
-_attribute_text_sec_ void sys_reboot(void);
+_attribute_text_sec_ void tlk_sys_reboot(void);
+
+/*
+ * Backward-compatible alias: map the old name "sys_reboot" to "tlk_sys_reboot" so that the
+ * shared SDK/demo code which still calls sys_reboot() keeps building for tl753x.
+ * Remove this macro once all callers are updated to call tlk_sys_reboot() directly.
+ */
+#ifndef sys_reboot
+#define sys_reboot  tlk_sys_reboot
+#endif
 
 /**
  * @brief       This function serves to initialize system.

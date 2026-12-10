@@ -39,21 +39,21 @@
         #define PWM_ID   PWM0_ID
         #define PWM_PIN  GPIO_FC_PB5
         #define PWM_FUNC PWM0
-    #elif defined(MCU_CORE_TL322X) || defined(MCU_CORE_TL522X)
+    #elif defined(MCU_CORE_TL322X) || defined(MCU_CORE_TL522X) || defined(MCU_CORE_TL523X)
         #define PWM_ID   PWM0_ID
-        #define PWM_PIN  GPIO_FC_PB3
+        #define PWM_PIN  GPIO_FC_PC5
+        #define PWM_FUNC PWM0
+    #elif defined(MCU_CORE_TL781X)
+        #define PWM_ID   PWM0_ID
+        #define PWM_PIN  GPIO_FC_PA0
         #define PWM_FUNC PWM0
     #endif
 
-    #define DMA_CHN DMA2
+    #define DMA_CHN DMA1 //TL523X dma channel 1, 3, 5, 7 only support pwm tx
 
-
-    /*
- * pwm_ir_dma or pwm_chain_dma
- */
-    #define PWM_IR_FIFO_DMA  1
-    #define PWM_CHAIN_DMA    2
-    #define SET_PWM_DMA_MODE PWM_IR_FIFO_DMA
+    #define PWM_IR_FIFO_DMA        1
+    #define PWM_CHAIN_DMA          2  //TL523X not support
+    #define SET_PWM_DMA_MODE       PWM_IR_FIFO_DMA
 
     #if (SET_PWM_DMA_MODE == PWM_IR_FIFO_DMA)
 
@@ -61,9 +61,7 @@ unsigned short IR_DMA_Buff[20] = {0};
 
 unsigned short IRQ_IR_DMA_Buff[20] = {0};
 
-volatile unsigned char irq_index = 0;
 
-volatile unsigned char index1 = 0;
 
     #elif (SET_PWM_DMA_MODE == PWM_CHAIN_DMA)
 
@@ -79,35 +77,37 @@ volatile unsigned char index3 = 0;
 
     #endif
 
-
     #if (SET_PWM_DMA_MODE == PWM_IR_FIFO_DMA)
 _attribute_ram_code_sec_ void pwm_irq_handler(void)
 {
 #if !defined(MCU_CORE_TL322X) && !defined(MCU_CORE_TL522X)
     if(pwm_get_irq_status(FLD_PWM0_IR_DMA_FIFO_IRQ )){
+        gpio_toggle(LED2);
         pwm_clr_irq_status(FLD_PWM0_IR_DMA_FIFO_IRQ );
 #else
     if(pwm_get_irq_status(PWM0_ID, FLD_PWM0_IR_DMA_FIFO_IRQ)){
         pwm_clr_irq_status(PWM0_ID, FLD_PWM0_IR_DMA_FIFO_IRQ);
 #endif
-
-        irq_index = 0;
-
-        gpio_toggle(LED2);
-
+#if defined(MCU_CORE_TL523X)
+        unsigned char irq_index = 2;//The first four bytes are data length bytes, not included in the actual length to be sent
+#else
+        unsigned char irq_index = 0;
+#endif
         IRQ_IR_DMA_Buff[irq_index] = pwm_cal_pwm0_ir_fifo_cfg_data(4, 0, 1);
-
         IRQ_IR_DMA_Buff[++irq_index] = pwm_cal_pwm0_ir_fifo_cfg_data(4, 0, 1);
 
+#if defined(MCU_CORE_TL523X)
+        /* The first four bytes are the data length, configured inside pwm_set_dma_buf(). */
+        pwm_set_dma_buf(DMA_CHN, (unsigned int)IRQ_IR_DMA_Buff, irq_index * 2 - 4);
+#else
         pwm_set_dma_buf(DMA_CHN, (unsigned int)IRQ_IR_DMA_Buff, 4);
-
+#endif
         pwm_ir_dma_mode_start(DMA_CHN);
-
     } else {
         gpio_set_high_level(LED3);
     }
 }
-PLIC_ISR_REGISTER(pwm_irq_handler, IRQ_PWM)
+PWM_ISR_REGISTER(pwm_irq_handler, IRQ_PWM)
     #endif
 
 
@@ -139,17 +139,29 @@ void user_init(void)
 
     pwm_set_pwm0_mode(PWM_IR_DMA_FIFO_MODE);
 
+#if !defined(MCU_CORE_TL523X)
     pwm_set_dma_config(DMA_CHN);
+#endif
 
     #if (SET_PWM_DMA_MODE == PWM_IR_FIFO_DMA)
+#if defined(MCU_CORE_TL523X)
+    unsigned char index=2;//The first four bytes are data length bytes, not included in the actual length to be sent
+#else
+    unsigned char index=0;
+#endif
+    IR_DMA_Buff[index++] = pwm_cal_pwm0_ir_fifo_cfg_data(5, 0, 1);
+    IR_DMA_Buff[index++] = pwm_cal_pwm0_ir_fifo_cfg_data(4, 0, 1);
+    IR_DMA_Buff[index++] = pwm_cal_pwm0_ir_fifo_cfg_data(6, 1, 1);
 
-    IR_DMA_Buff[index1] = pwm_cal_pwm0_ir_fifo_cfg_data(5, 0, 1);
-
-    IR_DMA_Buff[++index1] = pwm_cal_pwm0_ir_fifo_cfg_data(4, 0, 1);
-
-    IR_DMA_Buff[++index1] = pwm_cal_pwm0_ir_fifo_cfg_data(6, 1, 1);
-
+#if defined(MCU_CORE_TL523X)
+    /* The first four bytes are the data length, configured inside pwm_set_dma_buf().
+     * Enable dma channel and trigger the initial transfer before irq enable,
+     * otherwise the pending tx_rdy may let the irq handler's buffer win the channel. */
+    pwm_set_dma_buf(DMA_CHN, (unsigned int)IR_DMA_Buff, index * 2 - 4);
+    pwm_ir_dma_mode_start(DMA_CHN);
+#else
     pwm_set_dma_buf(DMA_CHN, (unsigned int)IR_DMA_Buff, 6);
+#endif
 
 #if !defined(MCU_CORE_TL322X) && !defined(MCU_CORE_TL522X)
     pwm_set_irq_mask(FLD_PWM0_IR_DMA_FIFO_IRQ );
@@ -159,11 +171,13 @@ void user_init(void)
     pwm_clr_irq_status(PWM0_ID, FLD_PWM0_IR_DMA_FIFO_IRQ);
 #endif
 
+    PWM_IRQ_INIT();
+
     core_interrupt_enable();
 
-    plic_interrupt_enable(IRQ_PWM);
+    PWM_IRQ_ENABLE(IRQ_PWM);
 
-    #elif (SET_PWM_DMA_MODE == PWM_CHAIN_DMA)
+    #elif !defined(MCU_CORE_TL523X) && (SET_PWM_DMA_MODE == PWM_CHAIN_DMA)
 
     CHAIN_DMA_Buff[0][index2] = pwm_cal_pwm0_ir_fifo_cfg_data(5, 1, 1);
 
@@ -189,7 +203,10 @@ void user_init(void)
 
     #endif
 
+#if !defined(MCU_CORE_TL523X)
     pwm_ir_dma_mode_start(DMA_CHN);
+#endif
+
 }
 
 void main_loop(void)
