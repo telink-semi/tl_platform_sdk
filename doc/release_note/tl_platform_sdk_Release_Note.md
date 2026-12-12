@@ -1,3 +1,124 @@
+## V4.2.1
+
+### Version
+
+* SDK Version: tl_platform_sdk V4.2.1
+* Chip Version
+  - TLSR921x/TLSR951x(B91)(A0/A1/A2),TLSR922x/TLSR952x(B92)(A3/A4),TL751X(A1),TL721X(A2/A3),TL321X(A1/A2/A3/A4),TL322X(A1/A2),TL323X(A0/A1),TL752X(A0),TL521X(A0),TL753X(A1),TL523X(A0)
+* Hardware EVK Version
+  * TLSR951x(B91): C1T213A20
+  * TLSR952x(B92): C1T266A20
+  * TL751X: C1T368A20
+  * TL721X: C1T315A20 In the C1T315A20_V1_5 and earlier versions, the PD4 pin used for KEY1 is not available for any functional use.
+  * TL321X: C1T335A20
+  * TL322X: C1T371A20
+  * TL323X: C1T388A20
+  * TL752X: C1T387A20
+  * TL521X: C1T416A20
+  * TL753X: C1T440A20
+  * TL523X: C1T447A20
+
+* Hardware AIOT_DK1 Version
+  * C1TXA104
+* Demo Platform Requirements
+
+  | Demo Name       | Main Board | Sub-Board            |
+  |-----------------|------------|----------------------|
+  | Codec_Demo      | AIOT_DK1   | C1TXA8(AIOT-CODEC1/AIOT-CODEC2)  |
+  | Sensor_Lcd_Demo | AIOT_DK1   | C1TXA99              |
+  | Camera_Demo     | AIOT_DK1   | C1TXA99 + OV7670     |
+  | Other demos     | EVK        | —                    |
+
+* Toolchain Version
+  - TLSR921x/TLSR951x(B91): gcc7(TL32 ELF MCULIB V5F GCC7.4 (riscv32-elf-gcc))
+  - TLSR922x/TLSR952x(B92), TL322x, TL323x, TL521x, TL721x, TL751x, TL752x, TL753x: gcc12(TL32 ELF MCULIB V5F GCC12.2 (riscv32-elf-gcc))
+  - TL321x: gcc12(TL32 ELF MCULIB V5  GCC12.2 (riscv32-elf-gcc))
+  - TL523X: gcc14(xPack GNU RISC-V GCC14.2 (riscv-none-elf)) [Only Telink VS Code Extension]
+
+* IDE
+  - [Telink IoT Studio](https://www.telink-semi.com/development-tools)
+  - [Telink VS Code Extension](https://marketplace.visualstudio.com/items?itemName=Telink.tlk)
+
+<hr style="border-bottom:2.5px solid rgb(146, 240, 161)">
+
+### Note
+* The key words **MUST**, **MUST NOT**, **SHOULD**, and **MAY** in this release note are to be interpreted as described in [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119).
+
+### Features
+* N/A
+
+### Bug Fixes
+* N/A
+
+### Refactoring
+* N/A
+
+### BREAKING CHANGES
+* **folder** 
+    * (B91/B92/TL321X/TL721X) Rename the folders `B91`, `B92`, `TL321X`, and `TL721X` to lowercase `b91`, `b92`, `tl321x`, and `tl721x`.(merge_requests/@3301)
+
+### Performance Improvements
+* N/A
+
+## V4.2.1
+
+### 版本
+
+* SDK 版本: tl_platform_sdk V4.2.1
+* 芯片版本
+  - TLSR921x/TLSR951x(B91)(A0/A1/A2),TLSR922x/TLSR952x(B92)(A3/A4),TL751X(A1),TL721X(A2/A3),TL321X(A1/A2/A3/A4),TL322X(A1/A2),TL323X(A0/A1),TL521X(A0),TL753X(A1)
+* 硬件评估板版本
+  * TLSR951x(B91): C1T213A20
+  * TLSR952x(B92): C1T266A20
+  * TL751X: C1T368A20
+  * TL721X: C1T315A20 在C1T315A20_V1_5及之前版本中，KEY1所使用的PD4引脚无法作为任何功能使用。
+  * TL321X: C1T335A20
+  * TL322X: C1T371A20
+  * TL323X: C1T388A20
+  * TL323X: C1T387A20
+  * TL521X: C1T416A20
+  * TL753X: C1T440A20
+  * TL523X: C1T447A20
+* 硬件AIOT_DK1版本
+  * C1TXA104
+* Demo平台要求
+
+  | 示例名称        | 主板       | 子板                 |
+  |-----------------|------------|----------------------|
+  | Codec_Demo      | AIOT_DK1   | C1TXA8(AIOT-CODEC2)  |
+  | Sensor_Lcd_Demo | AIOT_DK1   | C1TXA99              |
+  | Camera_Demo     | AIOT_DK1   | C1TXA99 + OV7670     |
+  | Other demos     | EVK        | —                    |
+
+* 工具链版本
+  - TLSR921x/TLSR951x(B91): gcc7(TL32 ELF MCULIB V5F GCC7.4 (riscv32-elf-gcc))
+  - TLSR922x/TLSR952x(B92), TL322x, TL323x, TL521x, TL721x, TL751x, TL752x, TL753x: gcc12(TL32 ELF MCULIB V5F GCC12.2 (riscv32-elf-gcc))
+  - TL321x: gcc12(TL32 ELF MCULIB V5  GCC12.2 (riscv32-elf-gcc))
+  - TL523X: gcc14(xPack GNU RISC-V GCC14.2 (riscv-none-elf)) [Only Telink VS Code Extension]
+
+* IDE
+  - [Telink IoT Studio](https://www.telink-semi.com/development-tools)
+  - [Telink VS Code Extension](https://marketplace.visualstudio.com/items?itemName=Telink.tlk)
+
+<hr style="border-bottom:2.5px solid rgba(36, 190, 62, 1)">
+
+### Features
+* N/A
+
+### Bug Fixes
+* N/A
+    
+### Refactoring
+* N/A
+
+### BREAKING CHANGES
+
+* **folder** 
+  * (B91/B92/TL321X/TL721X) 将B91、B92、TL321X、TL721X的文件夹名称由大写改成小写的b91、b92、tl321x、tl721x。(merge_requests/@3301)
+
+### Performance Improvements
+* N/A
+
 ## V4.2.0
 
 ### Version

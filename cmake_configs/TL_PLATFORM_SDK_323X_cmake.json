@@ -2238,7 +2238,7 @@
       ],
       "post_build": [
         "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl323x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}",
-        "${CMAKE_CURRENT_SOURCE_DIR}/tools/secure_boot_tool/secure_boot_tool.sh ${CMAKE_CURRENT_SOURCE_DIR}/tools/secure_boot_tool ${CMAKE_CURRENT_SOURCE_DIR}/tools/secure_boot_tool/config/TL323X/secure_boot_tool_cfg.ini ./${TARGET_NAME}.bin ./${TARGET_NAME}_run_desc.bin"
+        "${CMAKE_CURRENT_SOURCE_DIR}/tools/secure_boot_tool/secure_boot_tool.sh ${CMAKE_CURRENT_SOURCE_DIR}/tools/secure_boot_tool ${CMAKE_CURRENT_SOURCE_DIR}/tools/secure_boot_tool/config/tl323x/secure_boot_tool_cfg.ini ./${TARGET_NAME}.bin ./${TARGET_NAME}_run_desc.bin"
       ],
       "print_size": [
         "-t"

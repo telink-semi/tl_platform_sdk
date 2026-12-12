@@ -11,14 +11,14 @@
       "toolchain": "RISC-V Cross GCC",
       "toolchainVersionName": "TL32 ELF MCULIB V5 GCC12.2",
       "directories": [
-        "chip/TL321X/boot",
-        "chip/TL321X/drivers",
-        "chip/TL321X/link",
+        "chip/tl321x/boot",
+        "chip/tl321x/drivers",
+        "chip/tl321x/link",
         "common",
         "demo/vendor/ADC_Demo/ADC_V1.1/ADC_Demo",
-        "demo/vendor/common/TL321X/calibration",
         "demo/vendor/common/common",
-        "tools/secure_boot_tool/config/TL321X/secure_boot_tool_cfg.ini"
+        "demo/vendor/common/tl321x/calibration",
+        "tools/secure_boot_tool/config/tl321x/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -60,8 +60,8 @@
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
         "-fuse-ld=bfd",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL321X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl321x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common"
       ],
@@ -69,8 +69,8 @@
       "c_compile_options": [
         "-DMCU_CORE_TL321X=1",
         "-DMCU_STARTUP_FLASH=1",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL321X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl321x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common",
         "-mcpu=d25f",
@@ -85,7 +85,7 @@
       "linker_script": "",
       "linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/link/flash_boot.link",
         "-nostartfiles",
         "-mcpu=d25f",
         "-mext-dsp",
@@ -98,7 +98,7 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/drivers/lib"
       ],
       "linker_libraries": [
         "driver"
@@ -106,7 +106,7 @@
       "cpp_linker_script": "",
       "cpp_linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/link/flash_boot.link",
         "-mcpu=d25f",
         "-mext-dsp",
         "-fomit-frame-pointer",
@@ -122,10 +122,10 @@
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL321X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl321x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL321X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl321x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -149,14 +149,14 @@
       "toolchain": "RISC-V Cross GCC",
       "toolchainVersionName": "TL32 ELF MCULIB V5 GCC12.2",
       "directories": [
-        "chip/TL321X/boot",
-        "chip/TL321X/drivers",
-        "chip/TL321X/link",
+        "chip/tl321x/boot",
+        "chip/tl321x/drivers",
+        "chip/tl321x/link",
         "common",
         "demo/vendor/ALG_REG_Demo",
-        "demo/vendor/common/TL321X/calibration",
         "demo/vendor/common/common",
-        "tools/secure_boot_tool/config/TL321X/secure_boot_tool_cfg.ini"
+        "demo/vendor/common/tl321x/calibration",
+        "tools/secure_boot_tool/config/tl321x/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -198,8 +198,8 @@
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
         "-fuse-ld=bfd",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL321X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl321x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common"
       ],
@@ -207,8 +207,8 @@
       "c_compile_options": [
         "-DMCU_CORE_TL321X=1",
         "-DMCU_STARTUP_FLASH=1",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL321X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl321x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common",
         "-mcpu=d25f",
@@ -223,7 +223,7 @@
       "linker_script": "",
       "linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/link/flash_boot.link",
         "-nostartfiles",
         "-mcpu=d25f",
         "-mext-dsp",
@@ -236,7 +236,7 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/drivers/lib"
       ],
       "linker_libraries": [
         "driver"
@@ -244,7 +244,7 @@
       "cpp_linker_script": "",
       "cpp_linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/link/flash_boot.link",
         "-mcpu=d25f",
         "-mext-dsp",
         "-fomit-frame-pointer",
@@ -260,10 +260,10 @@
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL321X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl321x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL321X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl321x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -287,14 +287,14 @@
       "toolchain": "RISC-V Cross GCC",
       "toolchainVersionName": "TL32 ELF MCULIB V5 GCC12.2",
       "directories": [
-        "chip/TL321X/boot",
-        "chip/TL321X/drivers",
-        "chip/TL321X/link",
+        "chip/tl321x/boot",
+        "chip/tl321x/drivers",
+        "chip/tl321x/link",
         "common",
         "demo/vendor/AUDIO_Demo/AUDIO_V1.3/AUDIO_Demo",
-        "demo/vendor/common/TL321X/calibration",
         "demo/vendor/common/common",
-        "tools/secure_boot_tool/config/TL321X/secure_boot_tool_cfg.ini"
+        "demo/vendor/common/tl321x/calibration",
+        "tools/secure_boot_tool/config/tl321x/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -336,8 +336,8 @@
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
         "-fuse-ld=bfd",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL321X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl321x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common"
       ],
@@ -345,8 +345,8 @@
       "c_compile_options": [
         "-DMCU_CORE_TL321X=1",
         "-DMCU_STARTUP_FLASH=1",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL321X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl321x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common",
         "-mcpu=d25f",
@@ -361,7 +361,7 @@
       "linker_script": "",
       "linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/link/flash_boot.link",
         "-nostartfiles",
         "-mcpu=d25f",
         "-mext-dsp",
@@ -374,7 +374,7 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/drivers/lib"
       ],
       "linker_libraries": [
         "driver"
@@ -382,7 +382,7 @@
       "cpp_linker_script": "",
       "cpp_linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/link/flash_boot.link",
         "-mcpu=d25f",
         "-mext-dsp",
         "-fomit-frame-pointer",
@@ -398,10 +398,10 @@
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL321X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl321x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL321X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl321x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -425,15 +425,15 @@
       "toolchain": "RISC-V Cross GCC",
       "toolchainVersionName": "TL32 ELF MCULIB V5 GCC12.2",
       "directories": [
-        "chip/TL321X/boot",
-        "chip/TL321X/drivers",
-        "chip/TL321X/link",
+        "chip/tl321x/boot",
+        "chip/tl321x/drivers",
+        "chip/tl321x/link",
         "common",
         "demo/vendor/RF_Certification/BQB_Demo",
         "demo/vendor/RF_Certification/common",
-        "demo/vendor/common/TL321X/calibration",
         "demo/vendor/common/common",
-        "tools/secure_boot_tool/config/TL321X/secure_boot_tool_cfg.ini"
+        "demo/vendor/common/tl321x/calibration",
+        "tools/secure_boot_tool/config/tl321x/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -476,8 +476,8 @@
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
         "-fuse-ld=bfd",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL321X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl321x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common"
       ],
@@ -486,8 +486,8 @@
         "-DMCU_CORE_TL321X=1",
         "-DRF_CERTIFICATION_CGF_EN=1",
         "-DMCU_STARTUP_FLASH=1",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL321X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl321x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common",
         "-mcpu=d25f",
@@ -502,7 +502,7 @@
       "linker_script": "",
       "linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/link/flash_boot.link",
         "-nostartfiles",
         "-mcpu=d25f",
         "-mext-dsp",
@@ -515,7 +515,7 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/drivers/lib"
       ],
       "linker_libraries": [
         "driver"
@@ -523,7 +523,7 @@
       "cpp_linker_script": "",
       "cpp_linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/link/flash_boot.link",
         "-mcpu=d25f",
         "-mext-dsp",
         "-fomit-frame-pointer",
@@ -539,10 +539,10 @@
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL321X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl321x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL321X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl321x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -566,14 +566,14 @@
       "toolchain": "RISC-V Cross GCC",
       "toolchainVersionName": "TL32 ELF MCULIB V5 GCC12.2",
       "directories": [
-        "chip/TL321X/boot",
-        "chip/TL321X/drivers",
-        "chip/TL321X/link",
+        "chip/tl321x/boot",
+        "chip/tl321x/drivers",
+        "chip/tl321x/link",
         "common",
         "demo/aiot_dk1/Codec_Demo",
-        "demo/vendor/common/TL321X/calibration",
         "demo/vendor/common/common",
-        "tools/secure_boot_tool/config/TL321X/secure_boot_tool_cfg.ini"
+        "demo/vendor/common/tl321x/calibration",
+        "tools/secure_boot_tool/config/tl321x/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -615,8 +615,8 @@
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
         "-fuse-ld=bfd",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL321X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl321x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common"
       ],
@@ -624,8 +624,8 @@
       "c_compile_options": [
         "-DMCU_CORE_TL321X=1",
         "-DMCU_STARTUP_FLASH=1",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL321X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl321x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common",
         "-mcpu=d25f",
@@ -640,7 +640,7 @@
       "linker_script": "",
       "linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/link/flash_boot.link",
         "-nostartfiles",
         "-mcpu=d25f",
         "-mext-dsp",
@@ -653,7 +653,7 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/drivers/lib"
       ],
       "linker_libraries": [
         "driver"
@@ -661,7 +661,7 @@
       "cpp_linker_script": "",
       "cpp_linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/link/flash_boot.link",
         "-mcpu=d25f",
         "-mext-dsp",
         "-fomit-frame-pointer",
@@ -677,10 +677,10 @@
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL321X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl321x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL321X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl321x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -704,14 +704,14 @@
       "toolchain": "RISC-V Cross GCC",
       "toolchainVersionName": "TL32 ELF MCULIB V5 GCC12.2",
       "directories": [
-        "chip/TL321X/boot",
-        "chip/TL321X/drivers",
-        "chip/TL321X/link",
+        "chip/tl321x/boot",
+        "chip/tl321x/drivers",
+        "chip/tl321x/link",
         "common",
         "demo/vendor/Coremark_demo",
-        "demo/vendor/common/TL321X/calibration",
         "demo/vendor/common/common",
-        "tools/secure_boot_tool/config/TL321X/secure_boot_tool_cfg.ini"
+        "demo/vendor/common/tl321x/calibration",
+        "tools/secure_boot_tool/config/tl321x/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -734,8 +734,8 @@
         "-DMCU_CORE_TL321X=1",
         "-c",
         "-fmessage-length=0",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL321X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl321x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common"
       ],
@@ -743,8 +743,8 @@
       "c_compile_options": [
         "-DMCU_CORE_TL321X=1",
         "-DMCU_STARTUP_FLASH=1",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL321X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl321x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common",
         "-fmessage-length=0",
@@ -756,7 +756,7 @@
       "linker_script": "",
       "linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/link/flash_boot_ramcode.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/link/flash_boot_ramcode.link",
         "-nostartfiles",
         "-mcpu=d25f",
         "-mext-dsp",
@@ -764,7 +764,7 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/drivers/lib"
       ],
       "linker_libraries": [
         "driver"
@@ -772,7 +772,7 @@
       "cpp_linker_script": "",
       "cpp_linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/link/flash_boot.link",
         "-mcpu=d25f",
         "-mext-dsp",
         "-fomit-frame-pointer",
@@ -788,10 +788,10 @@
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL321X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl321x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL321X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl321x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -815,14 +815,14 @@
       "toolchain": "RISC-V Cross GCC",
       "toolchainVersionName": "TL32 ELF MCULIB V5 GCC12.2",
       "directories": [
-        "chip/TL321X/boot",
-        "chip/TL321X/drivers",
-        "chip/TL321X/link",
+        "chip/tl321x/boot",
+        "chip/tl321x/drivers",
+        "chip/tl321x/link",
         "common",
         "demo/vendor/Debug_Demo",
-        "demo/vendor/common/TL321X/calibration",
         "demo/vendor/common/common",
-        "tools/secure_boot_tool/config/TL321X/secure_boot_tool_cfg.ini"
+        "demo/vendor/common/tl321x/calibration",
+        "tools/secure_boot_tool/config/tl321x/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -864,8 +864,8 @@
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
         "-fuse-ld=bfd",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL321X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl321x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common"
       ],
@@ -873,8 +873,8 @@
       "c_compile_options": [
         "-DMCU_STARTUP_FLASH=1",
         "-DMCU_CORE_TL321X=1",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL321X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl321x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common",
         "-mcpu=d25f",
@@ -889,7 +889,7 @@
       "linker_script": "",
       "linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/link/flash_boot.link",
         "-nostartfiles",
         "-mcpu=d25f",
         "-mext-dsp",
@@ -902,7 +902,7 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/drivers/lib"
       ],
       "linker_libraries": [
         "driver"
@@ -910,7 +910,7 @@
       "cpp_linker_script": "",
       "cpp_linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/link/flash_boot.link",
         "-mcpu=d25f",
         "-mext-dsp",
         "-fomit-frame-pointer",
@@ -926,10 +926,10 @@
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL321X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl321x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL321X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl321x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -953,14 +953,14 @@
       "toolchain": "RISC-V Cross GCC",
       "toolchainVersionName": "TL32 ELF MCULIB V5 GCC12.2",
       "directories": [
-        "chip/TL321X/boot",
-        "chip/TL321X/drivers",
-        "chip/TL321X/link",
+        "chip/tl321x/boot",
+        "chip/tl321x/drivers",
+        "chip/tl321x/link",
         "common",
         "demo/vendor/Dhrystone_Demo",
-        "demo/vendor/common/TL321X/calibration",
         "demo/vendor/common/common",
-        "tools/secure_boot_tool/config/TL321X/secure_boot_tool_cfg.ini"
+        "demo/vendor/common/tl321x/calibration",
+        "tools/secure_boot_tool/config/tl321x/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -978,8 +978,8 @@
         "-fmessage-length=0",
         "-mcpu=d25f",
         "-mext-dsp",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL321X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl321x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common"
       ],
@@ -987,8 +987,8 @@
       "c_compile_options": [
         "-DMCU_CORE_TL321X=1",
         "-DMCU_STARTUP_FLASH=1",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL321X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl321x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common",
         "-c",
@@ -1000,14 +1000,14 @@
       "linker_script": "",
       "linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/link/flash_boot_ramcode.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/link/flash_boot_ramcode.link",
         "-nostartfiles",
         "-mext-dsp",
         "-mabi=ilp32",
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/drivers/lib"
       ],
       "linker_libraries": [
         "driver"
@@ -1015,7 +1015,7 @@
       "cpp_linker_script": "",
       "cpp_linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/link/flash_boot.link",
         "-mcpu=d25f",
         "-mext-dsp",
         "-fomit-frame-pointer",
@@ -1031,10 +1031,10 @@
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL321X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl321x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL321X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl321x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -1058,14 +1058,14 @@
       "toolchain": "RISC-V Cross GCC",
       "toolchainVersionName": "TL32 ELF MCULIB V5 GCC12.2",
       "directories": [
-        "chip/TL321X/boot",
-        "chip/TL321X/drivers",
-        "chip/TL321X/link",
+        "chip/tl321x/boot",
+        "chip/tl321x/drivers",
+        "chip/tl321x/link",
         "common",
         "demo/vendor/DUT_Demo",
-        "demo/vendor/common/TL321X/calibration",
         "demo/vendor/common/common",
-        "tools/secure_boot_tool/config/TL321X/secure_boot_tool_cfg.ini"
+        "demo/vendor/common/tl321x/calibration",
+        "tools/secure_boot_tool/config/tl321x/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -1108,8 +1108,8 @@
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
         "-fuse-ld=bfd",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL321X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl321x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common"
       ],
@@ -1118,8 +1118,8 @@
         "-DMCU_STARTUP_RAM=1",
         "-DDP_THROUGH_SWIRE_DIS=0",
         "-DMCU_CORE_TL321X=1",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL321X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl321x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common",
         "-mcpu=d25f",
@@ -1134,7 +1134,7 @@
       "linker_script": "",
       "linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/link/ram_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/link/ram_boot.link",
         "-nostartfiles",
         "-mcpu=d25f",
         "-mext-dsp",
@@ -1147,7 +1147,7 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/drivers/lib"
       ],
       "linker_libraries": [
         "driver"
@@ -1155,7 +1155,7 @@
       "cpp_linker_script": "",
       "cpp_linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/link/flash_boot.link",
         "-mcpu=d25f",
         "-mext-dsp",
         "-fomit-frame-pointer",
@@ -1171,10 +1171,10 @@
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL321X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl321x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL321X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl321x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -1198,14 +1198,14 @@
       "toolchain": "RISC-V Cross GCC",
       "toolchainVersionName": "TL32 ELF MCULIB V5 GCC12.2",
       "directories": [
-        "chip/TL321X/boot",
-        "chip/TL321X/drivers",
-        "chip/TL321X/link",
+        "chip/tl321x/boot",
+        "chip/tl321x/drivers",
+        "chip/tl321x/link",
         "common",
         "demo/vendor/EMI_BQB_Demo",
-        "demo/vendor/common/TL321X/calibration",
         "demo/vendor/common/common",
-        "tools/secure_boot_tool/config/TL321X/secure_boot_tool_cfg.ini"
+        "demo/vendor/common/tl321x/calibration",
+        "tools/secure_boot_tool/config/tl321x/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -1247,8 +1247,8 @@
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
         "-fuse-ld=bfd",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL321X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl321x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common"
       ],
@@ -1256,8 +1256,8 @@
       "c_compile_options": [
         "-DMCU_CORE_TL321X=1",
         "-DMCU_STARTUP_FLASH=1",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL321X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl321x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common",
         "-mcpu=d25f",
@@ -1272,7 +1272,7 @@
       "linker_script": "",
       "linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/link/flash_boot.link",
         "-nostartfiles",
         "-mcpu=d25f",
         "-mext-dsp",
@@ -1285,7 +1285,7 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/drivers/lib"
       ],
       "linker_libraries": [
         "driver"
@@ -1293,7 +1293,7 @@
       "cpp_linker_script": "",
       "cpp_linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/link/flash_boot.link",
         "-mcpu=d25f",
         "-mext-dsp",
         "-fomit-frame-pointer",
@@ -1309,10 +1309,10 @@
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL321X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl321x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL321X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl321x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -1336,15 +1336,15 @@
       "toolchain": "RISC-V Cross GCC",
       "toolchainVersionName": "TL32 ELF MCULIB V5 GCC12.2",
       "directories": [
-        "chip/TL321X/boot",
-        "chip/TL321X/drivers",
-        "chip/TL321X/link",
+        "chip/tl321x/boot",
+        "chip/tl321x/drivers",
+        "chip/tl321x/link",
         "common",
         "demo/vendor/RF_Certification/EMI_Demo",
         "demo/vendor/RF_Certification/common",
-        "demo/vendor/common/TL321X/calibration",
         "demo/vendor/common/common",
-        "tools/secure_boot_tool/config/TL321X/secure_boot_tool_cfg.ini"
+        "demo/vendor/common/tl321x/calibration",
+        "tools/secure_boot_tool/config/tl321x/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -1387,8 +1387,8 @@
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
         "-fuse-ld=bfd",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL321X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl321x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common"
       ],
@@ -1397,8 +1397,8 @@
         "-DMCU_CORE_TL321X=1",
         "-DRF_CERTIFICATION_CGF_EN=1",
         "-DMCU_STARTUP_FLASH=1",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL321X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl321x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common",
         "-mcpu=d25f",
@@ -1413,7 +1413,7 @@
       "linker_script": "",
       "linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/link/flash_boot.link",
         "-nostartfiles",
         "-mcpu=d25f",
         "-mext-dsp",
@@ -1426,7 +1426,7 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/drivers/lib"
       ],
       "linker_libraries": [
         "driver"
@@ -1434,7 +1434,7 @@
       "cpp_linker_script": "",
       "cpp_linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/link/flash_boot.link",
         "-mcpu=d25f",
         "-mext-dsp",
         "-fomit-frame-pointer",
@@ -1450,10 +1450,10 @@
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL321X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl321x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL321X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl321x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -1477,14 +1477,14 @@
       "toolchain": "RISC-V Cross GCC",
       "toolchainVersionName": "TL32 ELF MCULIB V5 GCC12.2",
       "directories": [
-        "chip/TL321X/boot",
-        "chip/TL321X/drivers",
-        "chip/TL321X/link",
+        "chip/tl321x/boot",
+        "chip/tl321x/drivers",
+        "chip/tl321x/link",
         "common",
         "demo/vendor/Flash_Demo",
-        "demo/vendor/common/TL321X/calibration",
         "demo/vendor/common/common",
-        "tools/secure_boot_tool/config/TL321X/secure_boot_tool_cfg.ini"
+        "demo/vendor/common/tl321x/calibration",
+        "tools/secure_boot_tool/config/tl321x/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -1526,8 +1526,8 @@
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
         "-fuse-ld=bfd",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL321X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl321x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common"
       ],
@@ -1535,8 +1535,8 @@
       "c_compile_options": [
         "-DMCU_CORE_TL321X=1",
         "-DMCU_STARTUP_FLASH=1",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL321X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl321x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common",
         "-mcpu=d25f",
@@ -1551,7 +1551,7 @@
       "linker_script": "",
       "linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/link/flash_boot.link",
         "-nostartfiles",
         "-mcpu=d25f",
         "-mext-dsp",
@@ -1564,7 +1564,7 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/drivers/lib"
       ],
       "linker_libraries": [
         "driver"
@@ -1572,7 +1572,7 @@
       "cpp_linker_script": "",
       "cpp_linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/link/flash_boot.link",
         "-mcpu=d25f",
         "-mext-dsp",
         "-fomit-frame-pointer",
@@ -1588,10 +1588,10 @@
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL321X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl321x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL321X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl321x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -1615,14 +1615,14 @@
       "toolchain": "RISC-V Cross GCC",
       "toolchainVersionName": "TL32 ELF MCULIB V5 GCC12.2",
       "directories": [
-        "chip/TL321X/boot",
-        "chip/TL321X/drivers",
-        "chip/TL321X/link",
+        "chip/tl321x/boot",
+        "chip/tl321x/drivers",
+        "chip/tl321x/link",
         "common",
         "demo/vendor/GPIO_Demo",
-        "demo/vendor/common/TL321X/calibration",
         "demo/vendor/common/common",
-        "tools/secure_boot_tool/config/TL321X/secure_boot_tool_cfg.ini"
+        "demo/vendor/common/tl321x/calibration",
+        "tools/secure_boot_tool/config/tl321x/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -1664,8 +1664,8 @@
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
         "-fuse-ld=bfd",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL321X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl321x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common"
       ],
@@ -1673,8 +1673,8 @@
       "c_compile_options": [
         "-DMCU_CORE_TL321X=1",
         "-DMCU_STARTUP_FLASH=1",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL321X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl321x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common",
         "-mcpu=d25f",
@@ -1689,7 +1689,7 @@
       "linker_script": "",
       "linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/link/flash_boot.link",
         "-nostartfiles",
         "-mcpu=d25f",
         "-mext-dsp",
@@ -1702,7 +1702,7 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/drivers/lib"
       ],
       "linker_libraries": [
         "driver"
@@ -1710,7 +1710,7 @@
       "cpp_linker_script": "",
       "cpp_linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/link/flash_boot.link",
         "-mcpu=d25f",
         "-mext-dsp",
         "-fomit-frame-pointer",
@@ -1726,10 +1726,10 @@
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL321X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl321x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL321X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl321x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -1753,14 +1753,14 @@
       "toolchain": "RISC-V Cross GCC",
       "toolchainVersionName": "TL32 ELF MCULIB V5 GCC12.2",
       "directories": [
-        "chip/TL321X/boot",
-        "chip/TL321X/drivers",
-        "chip/TL321X/link",
+        "chip/tl321x/boot",
+        "chip/tl321x/drivers",
+        "chip/tl321x/link",
         "common",
         "demo/vendor/HASH_Demo/HASH_Demo_v1.1.9/HASH_Demo",
-        "demo/vendor/common/TL321X/calibration",
         "demo/vendor/common/common",
-        "tools/secure_boot_tool/config/TL321X/secure_boot_tool_cfg.ini"
+        "demo/vendor/common/tl321x/calibration",
+        "tools/secure_boot_tool/config/tl321x/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -1802,8 +1802,8 @@
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
         "-fuse-ld=bfd",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL321X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl321x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common"
       ],
@@ -1811,8 +1811,8 @@
       "c_compile_options": [
         "-DMCU_CORE_TL321X=1",
         "-DMCU_STARTUP_FLASH=1",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL321X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl321x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common",
         "-mcpu=d25f",
@@ -1827,7 +1827,7 @@
       "linker_script": "",
       "linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/link/flash_boot.link",
         "-nostartfiles",
         "-mcpu=d25f",
         "-mext-dsp",
@@ -1840,7 +1840,7 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/drivers/lib"
       ],
       "linker_libraries": [
         "driver"
@@ -1848,7 +1848,7 @@
       "cpp_linker_script": "",
       "cpp_linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/link/flash_boot.link",
         "-mcpu=d25f",
         "-mext-dsp",
         "-fomit-frame-pointer",
@@ -1864,10 +1864,10 @@
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL321X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl321x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL321X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl321x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -1891,14 +1891,14 @@
       "toolchain": "RISC-V Cross GCC",
       "toolchainVersionName": "TL32 ELF MCULIB V5 GCC12.2",
       "directories": [
-        "chip/TL321X/boot",
-        "chip/TL321X/drivers",
-        "chip/TL321X/link",
+        "chip/tl321x/boot",
+        "chip/tl321x/drivers",
+        "chip/tl321x/link",
         "common",
         "demo/vendor/I2C_Demo/I2C_V1.0",
-        "demo/vendor/common/TL321X/calibration",
         "demo/vendor/common/common",
-        "tools/secure_boot_tool/config/TL321X/secure_boot_tool_cfg.ini"
+        "demo/vendor/common/tl321x/calibration",
+        "tools/secure_boot_tool/config/tl321x/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -1940,8 +1940,8 @@
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
         "-fuse-ld=bfd",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL321X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl321x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common"
       ],
@@ -1949,8 +1949,8 @@
       "c_compile_options": [
         "-DMCU_CORE_TL321X=1",
         "-DMCU_STARTUP_FLASH=1",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL321X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl321x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common",
         "-mcpu=d25f",
@@ -1965,7 +1965,7 @@
       "linker_script": "",
       "linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/link/flash_boot.link",
         "-nostartfiles",
         "-mcpu=d25f",
         "-mext-dsp",
@@ -1978,7 +1978,7 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/drivers/lib"
       ],
       "linker_libraries": [
         "driver"
@@ -1986,7 +1986,7 @@
       "cpp_linker_script": "",
       "cpp_linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/link/flash_boot.link",
         "-mcpu=d25f",
         "-mext-dsp",
         "-fomit-frame-pointer",
@@ -2002,10 +2002,10 @@
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL321X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl321x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL321X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl321x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -2029,14 +2029,14 @@
       "toolchain": "RISC-V Cross GCC",
       "toolchainVersionName": "TL32 ELF MCULIB V5 GCC12.2",
       "directories": [
-        "chip/TL321X/boot",
-        "chip/TL321X/drivers",
-        "chip/TL321X/link",
+        "chip/tl321x/boot",
+        "chip/tl321x/drivers",
+        "chip/tl321x/link",
         "common",
         "demo/vendor/IR_LEARN_Demo",
-        "demo/vendor/common/TL321X/calibration",
         "demo/vendor/common/common",
-        "tools/secure_boot_tool/config/TL321X/secure_boot_tool_cfg.ini"
+        "demo/vendor/common/tl321x/calibration",
+        "tools/secure_boot_tool/config/tl321x/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -2078,8 +2078,8 @@
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
         "-fuse-ld=bfd",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL321X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl321x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common"
       ],
@@ -2087,8 +2087,8 @@
       "c_compile_options": [
         "-DMCU_CORE_TL321X=1",
         "-DMCU_STARTUP_FLASH=1",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL321X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl321x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common",
         "-mcpu=d25f",
@@ -2103,7 +2103,7 @@
       "linker_script": "",
       "linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/link/flash_boot.link",
         "-nostartfiles",
         "-mcpu=d25f",
         "-mext-dsp",
@@ -2116,7 +2116,7 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/drivers/lib"
       ],
       "linker_libraries": [
         "driver"
@@ -2124,7 +2124,7 @@
       "cpp_linker_script": "",
       "cpp_linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/link/flash_boot.link",
         "-mcpu=d25f",
         "-mext-dsp",
         "-fomit-frame-pointer",
@@ -2140,10 +2140,10 @@
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL321X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl321x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL321X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl321x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -2167,14 +2167,14 @@
       "toolchain": "RISC-V Cross GCC",
       "toolchainVersionName": "TL32 ELF MCULIB V5 GCC12.2",
       "directories": [
-        "chip/TL321X/boot",
-        "chip/TL321X/drivers",
-        "chip/TL321X/link",
+        "chip/tl321x/boot",
+        "chip/tl321x/drivers",
+        "chip/tl321x/link",
         "common",
         "demo/vendor/LPC_Demo",
-        "demo/vendor/common/TL321X/calibration",
         "demo/vendor/common/common",
-        "tools/secure_boot_tool/config/TL321X/secure_boot_tool_cfg.ini"
+        "demo/vendor/common/tl321x/calibration",
+        "tools/secure_boot_tool/config/tl321x/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -2216,8 +2216,8 @@
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
         "-fuse-ld=bfd",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL321X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl321x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common"
       ],
@@ -2225,8 +2225,8 @@
       "c_compile_options": [
         "-DMCU_CORE_TL321X=1",
         "-DMCU_STARTUP_FLASH=1",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL321X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl321x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common",
         "-mcpu=d25f",
@@ -2241,7 +2241,7 @@
       "linker_script": "",
       "linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/link/flash_boot.link",
         "-nostartfiles",
         "-mcpu=d25f",
         "-mext-dsp",
@@ -2254,7 +2254,7 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/drivers/lib"
       ],
       "linker_libraries": [
         "driver"
@@ -2262,7 +2262,7 @@
       "cpp_linker_script": "",
       "cpp_linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/link/flash_boot.link",
         "-mcpu=d25f",
         "-mext-dsp",
         "-fomit-frame-pointer",
@@ -2278,10 +2278,10 @@
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL321X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl321x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL321X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl321x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -2305,14 +2305,14 @@
       "toolchain": "RISC-V Cross GCC",
       "toolchainVersionName": "TL32 ELF MCULIB V5 GCC12.2",
       "directories": [
-        "chip/TL321X/boot",
-        "chip/TL321X/drivers",
-        "chip/TL321X/link",
+        "chip/tl321x/boot",
+        "chip/tl321x/drivers",
+        "chip/tl321x/link",
         "common",
         "demo/vendor/PEM_Demo",
-        "demo/vendor/common/TL321X/calibration",
         "demo/vendor/common/common",
-        "tools/secure_boot_tool/config/TL321X/secure_boot_tool_cfg.ini"
+        "demo/vendor/common/tl321x/calibration",
+        "tools/secure_boot_tool/config/tl321x/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -2354,8 +2354,8 @@
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
         "-fuse-ld=bfd",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL321X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl321x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common"
       ],
@@ -2363,8 +2363,8 @@
       "c_compile_options": [
         "-DMCU_CORE_TL321X=1",
         "-DMCU_STARTUP_FLASH=1",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL321X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl321x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common",
         "-mcpu=d25f",
@@ -2379,7 +2379,7 @@
       "linker_script": "",
       "linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/link/flash_boot.link",
         "-nostartfiles",
         "-mcpu=d25f",
         "-mext-dsp",
@@ -2392,7 +2392,7 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/drivers/lib"
       ],
       "linker_libraries": [
         "driver"
@@ -2400,7 +2400,7 @@
       "cpp_linker_script": "",
       "cpp_linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/link/flash_boot.link",
         "-mcpu=d25f",
         "-mext-dsp",
         "-fomit-frame-pointer",
@@ -2416,10 +2416,10 @@
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL321X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl321x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL321X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl321x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -2443,14 +2443,14 @@
       "toolchain": "RISC-V Cross GCC",
       "toolchainVersionName": "TL32 ELF MCULIB V5 GCC12.2",
       "directories": [
-        "chip/TL321X/boot",
-        "chip/TL321X/drivers",
-        "chip/TL321X/link",
+        "chip/tl321x/boot",
+        "chip/tl321x/drivers",
+        "chip/tl321x/link",
         "common",
         "demo/vendor/PKE_Demo/PKE_Demo_Telink_2023Q3-v1.1.9-a/PKE_Demo",
-        "demo/vendor/common/TL321X/calibration",
         "demo/vendor/common/common",
-        "tools/secure_boot_tool/config/TL321X/secure_boot_tool_cfg.ini"
+        "demo/vendor/common/tl321x/calibration",
+        "tools/secure_boot_tool/config/tl321x/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -2492,8 +2492,8 @@
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
         "-fuse-ld=bfd",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL321X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl321x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common"
       ],
@@ -2501,8 +2501,8 @@
       "c_compile_options": [
         "-DMCU_CORE_TL321X=1",
         "-DMCU_STARTUP_FLASH=1",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL321X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl321x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common",
         "-mcpu=d25f",
@@ -2517,7 +2517,7 @@
       "linker_script": "",
       "linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/link/flash_boot.link",
         "-nostartfiles",
         "-mcpu=d25f",
         "-mext-dsp",
@@ -2530,7 +2530,7 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/drivers/lib"
       ],
       "linker_libraries": [
         "driver"
@@ -2538,7 +2538,7 @@
       "cpp_linker_script": "",
       "cpp_linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/link/flash_boot.link",
         "-mcpu=d25f",
         "-mext-dsp",
         "-fomit-frame-pointer",
@@ -2554,10 +2554,10 @@
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL321X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl321x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL321X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl321x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -2581,14 +2581,14 @@
       "toolchain": "RISC-V Cross GCC",
       "toolchainVersionName": "TL32 ELF MCULIB V5 GCC12.2",
       "directories": [
-        "chip/TL321X/boot",
-        "chip/TL321X/drivers",
-        "chip/TL321X/link",
+        "chip/tl321x/boot",
+        "chip/tl321x/drivers",
+        "chip/tl321x/link",
         "common",
         "demo/vendor/PM_DEMO",
-        "demo/vendor/common/TL321X/calibration",
         "demo/vendor/common/common",
-        "tools/secure_boot_tool/config/TL321X/secure_boot_tool_cfg.ini"
+        "demo/vendor/common/tl321x/calibration",
+        "tools/secure_boot_tool/config/tl321x/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -2630,8 +2630,8 @@
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
         "-fuse-ld=bfd",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL321X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl321x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common"
       ],
@@ -2639,8 +2639,8 @@
       "c_compile_options": [
         "-DMCU_CORE_TL321X=1",
         "-DMCU_STARTUP_FLASH=1",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL321X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl321x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common",
         "-mcpu=d25f",
@@ -2655,7 +2655,7 @@
       "linker_script": "",
       "linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/link/flash_boot.link",
         "-nostartfiles",
         "-mcpu=d25f",
         "-mext-dsp",
@@ -2668,7 +2668,7 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/drivers/lib"
       ],
       "linker_libraries": [
         "driver"
@@ -2676,7 +2676,7 @@
       "cpp_linker_script": "",
       "cpp_linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/link/flash_boot.link",
         "-mcpu=d25f",
         "-mext-dsp",
         "-fomit-frame-pointer",
@@ -2692,10 +2692,10 @@
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL321X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl321x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL321X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl321x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -2719,14 +2719,14 @@
       "toolchain": "RISC-V Cross GCC",
       "toolchainVersionName": "TL32 ELF MCULIB V5 GCC12.2",
       "directories": [
-        "chip/TL321X/boot",
-        "chip/TL321X/drivers",
-        "chip/TL321X/link",
+        "chip/tl321x/boot",
+        "chip/tl321x/drivers",
+        "chip/tl321x/link",
         "common",
         "demo/vendor/PMP_Demo",
-        "demo/vendor/common/TL321X/calibration",
         "demo/vendor/common/common",
-        "tools/secure_boot_tool/config/TL321X/secure_boot_tool_cfg.ini"
+        "demo/vendor/common/tl321x/calibration",
+        "tools/secure_boot_tool/config/tl321x/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -2768,8 +2768,8 @@
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
         "-fuse-ld=bfd",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL321X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl321x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common"
       ],
@@ -2777,8 +2777,8 @@
       "c_compile_options": [
         "-DMCU_CORE_TL321X=1",
         "-DMCU_STARTUP_FLASH=1",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL321X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl321x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common",
         "-mcpu=d25f",
@@ -2793,7 +2793,7 @@
       "linker_script": "",
       "linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/link/flash_boot.link",
         "-nostartfiles",
         "-mcpu=d25f",
         "-mext-dsp",
@@ -2806,7 +2806,7 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/drivers/lib"
       ],
       "linker_libraries": [
         "driver"
@@ -2814,7 +2814,7 @@
       "cpp_linker_script": "",
       "cpp_linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/link/flash_boot.link",
         "-mcpu=d25f",
         "-mext-dsp",
         "-fomit-frame-pointer",
@@ -2830,10 +2830,10 @@
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL321X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl321x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL321X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl321x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -2857,14 +2857,14 @@
       "toolchain": "RISC-V Cross GCC",
       "toolchainVersionName": "TL32 ELF MCULIB V5 GCC12.2",
       "directories": [
-        "chip/TL321X/boot",
-        "chip/TL321X/drivers",
-        "chip/TL321X/link",
+        "chip/tl321x/boot",
+        "chip/tl321x/drivers",
+        "chip/tl321x/link",
         "common",
         "demo/vendor/PWM_DEMO",
-        "demo/vendor/common/TL321X/calibration",
         "demo/vendor/common/common",
-        "tools/secure_boot_tool/config/TL321X/secure_boot_tool_cfg.ini"
+        "demo/vendor/common/tl321x/calibration",
+        "tools/secure_boot_tool/config/tl321x/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -2906,8 +2906,8 @@
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
         "-fuse-ld=bfd",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL321X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl321x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common"
       ],
@@ -2915,8 +2915,8 @@
       "c_compile_options": [
         "-DMCU_CORE_TL321X=1",
         "-DMCU_STARTUP_FLASH=1",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL321X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl321x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common",
         "-mcpu=d25f",
@@ -2931,7 +2931,7 @@
       "linker_script": "",
       "linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/link/flash_boot.link",
         "-nostartfiles",
         "-mcpu=d25f",
         "-mext-dsp",
@@ -2944,7 +2944,7 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/drivers/lib"
       ],
       "linker_libraries": [
         "driver"
@@ -2952,7 +2952,7 @@
       "cpp_linker_script": "",
       "cpp_linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/link/flash_boot.link",
         "-mcpu=d25f",
         "-mext-dsp",
         "-fomit-frame-pointer",
@@ -2968,10 +2968,10 @@
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL321X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl321x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL321X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl321x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -2995,14 +2995,14 @@
       "toolchain": "RISC-V Cross GCC",
       "toolchainVersionName": "TL32 ELF MCULIB V5 GCC12.2",
       "directories": [
-        "chip/TL321X/boot",
-        "chip/TL321X/drivers",
-        "chip/TL321X/link",
+        "chip/tl321x/boot",
+        "chip/tl321x/drivers",
+        "chip/tl321x/link",
         "common",
         "demo/vendor/QDEC_Demo",
-        "demo/vendor/common/TL321X/calibration",
         "demo/vendor/common/common",
-        "tools/secure_boot_tool/config/TL321X/secure_boot_tool_cfg.ini"
+        "demo/vendor/common/tl321x/calibration",
+        "tools/secure_boot_tool/config/tl321x/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -3044,8 +3044,8 @@
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
         "-fuse-ld=bfd",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL321X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl321x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common"
       ],
@@ -3053,8 +3053,8 @@
       "c_compile_options": [
         "-DMCU_CORE_TL321X=1",
         "-DMCU_STARTUP_FLASH=1",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL321X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl321x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common",
         "-mcpu=d25f",
@@ -3069,7 +3069,7 @@
       "linker_script": "",
       "linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/link/flash_boot.link",
         "-nostartfiles",
         "-mcpu=d25f",
         "-mext-dsp",
@@ -3082,7 +3082,7 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/drivers/lib"
       ],
       "linker_libraries": [
         "driver"
@@ -3090,7 +3090,7 @@
       "cpp_linker_script": "",
       "cpp_linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/link/flash_boot.link",
         "-mcpu=d25f",
         "-mext-dsp",
         "-fomit-frame-pointer",
@@ -3106,10 +3106,10 @@
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL321X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl321x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL321X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl321x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -3133,14 +3133,14 @@
       "toolchain": "RISC-V Cross GCC",
       "toolchainVersionName": "TL32 ELF MCULIB V5 GCC12.2",
       "directories": [
-        "chip/TL321X/boot",
-        "chip/TL321X/drivers",
-        "chip/TL321X/link",
+        "chip/tl321x/boot",
+        "chip/tl321x/drivers",
+        "chip/tl321x/link",
         "common",
         "demo/vendor/RF_DEMO",
-        "demo/vendor/common/TL321X/calibration",
         "demo/vendor/common/common",
-        "tools/secure_boot_tool/config/TL321X/secure_boot_tool_cfg.ini"
+        "demo/vendor/common/tl321x/calibration",
+        "tools/secure_boot_tool/config/tl321x/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -3182,8 +3182,8 @@
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
         "-fuse-ld=bfd",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL321X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl321x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common"
       ],
@@ -3191,8 +3191,8 @@
       "c_compile_options": [
         "-DMCU_CORE_TL321X=1",
         "-DMCU_STARTUP_FLASH=1",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL321X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl321x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common",
         "-mcpu=d25f",
@@ -3207,7 +3207,7 @@
       "linker_script": "",
       "linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/link/flash_boot.link",
         "-nostartfiles",
         "-mcpu=d25f",
         "-mext-dsp",
@@ -3220,7 +3220,7 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/drivers/lib"
       ],
       "linker_libraries": [
         "driver"
@@ -3228,7 +3228,7 @@
       "cpp_linker_script": "",
       "cpp_linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/link/flash_boot.link",
         "-mcpu=d25f",
         "-mext-dsp",
         "-fomit-frame-pointer",
@@ -3244,10 +3244,10 @@
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL321X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl321x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL321X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl321x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -3271,14 +3271,14 @@
       "toolchain": "RISC-V Cross GCC",
       "toolchainVersionName": "TL32 ELF MCULIB V5 GCC12.2",
       "directories": [
-        "chip/TL321X/boot",
-        "chip/TL321X/drivers",
-        "chip/TL321X/link",
+        "chip/tl321x/boot",
+        "chip/tl321x/drivers",
+        "chip/tl321x/link",
         "common",
         "demo/vendor/Debug_Demo",
-        "demo/vendor/common/TL321X/calibration",
         "demo/vendor/common/common",
-        "tools/secure_boot_tool/config/TL321X/secure_boot_tool_cfg.ini"
+        "demo/vendor/common/tl321x/calibration",
+        "tools/secure_boot_tool/config/tl321x/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -3320,8 +3320,8 @@
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
         "-fuse-ld=bfd",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL321X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl321x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common"
       ],
@@ -3329,8 +3329,8 @@
       "c_compile_options": [
         "-DMCU_STARTUP_FLASH=1",
         "-DMCU_CORE_TL321X=1",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL321X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl321x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common",
         "-mcpu=d25f",
@@ -3345,7 +3345,7 @@
       "linker_script": "",
       "linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/link/flash_boot.link",
         "-nostartfiles",
         "-mcpu=d25f",
         "-mext-dsp",
@@ -3358,7 +3358,7 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/drivers/lib"
       ],
       "linker_libraries": [
         "driver"
@@ -3366,7 +3366,7 @@
       "cpp_linker_script": "",
       "cpp_linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/link/flash_boot.link",
         "-mcpu=d25f",
         "-mext-dsp",
         "-fomit-frame-pointer",
@@ -3382,11 +3382,11 @@
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL321X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl321x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL321X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}",
-        "${CMAKE_CURRENT_SOURCE_DIR}/tools/secure_boot_tool/secure_boot_tool.sh ${CMAKE_CURRENT_SOURCE_DIR}/tools/secure_boot_tool ${CMAKE_CURRENT_SOURCE_DIR}/tools/secure_boot_tool/config/TL321X/secure_boot_tool_cfg.ini ./${TARGET_NAME}.bin ./${TARGET_NAME}_run_desc.bin"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl321x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}",
+        "${CMAKE_CURRENT_SOURCE_DIR}/tools/secure_boot_tool/secure_boot_tool.sh ${CMAKE_CURRENT_SOURCE_DIR}/tools/secure_boot_tool ${CMAKE_CURRENT_SOURCE_DIR}/tools/secure_boot_tool/config/tl321x/secure_boot_tool_cfg.ini ./${TARGET_NAME}.bin ./${TARGET_NAME}_run_desc.bin"
       ],
       "print_size": [
         "-t"
@@ -3410,14 +3410,14 @@
       "toolchain": "RISC-V Cross GCC",
       "toolchainVersionName": "TL32 ELF MCULIB V5 GCC12.2",
       "directories": [
-        "chip/TL321X/boot",
-        "chip/TL321X/drivers",
-        "chip/TL321X/link",
+        "chip/tl321x/boot",
+        "chip/tl321x/drivers",
+        "chip/tl321x/link",
         "common",
         "demo/aiot_dk1/Sensor_Lcd_Demo",
-        "demo/vendor/common/TL321X/calibration",
         "demo/vendor/common/common",
-        "tools/secure_boot_tool/config/TL321X/secure_boot_tool_cfg.ini"
+        "demo/vendor/common/tl321x/calibration",
+        "tools/secure_boot_tool/config/tl321x/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -3459,8 +3459,8 @@
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
         "-fuse-ld=bfd",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL321X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl321x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common"
       ],
@@ -3468,8 +3468,8 @@
       "c_compile_options": [
         "-DMCU_CORE_TL321X=1",
         "-DMCU_STARTUP_FLASH=1",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL321X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl321x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common",
         "-mcpu=d25f",
@@ -3484,7 +3484,7 @@
       "linker_script": "",
       "linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/link/flash_boot.link",
         "-nostartfiles",
         "-mcpu=d25f",
         "-mext-dsp",
@@ -3497,7 +3497,7 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/drivers/lib"
       ],
       "linker_libraries": [
         "driver"
@@ -3505,7 +3505,7 @@
       "cpp_linker_script": "",
       "cpp_linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/link/flash_boot.link",
         "-mcpu=d25f",
         "-mext-dsp",
         "-fomit-frame-pointer",
@@ -3521,10 +3521,10 @@
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL321X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl321x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL321X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl321x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -3548,14 +3548,14 @@
       "toolchain": "RISC-V Cross GCC",
       "toolchainVersionName": "TL32 ELF MCULIB V5 GCC12.2",
       "directories": [
-        "chip/TL321X/boot",
-        "chip/TL321X/drivers",
-        "chip/TL321X/link",
+        "chip/tl321x/boot",
+        "chip/tl321x/drivers",
+        "chip/tl321x/link",
         "common",
         "demo/vendor/SKE_Demo/SKE_Demo_v1.1.9/SKE_Demo",
-        "demo/vendor/common/TL321X/calibration",
         "demo/vendor/common/common",
-        "tools/secure_boot_tool/config/TL321X/secure_boot_tool_cfg.ini"
+        "demo/vendor/common/tl321x/calibration",
+        "tools/secure_boot_tool/config/tl321x/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -3597,8 +3597,8 @@
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
         "-fuse-ld=bfd",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL321X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl321x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common"
       ],
@@ -3606,8 +3606,8 @@
       "c_compile_options": [
         "-DMCU_CORE_TL321X=1",
         "-DMCU_STARTUP_FLASH=1",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL321X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl321x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common",
         "-mcpu=d25f",
@@ -3622,7 +3622,7 @@
       "linker_script": "",
       "linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/link/flash_boot.link",
         "-nostartfiles",
         "-mcpu=d25f",
         "-mext-dsp",
@@ -3635,7 +3635,7 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/drivers/lib"
       ],
       "linker_libraries": [
         "driver"
@@ -3643,7 +3643,7 @@
       "cpp_linker_script": "",
       "cpp_linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/link/flash_boot.link",
         "-mcpu=d25f",
         "-mext-dsp",
         "-fomit-frame-pointer",
@@ -3659,10 +3659,10 @@
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL321X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl321x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL321X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl321x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -3686,14 +3686,14 @@
       "toolchain": "RISC-V Cross GCC",
       "toolchainVersionName": "TL32 ELF MCULIB V5 GCC12.2",
       "directories": [
-        "chip/TL321X/boot",
-        "chip/TL321X/drivers",
-        "chip/TL321X/link",
+        "chip/tl321x/boot",
+        "chip/tl321x/drivers",
+        "chip/tl321x/link",
         "common",
         "demo/vendor/SPI_Demo/SPI_V1.1/SPI_Demo",
-        "demo/vendor/common/TL321X/calibration",
         "demo/vendor/common/common",
-        "tools/secure_boot_tool/config/TL321X/secure_boot_tool_cfg.ini"
+        "demo/vendor/common/tl321x/calibration",
+        "tools/secure_boot_tool/config/tl321x/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -3735,8 +3735,8 @@
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
         "-fuse-ld=bfd",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL321X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl321x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common"
       ],
@@ -3744,8 +3744,8 @@
       "c_compile_options": [
         "-DMCU_CORE_TL321X=1",
         "-DMCU_STARTUP_FLASH=1",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL321X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl321x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common",
         "-mcpu=d25f",
@@ -3760,7 +3760,7 @@
       "linker_script": "",
       "linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/link/flash_boot.link",
         "-nostartfiles",
         "-mcpu=d25f",
         "-mext-dsp",
@@ -3773,7 +3773,7 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/drivers/lib"
       ],
       "linker_libraries": [
         "driver"
@@ -3781,7 +3781,7 @@
       "cpp_linker_script": "",
       "cpp_linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/link/flash_boot.link",
         "-mcpu=d25f",
         "-mext-dsp",
         "-fomit-frame-pointer",
@@ -3797,10 +3797,10 @@
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL321X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl321x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL321X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl321x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -3824,14 +3824,14 @@
       "toolchain": "RISC-V Cross GCC",
       "toolchainVersionName": "TL32 ELF MCULIB V5 GCC12.2",
       "directories": [
-        "chip/TL321X/boot",
-        "chip/TL321X/drivers",
-        "chip/TL321X/link",
+        "chip/tl321x/boot",
+        "chip/tl321x/drivers",
+        "chip/tl321x/link",
         "common",
         "demo/vendor/STimer_Demo",
-        "demo/vendor/common/TL321X/calibration",
         "demo/vendor/common/common",
-        "tools/secure_boot_tool/config/TL321X/secure_boot_tool_cfg.ini"
+        "demo/vendor/common/tl321x/calibration",
+        "tools/secure_boot_tool/config/tl321x/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -3873,8 +3873,8 @@
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
         "-fuse-ld=bfd",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL321X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl321x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common"
       ],
@@ -3882,8 +3882,8 @@
       "c_compile_options": [
         "-DMCU_CORE_TL321X=1",
         "-DMCU_STARTUP_FLASH=1",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL321X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl321x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common",
         "-mcpu=d25f",
@@ -3898,7 +3898,7 @@
       "linker_script": "",
       "linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/link/flash_boot.link",
         "-nostartfiles",
         "-mcpu=d25f",
         "-mext-dsp",
@@ -3911,7 +3911,7 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/drivers/lib"
       ],
       "linker_libraries": [
         "driver"
@@ -3919,7 +3919,7 @@
       "cpp_linker_script": "",
       "cpp_linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/link/flash_boot.link",
         "-mcpu=d25f",
         "-mext-dsp",
         "-fomit-frame-pointer",
@@ -3935,10 +3935,10 @@
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL321X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl321x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL321X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl321x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -3962,14 +3962,14 @@
       "toolchain": "RISC-V Cross GCC",
       "toolchainVersionName": "TL32 ELF MCULIB V5 GCC12.2",
       "directories": [
-        "chip/TL321X/boot",
-        "chip/TL321X/drivers",
-        "chip/TL321X/link",
+        "chip/tl321x/boot",
+        "chip/tl321x/drivers",
+        "chip/tl321x/link",
         "common",
         "demo/vendor/Timer_Demo",
-        "demo/vendor/common/TL321X/calibration",
         "demo/vendor/common/common",
-        "tools/secure_boot_tool/config/TL321X/secure_boot_tool_cfg.ini"
+        "demo/vendor/common/tl321x/calibration",
+        "tools/secure_boot_tool/config/tl321x/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -4011,8 +4011,8 @@
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
         "-fuse-ld=bfd",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL321X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl321x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common"
       ],
@@ -4020,8 +4020,8 @@
       "c_compile_options": [
         "-DMCU_CORE_TL321X=1",
         "-DMCU_STARTUP_FLASH=1",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL321X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl321x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common",
         "-mcpu=d25f",
@@ -4036,7 +4036,7 @@
       "linker_script": "",
       "linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/link/flash_boot.link",
         "-nostartfiles",
         "-mcpu=d25f",
         "-mext-dsp",
@@ -4049,7 +4049,7 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/drivers/lib"
       ],
       "linker_libraries": [
         "driver"
@@ -4057,7 +4057,7 @@
       "cpp_linker_script": "",
       "cpp_linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/link/flash_boot.link",
         "-mcpu=d25f",
         "-mext-dsp",
         "-fomit-frame-pointer",
@@ -4073,10 +4073,10 @@
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL321X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl321x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL321X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl321x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -4100,14 +4100,14 @@
       "toolchain": "RISC-V Cross GCC",
       "toolchainVersionName": "TL32 ELF MCULIB V5 GCC12.2",
       "directories": [
-        "chip/TL321X/boot",
-        "chip/TL321X/drivers",
-        "chip/TL321X/link",
+        "chip/tl321x/boot",
+        "chip/tl321x/drivers",
+        "chip/tl321x/link",
         "common",
         "demo/vendor/TRAP_Demo",
-        "demo/vendor/common/TL321X/calibration",
         "demo/vendor/common/common",
-        "tools/secure_boot_tool/config/TL321X/secure_boot_tool_cfg.ini"
+        "demo/vendor/common/tl321x/calibration",
+        "tools/secure_boot_tool/config/tl321x/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -4149,8 +4149,8 @@
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
         "-fuse-ld=bfd",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL321X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl321x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common"
       ],
@@ -4158,8 +4158,8 @@
       "c_compile_options": [
         "-DMCU_CORE_TL321X=1",
         "-DMCU_STARTUP_FLASH=1",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL321X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl321x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common",
         "-mcpu=d25f",
@@ -4174,7 +4174,7 @@
       "linker_script": "",
       "linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/link/flash_boot.link",
         "-nostartfiles",
         "-mcpu=d25f",
         "-mext-dsp",
@@ -4187,7 +4187,7 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/drivers/lib"
       ],
       "linker_libraries": [
         "driver"
@@ -4195,7 +4195,7 @@
       "cpp_linker_script": "",
       "cpp_linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/link/flash_boot.link",
         "-mcpu=d25f",
         "-mext-dsp",
         "-fomit-frame-pointer",
@@ -4211,10 +4211,10 @@
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL321X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl321x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL321X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl321x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -4238,14 +4238,14 @@
       "toolchain": "RISC-V Cross GCC",
       "toolchainVersionName": "TL32 ELF MCULIB V5 GCC12.2",
       "directories": [
-        "chip/TL321X/boot",
-        "chip/TL321X/drivers",
-        "chip/TL321X/link",
+        "chip/tl321x/boot",
+        "chip/tl321x/drivers",
+        "chip/tl321x/link",
         "common",
         "demo/vendor/TRNG_Demo",
-        "demo/vendor/common/TL321X/calibration",
         "demo/vendor/common/common",
-        "tools/secure_boot_tool/config/TL321X/secure_boot_tool_cfg.ini"
+        "demo/vendor/common/tl321x/calibration",
+        "tools/secure_boot_tool/config/tl321x/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -4287,8 +4287,8 @@
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
         "-fuse-ld=bfd",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL321X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl321x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common"
       ],
@@ -4296,8 +4296,8 @@
       "c_compile_options": [
         "-DMCU_CORE_TL321X=1",
         "-DMCU_STARTUP_FLASH=1",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL321X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl321x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common",
         "-mcpu=d25f",
@@ -4312,7 +4312,7 @@
       "linker_script": "",
       "linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/link/flash_boot.link",
         "-nostartfiles",
         "-mcpu=d25f",
         "-mext-dsp",
@@ -4325,7 +4325,7 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/drivers/lib"
       ],
       "linker_libraries": [
         "driver"
@@ -4333,7 +4333,7 @@
       "cpp_linker_script": "",
       "cpp_linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/link/flash_boot.link",
         "-mcpu=d25f",
         "-mext-dsp",
         "-fomit-frame-pointer",
@@ -4349,10 +4349,10 @@
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL321X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl321x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL321X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl321x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -4376,14 +4376,14 @@
       "toolchain": "RISC-V Cross GCC",
       "toolchainVersionName": "TL32 ELF MCULIB V5 GCC12.2",
       "directories": [
-        "chip/TL321X/boot",
-        "chip/TL321X/drivers",
-        "chip/TL321X/link",
+        "chip/tl321x/boot",
+        "chip/tl321x/drivers",
+        "chip/tl321x/link",
         "common",
         "demo/vendor/UART_DEMO/UART_V1.0",
-        "demo/vendor/common/TL321X/calibration",
         "demo/vendor/common/common",
-        "tools/secure_boot_tool/config/TL321X/secure_boot_tool_cfg.ini"
+        "demo/vendor/common/tl321x/calibration",
+        "tools/secure_boot_tool/config/tl321x/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -4425,8 +4425,8 @@
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
         "-fuse-ld=bfd",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL321X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl321x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common"
       ],
@@ -4434,8 +4434,8 @@
       "c_compile_options": [
         "-DMCU_CORE_TL321X=1",
         "-DMCU_STARTUP_FLASH=1",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL321X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl321x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common",
         "-mcpu=d25f",
@@ -4450,7 +4450,7 @@
       "linker_script": "",
       "linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/link/flash_boot.link",
         "-nostartfiles",
         "-mcpu=d25f",
         "-mext-dsp",
@@ -4463,7 +4463,7 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/drivers/lib"
       ],
       "linker_libraries": [
         "driver"
@@ -4471,7 +4471,7 @@
       "cpp_linker_script": "",
       "cpp_linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/link/flash_boot.link",
         "-mcpu=d25f",
         "-mext-dsp",
         "-fomit-frame-pointer",
@@ -4487,10 +4487,10 @@
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL321X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl321x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL321X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl321x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -4514,14 +4514,14 @@
       "toolchain": "RISC-V Cross GCC",
       "toolchainVersionName": "TL32 ELF MCULIB V5 GCC12.2",
       "directories": [
-        "chip/TL321X/boot",
-        "chip/TL321X/drivers",
-        "chip/TL321X/link",
+        "chip/tl321x/boot",
+        "chip/tl321x/drivers",
+        "chip/tl321x/link",
         "common",
         "demo/vendor/USB_Demo",
-        "demo/vendor/common/TL321X/calibration",
         "demo/vendor/common/common",
-        "tools/secure_boot_tool/config/TL321X/secure_boot_tool_cfg.ini"
+        "demo/vendor/common/tl321x/calibration",
+        "tools/secure_boot_tool/config/tl321x/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -4563,8 +4563,8 @@
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
         "-fuse-ld=bfd",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL321X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl321x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common"
       ],
@@ -4572,8 +4572,8 @@
       "c_compile_options": [
         "-DMCU_CORE_TL321X=1",
         "-DMCU_STARTUP_FLASH=1",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL321X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl321x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common",
         "-mcpu=d25f",
@@ -4588,7 +4588,7 @@
       "linker_script": "",
       "linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/link/flash_boot.link",
         "-nostartfiles",
         "-mcpu=d25f",
         "-mext-dsp",
@@ -4601,7 +4601,7 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/drivers/lib"
       ],
       "linker_libraries": [
         "driver"
@@ -4609,7 +4609,7 @@
       "cpp_linker_script": "",
       "cpp_linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL321X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl321x/link/flash_boot.link",
         "-mcpu=d25f",
         "-mext-dsp",
         "-fomit-frame-pointer",
@@ -4625,10 +4625,10 @@
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL321X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl321x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL321X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl321x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"

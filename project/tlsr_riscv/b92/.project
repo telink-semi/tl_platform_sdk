@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <projectDescription>
-	<name>TL_PLATFORM_SDK_321X</name>
+	<name>TL_PLATFORM_SDK_B92</name>
 	<comment></comment>
 	<projects>
 	</projects>
@@ -25,14 +25,9 @@
 	</natures>
 	<linkedResources>
 		<link>
-			<name>aiot_dk1</name>
-			<type>2</type>
-			<locationURI>virtual:/virtual</locationURI>
-		</link>
-		<link>
 			<name>boot</name>
 			<type>2</type>
-			<locationURI>PARENT-3-PROJECT_LOC/chip/TL321X/boot</locationURI>
+			<locationURI>PARENT-3-PROJECT_LOC/chip/b92/boot</locationURI>
 		</link>
 		<link>
 			<name>common</name>
@@ -47,12 +42,12 @@
 		<link>
 			<name>drivers</name>
 			<type>2</type>
-			<locationURI>PARENT-3-PROJECT_LOC/chip/TL321X/drivers</locationURI>
+			<locationURI>PARENT-3-PROJECT_LOC/chip/b92/drivers</locationURI>
 		</link>
 		<link>
 			<name>link</name>
 			<type>2</type>
-			<locationURI>PARENT-3-PROJECT_LOC/chip/TL321X/link</locationURI>
+			<locationURI>PARENT-3-PROJECT_LOC/chip/b92/link</locationURI>
 		</link>
 		<link>
 			<name>vendor</name>
@@ -60,24 +55,19 @@
 			<locationURI>virtual:/virtual</locationURI>
 		</link>
 		<link>
-			<name>aiot_dk1/Codec_Demo</name>
-			<type>2</type>
-			<locationURI>PARENT-3-PROJECT_LOC/demo/aiot_dk1/Codec_Demo</locationURI>
-		</link>
-		<link>
-			<name>aiot_dk1/Sensor_Lcd_Demo</name>
-			<type>2</type>
-			<locationURI>PARENT-3-PROJECT_LOC/demo/aiot_dk1/Sensor_Lcd_Demo</locationURI>
-		</link>
-		<link>
 			<name>config/secure_boot_tool_cfg.ini</name>
 			<type>1</type>
-			<locationURI>PARENT-3-PROJECT_LOC/tools/secure_boot_tool/config/TL321X/secure_boot_tool_cfg.ini</locationURI>
+			<locationURI>PARENT-3-PROJECT_LOC/tools/secure_boot_tool/config/b92/secure_boot_tool_cfg.ini</locationURI>
 		</link>
 		<link>
 			<name>vendor/ADC_Demo</name>
 			<type>2</type>
-			<locationURI>PARENT-3-PROJECT_LOC/demo/vendor/ADC_Demo/ADC_V1.1/ADC_Demo</locationURI>
+			<locationURI>PARENT-3-PROJECT_LOC/demo/vendor/ADC_Demo/ADC_V1.0/ADC_Demo</locationURI>
+		</link>
+		<link>
+			<name>vendor/AES_Demo</name>
+			<type>2</type>
+			<locationURI>PARENT-3-PROJECT_LOC/demo/vendor/AES_Demo</locationURI>
 		</link>
 		<link>
 			<name>vendor/ALG_REG_Demo</name>
@@ -87,12 +77,7 @@
 		<link>
 			<name>vendor/AUDIO_Demo</name>
 			<type>2</type>
-			<locationURI>PARENT-3-PROJECT_LOC/demo/vendor/AUDIO_Demo/AUDIO_V1.3/AUDIO_Demo</locationURI>
-		</link>
-		<link>
-			<name>vendor/Coremark_demo</name>
-			<type>2</type>
-			<locationURI>PARENT-3-PROJECT_LOC/demo/vendor/Coremark_demo</locationURI>
+			<locationURI>PARENT-3-PROJECT_LOC/demo/vendor/AUDIO_Demo/AUDIO_V1.1/AUDIO_Demo</locationURI>
 		</link>
 		<link>
 			<name>vendor/DUT_Demo</name>
@@ -105,9 +90,9 @@
 			<locationURI>PARENT-3-PROJECT_LOC/demo/vendor/Debug_Demo</locationURI>
 		</link>
 		<link>
-			<name>vendor/Dhrystone_Demo</name>
+			<name>vendor/Display_Demo</name>
 			<type>2</type>
-			<locationURI>PARENT-3-PROJECT_LOC/demo/vendor/Dhrystone_Demo</locationURI>
+			<locationURI>PARENT-3-PROJECT_LOC/demo/vendor/Display_Demo</locationURI>
 		</link>
 		<link>
 			<name>vendor/EMI_BQB_Demo</name>
@@ -125,19 +110,9 @@
 			<locationURI>PARENT-3-PROJECT_LOC/demo/vendor/GPIO_Demo</locationURI>
 		</link>
 		<link>
-			<name>vendor/HASH_Demo</name>
-			<type>2</type>
-			<locationURI>PARENT-3-PROJECT_LOC/demo/vendor/HASH_Demo/HASH_Demo_v1.1.9/HASH_Demo</locationURI>
-		</link>
-		<link>
 			<name>vendor/I2C_Demo</name>
 			<type>2</type>
 			<locationURI>PARENT-3-PROJECT_LOC/demo/vendor/I2C_Demo/I2C_V1.0</locationURI>
-		</link>
-		<link>
-			<name>vendor/IR_LEARN_Demo</name>
-			<type>2</type>
-			<locationURI>PARENT-3-PROJECT_LOC/demo/vendor/IR_LEARN_Demo</locationURI>
 		</link>
 		<link>
 			<name>vendor/LPC_Demo</name>
@@ -145,14 +120,9 @@
 			<locationURI>PARENT-3-PROJECT_LOC/demo/vendor/LPC_Demo</locationURI>
 		</link>
 		<link>
-			<name>vendor/PEM_Demo</name>
-			<type>2</type>
-			<locationURI>PARENT-3-PROJECT_LOC/demo/vendor/PEM_Demo</locationURI>
-		</link>
-		<link>
 			<name>vendor/PKE_Demo</name>
 			<type>2</type>
-			<locationURI>PARENT-3-PROJECT_LOC/demo/vendor/PKE_Demo/PKE_Demo_Telink_2023Q3-v1.1.9-a/PKE_Demo</locationURI>
+			<locationURI>PARENT-3-PROJECT_LOC/demo/vendor/PKE_Demo/B91_B92_PKE_Demo_v1.0.1/PKE_Demo</locationURI>
 		</link>
 		<link>
 			<name>vendor/PMP_Demo</name>
@@ -175,24 +145,9 @@
 			<locationURI>PARENT-3-PROJECT_LOC/demo/vendor/QDEC_Demo</locationURI>
 		</link>
 		<link>
-			<name>vendor/RF_Certification</name>
-			<type>2</type>
-			<locationURI>PARENT-3-PROJECT_LOC/demo/vendor/RF_Certification</locationURI>
-		</link>
-		<link>
 			<name>vendor/RF_DEMO</name>
 			<type>2</type>
 			<locationURI>PARENT-3-PROJECT_LOC/demo/vendor/RF_DEMO</locationURI>
-		</link>
-		<link>
-			<name>vendor/RZ_DEMO</name>
-			<type>2</type>
-			<locationURI>PARENT-3-PROJECT_LOC/demo/vendor/RZ_DEMO</locationURI>
-		</link>
-		<link>
-			<name>vendor/SKE_Demo</name>
-			<type>2</type>
-			<locationURI>PARENT-3-PROJECT_LOC/demo/vendor/SKE_Demo/SKE_Demo_v1.1.9/SKE_Demo</locationURI>
 		</link>
 		<link>
 			<name>vendor/SPI_Demo</name>
@@ -235,15 +190,14 @@
 			<locationURI>PARENT-3-PROJECT_LOC/demo/vendor/common/common</locationURI>
 		</link>
 		<link>
+			<name>vendor/s7816_Demo</name>
+			<type>2</type>
+			<locationURI>PARENT-3-PROJECT_LOC/demo/vendor/s7816_Demo/s7816_V1.0</locationURI>
+		</link>
+		<link>
 			<name>vendor/common/calibration</name>
 			<type>2</type>
-			<locationURI>PARENT-3-PROJECT_LOC/demo/vendor/common/TL321X/calibration</locationURI>
+			<locationURI>PARENT-3-PROJECT_LOC/demo/vendor/common/b92/calibration</locationURI>
 		</link>
 	</linkedResources>
-	<variableList>
-		<variable>
-			<name>copy_PARENT</name>
-			<value>$%7BPARENT-2-PROJECT_LOC%7D/driver_src/tercel_FPGA/src/telink_b91m_driver_src</value>
-		</variable>
-	</variableList>
 </projectDescription>

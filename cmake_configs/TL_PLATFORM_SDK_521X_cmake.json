@@ -3652,7 +3652,7 @@
       ],
       "post_build": [
         "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl521x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}",
-        "${CMAKE_CURRENT_SOURCE_DIR}/tools/secure_boot_tool/secure_boot_tool.sh ${CMAKE_CURRENT_SOURCE_DIR}/tools/secure_boot_tool ${CMAKE_CURRENT_SOURCE_DIR}/tools/secure_boot_tool/config/TL521X/secure_boot_tool_cfg.ini ./${TARGET_NAME}.bin ./${TARGET_NAME}_run_desc.bin"
+        "${CMAKE_CURRENT_SOURCE_DIR}/tools/secure_boot_tool/secure_boot_tool.sh ${CMAKE_CURRENT_SOURCE_DIR}/tools/secure_boot_tool ${CMAKE_CURRENT_SOURCE_DIR}/tools/secure_boot_tool/config/tl521x/secure_boot_tool_cfg.ini ./${TARGET_NAME}.bin ./${TARGET_NAME}_run_desc.bin"
       ],
       "print_size": [
         "-t"
@@ -3993,7 +3993,6 @@
         "-DMCU_STARTUP_FLASH=1",
         "-DMCU_CORE_TL521X=1",
         "-mcpu=d25f",
-        "-mext-dsp",
         "-fomit-frame-pointer",
         "-fno-strict-aliasing",
         "-std=c99",
@@ -4014,7 +4013,6 @@
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common",
         "-mcpu=d25f",
-        "-mext-dsp",
         "-fomit-frame-pointer",
         "-fno-strict-aliasing",
         "-std=c99",
@@ -4028,7 +4026,6 @@
         "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl521x/link/flash_boot.link",
         "-nostartfiles",
         "-mcpu=d25f",
-        "-mext-dsp",
         "-fomit-frame-pointer",
         "-fno-strict-aliasing",
         "-std=c99",

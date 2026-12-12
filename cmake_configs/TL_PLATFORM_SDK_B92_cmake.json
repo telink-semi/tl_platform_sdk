@@ -11,39 +11,39 @@
       "toolchain": "RISC-V Cross GCC",
       "toolchainVersionName": "TL32 ELF MCULIB V5F GCC12.2",
       "directories": [
-        "chip/B92/boot",
-        "chip/B92/drivers/adc.c",
-        "chip/B92/drivers/aes.c",
-        "chip/B92/drivers/audio.c",
-        "chip/B92/drivers/clock.c",
-        "chip/B92/drivers/compatibility_pack",
-        "chip/B92/drivers/core.c",
-        "chip/B92/drivers/error_handler",
-        "chip/B92/drivers/exception.c",
-        "chip/B92/drivers/flash",
-        "chip/B92/drivers/flash.c",
-        "chip/B92/drivers/gpio.c",
-        "chip/B92/drivers/i2c.c",
-        "chip/B92/drivers/lib",
-        "chip/B92/drivers/lpc.c",
-        "chip/B92/drivers/mspi.c",
-        "chip/B92/drivers/plmt.c",
-        "chip/B92/drivers/pwm.c",
-        "chip/B92/drivers/qdec.c",
-        "chip/B92/drivers/reg_include",
-        "chip/B92/drivers/s7816.c",
-        "chip/B92/drivers/spi.c",
-        "chip/B92/drivers/stimer.c",
-        "chip/B92/drivers/timer.c",
-        "chip/B92/drivers/uart.c",
-        "chip/B92/drivers/usbhw.c",
-        "chip/B92/drivers/watchdog.c",
-        "chip/B92/link",
+        "chip/b92/boot",
+        "chip/b92/drivers/adc.c",
+        "chip/b92/drivers/aes.c",
+        "chip/b92/drivers/audio.c",
+        "chip/b92/drivers/clock.c",
+        "chip/b92/drivers/compatibility_pack",
+        "chip/b92/drivers/core.c",
+        "chip/b92/drivers/error_handler",
+        "chip/b92/drivers/exception.c",
+        "chip/b92/drivers/flash",
+        "chip/b92/drivers/flash.c",
+        "chip/b92/drivers/gpio.c",
+        "chip/b92/drivers/i2c.c",
+        "chip/b92/drivers/lib",
+        "chip/b92/drivers/lpc.c",
+        "chip/b92/drivers/mspi.c",
+        "chip/b92/drivers/plmt.c",
+        "chip/b92/drivers/pwm.c",
+        "chip/b92/drivers/qdec.c",
+        "chip/b92/drivers/reg_include",
+        "chip/b92/drivers/s7816.c",
+        "chip/b92/drivers/spi.c",
+        "chip/b92/drivers/stimer.c",
+        "chip/b92/drivers/timer.c",
+        "chip/b92/drivers/uart.c",
+        "chip/b92/drivers/usbhw.c",
+        "chip/b92/drivers/watchdog.c",
+        "chip/b92/link",
         "common",
         "demo/vendor/ADC_Demo/ADC_V1.0/ADC_Demo",
-        "demo/vendor/common/B92/calibration",
+        "demo/vendor/common/b92/calibration",
         "demo/vendor/common/common",
-        "tools/secure_boot_tool/config/B92/secure_boot_tool_cfg.ini"
+        "tools/secure_boot_tool/config/b92/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -85,8 +85,8 @@
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
         "-fuse-ld=bfd",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/B92/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/b92/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common"
       ],
@@ -94,8 +94,8 @@
       "c_compile_options": [
         "-DMCU_STARTUP_FLASH=1",
         "-DMCU_CORE_B92=1",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/B92/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/b92/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common",
         "-mcpu=d25f",
@@ -110,7 +110,7 @@
       "linker_script": "",
       "linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/link/flash_boot.link",
         "-nostartfiles",
         "-mcpu=d25f",
         "-mext-dsp",
@@ -123,7 +123,7 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/drivers/lib"
       ],
       "linker_libraries": [
         "driver"
@@ -131,7 +131,7 @@
       "cpp_linker_script": "",
       "cpp_linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/link/flash_boot.link",
         "-nostartfiles",
         "-mcpu=d25f",
         "-mext-dsp",
@@ -144,16 +144,16 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/drivers/lib"
       ],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B92/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/b92/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B92/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/b92/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -177,39 +177,39 @@
       "toolchain": "RISC-V Cross GCC",
       "toolchainVersionName": "TL32 ELF MCULIB V5F GCC12.2",
       "directories": [
-        "chip/B92/boot",
-        "chip/B92/drivers/adc.c",
-        "chip/B92/drivers/aes.c",
-        "chip/B92/drivers/audio.c",
-        "chip/B92/drivers/clock.c",
-        "chip/B92/drivers/compatibility_pack",
-        "chip/B92/drivers/core.c",
-        "chip/B92/drivers/error_handler",
-        "chip/B92/drivers/exception.c",
-        "chip/B92/drivers/flash",
-        "chip/B92/drivers/flash.c",
-        "chip/B92/drivers/gpio.c",
-        "chip/B92/drivers/i2c.c",
-        "chip/B92/drivers/lib",
-        "chip/B92/drivers/lpc.c",
-        "chip/B92/drivers/mspi.c",
-        "chip/B92/drivers/plmt.c",
-        "chip/B92/drivers/pwm.c",
-        "chip/B92/drivers/qdec.c",
-        "chip/B92/drivers/reg_include",
-        "chip/B92/drivers/s7816.c",
-        "chip/B92/drivers/spi.c",
-        "chip/B92/drivers/stimer.c",
-        "chip/B92/drivers/timer.c",
-        "chip/B92/drivers/uart.c",
-        "chip/B92/drivers/usbhw.c",
-        "chip/B92/drivers/watchdog.c",
-        "chip/B92/link",
+        "chip/b92/boot",
+        "chip/b92/drivers/adc.c",
+        "chip/b92/drivers/aes.c",
+        "chip/b92/drivers/audio.c",
+        "chip/b92/drivers/clock.c",
+        "chip/b92/drivers/compatibility_pack",
+        "chip/b92/drivers/core.c",
+        "chip/b92/drivers/error_handler",
+        "chip/b92/drivers/exception.c",
+        "chip/b92/drivers/flash",
+        "chip/b92/drivers/flash.c",
+        "chip/b92/drivers/gpio.c",
+        "chip/b92/drivers/i2c.c",
+        "chip/b92/drivers/lib",
+        "chip/b92/drivers/lpc.c",
+        "chip/b92/drivers/mspi.c",
+        "chip/b92/drivers/plmt.c",
+        "chip/b92/drivers/pwm.c",
+        "chip/b92/drivers/qdec.c",
+        "chip/b92/drivers/reg_include",
+        "chip/b92/drivers/s7816.c",
+        "chip/b92/drivers/spi.c",
+        "chip/b92/drivers/stimer.c",
+        "chip/b92/drivers/timer.c",
+        "chip/b92/drivers/uart.c",
+        "chip/b92/drivers/usbhw.c",
+        "chip/b92/drivers/watchdog.c",
+        "chip/b92/link",
         "common",
         "demo/vendor/AES_Demo",
-        "demo/vendor/common/B92/calibration",
+        "demo/vendor/common/b92/calibration",
         "demo/vendor/common/common",
-        "tools/secure_boot_tool/config/B92/secure_boot_tool_cfg.ini"
+        "tools/secure_boot_tool/config/b92/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -251,8 +251,8 @@
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
         "-fuse-ld=bfd",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/B92/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/b92/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common"
       ],
@@ -260,8 +260,8 @@
       "c_compile_options": [
         "-DMCU_STARTUP_FLASH=1",
         "-DMCU_CORE_B92=1",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/B92/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/b92/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common",
         "-mcpu=d25f",
@@ -276,7 +276,7 @@
       "linker_script": "",
       "linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/link/flash_boot.link",
         "-nostartfiles",
         "-mcpu=d25f",
         "-mext-dsp",
@@ -289,7 +289,7 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/drivers/lib"
       ],
       "linker_libraries": [
         "driver"
@@ -297,7 +297,7 @@
       "cpp_linker_script": "",
       "cpp_linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/link/flash_boot.link",
         "-nostartfiles",
         "-mcpu=d25f",
         "-mext-dsp",
@@ -310,16 +310,16 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/drivers/lib"
       ],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B92/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/b92/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B92/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/b92/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -343,39 +343,39 @@
       "toolchain": "RISC-V Cross GCC",
       "toolchainVersionName": "TL32 ELF MCULIB V5F GCC12.2",
       "directories": [
-        "chip/B92/boot",
-        "chip/B92/drivers/adc.c",
-        "chip/B92/drivers/aes.c",
-        "chip/B92/drivers/audio.c",
-        "chip/B92/drivers/clock.c",
-        "chip/B92/drivers/compatibility_pack",
-        "chip/B92/drivers/core.c",
-        "chip/B92/drivers/error_handler",
-        "chip/B92/drivers/exception.c",
-        "chip/B92/drivers/flash",
-        "chip/B92/drivers/flash.c",
-        "chip/B92/drivers/gpio.c",
-        "chip/B92/drivers/i2c.c",
-        "chip/B92/drivers/lib",
-        "chip/B92/drivers/lpc.c",
-        "chip/B92/drivers/mspi.c",
-        "chip/B92/drivers/plmt.c",
-        "chip/B92/drivers/pwm.c",
-        "chip/B92/drivers/qdec.c",
-        "chip/B92/drivers/reg_include",
-        "chip/B92/drivers/s7816.c",
-        "chip/B92/drivers/spi.c",
-        "chip/B92/drivers/stimer.c",
-        "chip/B92/drivers/timer.c",
-        "chip/B92/drivers/uart.c",
-        "chip/B92/drivers/usbhw.c",
-        "chip/B92/drivers/watchdog.c",
-        "chip/B92/link",
+        "chip/b92/boot",
+        "chip/b92/drivers/adc.c",
+        "chip/b92/drivers/aes.c",
+        "chip/b92/drivers/audio.c",
+        "chip/b92/drivers/clock.c",
+        "chip/b92/drivers/compatibility_pack",
+        "chip/b92/drivers/core.c",
+        "chip/b92/drivers/error_handler",
+        "chip/b92/drivers/exception.c",
+        "chip/b92/drivers/flash",
+        "chip/b92/drivers/flash.c",
+        "chip/b92/drivers/gpio.c",
+        "chip/b92/drivers/i2c.c",
+        "chip/b92/drivers/lib",
+        "chip/b92/drivers/lpc.c",
+        "chip/b92/drivers/mspi.c",
+        "chip/b92/drivers/plmt.c",
+        "chip/b92/drivers/pwm.c",
+        "chip/b92/drivers/qdec.c",
+        "chip/b92/drivers/reg_include",
+        "chip/b92/drivers/s7816.c",
+        "chip/b92/drivers/spi.c",
+        "chip/b92/drivers/stimer.c",
+        "chip/b92/drivers/timer.c",
+        "chip/b92/drivers/uart.c",
+        "chip/b92/drivers/usbhw.c",
+        "chip/b92/drivers/watchdog.c",
+        "chip/b92/link",
         "common",
         "demo/vendor/ALG_REG_Demo",
-        "demo/vendor/common/B92/calibration",
+        "demo/vendor/common/b92/calibration",
         "demo/vendor/common/common",
-        "tools/secure_boot_tool/config/B92/secure_boot_tool_cfg.ini"
+        "tools/secure_boot_tool/config/b92/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -417,8 +417,8 @@
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
         "-fuse-ld=bfd",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/B92/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/b92/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common"
       ],
@@ -426,8 +426,8 @@
       "c_compile_options": [
         "-DMCU_STARTUP_FLASH=1",
         "-DMCU_CORE_B92=1",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/B92/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/b92/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common",
         "-mcpu=d25f",
@@ -442,7 +442,7 @@
       "linker_script": "",
       "linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/link/flash_boot.link",
         "-nostartfiles",
         "-mcpu=d25f",
         "-mext-dsp",
@@ -455,7 +455,7 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/drivers/lib"
       ],
       "linker_libraries": [
         "driver"
@@ -463,7 +463,7 @@
       "cpp_linker_script": "",
       "cpp_linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/link/flash_boot.link",
         "-nostartfiles",
         "-mcpu=d25f",
         "-mext-dsp",
@@ -476,16 +476,16 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/drivers/lib"
       ],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B92/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/b92/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B92/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/b92/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -509,14 +509,14 @@
       "toolchain": "RISC-V Cross GCC",
       "toolchainVersionName": "TL32 ELF MCULIB V5F GCC12.2",
       "directories": [
-        "chip/B92/boot",
-        "chip/B92/drivers",
-        "chip/B92/link",
+        "chip/b92/boot",
+        "chip/b92/drivers",
+        "chip/b92/link",
         "common",
         "demo/vendor/AUDIO_Demo/AUDIO_V1.1/AUDIO_Demo",
-        "demo/vendor/common/B92/calibration",
+        "demo/vendor/common/b92/calibration",
         "demo/vendor/common/common",
-        "tools/secure_boot_tool/config/B92/secure_boot_tool_cfg.ini"
+        "tools/secure_boot_tool/config/b92/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -558,8 +558,8 @@
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
         "-fuse-ld=bfd",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/B92/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/b92/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common"
       ],
@@ -567,8 +567,8 @@
       "c_compile_options": [
         "-DMCU_STARTUP_FLASH=1",
         "-DMCU_CORE_B92=1",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/B92/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/b92/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common",
         "-mcpu=d25f",
@@ -583,7 +583,7 @@
       "linker_script": "",
       "linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/link/flash_boot.link",
         "-nostartfiles",
         "-mcpu=d25f",
         "-mext-dsp",
@@ -596,7 +596,7 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/drivers/lib"
       ],
       "linker_libraries": [
         "driver"
@@ -604,7 +604,7 @@
       "cpp_linker_script": "",
       "cpp_linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/link/flash_boot.link",
         "-nostartfiles",
         "-mcpu=d25f",
         "-mext-dsp",
@@ -617,16 +617,16 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/drivers/lib"
       ],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B92/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/b92/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B92/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/b92/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -650,39 +650,39 @@
       "toolchain": "RISC-V Cross GCC",
       "toolchainVersionName": "TL32 ELF MCULIB V5F GCC12.2",
       "directories": [
-        "chip/B92/boot",
-        "chip/B92/drivers/adc.c",
-        "chip/B92/drivers/aes.c",
-        "chip/B92/drivers/audio.c",
-        "chip/B92/drivers/clock.c",
-        "chip/B92/drivers/compatibility_pack",
-        "chip/B92/drivers/core.c",
-        "chip/B92/drivers/error_handler",
-        "chip/B92/drivers/exception.c",
-        "chip/B92/drivers/flash",
-        "chip/B92/drivers/flash.c",
-        "chip/B92/drivers/gpio.c",
-        "chip/B92/drivers/i2c.c",
-        "chip/B92/drivers/lib",
-        "chip/B92/drivers/lpc.c",
-        "chip/B92/drivers/mspi.c",
-        "chip/B92/drivers/plmt.c",
-        "chip/B92/drivers/pwm.c",
-        "chip/B92/drivers/qdec.c",
-        "chip/B92/drivers/reg_include",
-        "chip/B92/drivers/s7816.c",
-        "chip/B92/drivers/spi.c",
-        "chip/B92/drivers/stimer.c",
-        "chip/B92/drivers/timer.c",
-        "chip/B92/drivers/uart.c",
-        "chip/B92/drivers/usbhw.c",
-        "chip/B92/drivers/watchdog.c",
-        "chip/B92/link",
+        "chip/b92/boot",
+        "chip/b92/drivers/adc.c",
+        "chip/b92/drivers/aes.c",
+        "chip/b92/drivers/audio.c",
+        "chip/b92/drivers/clock.c",
+        "chip/b92/drivers/compatibility_pack",
+        "chip/b92/drivers/core.c",
+        "chip/b92/drivers/error_handler",
+        "chip/b92/drivers/exception.c",
+        "chip/b92/drivers/flash",
+        "chip/b92/drivers/flash.c",
+        "chip/b92/drivers/gpio.c",
+        "chip/b92/drivers/i2c.c",
+        "chip/b92/drivers/lib",
+        "chip/b92/drivers/lpc.c",
+        "chip/b92/drivers/mspi.c",
+        "chip/b92/drivers/plmt.c",
+        "chip/b92/drivers/pwm.c",
+        "chip/b92/drivers/qdec.c",
+        "chip/b92/drivers/reg_include",
+        "chip/b92/drivers/s7816.c",
+        "chip/b92/drivers/spi.c",
+        "chip/b92/drivers/stimer.c",
+        "chip/b92/drivers/timer.c",
+        "chip/b92/drivers/uart.c",
+        "chip/b92/drivers/usbhw.c",
+        "chip/b92/drivers/watchdog.c",
+        "chip/b92/link",
         "common",
         "demo/vendor/Debug_Demo",
-        "demo/vendor/common/B92/calibration",
+        "demo/vendor/common/b92/calibration",
         "demo/vendor/common/common",
-        "tools/secure_boot_tool/config/B92/secure_boot_tool_cfg.ini"
+        "tools/secure_boot_tool/config/b92/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -724,8 +724,8 @@
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
         "-fuse-ld=bfd",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/B92/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/b92/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common"
       ],
@@ -733,8 +733,8 @@
       "c_compile_options": [
         "-DMCU_STARTUP_FLASH=1",
         "-DMCU_CORE_B92=1",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/B92/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/b92/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common",
         "-mcpu=d25f",
@@ -749,7 +749,7 @@
       "linker_script": "",
       "linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/link/flash_boot.link",
         "-nostartfiles",
         "-mcpu=d25f",
         "-mext-dsp",
@@ -762,7 +762,7 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/drivers/lib"
       ],
       "linker_libraries": [
         "driver"
@@ -770,7 +770,7 @@
       "cpp_linker_script": "",
       "cpp_linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/link/flash_boot.link",
         "-nostartfiles",
         "-mcpu=d25f",
         "-mext-dsp",
@@ -783,16 +783,16 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/drivers/lib"
       ],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B92/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/b92/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B92/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/b92/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -816,39 +816,39 @@
       "toolchain": "RISC-V Cross GCC",
       "toolchainVersionName": "TL32 ELF MCULIB V5F GCC12.2",
       "directories": [
-        "chip/B92/boot",
-        "chip/B92/drivers/adc.c",
-        "chip/B92/drivers/aes.c",
-        "chip/B92/drivers/audio.c",
-        "chip/B92/drivers/clock.c",
-        "chip/B92/drivers/compatibility_pack",
-        "chip/B92/drivers/core.c",
-        "chip/B92/drivers/error_handler",
-        "chip/B92/drivers/exception.c",
-        "chip/B92/drivers/flash",
-        "chip/B92/drivers/flash.c",
-        "chip/B92/drivers/gpio.c",
-        "chip/B92/drivers/i2c.c",
-        "chip/B92/drivers/lib",
-        "chip/B92/drivers/lpc.c",
-        "chip/B92/drivers/mspi.c",
-        "chip/B92/drivers/plmt.c",
-        "chip/B92/drivers/pwm.c",
-        "chip/B92/drivers/qdec.c",
-        "chip/B92/drivers/reg_include",
-        "chip/B92/drivers/s7816.c",
-        "chip/B92/drivers/spi.c",
-        "chip/B92/drivers/stimer.c",
-        "chip/B92/drivers/timer.c",
-        "chip/B92/drivers/uart.c",
-        "chip/B92/drivers/usbhw.c",
-        "chip/B92/drivers/watchdog.c",
-        "chip/B92/link",
+        "chip/b92/boot",
+        "chip/b92/drivers/adc.c",
+        "chip/b92/drivers/aes.c",
+        "chip/b92/drivers/audio.c",
+        "chip/b92/drivers/clock.c",
+        "chip/b92/drivers/compatibility_pack",
+        "chip/b92/drivers/core.c",
+        "chip/b92/drivers/error_handler",
+        "chip/b92/drivers/exception.c",
+        "chip/b92/drivers/flash",
+        "chip/b92/drivers/flash.c",
+        "chip/b92/drivers/gpio.c",
+        "chip/b92/drivers/i2c.c",
+        "chip/b92/drivers/lib",
+        "chip/b92/drivers/lpc.c",
+        "chip/b92/drivers/mspi.c",
+        "chip/b92/drivers/plmt.c",
+        "chip/b92/drivers/pwm.c",
+        "chip/b92/drivers/qdec.c",
+        "chip/b92/drivers/reg_include",
+        "chip/b92/drivers/s7816.c",
+        "chip/b92/drivers/spi.c",
+        "chip/b92/drivers/stimer.c",
+        "chip/b92/drivers/timer.c",
+        "chip/b92/drivers/uart.c",
+        "chip/b92/drivers/usbhw.c",
+        "chip/b92/drivers/watchdog.c",
+        "chip/b92/link",
         "common",
         "demo/vendor/Display_Demo",
-        "demo/vendor/common/B92/calibration",
+        "demo/vendor/common/b92/calibration",
         "demo/vendor/common/common",
-        "tools/secure_boot_tool/config/B92/secure_boot_tool_cfg.ini"
+        "tools/secure_boot_tool/config/b92/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -890,8 +890,8 @@
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
         "-fuse-ld=bfd",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/B92/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/b92/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common"
       ],
@@ -899,8 +899,8 @@
       "c_compile_options": [
         "-DMCU_STARTUP_FLASH=1",
         "-DMCU_CORE_B92=1",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/B92/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/b92/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common",
         "-mcpu=d25f",
@@ -915,7 +915,7 @@
       "linker_script": "",
       "linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/link/flash_boot.link",
         "-nostartfiles",
         "-mcpu=d25f",
         "-mext-dsp",
@@ -928,7 +928,7 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/drivers/lib"
       ],
       "linker_libraries": [
         "driver"
@@ -936,7 +936,7 @@
       "cpp_linker_script": "",
       "cpp_linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/link/flash_boot.link",
         "-nostartfiles",
         "-mcpu=d25f",
         "-mext-dsp",
@@ -949,16 +949,16 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/drivers/lib"
       ],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B92/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/b92/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B92/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/b92/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -982,39 +982,39 @@
       "toolchain": "RISC-V Cross GCC",
       "toolchainVersionName": "TL32 ELF MCULIB V5F GCC12.2",
       "directories": [
-        "chip/B92/boot",
-        "chip/B92/drivers/adc.c",
-        "chip/B92/drivers/aes.c",
-        "chip/B92/drivers/audio.c",
-        "chip/B92/drivers/clock.c",
-        "chip/B92/drivers/compatibility_pack",
-        "chip/B92/drivers/core.c",
-        "chip/B92/drivers/error_handler",
-        "chip/B92/drivers/exception.c",
-        "chip/B92/drivers/flash",
-        "chip/B92/drivers/flash.c",
-        "chip/B92/drivers/gpio.c",
-        "chip/B92/drivers/i2c.c",
-        "chip/B92/drivers/lib",
-        "chip/B92/drivers/lpc.c",
-        "chip/B92/drivers/mspi.c",
-        "chip/B92/drivers/plmt.c",
-        "chip/B92/drivers/pwm.c",
-        "chip/B92/drivers/qdec.c",
-        "chip/B92/drivers/reg_include",
-        "chip/B92/drivers/s7816.c",
-        "chip/B92/drivers/spi.c",
-        "chip/B92/drivers/stimer.c",
-        "chip/B92/drivers/timer.c",
-        "chip/B92/drivers/uart.c",
-        "chip/B92/drivers/usbhw.c",
-        "chip/B92/drivers/watchdog.c",
-        "chip/B92/link",
+        "chip/b92/boot",
+        "chip/b92/drivers/adc.c",
+        "chip/b92/drivers/aes.c",
+        "chip/b92/drivers/audio.c",
+        "chip/b92/drivers/clock.c",
+        "chip/b92/drivers/compatibility_pack",
+        "chip/b92/drivers/core.c",
+        "chip/b92/drivers/error_handler",
+        "chip/b92/drivers/exception.c",
+        "chip/b92/drivers/flash",
+        "chip/b92/drivers/flash.c",
+        "chip/b92/drivers/gpio.c",
+        "chip/b92/drivers/i2c.c",
+        "chip/b92/drivers/lib",
+        "chip/b92/drivers/lpc.c",
+        "chip/b92/drivers/mspi.c",
+        "chip/b92/drivers/plmt.c",
+        "chip/b92/drivers/pwm.c",
+        "chip/b92/drivers/qdec.c",
+        "chip/b92/drivers/reg_include",
+        "chip/b92/drivers/s7816.c",
+        "chip/b92/drivers/spi.c",
+        "chip/b92/drivers/stimer.c",
+        "chip/b92/drivers/timer.c",
+        "chip/b92/drivers/uart.c",
+        "chip/b92/drivers/usbhw.c",
+        "chip/b92/drivers/watchdog.c",
+        "chip/b92/link",
         "common",
         "demo/vendor/DUT_Demo",
-        "demo/vendor/common/B92/calibration",
+        "demo/vendor/common/b92/calibration",
         "demo/vendor/common/common",
-        "tools/secure_boot_tool/config/B92/secure_boot_tool_cfg.ini"
+        "tools/secure_boot_tool/config/b92/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -1057,8 +1057,8 @@
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
         "-fuse-ld=bfd",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/B92/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/b92/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common"
       ],
@@ -1067,8 +1067,8 @@
         "-DMCU_STARTUP_RAM=1",
         "-DDP_THROUGH_SWIRE_DIS=0",
         "-DMCU_CORE_B92=1",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/B92/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/b92/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common",
         "-mcpu=d25f",
@@ -1083,7 +1083,7 @@
       "linker_script": "",
       "linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/link/ram_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/link/ram_boot.link",
         "-nostartfiles",
         "-mcpu=d25f",
         "-mext-dsp",
@@ -1096,7 +1096,7 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/drivers/lib"
       ],
       "linker_libraries": [
         "driver"
@@ -1104,7 +1104,7 @@
       "cpp_linker_script": "",
       "cpp_linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/link/flash_boot.link",
         "-mcpu=d25f",
         "-mext-dsp",
         "-fomit-frame-pointer",
@@ -1120,10 +1120,10 @@
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B92/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/b92/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B92/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/b92/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -1147,39 +1147,39 @@
       "toolchain": "RISC-V Cross GCC",
       "toolchainVersionName": "TL32 ELF MCULIB V5F GCC12.2",
       "directories": [
-        "chip/B92/boot",
-        "chip/B92/drivers/adc.c",
-        "chip/B92/drivers/aes.c",
-        "chip/B92/drivers/audio.c",
-        "chip/B92/drivers/clock.c",
-        "chip/B92/drivers/compatibility_pack",
-        "chip/B92/drivers/core.c",
-        "chip/B92/drivers/error_handler",
-        "chip/B92/drivers/exception.c",
-        "chip/B92/drivers/flash",
-        "chip/B92/drivers/flash.c",
-        "chip/B92/drivers/gpio.c",
-        "chip/B92/drivers/i2c.c",
-        "chip/B92/drivers/lib",
-        "chip/B92/drivers/lpc.c",
-        "chip/B92/drivers/mspi.c",
-        "chip/B92/drivers/plmt.c",
-        "chip/B92/drivers/pwm.c",
-        "chip/B92/drivers/qdec.c",
-        "chip/B92/drivers/reg_include",
-        "chip/B92/drivers/s7816.c",
-        "chip/B92/drivers/spi.c",
-        "chip/B92/drivers/stimer.c",
-        "chip/B92/drivers/timer.c",
-        "chip/B92/drivers/uart.c",
-        "chip/B92/drivers/usbhw.c",
-        "chip/B92/drivers/watchdog.c",
-        "chip/B92/link",
+        "chip/b92/boot",
+        "chip/b92/drivers/adc.c",
+        "chip/b92/drivers/aes.c",
+        "chip/b92/drivers/audio.c",
+        "chip/b92/drivers/clock.c",
+        "chip/b92/drivers/compatibility_pack",
+        "chip/b92/drivers/core.c",
+        "chip/b92/drivers/error_handler",
+        "chip/b92/drivers/exception.c",
+        "chip/b92/drivers/flash",
+        "chip/b92/drivers/flash.c",
+        "chip/b92/drivers/gpio.c",
+        "chip/b92/drivers/i2c.c",
+        "chip/b92/drivers/lib",
+        "chip/b92/drivers/lpc.c",
+        "chip/b92/drivers/mspi.c",
+        "chip/b92/drivers/plmt.c",
+        "chip/b92/drivers/pwm.c",
+        "chip/b92/drivers/qdec.c",
+        "chip/b92/drivers/reg_include",
+        "chip/b92/drivers/s7816.c",
+        "chip/b92/drivers/spi.c",
+        "chip/b92/drivers/stimer.c",
+        "chip/b92/drivers/timer.c",
+        "chip/b92/drivers/uart.c",
+        "chip/b92/drivers/usbhw.c",
+        "chip/b92/drivers/watchdog.c",
+        "chip/b92/link",
         "common",
         "demo/vendor/EMI_BQB_Demo",
-        "demo/vendor/common/B92/calibration",
+        "demo/vendor/common/b92/calibration",
         "demo/vendor/common/common",
-        "tools/secure_boot_tool/config/B92/secure_boot_tool_cfg.ini"
+        "tools/secure_boot_tool/config/b92/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -1221,8 +1221,8 @@
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
         "-fuse-ld=bfd",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/B92/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/b92/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common"
       ],
@@ -1230,8 +1230,8 @@
       "c_compile_options": [
         "-DMCU_STARTUP_FLASH=1",
         "-DMCU_CORE_B92=1",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/B92/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/b92/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common",
         "-mcpu=d25f",
@@ -1246,7 +1246,7 @@
       "linker_script": "",
       "linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/link/flash_boot.link",
         "-nostartfiles",
         "-mcpu=d25f",
         "-mext-dsp",
@@ -1259,7 +1259,7 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/drivers/lib"
       ],
       "linker_libraries": [
         "driver"
@@ -1267,7 +1267,7 @@
       "cpp_linker_script": "",
       "cpp_linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/link/flash_boot.link",
         "-nostartfiles",
         "-mcpu=d25f",
         "-mext-dsp",
@@ -1280,16 +1280,16 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/drivers/lib"
       ],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B92/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/b92/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B92/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/b92/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -1313,39 +1313,39 @@
       "toolchain": "RISC-V Cross GCC",
       "toolchainVersionName": "TL32 ELF MCULIB V5F GCC12.2",
       "directories": [
-        "chip/B92/boot",
-        "chip/B92/drivers/adc.c",
-        "chip/B92/drivers/aes.c",
-        "chip/B92/drivers/audio.c",
-        "chip/B92/drivers/clock.c",
-        "chip/B92/drivers/compatibility_pack",
-        "chip/B92/drivers/core.c",
-        "chip/B92/drivers/error_handler",
-        "chip/B92/drivers/exception.c",
-        "chip/B92/drivers/flash",
-        "chip/B92/drivers/flash.c",
-        "chip/B92/drivers/gpio.c",
-        "chip/B92/drivers/i2c.c",
-        "chip/B92/drivers/lib",
-        "chip/B92/drivers/lpc.c",
-        "chip/B92/drivers/mspi.c",
-        "chip/B92/drivers/plmt.c",
-        "chip/B92/drivers/pwm.c",
-        "chip/B92/drivers/qdec.c",
-        "chip/B92/drivers/reg_include",
-        "chip/B92/drivers/s7816.c",
-        "chip/B92/drivers/spi.c",
-        "chip/B92/drivers/stimer.c",
-        "chip/B92/drivers/timer.c",
-        "chip/B92/drivers/uart.c",
-        "chip/B92/drivers/usbhw.c",
-        "chip/B92/drivers/watchdog.c",
-        "chip/B92/link",
+        "chip/b92/boot",
+        "chip/b92/drivers/adc.c",
+        "chip/b92/drivers/aes.c",
+        "chip/b92/drivers/audio.c",
+        "chip/b92/drivers/clock.c",
+        "chip/b92/drivers/compatibility_pack",
+        "chip/b92/drivers/core.c",
+        "chip/b92/drivers/error_handler",
+        "chip/b92/drivers/exception.c",
+        "chip/b92/drivers/flash",
+        "chip/b92/drivers/flash.c",
+        "chip/b92/drivers/gpio.c",
+        "chip/b92/drivers/i2c.c",
+        "chip/b92/drivers/lib",
+        "chip/b92/drivers/lpc.c",
+        "chip/b92/drivers/mspi.c",
+        "chip/b92/drivers/plmt.c",
+        "chip/b92/drivers/pwm.c",
+        "chip/b92/drivers/qdec.c",
+        "chip/b92/drivers/reg_include",
+        "chip/b92/drivers/s7816.c",
+        "chip/b92/drivers/spi.c",
+        "chip/b92/drivers/stimer.c",
+        "chip/b92/drivers/timer.c",
+        "chip/b92/drivers/uart.c",
+        "chip/b92/drivers/usbhw.c",
+        "chip/b92/drivers/watchdog.c",
+        "chip/b92/link",
         "common",
         "demo/vendor/Flash_Demo",
-        "demo/vendor/common/B92/calibration",
+        "demo/vendor/common/b92/calibration",
         "demo/vendor/common/common",
-        "tools/secure_boot_tool/config/B92/secure_boot_tool_cfg.ini"
+        "tools/secure_boot_tool/config/b92/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -1387,8 +1387,8 @@
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
         "-fuse-ld=bfd",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/B92/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/b92/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common"
       ],
@@ -1396,8 +1396,8 @@
       "c_compile_options": [
         "-DMCU_STARTUP_FLASH=1",
         "-DMCU_CORE_B92=1",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/B92/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/b92/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common",
         "-mcpu=d25f",
@@ -1412,7 +1412,7 @@
       "linker_script": "",
       "linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/link/flash_boot.link",
         "-nostartfiles",
         "-mcpu=d25f",
         "-mext-dsp",
@@ -1425,7 +1425,7 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/drivers/lib"
       ],
       "linker_libraries": [
         "driver"
@@ -1433,7 +1433,7 @@
       "cpp_linker_script": "",
       "cpp_linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/link/flash_boot.link",
         "-nostartfiles",
         "-mcpu=d25f",
         "-mext-dsp",
@@ -1446,16 +1446,16 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/drivers/lib"
       ],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B92/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/b92/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B92/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/b92/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -1479,39 +1479,39 @@
       "toolchain": "RISC-V Cross GCC",
       "toolchainVersionName": "TL32 ELF MCULIB V5F GCC12.2",
       "directories": [
-        "chip/B92/boot",
-        "chip/B92/drivers/adc.c",
-        "chip/B92/drivers/aes.c",
-        "chip/B92/drivers/audio.c",
-        "chip/B92/drivers/clock.c",
-        "chip/B92/drivers/compatibility_pack",
-        "chip/B92/drivers/core.c",
-        "chip/B92/drivers/error_handler",
-        "chip/B92/drivers/exception.c",
-        "chip/B92/drivers/flash",
-        "chip/B92/drivers/flash.c",
-        "chip/B92/drivers/gpio.c",
-        "chip/B92/drivers/i2c.c",
-        "chip/B92/drivers/lib",
-        "chip/B92/drivers/lpc.c",
-        "chip/B92/drivers/mspi.c",
-        "chip/B92/drivers/plmt.c",
-        "chip/B92/drivers/pwm.c",
-        "chip/B92/drivers/qdec.c",
-        "chip/B92/drivers/reg_include",
-        "chip/B92/drivers/s7816.c",
-        "chip/B92/drivers/spi.c",
-        "chip/B92/drivers/stimer.c",
-        "chip/B92/drivers/timer.c",
-        "chip/B92/drivers/uart.c",
-        "chip/B92/drivers/usbhw.c",
-        "chip/B92/drivers/watchdog.c",
-        "chip/B92/link",
+        "chip/b92/boot",
+        "chip/b92/drivers/adc.c",
+        "chip/b92/drivers/aes.c",
+        "chip/b92/drivers/audio.c",
+        "chip/b92/drivers/clock.c",
+        "chip/b92/drivers/compatibility_pack",
+        "chip/b92/drivers/core.c",
+        "chip/b92/drivers/error_handler",
+        "chip/b92/drivers/exception.c",
+        "chip/b92/drivers/flash",
+        "chip/b92/drivers/flash.c",
+        "chip/b92/drivers/gpio.c",
+        "chip/b92/drivers/i2c.c",
+        "chip/b92/drivers/lib",
+        "chip/b92/drivers/lpc.c",
+        "chip/b92/drivers/mspi.c",
+        "chip/b92/drivers/plmt.c",
+        "chip/b92/drivers/pwm.c",
+        "chip/b92/drivers/qdec.c",
+        "chip/b92/drivers/reg_include",
+        "chip/b92/drivers/s7816.c",
+        "chip/b92/drivers/spi.c",
+        "chip/b92/drivers/stimer.c",
+        "chip/b92/drivers/timer.c",
+        "chip/b92/drivers/uart.c",
+        "chip/b92/drivers/usbhw.c",
+        "chip/b92/drivers/watchdog.c",
+        "chip/b92/link",
         "common",
         "demo/vendor/GPIO_Demo",
-        "demo/vendor/common/B92/calibration",
+        "demo/vendor/common/b92/calibration",
         "demo/vendor/common/common",
-        "tools/secure_boot_tool/config/B92/secure_boot_tool_cfg.ini"
+        "tools/secure_boot_tool/config/b92/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -1553,8 +1553,8 @@
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
         "-fuse-ld=bfd",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/B92/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/b92/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common"
       ],
@@ -1562,8 +1562,8 @@
       "c_compile_options": [
         "-DMCU_STARTUP_FLASH=1",
         "-DMCU_CORE_B92=1",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/B92/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/b92/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common",
         "-mcpu=d25f",
@@ -1578,7 +1578,7 @@
       "linker_script": "",
       "linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/link/flash_boot.link",
         "-nostartfiles",
         "-mcpu=d25f",
         "-mext-dsp",
@@ -1591,7 +1591,7 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/drivers/lib"
       ],
       "linker_libraries": [
         "driver"
@@ -1599,7 +1599,7 @@
       "cpp_linker_script": "",
       "cpp_linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/link/flash_boot.link",
         "-nostartfiles",
         "-mcpu=d25f",
         "-mext-dsp",
@@ -1612,16 +1612,16 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/drivers/lib"
       ],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B92/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/b92/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B92/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/b92/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -1645,39 +1645,39 @@
       "toolchain": "RISC-V Cross GCC",
       "toolchainVersionName": "TL32 ELF MCULIB V5F GCC12.2",
       "directories": [
-        "chip/B92/boot",
-        "chip/B92/drivers/adc.c",
-        "chip/B92/drivers/aes.c",
-        "chip/B92/drivers/audio.c",
-        "chip/B92/drivers/clock.c",
-        "chip/B92/drivers/compatibility_pack",
-        "chip/B92/drivers/core.c",
-        "chip/B92/drivers/error_handler",
-        "chip/B92/drivers/exception.c",
-        "chip/B92/drivers/flash",
-        "chip/B92/drivers/flash.c",
-        "chip/B92/drivers/gpio.c",
-        "chip/B92/drivers/i2c.c",
-        "chip/B92/drivers/lib",
-        "chip/B92/drivers/lpc.c",
-        "chip/B92/drivers/mspi.c",
-        "chip/B92/drivers/plmt.c",
-        "chip/B92/drivers/pwm.c",
-        "chip/B92/drivers/qdec.c",
-        "chip/B92/drivers/reg_include",
-        "chip/B92/drivers/s7816.c",
-        "chip/B92/drivers/spi.c",
-        "chip/B92/drivers/stimer.c",
-        "chip/B92/drivers/timer.c",
-        "chip/B92/drivers/uart.c",
-        "chip/B92/drivers/usbhw.c",
-        "chip/B92/drivers/watchdog.c",
-        "chip/B92/link",
+        "chip/b92/boot",
+        "chip/b92/drivers/adc.c",
+        "chip/b92/drivers/aes.c",
+        "chip/b92/drivers/audio.c",
+        "chip/b92/drivers/clock.c",
+        "chip/b92/drivers/compatibility_pack",
+        "chip/b92/drivers/core.c",
+        "chip/b92/drivers/error_handler",
+        "chip/b92/drivers/exception.c",
+        "chip/b92/drivers/flash",
+        "chip/b92/drivers/flash.c",
+        "chip/b92/drivers/gpio.c",
+        "chip/b92/drivers/i2c.c",
+        "chip/b92/drivers/lib",
+        "chip/b92/drivers/lpc.c",
+        "chip/b92/drivers/mspi.c",
+        "chip/b92/drivers/plmt.c",
+        "chip/b92/drivers/pwm.c",
+        "chip/b92/drivers/qdec.c",
+        "chip/b92/drivers/reg_include",
+        "chip/b92/drivers/s7816.c",
+        "chip/b92/drivers/spi.c",
+        "chip/b92/drivers/stimer.c",
+        "chip/b92/drivers/timer.c",
+        "chip/b92/drivers/uart.c",
+        "chip/b92/drivers/usbhw.c",
+        "chip/b92/drivers/watchdog.c",
+        "chip/b92/link",
         "common",
         "demo/vendor/I2C_Demo/I2C_V1.0",
-        "demo/vendor/common/B92/calibration",
+        "demo/vendor/common/b92/calibration",
         "demo/vendor/common/common",
-        "tools/secure_boot_tool/config/B92/secure_boot_tool_cfg.ini"
+        "tools/secure_boot_tool/config/b92/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -1719,8 +1719,8 @@
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
         "-fuse-ld=bfd",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/B92/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/b92/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common"
       ],
@@ -1728,8 +1728,8 @@
       "c_compile_options": [
         "-DMCU_STARTUP_FLASH=1",
         "-DMCU_CORE_B92=1",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/B92/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/b92/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common",
         "-mcpu=d25f",
@@ -1744,7 +1744,7 @@
       "linker_script": "",
       "linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/link/flash_boot.link",
         "-nostartfiles",
         "-mcpu=d25f",
         "-mext-dsp",
@@ -1757,7 +1757,7 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/drivers/lib"
       ],
       "linker_libraries": [
         "driver"
@@ -1765,7 +1765,7 @@
       "cpp_linker_script": "",
       "cpp_linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/link/flash_boot.link",
         "-mcpu=d25f",
         "-mext-dsp",
         "-fomit-frame-pointer",
@@ -1781,10 +1781,10 @@
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B92/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/b92/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B92/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/b92/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -1808,39 +1808,39 @@
       "toolchain": "RISC-V Cross GCC",
       "toolchainVersionName": "TL32 ELF MCULIB V5F GCC12.2",
       "directories": [
-        "chip/B92/boot",
-        "chip/B92/drivers/adc.c",
-        "chip/B92/drivers/aes.c",
-        "chip/B92/drivers/audio.c",
-        "chip/B92/drivers/clock.c",
-        "chip/B92/drivers/compatibility_pack",
-        "chip/B92/drivers/core.c",
-        "chip/B92/drivers/error_handler",
-        "chip/B92/drivers/exception.c",
-        "chip/B92/drivers/flash",
-        "chip/B92/drivers/flash.c",
-        "chip/B92/drivers/gpio.c",
-        "chip/B92/drivers/i2c.c",
-        "chip/B92/drivers/lib",
-        "chip/B92/drivers/lpc.c",
-        "chip/B92/drivers/mspi.c",
-        "chip/B92/drivers/plmt.c",
-        "chip/B92/drivers/pwm.c",
-        "chip/B92/drivers/qdec.c",
-        "chip/B92/drivers/reg_include",
-        "chip/B92/drivers/s7816.c",
-        "chip/B92/drivers/spi.c",
-        "chip/B92/drivers/stimer.c",
-        "chip/B92/drivers/timer.c",
-        "chip/B92/drivers/uart.c",
-        "chip/B92/drivers/usbhw.c",
-        "chip/B92/drivers/watchdog.c",
-        "chip/B92/link",
+        "chip/b92/boot",
+        "chip/b92/drivers/adc.c",
+        "chip/b92/drivers/aes.c",
+        "chip/b92/drivers/audio.c",
+        "chip/b92/drivers/clock.c",
+        "chip/b92/drivers/compatibility_pack",
+        "chip/b92/drivers/core.c",
+        "chip/b92/drivers/error_handler",
+        "chip/b92/drivers/exception.c",
+        "chip/b92/drivers/flash",
+        "chip/b92/drivers/flash.c",
+        "chip/b92/drivers/gpio.c",
+        "chip/b92/drivers/i2c.c",
+        "chip/b92/drivers/lib",
+        "chip/b92/drivers/lpc.c",
+        "chip/b92/drivers/mspi.c",
+        "chip/b92/drivers/plmt.c",
+        "chip/b92/drivers/pwm.c",
+        "chip/b92/drivers/qdec.c",
+        "chip/b92/drivers/reg_include",
+        "chip/b92/drivers/s7816.c",
+        "chip/b92/drivers/spi.c",
+        "chip/b92/drivers/stimer.c",
+        "chip/b92/drivers/timer.c",
+        "chip/b92/drivers/uart.c",
+        "chip/b92/drivers/usbhw.c",
+        "chip/b92/drivers/watchdog.c",
+        "chip/b92/link",
         "common",
         "demo/vendor/LPC_Demo",
-        "demo/vendor/common/B92/calibration",
+        "demo/vendor/common/b92/calibration",
         "demo/vendor/common/common",
-        "tools/secure_boot_tool/config/B92/secure_boot_tool_cfg.ini"
+        "tools/secure_boot_tool/config/b92/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -1882,8 +1882,8 @@
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
         "-fuse-ld=bfd",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/B92/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/b92/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common"
       ],
@@ -1891,8 +1891,8 @@
       "c_compile_options": [
         "-DMCU_STARTUP_FLASH=1",
         "-DMCU_CORE_B92=1",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/B92/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/b92/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common",
         "-mcpu=d25f",
@@ -1907,7 +1907,7 @@
       "linker_script": "",
       "linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/link/flash_boot.link",
         "-nostartfiles",
         "-mcpu=d25f",
         "-mext-dsp",
@@ -1920,7 +1920,7 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/drivers/lib"
       ],
       "linker_libraries": [
         "driver"
@@ -1928,7 +1928,7 @@
       "cpp_linker_script": "",
       "cpp_linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/link/flash_boot.link",
         "-nostartfiles",
         "-mcpu=d25f",
         "-mext-dsp",
@@ -1941,16 +1941,16 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/drivers/lib"
       ],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B92/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/b92/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B92/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/b92/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -1974,39 +1974,39 @@
       "toolchain": "RISC-V Cross GCC",
       "toolchainVersionName": "TL32 ELF MCULIB V5F GCC12.2",
       "directories": [
-        "chip/B92/boot",
-        "chip/B92/drivers/adc.c",
-        "chip/B92/drivers/aes.c",
-        "chip/B92/drivers/audio.c",
-        "chip/B92/drivers/clock.c",
-        "chip/B92/drivers/compatibility_pack",
-        "chip/B92/drivers/core.c",
-        "chip/B92/drivers/error_handler",
-        "chip/B92/drivers/exception.c",
-        "chip/B92/drivers/flash",
-        "chip/B92/drivers/flash.c",
-        "chip/B92/drivers/gpio.c",
-        "chip/B92/drivers/i2c.c",
-        "chip/B92/drivers/lib",
-        "chip/B92/drivers/lpc.c",
-        "chip/B92/drivers/mspi.c",
-        "chip/B92/drivers/plmt.c",
-        "chip/B92/drivers/pwm.c",
-        "chip/B92/drivers/qdec.c",
-        "chip/B92/drivers/reg_include",
-        "chip/B92/drivers/s7816.c",
-        "chip/B92/drivers/spi.c",
-        "chip/B92/drivers/stimer.c",
-        "chip/B92/drivers/timer.c",
-        "chip/B92/drivers/uart.c",
-        "chip/B92/drivers/usbhw.c",
-        "chip/B92/drivers/watchdog.c",
-        "chip/B92/link",
+        "chip/b92/boot",
+        "chip/b92/drivers/adc.c",
+        "chip/b92/drivers/aes.c",
+        "chip/b92/drivers/audio.c",
+        "chip/b92/drivers/clock.c",
+        "chip/b92/drivers/compatibility_pack",
+        "chip/b92/drivers/core.c",
+        "chip/b92/drivers/error_handler",
+        "chip/b92/drivers/exception.c",
+        "chip/b92/drivers/flash",
+        "chip/b92/drivers/flash.c",
+        "chip/b92/drivers/gpio.c",
+        "chip/b92/drivers/i2c.c",
+        "chip/b92/drivers/lib",
+        "chip/b92/drivers/lpc.c",
+        "chip/b92/drivers/mspi.c",
+        "chip/b92/drivers/plmt.c",
+        "chip/b92/drivers/pwm.c",
+        "chip/b92/drivers/qdec.c",
+        "chip/b92/drivers/reg_include",
+        "chip/b92/drivers/s7816.c",
+        "chip/b92/drivers/spi.c",
+        "chip/b92/drivers/stimer.c",
+        "chip/b92/drivers/timer.c",
+        "chip/b92/drivers/uart.c",
+        "chip/b92/drivers/usbhw.c",
+        "chip/b92/drivers/watchdog.c",
+        "chip/b92/link",
         "common",
         "demo/vendor/PKE_Demo/B91_B92_PKE_Demo_v1.0.1/PKE_Demo",
-        "demo/vendor/common/B92/calibration",
+        "demo/vendor/common/b92/calibration",
         "demo/vendor/common/common",
-        "tools/secure_boot_tool/config/B92/secure_boot_tool_cfg.ini"
+        "tools/secure_boot_tool/config/b92/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -2048,8 +2048,8 @@
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
         "-fuse-ld=bfd",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/B92/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/b92/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common"
       ],
@@ -2057,8 +2057,8 @@
       "c_compile_options": [
         "-DMCU_STARTUP_FLASH=1",
         "-DMCU_CORE_B92=1",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/B92/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/b92/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common",
         "-mcpu=d25f",
@@ -2073,7 +2073,7 @@
       "linker_script": "",
       "linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/link/flash_boot.link",
         "-nostartfiles",
         "-mcpu=d25f",
         "-mext-dsp",
@@ -2086,7 +2086,7 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/drivers/lib"
       ],
       "linker_libraries": [
         "driver"
@@ -2094,7 +2094,7 @@
       "cpp_linker_script": "",
       "cpp_linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/link/flash_boot.link",
         "-nostartfiles",
         "-mcpu=d25f",
         "-mext-dsp",
@@ -2107,16 +2107,16 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/drivers/lib"
       ],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B92/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/b92/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B92/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/b92/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -2140,39 +2140,39 @@
       "toolchain": "RISC-V Cross GCC",
       "toolchainVersionName": "TL32 ELF MCULIB V5F GCC12.2",
       "directories": [
-        "chip/B92/boot",
-        "chip/B92/drivers/adc.c",
-        "chip/B92/drivers/aes.c",
-        "chip/B92/drivers/audio.c",
-        "chip/B92/drivers/clock.c",
-        "chip/B92/drivers/compatibility_pack",
-        "chip/B92/drivers/core.c",
-        "chip/B92/drivers/error_handler",
-        "chip/B92/drivers/exception.c",
-        "chip/B92/drivers/flash",
-        "chip/B92/drivers/flash.c",
-        "chip/B92/drivers/gpio.c",
-        "chip/B92/drivers/i2c.c",
-        "chip/B92/drivers/lib",
-        "chip/B92/drivers/lpc.c",
-        "chip/B92/drivers/mspi.c",
-        "chip/B92/drivers/plmt.c",
-        "chip/B92/drivers/pwm.c",
-        "chip/B92/drivers/qdec.c",
-        "chip/B92/drivers/reg_include",
-        "chip/B92/drivers/s7816.c",
-        "chip/B92/drivers/spi.c",
-        "chip/B92/drivers/stimer.c",
-        "chip/B92/drivers/timer.c",
-        "chip/B92/drivers/uart.c",
-        "chip/B92/drivers/usbhw.c",
-        "chip/B92/drivers/watchdog.c",
-        "chip/B92/link",
+        "chip/b92/boot",
+        "chip/b92/drivers/adc.c",
+        "chip/b92/drivers/aes.c",
+        "chip/b92/drivers/audio.c",
+        "chip/b92/drivers/clock.c",
+        "chip/b92/drivers/compatibility_pack",
+        "chip/b92/drivers/core.c",
+        "chip/b92/drivers/error_handler",
+        "chip/b92/drivers/exception.c",
+        "chip/b92/drivers/flash",
+        "chip/b92/drivers/flash.c",
+        "chip/b92/drivers/gpio.c",
+        "chip/b92/drivers/i2c.c",
+        "chip/b92/drivers/lib",
+        "chip/b92/drivers/lpc.c",
+        "chip/b92/drivers/mspi.c",
+        "chip/b92/drivers/plmt.c",
+        "chip/b92/drivers/pwm.c",
+        "chip/b92/drivers/qdec.c",
+        "chip/b92/drivers/reg_include",
+        "chip/b92/drivers/s7816.c",
+        "chip/b92/drivers/spi.c",
+        "chip/b92/drivers/stimer.c",
+        "chip/b92/drivers/timer.c",
+        "chip/b92/drivers/uart.c",
+        "chip/b92/drivers/usbhw.c",
+        "chip/b92/drivers/watchdog.c",
+        "chip/b92/link",
         "common",
         "demo/vendor/PM_DEMO",
-        "demo/vendor/common/B92/calibration",
+        "demo/vendor/common/b92/calibration",
         "demo/vendor/common/common",
-        "tools/secure_boot_tool/config/B92/secure_boot_tool_cfg.ini"
+        "tools/secure_boot_tool/config/b92/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -2214,8 +2214,8 @@
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
         "-fuse-ld=bfd",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/B92/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/b92/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common"
       ],
@@ -2223,8 +2223,8 @@
       "c_compile_options": [
         "-DMCU_STARTUP_FLASH=1",
         "-DMCU_CORE_B92=1",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/B92/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/b92/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common",
         "-mcpu=d25f",
@@ -2239,7 +2239,7 @@
       "linker_script": "",
       "linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/link/flash_boot.link",
         "-nostartfiles",
         "-mcpu=d25f",
         "-mext-dsp",
@@ -2252,7 +2252,7 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/drivers/lib"
       ],
       "linker_libraries": [
         "driver"
@@ -2260,7 +2260,7 @@
       "cpp_linker_script": "",
       "cpp_linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/link/flash_boot.link",
         "-nostartfiles",
         "-mcpu=d25f",
         "-mext-dsp",
@@ -2273,16 +2273,16 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/drivers/lib"
       ],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B92/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/b92/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B92/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/b92/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -2306,39 +2306,39 @@
       "toolchain": "RISC-V Cross GCC",
       "toolchainVersionName": "TL32 ELF MCULIB V5F GCC12.2",
       "directories": [
-        "chip/B92/boot",
-        "chip/B92/drivers/adc.c",
-        "chip/B92/drivers/aes.c",
-        "chip/B92/drivers/audio.c",
-        "chip/B92/drivers/clock.c",
-        "chip/B92/drivers/compatibility_pack",
-        "chip/B92/drivers/core.c",
-        "chip/B92/drivers/error_handler",
-        "chip/B92/drivers/exception.c",
-        "chip/B92/drivers/flash",
-        "chip/B92/drivers/flash.c",
-        "chip/B92/drivers/gpio.c",
-        "chip/B92/drivers/i2c.c",
-        "chip/B92/drivers/lib",
-        "chip/B92/drivers/lpc.c",
-        "chip/B92/drivers/mspi.c",
-        "chip/B92/drivers/plmt.c",
-        "chip/B92/drivers/pwm.c",
-        "chip/B92/drivers/qdec.c",
-        "chip/B92/drivers/reg_include",
-        "chip/B92/drivers/s7816.c",
-        "chip/B92/drivers/spi.c",
-        "chip/B92/drivers/stimer.c",
-        "chip/B92/drivers/timer.c",
-        "chip/B92/drivers/uart.c",
-        "chip/B92/drivers/usbhw.c",
-        "chip/B92/drivers/watchdog.c",
-        "chip/B92/link",
+        "chip/b92/boot",
+        "chip/b92/drivers/adc.c",
+        "chip/b92/drivers/aes.c",
+        "chip/b92/drivers/audio.c",
+        "chip/b92/drivers/clock.c",
+        "chip/b92/drivers/compatibility_pack",
+        "chip/b92/drivers/core.c",
+        "chip/b92/drivers/error_handler",
+        "chip/b92/drivers/exception.c",
+        "chip/b92/drivers/flash",
+        "chip/b92/drivers/flash.c",
+        "chip/b92/drivers/gpio.c",
+        "chip/b92/drivers/i2c.c",
+        "chip/b92/drivers/lib",
+        "chip/b92/drivers/lpc.c",
+        "chip/b92/drivers/mspi.c",
+        "chip/b92/drivers/plmt.c",
+        "chip/b92/drivers/pwm.c",
+        "chip/b92/drivers/qdec.c",
+        "chip/b92/drivers/reg_include",
+        "chip/b92/drivers/s7816.c",
+        "chip/b92/drivers/spi.c",
+        "chip/b92/drivers/stimer.c",
+        "chip/b92/drivers/timer.c",
+        "chip/b92/drivers/uart.c",
+        "chip/b92/drivers/usbhw.c",
+        "chip/b92/drivers/watchdog.c",
+        "chip/b92/link",
         "common",
         "demo/vendor/PMP_Demo",
-        "demo/vendor/common/B92/calibration",
+        "demo/vendor/common/b92/calibration",
         "demo/vendor/common/common",
-        "tools/secure_boot_tool/config/B92/secure_boot_tool_cfg.ini"
+        "tools/secure_boot_tool/config/b92/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -2380,8 +2380,8 @@
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
         "-fuse-ld=bfd",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/B92/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/b92/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common"
       ],
@@ -2389,8 +2389,8 @@
       "c_compile_options": [
         "-DMCU_STARTUP_FLASH=1",
         "-DMCU_CORE_B92=1",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/B92/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/b92/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common",
         "-mcpu=d25f",
@@ -2405,7 +2405,7 @@
       "linker_script": "",
       "linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/link/flash_boot.link",
         "-nostartfiles",
         "-mcpu=d25f",
         "-mext-dsp",
@@ -2418,7 +2418,7 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/drivers/lib"
       ],
       "linker_libraries": [
         "driver"
@@ -2426,7 +2426,7 @@
       "cpp_linker_script": "",
       "cpp_linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/link/flash_boot.link",
         "-mcpu=d25f",
         "-mext-dsp",
         "-fomit-frame-pointer",
@@ -2442,10 +2442,10 @@
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B92/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/b92/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B92/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/b92/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -2469,39 +2469,39 @@
       "toolchain": "RISC-V Cross GCC",
       "toolchainVersionName": "TL32 ELF MCULIB V5F GCC12.2",
       "directories": [
-        "chip/B92/boot",
-        "chip/B92/drivers/adc.c",
-        "chip/B92/drivers/aes.c",
-        "chip/B92/drivers/audio.c",
-        "chip/B92/drivers/clock.c",
-        "chip/B92/drivers/compatibility_pack",
-        "chip/B92/drivers/core.c",
-        "chip/B92/drivers/error_handler",
-        "chip/B92/drivers/exception.c",
-        "chip/B92/drivers/flash",
-        "chip/B92/drivers/flash.c",
-        "chip/B92/drivers/gpio.c",
-        "chip/B92/drivers/i2c.c",
-        "chip/B92/drivers/lib",
-        "chip/B92/drivers/lpc.c",
-        "chip/B92/drivers/mspi.c",
-        "chip/B92/drivers/plmt.c",
-        "chip/B92/drivers/pwm.c",
-        "chip/B92/drivers/qdec.c",
-        "chip/B92/drivers/reg_include",
-        "chip/B92/drivers/s7816.c",
-        "chip/B92/drivers/spi.c",
-        "chip/B92/drivers/stimer.c",
-        "chip/B92/drivers/timer.c",
-        "chip/B92/drivers/uart.c",
-        "chip/B92/drivers/usbhw.c",
-        "chip/B92/drivers/watchdog.c",
-        "chip/B92/link",
+        "chip/b92/boot",
+        "chip/b92/drivers/adc.c",
+        "chip/b92/drivers/aes.c",
+        "chip/b92/drivers/audio.c",
+        "chip/b92/drivers/clock.c",
+        "chip/b92/drivers/compatibility_pack",
+        "chip/b92/drivers/core.c",
+        "chip/b92/drivers/error_handler",
+        "chip/b92/drivers/exception.c",
+        "chip/b92/drivers/flash",
+        "chip/b92/drivers/flash.c",
+        "chip/b92/drivers/gpio.c",
+        "chip/b92/drivers/i2c.c",
+        "chip/b92/drivers/lib",
+        "chip/b92/drivers/lpc.c",
+        "chip/b92/drivers/mspi.c",
+        "chip/b92/drivers/plmt.c",
+        "chip/b92/drivers/pwm.c",
+        "chip/b92/drivers/qdec.c",
+        "chip/b92/drivers/reg_include",
+        "chip/b92/drivers/s7816.c",
+        "chip/b92/drivers/spi.c",
+        "chip/b92/drivers/stimer.c",
+        "chip/b92/drivers/timer.c",
+        "chip/b92/drivers/uart.c",
+        "chip/b92/drivers/usbhw.c",
+        "chip/b92/drivers/watchdog.c",
+        "chip/b92/link",
         "common",
         "demo/vendor/PWM_DEMO",
-        "demo/vendor/common/B92/calibration",
+        "demo/vendor/common/b92/calibration",
         "demo/vendor/common/common",
-        "tools/secure_boot_tool/config/B92/secure_boot_tool_cfg.ini"
+        "tools/secure_boot_tool/config/b92/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -2543,8 +2543,8 @@
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
         "-fuse-ld=bfd",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/B92/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/b92/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common"
       ],
@@ -2552,8 +2552,8 @@
       "c_compile_options": [
         "-DMCU_STARTUP_FLASH=1",
         "-DMCU_CORE_B92=1",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/B92/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/b92/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common",
         "-mcpu=d25f",
@@ -2568,7 +2568,7 @@
       "linker_script": "",
       "linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/link/flash_boot.link",
         "-nostartfiles",
         "-mcpu=d25f",
         "-mext-dsp",
@@ -2581,7 +2581,7 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/drivers/lib"
       ],
       "linker_libraries": [
         "driver"
@@ -2589,7 +2589,7 @@
       "cpp_linker_script": "",
       "cpp_linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/link/flash_boot.link",
         "-nostartfiles",
         "-mcpu=d25f",
         "-mext-dsp",
@@ -2602,16 +2602,16 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/drivers/lib"
       ],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B92/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/b92/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B92/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/b92/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -2635,39 +2635,39 @@
       "toolchain": "RISC-V Cross GCC",
       "toolchainVersionName": "TL32 ELF MCULIB V5F GCC12.2",
       "directories": [
-        "chip/B92/boot",
-        "chip/B92/drivers/adc.c",
-        "chip/B92/drivers/aes.c",
-        "chip/B92/drivers/audio.c",
-        "chip/B92/drivers/clock.c",
-        "chip/B92/drivers/compatibility_pack",
-        "chip/B92/drivers/core.c",
-        "chip/B92/drivers/error_handler",
-        "chip/B92/drivers/exception.c",
-        "chip/B92/drivers/flash",
-        "chip/B92/drivers/flash.c",
-        "chip/B92/drivers/gpio.c",
-        "chip/B92/drivers/i2c.c",
-        "chip/B92/drivers/lib",
-        "chip/B92/drivers/lpc.c",
-        "chip/B92/drivers/mspi.c",
-        "chip/B92/drivers/plmt.c",
-        "chip/B92/drivers/pwm.c",
-        "chip/B92/drivers/qdec.c",
-        "chip/B92/drivers/reg_include",
-        "chip/B92/drivers/s7816.c",
-        "chip/B92/drivers/spi.c",
-        "chip/B92/drivers/stimer.c",
-        "chip/B92/drivers/timer.c",
-        "chip/B92/drivers/uart.c",
-        "chip/B92/drivers/usbhw.c",
-        "chip/B92/drivers/watchdog.c",
-        "chip/B92/link",
+        "chip/b92/boot",
+        "chip/b92/drivers/adc.c",
+        "chip/b92/drivers/aes.c",
+        "chip/b92/drivers/audio.c",
+        "chip/b92/drivers/clock.c",
+        "chip/b92/drivers/compatibility_pack",
+        "chip/b92/drivers/core.c",
+        "chip/b92/drivers/error_handler",
+        "chip/b92/drivers/exception.c",
+        "chip/b92/drivers/flash",
+        "chip/b92/drivers/flash.c",
+        "chip/b92/drivers/gpio.c",
+        "chip/b92/drivers/i2c.c",
+        "chip/b92/drivers/lib",
+        "chip/b92/drivers/lpc.c",
+        "chip/b92/drivers/mspi.c",
+        "chip/b92/drivers/plmt.c",
+        "chip/b92/drivers/pwm.c",
+        "chip/b92/drivers/qdec.c",
+        "chip/b92/drivers/reg_include",
+        "chip/b92/drivers/s7816.c",
+        "chip/b92/drivers/spi.c",
+        "chip/b92/drivers/stimer.c",
+        "chip/b92/drivers/timer.c",
+        "chip/b92/drivers/uart.c",
+        "chip/b92/drivers/usbhw.c",
+        "chip/b92/drivers/watchdog.c",
+        "chip/b92/link",
         "common",
         "demo/vendor/QDEC_Demo",
-        "demo/vendor/common/B92/calibration",
+        "demo/vendor/common/b92/calibration",
         "demo/vendor/common/common",
-        "tools/secure_boot_tool/config/B92/secure_boot_tool_cfg.ini"
+        "tools/secure_boot_tool/config/b92/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -2709,8 +2709,8 @@
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
         "-fuse-ld=bfd",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/B92/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/b92/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common"
       ],
@@ -2718,8 +2718,8 @@
       "c_compile_options": [
         "-DMCU_STARTUP_FLASH=1",
         "-DMCU_CORE_B92=1",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/B92/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/b92/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common",
         "-mcpu=d25f",
@@ -2734,7 +2734,7 @@
       "linker_script": "",
       "linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/link/flash_boot.link",
         "-nostartfiles",
         "-mcpu=d25f",
         "-mext-dsp",
@@ -2747,7 +2747,7 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/drivers/lib"
       ],
       "linker_libraries": [
         "driver"
@@ -2755,7 +2755,7 @@
       "cpp_linker_script": "",
       "cpp_linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/link/flash_boot.link",
         "-mcpu=d25f",
         "-mext-dsp",
         "-fomit-frame-pointer",
@@ -2771,10 +2771,10 @@
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B92/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/b92/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B92/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/b92/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -2798,39 +2798,39 @@
       "toolchain": "RISC-V Cross GCC",
       "toolchainVersionName": "TL32 ELF MCULIB V5F GCC12.2",
       "directories": [
-        "chip/B92/boot",
-        "chip/B92/drivers/adc.c",
-        "chip/B92/drivers/aes.c",
-        "chip/B92/drivers/audio.c",
-        "chip/B92/drivers/clock.c",
-        "chip/B92/drivers/compatibility_pack",
-        "chip/B92/drivers/core.c",
-        "chip/B92/drivers/error_handler",
-        "chip/B92/drivers/exception.c",
-        "chip/B92/drivers/flash",
-        "chip/B92/drivers/flash.c",
-        "chip/B92/drivers/gpio.c",
-        "chip/B92/drivers/i2c.c",
-        "chip/B92/drivers/lib",
-        "chip/B92/drivers/lpc.c",
-        "chip/B92/drivers/mspi.c",
-        "chip/B92/drivers/plmt.c",
-        "chip/B92/drivers/pwm.c",
-        "chip/B92/drivers/qdec.c",
-        "chip/B92/drivers/reg_include",
-        "chip/B92/drivers/s7816.c",
-        "chip/B92/drivers/spi.c",
-        "chip/B92/drivers/stimer.c",
-        "chip/B92/drivers/timer.c",
-        "chip/B92/drivers/uart.c",
-        "chip/B92/drivers/usbhw.c",
-        "chip/B92/drivers/watchdog.c",
-        "chip/B92/link",
+        "chip/b92/boot",
+        "chip/b92/drivers/adc.c",
+        "chip/b92/drivers/aes.c",
+        "chip/b92/drivers/audio.c",
+        "chip/b92/drivers/clock.c",
+        "chip/b92/drivers/compatibility_pack",
+        "chip/b92/drivers/core.c",
+        "chip/b92/drivers/error_handler",
+        "chip/b92/drivers/exception.c",
+        "chip/b92/drivers/flash",
+        "chip/b92/drivers/flash.c",
+        "chip/b92/drivers/gpio.c",
+        "chip/b92/drivers/i2c.c",
+        "chip/b92/drivers/lib",
+        "chip/b92/drivers/lpc.c",
+        "chip/b92/drivers/mspi.c",
+        "chip/b92/drivers/plmt.c",
+        "chip/b92/drivers/pwm.c",
+        "chip/b92/drivers/qdec.c",
+        "chip/b92/drivers/reg_include",
+        "chip/b92/drivers/s7816.c",
+        "chip/b92/drivers/spi.c",
+        "chip/b92/drivers/stimer.c",
+        "chip/b92/drivers/timer.c",
+        "chip/b92/drivers/uart.c",
+        "chip/b92/drivers/usbhw.c",
+        "chip/b92/drivers/watchdog.c",
+        "chip/b92/link",
         "common",
         "demo/vendor/RF_DEMO",
-        "demo/vendor/common/B92/calibration",
+        "demo/vendor/common/b92/calibration",
         "demo/vendor/common/common",
-        "tools/secure_boot_tool/config/B92/secure_boot_tool_cfg.ini"
+        "tools/secure_boot_tool/config/b92/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -2872,8 +2872,8 @@
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
         "-fuse-ld=bfd",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/B92/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/b92/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common"
       ],
@@ -2881,8 +2881,8 @@
       "c_compile_options": [
         "-DMCU_STARTUP_FLASH=1",
         "-DMCU_CORE_B92=1",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/B92/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/b92/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common",
         "-mcpu=d25f",
@@ -2897,7 +2897,7 @@
       "linker_script": "",
       "linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/link/flash_boot.link",
         "-nostartfiles",
         "-mcpu=d25f",
         "-mext-dsp",
@@ -2910,7 +2910,7 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/drivers/lib"
       ],
       "linker_libraries": [
         "driver"
@@ -2918,7 +2918,7 @@
       "cpp_linker_script": "",
       "cpp_linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/link/flash_boot.link",
         "-mcpu=d25f",
         "-mext-dsp",
         "-fomit-frame-pointer",
@@ -2934,10 +2934,10 @@
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B92/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/b92/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B92/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/b92/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -2961,39 +2961,39 @@
       "toolchain": "RISC-V Cross GCC",
       "toolchainVersionName": "TL32 ELF MCULIB V5F GCC12.2",
       "directories": [
-        "chip/B92/boot",
-        "chip/B92/drivers/adc.c",
-        "chip/B92/drivers/aes.c",
-        "chip/B92/drivers/audio.c",
-        "chip/B92/drivers/clock.c",
-        "chip/B92/drivers/compatibility_pack",
-        "chip/B92/drivers/core.c",
-        "chip/B92/drivers/error_handler",
-        "chip/B92/drivers/exception.c",
-        "chip/B92/drivers/flash",
-        "chip/B92/drivers/flash.c",
-        "chip/B92/drivers/gpio.c",
-        "chip/B92/drivers/i2c.c",
-        "chip/B92/drivers/lib",
-        "chip/B92/drivers/lpc.c",
-        "chip/B92/drivers/mspi.c",
-        "chip/B92/drivers/plmt.c",
-        "chip/B92/drivers/pwm.c",
-        "chip/B92/drivers/qdec.c",
-        "chip/B92/drivers/reg_include",
-        "chip/B92/drivers/s7816.c",
-        "chip/B92/drivers/spi.c",
-        "chip/B92/drivers/stimer.c",
-        "chip/B92/drivers/timer.c",
-        "chip/B92/drivers/uart.c",
-        "chip/B92/drivers/usbhw.c",
-        "chip/B92/drivers/watchdog.c",
-        "chip/B92/link",
+        "chip/b92/boot",
+        "chip/b92/drivers/adc.c",
+        "chip/b92/drivers/aes.c",
+        "chip/b92/drivers/audio.c",
+        "chip/b92/drivers/clock.c",
+        "chip/b92/drivers/compatibility_pack",
+        "chip/b92/drivers/core.c",
+        "chip/b92/drivers/error_handler",
+        "chip/b92/drivers/exception.c",
+        "chip/b92/drivers/flash",
+        "chip/b92/drivers/flash.c",
+        "chip/b92/drivers/gpio.c",
+        "chip/b92/drivers/i2c.c",
+        "chip/b92/drivers/lib",
+        "chip/b92/drivers/lpc.c",
+        "chip/b92/drivers/mspi.c",
+        "chip/b92/drivers/plmt.c",
+        "chip/b92/drivers/pwm.c",
+        "chip/b92/drivers/qdec.c",
+        "chip/b92/drivers/reg_include",
+        "chip/b92/drivers/s7816.c",
+        "chip/b92/drivers/spi.c",
+        "chip/b92/drivers/stimer.c",
+        "chip/b92/drivers/timer.c",
+        "chip/b92/drivers/uart.c",
+        "chip/b92/drivers/usbhw.c",
+        "chip/b92/drivers/watchdog.c",
+        "chip/b92/link",
         "common",
-        "demo/vendor/common/B92/calibration",
+        "demo/vendor/common/b92/calibration",
         "demo/vendor/common/common",
         "demo/vendor/s7816_Demo/s7816_V1.0",
-        "tools/secure_boot_tool/config/B92/secure_boot_tool_cfg.ini"
+        "tools/secure_boot_tool/config/b92/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -3035,8 +3035,8 @@
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
         "-fuse-ld=bfd",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/B92/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/b92/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common"
       ],
@@ -3044,8 +3044,8 @@
       "c_compile_options": [
         "-DMCU_STARTUP_FLASH=1",
         "-DMCU_CORE_B92=1",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/B92/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/b92/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common",
         "-mcpu=d25f",
@@ -3060,7 +3060,7 @@
       "linker_script": "",
       "linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/link/flash_boot.link",
         "-nostartfiles",
         "-mcpu=d25f",
         "-mext-dsp",
@@ -3073,7 +3073,7 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/drivers/lib"
       ],
       "linker_libraries": [
         "driver"
@@ -3081,7 +3081,7 @@
       "cpp_linker_script": "",
       "cpp_linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/link/flash_boot.link",
         "-nostartfiles",
         "-mcpu=d25f",
         "-mext-dsp",
@@ -3094,16 +3094,16 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/drivers/lib"
       ],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B92/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/b92/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B92/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/b92/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -3127,39 +3127,39 @@
       "toolchain": "RISC-V Cross GCC",
       "toolchainVersionName": "TL32 ELF MCULIB V5F GCC12.2",
       "directories": [
-        "chip/B92/boot",
-        "chip/B92/drivers/adc.c",
-        "chip/B92/drivers/aes.c",
-        "chip/B92/drivers/audio.c",
-        "chip/B92/drivers/clock.c",
-        "chip/B92/drivers/compatibility_pack",
-        "chip/B92/drivers/core.c",
-        "chip/B92/drivers/error_handler",
-        "chip/B92/drivers/exception.c",
-        "chip/B92/drivers/flash",
-        "chip/B92/drivers/flash.c",
-        "chip/B92/drivers/gpio.c",
-        "chip/B92/drivers/i2c.c",
-        "chip/B92/drivers/lib",
-        "chip/B92/drivers/lpc.c",
-        "chip/B92/drivers/mspi.c",
-        "chip/B92/drivers/plmt.c",
-        "chip/B92/drivers/pwm.c",
-        "chip/B92/drivers/qdec.c",
-        "chip/B92/drivers/reg_include",
-        "chip/B92/drivers/s7816.c",
-        "chip/B92/drivers/spi.c",
-        "chip/B92/drivers/stimer.c",
-        "chip/B92/drivers/timer.c",
-        "chip/B92/drivers/uart.c",
-        "chip/B92/drivers/usbhw.c",
-        "chip/B92/drivers/watchdog.c",
-        "chip/B92/link",
+        "chip/b92/boot",
+        "chip/b92/drivers/adc.c",
+        "chip/b92/drivers/aes.c",
+        "chip/b92/drivers/audio.c",
+        "chip/b92/drivers/clock.c",
+        "chip/b92/drivers/compatibility_pack",
+        "chip/b92/drivers/core.c",
+        "chip/b92/drivers/error_handler",
+        "chip/b92/drivers/exception.c",
+        "chip/b92/drivers/flash",
+        "chip/b92/drivers/flash.c",
+        "chip/b92/drivers/gpio.c",
+        "chip/b92/drivers/i2c.c",
+        "chip/b92/drivers/lib",
+        "chip/b92/drivers/lpc.c",
+        "chip/b92/drivers/mspi.c",
+        "chip/b92/drivers/plmt.c",
+        "chip/b92/drivers/pwm.c",
+        "chip/b92/drivers/qdec.c",
+        "chip/b92/drivers/reg_include",
+        "chip/b92/drivers/s7816.c",
+        "chip/b92/drivers/spi.c",
+        "chip/b92/drivers/stimer.c",
+        "chip/b92/drivers/timer.c",
+        "chip/b92/drivers/uart.c",
+        "chip/b92/drivers/usbhw.c",
+        "chip/b92/drivers/watchdog.c",
+        "chip/b92/link",
         "common",
         "demo/vendor/Debug_Demo",
-        "demo/vendor/common/B92/calibration",
+        "demo/vendor/common/b92/calibration",
         "demo/vendor/common/common",
-        "tools/secure_boot_tool/config/B92/secure_boot_tool_cfg.ini"
+        "tools/secure_boot_tool/config/b92/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -3201,8 +3201,8 @@
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
         "-fuse-ld=bfd",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/B92/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/b92/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common"
       ],
@@ -3210,8 +3210,8 @@
       "c_compile_options": [
         "-DMCU_STARTUP_FLASH=1",
         "-DMCU_CORE_B92=1",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/B92/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/b92/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common",
         "-mcpu=d25f",
@@ -3226,7 +3226,7 @@
       "linker_script": "",
       "linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/link/flash_boot.link",
         "-nostartfiles",
         "-mcpu=d25f",
         "-mext-dsp",
@@ -3239,7 +3239,7 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/drivers/lib"
       ],
       "linker_libraries": [
         "driver"
@@ -3247,7 +3247,7 @@
       "cpp_linker_script": "",
       "cpp_linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/link/flash_boot.link",
         "-nostartfiles",
         "-mcpu=d25f",
         "-mext-dsp",
@@ -3260,17 +3260,17 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/drivers/lib"
       ],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B92/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/b92/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B92/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}",
-        "${CMAKE_CURRENT_SOURCE_DIR}/tools/secure_boot_tool/secure_boot_tool.sh ${CMAKE_CURRENT_SOURCE_DIR}/tools/secure_boot_tool ${CMAKE_CURRENT_SOURCE_DIR}/tools/secure_boot_tool/config/B92/secure_boot_tool_cfg.ini ./${TARGET_NAME}.bin ./${TARGET_NAME}_run_desc.bin"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/b92/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}",
+        "${CMAKE_CURRENT_SOURCE_DIR}/tools/secure_boot_tool/secure_boot_tool.sh ${CMAKE_CURRENT_SOURCE_DIR}/tools/secure_boot_tool ${CMAKE_CURRENT_SOURCE_DIR}/tools/secure_boot_tool/config/b92/secure_boot_tool_cfg.ini ./${TARGET_NAME}.bin ./${TARGET_NAME}_run_desc.bin"
       ],
       "print_size": [
         "-t"
@@ -3294,39 +3294,39 @@
       "toolchain": "RISC-V Cross GCC",
       "toolchainVersionName": "TL32 ELF MCULIB V5F GCC12.2",
       "directories": [
-        "chip/B92/boot",
-        "chip/B92/drivers/adc.c",
-        "chip/B92/drivers/aes.c",
-        "chip/B92/drivers/audio.c",
-        "chip/B92/drivers/clock.c",
-        "chip/B92/drivers/compatibility_pack",
-        "chip/B92/drivers/core.c",
-        "chip/B92/drivers/error_handler",
-        "chip/B92/drivers/exception.c",
-        "chip/B92/drivers/flash",
-        "chip/B92/drivers/flash.c",
-        "chip/B92/drivers/gpio.c",
-        "chip/B92/drivers/i2c.c",
-        "chip/B92/drivers/lib",
-        "chip/B92/drivers/lpc.c",
-        "chip/B92/drivers/mspi.c",
-        "chip/B92/drivers/plmt.c",
-        "chip/B92/drivers/pwm.c",
-        "chip/B92/drivers/qdec.c",
-        "chip/B92/drivers/reg_include",
-        "chip/B92/drivers/s7816.c",
-        "chip/B92/drivers/spi.c",
-        "chip/B92/drivers/stimer.c",
-        "chip/B92/drivers/timer.c",
-        "chip/B92/drivers/uart.c",
-        "chip/B92/drivers/usbhw.c",
-        "chip/B92/drivers/watchdog.c",
-        "chip/B92/link",
+        "chip/b92/boot",
+        "chip/b92/drivers/adc.c",
+        "chip/b92/drivers/aes.c",
+        "chip/b92/drivers/audio.c",
+        "chip/b92/drivers/clock.c",
+        "chip/b92/drivers/compatibility_pack",
+        "chip/b92/drivers/core.c",
+        "chip/b92/drivers/error_handler",
+        "chip/b92/drivers/exception.c",
+        "chip/b92/drivers/flash",
+        "chip/b92/drivers/flash.c",
+        "chip/b92/drivers/gpio.c",
+        "chip/b92/drivers/i2c.c",
+        "chip/b92/drivers/lib",
+        "chip/b92/drivers/lpc.c",
+        "chip/b92/drivers/mspi.c",
+        "chip/b92/drivers/plmt.c",
+        "chip/b92/drivers/pwm.c",
+        "chip/b92/drivers/qdec.c",
+        "chip/b92/drivers/reg_include",
+        "chip/b92/drivers/s7816.c",
+        "chip/b92/drivers/spi.c",
+        "chip/b92/drivers/stimer.c",
+        "chip/b92/drivers/timer.c",
+        "chip/b92/drivers/uart.c",
+        "chip/b92/drivers/usbhw.c",
+        "chip/b92/drivers/watchdog.c",
+        "chip/b92/link",
         "common",
         "demo/vendor/SPI_Demo/SPI_V1.1/SPI_Demo",
-        "demo/vendor/common/B92/calibration",
+        "demo/vendor/common/b92/calibration",
         "demo/vendor/common/common",
-        "tools/secure_boot_tool/config/B92/secure_boot_tool_cfg.ini"
+        "tools/secure_boot_tool/config/b92/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -3368,8 +3368,8 @@
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
         "-fuse-ld=bfd",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/B92/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/b92/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common"
       ],
@@ -3377,8 +3377,8 @@
       "c_compile_options": [
         "-DMCU_STARTUP_FLASH=1",
         "-DMCU_CORE_B92=1",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/B92/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/b92/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common",
         "-mcpu=d25f",
@@ -3393,7 +3393,7 @@
       "linker_script": "",
       "linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/link/flash_boot.link",
         "-nostartfiles",
         "-mcpu=d25f",
         "-mext-dsp",
@@ -3406,7 +3406,7 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/drivers/lib"
       ],
       "linker_libraries": [
         "driver"
@@ -3414,7 +3414,7 @@
       "cpp_linker_script": "",
       "cpp_linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/link/flash_boot.link",
         "-nostartfiles",
         "-mcpu=d25f",
         "-mext-dsp",
@@ -3427,16 +3427,16 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/drivers/lib"
       ],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B92/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/b92/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B92/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/b92/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -3460,39 +3460,39 @@
       "toolchain": "RISC-V Cross GCC",
       "toolchainVersionName": "TL32 ELF MCULIB V5F GCC12.2",
       "directories": [
-        "chip/B92/boot",
-        "chip/B92/drivers/adc.c",
-        "chip/B92/drivers/aes.c",
-        "chip/B92/drivers/audio.c",
-        "chip/B92/drivers/clock.c",
-        "chip/B92/drivers/compatibility_pack",
-        "chip/B92/drivers/core.c",
-        "chip/B92/drivers/error_handler",
-        "chip/B92/drivers/exception.c",
-        "chip/B92/drivers/flash",
-        "chip/B92/drivers/flash.c",
-        "chip/B92/drivers/gpio.c",
-        "chip/B92/drivers/i2c.c",
-        "chip/B92/drivers/lib",
-        "chip/B92/drivers/lpc.c",
-        "chip/B92/drivers/mspi.c",
-        "chip/B92/drivers/plmt.c",
-        "chip/B92/drivers/pwm.c",
-        "chip/B92/drivers/qdec.c",
-        "chip/B92/drivers/reg_include",
-        "chip/B92/drivers/s7816.c",
-        "chip/B92/drivers/spi.c",
-        "chip/B92/drivers/stimer.c",
-        "chip/B92/drivers/timer.c",
-        "chip/B92/drivers/uart.c",
-        "chip/B92/drivers/usbhw.c",
-        "chip/B92/drivers/watchdog.c",
-        "chip/B92/link",
+        "chip/b92/boot",
+        "chip/b92/drivers/adc.c",
+        "chip/b92/drivers/aes.c",
+        "chip/b92/drivers/audio.c",
+        "chip/b92/drivers/clock.c",
+        "chip/b92/drivers/compatibility_pack",
+        "chip/b92/drivers/core.c",
+        "chip/b92/drivers/error_handler",
+        "chip/b92/drivers/exception.c",
+        "chip/b92/drivers/flash",
+        "chip/b92/drivers/flash.c",
+        "chip/b92/drivers/gpio.c",
+        "chip/b92/drivers/i2c.c",
+        "chip/b92/drivers/lib",
+        "chip/b92/drivers/lpc.c",
+        "chip/b92/drivers/mspi.c",
+        "chip/b92/drivers/plmt.c",
+        "chip/b92/drivers/pwm.c",
+        "chip/b92/drivers/qdec.c",
+        "chip/b92/drivers/reg_include",
+        "chip/b92/drivers/s7816.c",
+        "chip/b92/drivers/spi.c",
+        "chip/b92/drivers/stimer.c",
+        "chip/b92/drivers/timer.c",
+        "chip/b92/drivers/uart.c",
+        "chip/b92/drivers/usbhw.c",
+        "chip/b92/drivers/watchdog.c",
+        "chip/b92/link",
         "common",
         "demo/vendor/STimer_Demo",
-        "demo/vendor/common/B92/calibration",
+        "demo/vendor/common/b92/calibration",
         "demo/vendor/common/common",
-        "tools/secure_boot_tool/config/B92/secure_boot_tool_cfg.ini"
+        "tools/secure_boot_tool/config/b92/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -3534,8 +3534,8 @@
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
         "-fuse-ld=bfd",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/B92/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/b92/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common"
       ],
@@ -3543,8 +3543,8 @@
       "c_compile_options": [
         "-DMCU_STARTUP_FLASH=1",
         "-DMCU_CORE_B92=1",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/B92/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/b92/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common",
         "-mcpu=d25f",
@@ -3559,7 +3559,7 @@
       "linker_script": "",
       "linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/link/flash_boot.link",
         "-nostartfiles",
         "-mcpu=d25f",
         "-mext-dsp",
@@ -3572,7 +3572,7 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/drivers/lib"
       ],
       "linker_libraries": [
         "driver"
@@ -3580,7 +3580,7 @@
       "cpp_linker_script": "",
       "cpp_linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/link/flash_boot.link",
         "-nostartfiles",
         "-mcpu=d25f",
         "-mext-dsp",
@@ -3593,16 +3593,16 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/drivers/lib"
       ],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B92/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/b92/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B92/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/b92/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -3626,39 +3626,39 @@
       "toolchain": "RISC-V Cross GCC",
       "toolchainVersionName": "TL32 ELF MCULIB V5F GCC12.2",
       "directories": [
-        "chip/B92/boot",
-        "chip/B92/drivers/adc.c",
-        "chip/B92/drivers/aes.c",
-        "chip/B92/drivers/audio.c",
-        "chip/B92/drivers/clock.c",
-        "chip/B92/drivers/compatibility_pack",
-        "chip/B92/drivers/core.c",
-        "chip/B92/drivers/error_handler",
-        "chip/B92/drivers/exception.c",
-        "chip/B92/drivers/flash",
-        "chip/B92/drivers/flash.c",
-        "chip/B92/drivers/gpio.c",
-        "chip/B92/drivers/i2c.c",
-        "chip/B92/drivers/lib",
-        "chip/B92/drivers/lpc.c",
-        "chip/B92/drivers/mspi.c",
-        "chip/B92/drivers/plmt.c",
-        "chip/B92/drivers/pwm.c",
-        "chip/B92/drivers/qdec.c",
-        "chip/B92/drivers/reg_include",
-        "chip/B92/drivers/s7816.c",
-        "chip/B92/drivers/spi.c",
-        "chip/B92/drivers/stimer.c",
-        "chip/B92/drivers/timer.c",
-        "chip/B92/drivers/uart.c",
-        "chip/B92/drivers/usbhw.c",
-        "chip/B92/drivers/watchdog.c",
-        "chip/B92/link",
+        "chip/b92/boot",
+        "chip/b92/drivers/adc.c",
+        "chip/b92/drivers/aes.c",
+        "chip/b92/drivers/audio.c",
+        "chip/b92/drivers/clock.c",
+        "chip/b92/drivers/compatibility_pack",
+        "chip/b92/drivers/core.c",
+        "chip/b92/drivers/error_handler",
+        "chip/b92/drivers/exception.c",
+        "chip/b92/drivers/flash",
+        "chip/b92/drivers/flash.c",
+        "chip/b92/drivers/gpio.c",
+        "chip/b92/drivers/i2c.c",
+        "chip/b92/drivers/lib",
+        "chip/b92/drivers/lpc.c",
+        "chip/b92/drivers/mspi.c",
+        "chip/b92/drivers/plmt.c",
+        "chip/b92/drivers/pwm.c",
+        "chip/b92/drivers/qdec.c",
+        "chip/b92/drivers/reg_include",
+        "chip/b92/drivers/s7816.c",
+        "chip/b92/drivers/spi.c",
+        "chip/b92/drivers/stimer.c",
+        "chip/b92/drivers/timer.c",
+        "chip/b92/drivers/uart.c",
+        "chip/b92/drivers/usbhw.c",
+        "chip/b92/drivers/watchdog.c",
+        "chip/b92/link",
         "common",
         "demo/vendor/Timer_Demo",
-        "demo/vendor/common/B92/calibration",
+        "demo/vendor/common/b92/calibration",
         "demo/vendor/common/common",
-        "tools/secure_boot_tool/config/B92/secure_boot_tool_cfg.ini"
+        "tools/secure_boot_tool/config/b92/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -3700,8 +3700,8 @@
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
         "-fuse-ld=bfd",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/B92/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/b92/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common"
       ],
@@ -3709,8 +3709,8 @@
       "c_compile_options": [
         "-DMCU_STARTUP_FLASH=1",
         "-DMCU_CORE_B92=1",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/B92/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/b92/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common",
         "-mcpu=d25f",
@@ -3725,7 +3725,7 @@
       "linker_script": "",
       "linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/link/flash_boot.link",
         "-nostartfiles",
         "-mcpu=d25f",
         "-mext-dsp",
@@ -3738,7 +3738,7 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/drivers/lib"
       ],
       "linker_libraries": [
         "driver"
@@ -3746,7 +3746,7 @@
       "cpp_linker_script": "",
       "cpp_linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/link/flash_boot.link",
         "-nostartfiles",
         "-mcpu=d25f",
         "-mext-dsp",
@@ -3759,16 +3759,16 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/drivers/lib"
       ],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B92/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/b92/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B92/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/b92/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -3792,39 +3792,39 @@
       "toolchain": "RISC-V Cross GCC",
       "toolchainVersionName": "TL32 ELF MCULIB V5F GCC12.2",
       "directories": [
-        "chip/B92/boot",
-        "chip/B92/drivers/adc.c",
-        "chip/B92/drivers/aes.c",
-        "chip/B92/drivers/audio.c",
-        "chip/B92/drivers/clock.c",
-        "chip/B92/drivers/compatibility_pack",
-        "chip/B92/drivers/core.c",
-        "chip/B92/drivers/error_handler",
-        "chip/B92/drivers/exception.c",
-        "chip/B92/drivers/flash",
-        "chip/B92/drivers/flash.c",
-        "chip/B92/drivers/gpio.c",
-        "chip/B92/drivers/i2c.c",
-        "chip/B92/drivers/lib",
-        "chip/B92/drivers/lpc.c",
-        "chip/B92/drivers/mspi.c",
-        "chip/B92/drivers/plmt.c",
-        "chip/B92/drivers/pwm.c",
-        "chip/B92/drivers/qdec.c",
-        "chip/B92/drivers/reg_include",
-        "chip/B92/drivers/s7816.c",
-        "chip/B92/drivers/spi.c",
-        "chip/B92/drivers/stimer.c",
-        "chip/B92/drivers/timer.c",
-        "chip/B92/drivers/uart.c",
-        "chip/B92/drivers/usbhw.c",
-        "chip/B92/drivers/watchdog.c",
-        "chip/B92/link",
+        "chip/b92/boot",
+        "chip/b92/drivers/adc.c",
+        "chip/b92/drivers/aes.c",
+        "chip/b92/drivers/audio.c",
+        "chip/b92/drivers/clock.c",
+        "chip/b92/drivers/compatibility_pack",
+        "chip/b92/drivers/core.c",
+        "chip/b92/drivers/error_handler",
+        "chip/b92/drivers/exception.c",
+        "chip/b92/drivers/flash",
+        "chip/b92/drivers/flash.c",
+        "chip/b92/drivers/gpio.c",
+        "chip/b92/drivers/i2c.c",
+        "chip/b92/drivers/lib",
+        "chip/b92/drivers/lpc.c",
+        "chip/b92/drivers/mspi.c",
+        "chip/b92/drivers/plmt.c",
+        "chip/b92/drivers/pwm.c",
+        "chip/b92/drivers/qdec.c",
+        "chip/b92/drivers/reg_include",
+        "chip/b92/drivers/s7816.c",
+        "chip/b92/drivers/spi.c",
+        "chip/b92/drivers/stimer.c",
+        "chip/b92/drivers/timer.c",
+        "chip/b92/drivers/uart.c",
+        "chip/b92/drivers/usbhw.c",
+        "chip/b92/drivers/watchdog.c",
+        "chip/b92/link",
         "common",
         "demo/vendor/TRAP_Demo",
-        "demo/vendor/common/B92/calibration",
+        "demo/vendor/common/b92/calibration",
         "demo/vendor/common/common",
-        "tools/secure_boot_tool/config/B92/secure_boot_tool_cfg.ini"
+        "tools/secure_boot_tool/config/b92/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -3866,8 +3866,8 @@
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
         "-fuse-ld=bfd",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/B92/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/b92/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common"
       ],
@@ -3875,8 +3875,8 @@
       "c_compile_options": [
         "-DMCU_STARTUP_FLASH=1",
         "-DMCU_CORE_B92=1",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/B92/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/b92/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common",
         "-mcpu=d25f",
@@ -3891,7 +3891,7 @@
       "linker_script": "",
       "linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/link/flash_boot.link",
         "-nostartfiles",
         "-mcpu=d25f",
         "-mext-dsp",
@@ -3904,7 +3904,7 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/drivers/lib"
       ],
       "linker_libraries": [
         "driver"
@@ -3912,7 +3912,7 @@
       "cpp_linker_script": "",
       "cpp_linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/link/flash_boot.link",
         "-nostartfiles",
         "-mcpu=d25f",
         "-mext-dsp",
@@ -3925,16 +3925,16 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/drivers/lib"
       ],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B92/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/b92/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B92/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/b92/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -3958,39 +3958,39 @@
       "toolchain": "RISC-V Cross GCC",
       "toolchainVersionName": "TL32 ELF MCULIB V5F GCC12.2",
       "directories": [
-        "chip/B92/boot",
-        "chip/B92/drivers/adc.c",
-        "chip/B92/drivers/aes.c",
-        "chip/B92/drivers/audio.c",
-        "chip/B92/drivers/clock.c",
-        "chip/B92/drivers/compatibility_pack",
-        "chip/B92/drivers/core.c",
-        "chip/B92/drivers/error_handler",
-        "chip/B92/drivers/exception.c",
-        "chip/B92/drivers/flash",
-        "chip/B92/drivers/flash.c",
-        "chip/B92/drivers/gpio.c",
-        "chip/B92/drivers/i2c.c",
-        "chip/B92/drivers/lib",
-        "chip/B92/drivers/lpc.c",
-        "chip/B92/drivers/mspi.c",
-        "chip/B92/drivers/plmt.c",
-        "chip/B92/drivers/pwm.c",
-        "chip/B92/drivers/qdec.c",
-        "chip/B92/drivers/reg_include",
-        "chip/B92/drivers/s7816.c",
-        "chip/B92/drivers/spi.c",
-        "chip/B92/drivers/stimer.c",
-        "chip/B92/drivers/timer.c",
-        "chip/B92/drivers/uart.c",
-        "chip/B92/drivers/usbhw.c",
-        "chip/B92/drivers/watchdog.c",
-        "chip/B92/link",
+        "chip/b92/boot",
+        "chip/b92/drivers/adc.c",
+        "chip/b92/drivers/aes.c",
+        "chip/b92/drivers/audio.c",
+        "chip/b92/drivers/clock.c",
+        "chip/b92/drivers/compatibility_pack",
+        "chip/b92/drivers/core.c",
+        "chip/b92/drivers/error_handler",
+        "chip/b92/drivers/exception.c",
+        "chip/b92/drivers/flash",
+        "chip/b92/drivers/flash.c",
+        "chip/b92/drivers/gpio.c",
+        "chip/b92/drivers/i2c.c",
+        "chip/b92/drivers/lib",
+        "chip/b92/drivers/lpc.c",
+        "chip/b92/drivers/mspi.c",
+        "chip/b92/drivers/plmt.c",
+        "chip/b92/drivers/pwm.c",
+        "chip/b92/drivers/qdec.c",
+        "chip/b92/drivers/reg_include",
+        "chip/b92/drivers/s7816.c",
+        "chip/b92/drivers/spi.c",
+        "chip/b92/drivers/stimer.c",
+        "chip/b92/drivers/timer.c",
+        "chip/b92/drivers/uart.c",
+        "chip/b92/drivers/usbhw.c",
+        "chip/b92/drivers/watchdog.c",
+        "chip/b92/link",
         "common",
         "demo/vendor/TRNG_Demo",
-        "demo/vendor/common/B92/calibration",
+        "demo/vendor/common/b92/calibration",
         "demo/vendor/common/common",
-        "tools/secure_boot_tool/config/B92/secure_boot_tool_cfg.ini"
+        "tools/secure_boot_tool/config/b92/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -4032,8 +4032,8 @@
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
         "-fuse-ld=bfd",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/B92/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/b92/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common"
       ],
@@ -4041,8 +4041,8 @@
       "c_compile_options": [
         "-DMCU_STARTUP_FLASH=1",
         "-DMCU_CORE_B92=1",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/B92/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/b92/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common",
         "-mcpu=d25f",
@@ -4057,7 +4057,7 @@
       "linker_script": "",
       "linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/link/flash_boot.link",
         "-nostartfiles",
         "-mcpu=d25f",
         "-mext-dsp",
@@ -4070,7 +4070,7 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/drivers/lib"
       ],
       "linker_libraries": [
         "driver"
@@ -4078,7 +4078,7 @@
       "cpp_linker_script": "",
       "cpp_linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/link/flash_boot.link",
         "-nostartfiles",
         "-mcpu=d25f",
         "-mext-dsp",
@@ -4091,16 +4091,16 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/drivers/lib"
       ],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B92/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/b92/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B92/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/b92/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -4124,39 +4124,39 @@
       "toolchain": "RISC-V Cross GCC",
       "toolchainVersionName": "TL32 ELF MCULIB V5F GCC12.2",
       "directories": [
-        "chip/B92/boot",
-        "chip/B92/drivers/adc.c",
-        "chip/B92/drivers/aes.c",
-        "chip/B92/drivers/audio.c",
-        "chip/B92/drivers/clock.c",
-        "chip/B92/drivers/compatibility_pack",
-        "chip/B92/drivers/core.c",
-        "chip/B92/drivers/error_handler",
-        "chip/B92/drivers/exception.c",
-        "chip/B92/drivers/flash",
-        "chip/B92/drivers/flash.c",
-        "chip/B92/drivers/gpio.c",
-        "chip/B92/drivers/i2c.c",
-        "chip/B92/drivers/lib",
-        "chip/B92/drivers/lpc.c",
-        "chip/B92/drivers/mspi.c",
-        "chip/B92/drivers/plmt.c",
-        "chip/B92/drivers/pwm.c",
-        "chip/B92/drivers/qdec.c",
-        "chip/B92/drivers/reg_include",
-        "chip/B92/drivers/s7816.c",
-        "chip/B92/drivers/spi.c",
-        "chip/B92/drivers/stimer.c",
-        "chip/B92/drivers/timer.c",
-        "chip/B92/drivers/uart.c",
-        "chip/B92/drivers/usbhw.c",
-        "chip/B92/drivers/watchdog.c",
-        "chip/B92/link",
+        "chip/b92/boot",
+        "chip/b92/drivers/adc.c",
+        "chip/b92/drivers/aes.c",
+        "chip/b92/drivers/audio.c",
+        "chip/b92/drivers/clock.c",
+        "chip/b92/drivers/compatibility_pack",
+        "chip/b92/drivers/core.c",
+        "chip/b92/drivers/error_handler",
+        "chip/b92/drivers/exception.c",
+        "chip/b92/drivers/flash",
+        "chip/b92/drivers/flash.c",
+        "chip/b92/drivers/gpio.c",
+        "chip/b92/drivers/i2c.c",
+        "chip/b92/drivers/lib",
+        "chip/b92/drivers/lpc.c",
+        "chip/b92/drivers/mspi.c",
+        "chip/b92/drivers/plmt.c",
+        "chip/b92/drivers/pwm.c",
+        "chip/b92/drivers/qdec.c",
+        "chip/b92/drivers/reg_include",
+        "chip/b92/drivers/s7816.c",
+        "chip/b92/drivers/spi.c",
+        "chip/b92/drivers/stimer.c",
+        "chip/b92/drivers/timer.c",
+        "chip/b92/drivers/uart.c",
+        "chip/b92/drivers/usbhw.c",
+        "chip/b92/drivers/watchdog.c",
+        "chip/b92/link",
         "common",
         "demo/vendor/UART_DEMO/UART_V1.0",
-        "demo/vendor/common/B92/calibration",
+        "demo/vendor/common/b92/calibration",
         "demo/vendor/common/common",
-        "tools/secure_boot_tool/config/B92/secure_boot_tool_cfg.ini"
+        "tools/secure_boot_tool/config/b92/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -4198,8 +4198,8 @@
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
         "-fuse-ld=bfd",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/B92/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/b92/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common"
       ],
@@ -4207,8 +4207,8 @@
       "c_compile_options": [
         "-DMCU_STARTUP_FLASH=1",
         "-DMCU_CORE_B92=1",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/B92/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/b92/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common",
         "-mcpu=d25f",
@@ -4223,7 +4223,7 @@
       "linker_script": "",
       "linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/link/flash_boot.link",
         "-nostartfiles",
         "-mcpu=d25f",
         "-mext-dsp",
@@ -4236,7 +4236,7 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/drivers/lib"
       ],
       "linker_libraries": [
         "driver"
@@ -4244,7 +4244,7 @@
       "cpp_linker_script": "",
       "cpp_linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/link/flash_boot.link",
         "-mcpu=d25f",
         "-mext-dsp",
         "-fomit-frame-pointer",
@@ -4260,10 +4260,10 @@
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B92/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/b92/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B92/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/b92/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -4287,9 +4287,9 @@
       "toolchain": "RISC-V Cross GCC",
       "toolchainVersionName": "TL32 ELF MCULIB V5F GCC12.2",
       "directories": [
-        "chip/B92/boot",
-        "chip/B92/drivers",
-        "chip/B92/link",
+        "chip/b92/boot",
+        "chip/b92/drivers",
+        "chip/b92/link",
         "common",
         "demo/vendor/USB_Demo/application/keyboard",
         "demo/vendor/USB_Demo/application/usb_app",
@@ -4303,9 +4303,9 @@
         "demo/vendor/USB_Demo/msc_app.c",
         "demo/vendor/USB_Demo/print_app.c",
         "demo/vendor/USB_Demo/spk_app.c",
-        "demo/vendor/common/B92/calibration",
+        "demo/vendor/common/b92/calibration",
         "demo/vendor/common/common",
-        "tools/secure_boot_tool/config/B92/secure_boot_tool_cfg.ini"
+        "tools/secure_boot_tool/config/b92/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -4347,8 +4347,8 @@
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
         "-fuse-ld=bfd",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/B92/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/b92/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common"
       ],
@@ -4356,8 +4356,8 @@
       "c_compile_options": [
         "-DMCU_STARTUP_FLASH=1",
         "-DMCU_CORE_B92=1",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/B92/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/b92/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common",
         "-mcpu=d25f",
@@ -4372,7 +4372,7 @@
       "linker_script": "",
       "linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/link/flash_boot.link",
         "-nostartfiles",
         "-mcpu=d25f",
         "-mext-dsp",
@@ -4385,7 +4385,7 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/drivers/lib"
       ],
       "linker_libraries": [
         "driver"
@@ -4393,7 +4393,7 @@
       "cpp_linker_script": "",
       "cpp_linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/link/flash_boot.link",
         "-nostartfiles",
         "-mcpu=d25f",
         "-mext-dsp",
@@ -4406,16 +4406,16 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/B92/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/b92/drivers/lib"
       ],
       "cpp_linker_libraries": [
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B92/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/b92/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B92/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/b92/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
