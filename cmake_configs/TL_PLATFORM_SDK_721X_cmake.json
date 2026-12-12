@@ -11,14 +11,14 @@
       "toolchain": "RISC-V Cross GCC",
       "toolchainVersionName": "TL32 ELF MCULIB V5F GCC12.2",
       "directories": [
-        "chip/TL721X/boot",
-        "chip/TL721X/drivers",
-        "chip/TL721X/link",
+        "chip/tl721x/boot",
+        "chip/tl721x/drivers",
+        "chip/tl721x/link",
         "common",
         "demo/vendor/ADC_Demo/ADC_V1.1/ADC_Demo",
-        "demo/vendor/common/TL721X/calibration",
         "demo/vendor/common/common",
-        "tools/secure_boot_tool/config/TL721X/secure_boot_tool_cfg.ini"
+        "demo/vendor/common/tl721x/calibration",
+        "tools/secure_boot_tool/config/tl721x/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -60,8 +60,8 @@
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
         "-fuse-ld=bfd",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL721X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl721x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common"
       ],
@@ -69,8 +69,8 @@
       "c_compile_options": [
         "-DMCU_STARTUP_FLASH=1",
         "-DMCU_CORE_TL721X=1",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL721X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl721x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common",
         "-mcpu=d25f",
@@ -85,7 +85,7 @@
       "linker_script": "",
       "linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/link/flash_boot.link",
         "-nostartfiles",
         "-mcpu=d25f",
         "-mext-dsp",
@@ -98,7 +98,7 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/drivers/lib"
       ],
       "linker_libraries": [
         "driver"
@@ -106,7 +106,7 @@
       "cpp_linker_script": "",
       "cpp_linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/link/flash_boot.link",
         "-mcpu=d25f",
         "-mext-dsp",
         "-fomit-frame-pointer",
@@ -122,10 +122,10 @@
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl721x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl721x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -149,14 +149,14 @@
       "toolchain": "RISC-V Cross GCC",
       "toolchainVersionName": "TL32 ELF MCULIB V5F GCC12.2",
       "directories": [
-        "chip/TL721X/boot",
-        "chip/TL721X/drivers",
-        "chip/TL721X/link",
+        "chip/tl721x/boot",
+        "chip/tl721x/drivers",
+        "chip/tl721x/link",
         "common",
         "demo/vendor/ALG_REG_Demo",
-        "demo/vendor/common/TL721X/calibration",
         "demo/vendor/common/common",
-        "tools/secure_boot_tool/config/TL721X/secure_boot_tool_cfg.ini"
+        "demo/vendor/common/tl721x/calibration",
+        "tools/secure_boot_tool/config/tl721x/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -198,8 +198,8 @@
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
         "-fuse-ld=bfd",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL721X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl721x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common"
       ],
@@ -207,8 +207,8 @@
       "c_compile_options": [
         "-DMCU_STARTUP_FLASH=1",
         "-DMCU_CORE_TL721X=1",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL721X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl721x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common",
         "-mcpu=d25f",
@@ -223,7 +223,7 @@
       "linker_script": "",
       "linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/link/flash_boot.link",
         "-nostartfiles",
         "-mcpu=d25f",
         "-mext-dsp",
@@ -236,7 +236,7 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/drivers/lib"
       ],
       "linker_libraries": [
         "driver"
@@ -244,7 +244,7 @@
       "cpp_linker_script": "",
       "cpp_linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/link/flash_boot.link",
         "-mcpu=d25f",
         "-mext-dsp",
         "-fomit-frame-pointer",
@@ -260,10 +260,10 @@
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl721x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl721x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -287,14 +287,14 @@
       "toolchain": "RISC-V Cross GCC",
       "toolchainVersionName": "TL32 ELF MCULIB V5F GCC12.2",
       "directories": [
-        "chip/TL721X/boot",
-        "chip/TL721X/drivers",
-        "chip/TL721X/link",
+        "chip/tl721x/boot",
+        "chip/tl721x/drivers",
+        "chip/tl721x/link",
         "common",
         "demo/vendor/AUDIO_Demo/AUDIO_V1.3/AUDIO_Demo",
-        "demo/vendor/common/TL721X/calibration",
         "demo/vendor/common/common",
-        "tools/secure_boot_tool/config/TL721X/secure_boot_tool_cfg.ini"
+        "demo/vendor/common/tl721x/calibration",
+        "tools/secure_boot_tool/config/tl721x/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -336,8 +336,8 @@
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
         "-fuse-ld=bfd",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL721X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl721x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common"
       ],
@@ -345,8 +345,8 @@
       "c_compile_options": [
         "-DMCU_STARTUP_FLASH=1",
         "-DMCU_CORE_TL721X=1",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL721X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl721x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common",
         "-mcpu=d25f",
@@ -361,7 +361,7 @@
       "linker_script": "",
       "linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/link/flash_boot.link",
         "-nostartfiles",
         "-mcpu=d25f",
         "-mext-dsp",
@@ -374,7 +374,7 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/drivers/lib"
       ],
       "linker_libraries": [
         "driver"
@@ -382,7 +382,7 @@
       "cpp_linker_script": "",
       "cpp_linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/link/flash_boot.link",
         "-mcpu=d25f",
         "-mext-dsp",
         "-fomit-frame-pointer",
@@ -398,10 +398,10 @@
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl721x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl721x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -425,15 +425,15 @@
       "toolchain": "RISC-V Cross GCC",
       "toolchainVersionName": "TL32 ELF MCULIB V5F GCC12.2",
       "directories": [
-        "chip/TL721X/boot",
-        "chip/TL721X/drivers",
-        "chip/TL721X/link",
+        "chip/tl721x/boot",
+        "chip/tl721x/drivers",
+        "chip/tl721x/link",
         "common",
         "demo/vendor/RF_Certification/BQB_Demo",
         "demo/vendor/RF_Certification/common",
-        "demo/vendor/common/TL721X/calibration",
         "demo/vendor/common/common",
-        "tools/secure_boot_tool/config/TL721X/secure_boot_tool_cfg.ini"
+        "demo/vendor/common/tl721x/calibration",
+        "tools/secure_boot_tool/config/tl721x/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -477,8 +477,8 @@
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
         "-fuse-ld=bfd",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL721X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl721x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common"
       ],
@@ -488,8 +488,8 @@
         "-DGREATER_TX_POWER_EN=1",
         "-DRF_CERTIFICATION_CGF_EN=1",
         "-DMCU_CORE_TL721X=1",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL721X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl721x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common",
         "-mcpu=d25f",
@@ -504,7 +504,7 @@
       "linker_script": "",
       "linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/link/flash_boot.link",
         "-nostartfiles",
         "-mcpu=d25f",
         "-mext-dsp",
@@ -517,7 +517,7 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/drivers/lib"
       ],
       "linker_libraries": [
         "driver"
@@ -525,7 +525,7 @@
       "cpp_linker_script": "",
       "cpp_linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/link/flash_boot.link",
         "-mcpu=d25f",
         "-mext-dsp",
         "-fomit-frame-pointer",
@@ -541,10 +541,10 @@
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl721x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl721x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -568,14 +568,14 @@
       "toolchain": "RISC-V Cross GCC",
       "toolchainVersionName": "TL32 ELF MCULIB V5F GCC12.2",
       "directories": [
-        "chip/TL721X/boot",
-        "chip/TL721X/drivers",
-        "chip/TL721X/link",
+        "chip/tl721x/boot",
+        "chip/tl721x/drivers",
+        "chip/tl721x/link",
         "common",
         "demo/aiot_dk1/Camera_Demo",
-        "demo/vendor/common/TL721X/calibration",
         "demo/vendor/common/common",
-        "tools/secure_boot_tool/config/TL721X/secure_boot_tool_cfg.ini"
+        "demo/vendor/common/tl721x/calibration",
+        "tools/secure_boot_tool/config/tl721x/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -618,8 +618,8 @@
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
         "-fuse-ld=bfd",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL721X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl721x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common"
       ],
@@ -627,8 +627,8 @@
       "c_compile_options": [
         "-DMCU_STARTUP_FLASH=1",
         "-DMCU_CORE_TL721X=1",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL721X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl721x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common",
         "-mcpu=d25f",
@@ -643,7 +643,7 @@
       "linker_script": "",
       "linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/link/flash_boot.link",
         "-nostartfiles",
         "-mcpu=d25f",
         "-mext-dsp",
@@ -656,7 +656,7 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/drivers/lib"
       ],
       "linker_libraries": [
         "driver"
@@ -664,7 +664,7 @@
       "cpp_linker_script": "",
       "cpp_linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/link/flash_boot.link",
         "-mcpu=d25f",
         "-mext-dsp",
         "-fomit-frame-pointer",
@@ -680,10 +680,10 @@
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl721x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl721x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -707,14 +707,14 @@
       "toolchain": "RISC-V Cross GCC",
       "toolchainVersionName": "TL32 ELF MCULIB V5F GCC12.2",
       "directories": [
-        "chip/TL721X/boot",
-        "chip/TL721X/drivers",
-        "chip/TL721X/link",
+        "chip/tl721x/boot",
+        "chip/tl721x/drivers",
+        "chip/tl721x/link",
         "common",
         "demo/vendor/CHACHA20_POLY1305_Demo/CHACHA20_POLY1305_Demo_v1.0.2/CHACHA20_POLY1305_Demo",
-        "demo/vendor/common/TL721X/calibration",
         "demo/vendor/common/common",
-        "tools/secure_boot_tool/config/TL721X/secure_boot_tool_cfg.ini"
+        "demo/vendor/common/tl721x/calibration",
+        "tools/secure_boot_tool/config/tl721x/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -756,8 +756,8 @@
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
         "-fuse-ld=bfd",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL721X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl721x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common"
       ],
@@ -765,8 +765,8 @@
       "c_compile_options": [
         "-DMCU_STARTUP_FLASH=1",
         "-DMCU_CORE_TL721X=1",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL721X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl721x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common",
         "-mcpu=d25f",
@@ -781,7 +781,7 @@
       "linker_script": "",
       "linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/link/flash_boot.link",
         "-nostartfiles",
         "-mcpu=d25f",
         "-mext-dsp",
@@ -794,7 +794,7 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/drivers/lib"
       ],
       "linker_libraries": [
         "driver"
@@ -802,7 +802,7 @@
       "cpp_linker_script": "",
       "cpp_linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/link/flash_boot.link",
         "-mcpu=d25f",
         "-mext-dsp",
         "-fomit-frame-pointer",
@@ -818,10 +818,10 @@
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl721x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl721x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -845,14 +845,14 @@
       "toolchain": "RISC-V Cross GCC",
       "toolchainVersionName": "TL32 ELF MCULIB V5F GCC12.2",
       "directories": [
-        "chip/TL721X/boot",
-        "chip/TL721X/drivers",
-        "chip/TL721X/link",
+        "chip/tl721x/boot",
+        "chip/tl721x/drivers",
+        "chip/tl721x/link",
         "common",
         "demo/aiot_dk1/Codec_Demo",
-        "demo/vendor/common/TL721X/calibration",
         "demo/vendor/common/common",
-        "tools/secure_boot_tool/config/TL721X/secure_boot_tool_cfg.ini"
+        "demo/vendor/common/tl721x/calibration",
+        "tools/secure_boot_tool/config/tl721x/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -894,8 +894,8 @@
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
         "-fuse-ld=bfd",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL721X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl721x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common"
       ],
@@ -903,8 +903,8 @@
       "c_compile_options": [
         "-DMCU_STARTUP_FLASH=1",
         "-DMCU_CORE_TL721X=1",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL721X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl721x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common",
         "-mcpu=d25f",
@@ -919,7 +919,7 @@
       "linker_script": "",
       "linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/link/flash_boot.link",
         "-nostartfiles",
         "-mcpu=d25f",
         "-mext-dsp",
@@ -932,7 +932,7 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/drivers/lib"
       ],
       "linker_libraries": [
         "driver"
@@ -940,7 +940,7 @@
       "cpp_linker_script": "",
       "cpp_linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/link/flash_boot.link",
         "-mcpu=d25f",
         "-mext-dsp",
         "-fomit-frame-pointer",
@@ -956,10 +956,10 @@
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl721x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl721x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -983,14 +983,14 @@
       "toolchain": "RISC-V Cross GCC",
       "toolchainVersionName": "TL32 ELF MCULIB V5F GCC12.2",
       "directories": [
-        "chip/TL721X/boot",
-        "chip/TL721X/drivers",
-        "chip/TL721X/link",
+        "chip/tl721x/boot",
+        "chip/tl721x/drivers",
+        "chip/tl721x/link",
         "common",
         "demo/vendor/Coremark_demo",
-        "demo/vendor/common/TL721X/calibration",
         "demo/vendor/common/common",
-        "tools/secure_boot_tool/config/TL721X/secure_boot_tool_cfg.ini"
+        "demo/vendor/common/tl721x/calibration",
+        "tools/secure_boot_tool/config/tl721x/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -1027,8 +1027,8 @@
         "-fpack-struct",
         "-fshort-enums",
         "-fno-jump-tables",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL721X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl721x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common"
       ],
@@ -1036,8 +1036,8 @@
       "c_compile_options": [
         "-DMCU_STARTUP_FLASH=1",
         "-DMCU_CORE_TL721X=1",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL721X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl721x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common",
         "-fmessage-length=0",
@@ -1048,14 +1048,14 @@
       "linker_script": "",
       "linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/link/flash_boot_ramcode.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/link/flash_boot_ramcode.link",
         "-nostartfiles",
         "-mcpu=d25f",
         "-mext-dsp",
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/drivers/lib"
       ],
       "linker_libraries": [
         "driver"
@@ -1063,7 +1063,7 @@
       "cpp_linker_script": "",
       "cpp_linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/link/flash_boot.link",
         "-mcpu=d25f",
         "-mext-dsp",
         "-fomit-frame-pointer",
@@ -1079,10 +1079,10 @@
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl721x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl721x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -1106,14 +1106,14 @@
       "toolchain": "RISC-V Cross GCC",
       "toolchainVersionName": "TL32 ELF MCULIB V5F GCC12.2",
       "directories": [
-        "chip/TL721X/boot",
-        "chip/TL721X/drivers",
-        "chip/TL721X/link",
+        "chip/tl721x/boot",
+        "chip/tl721x/drivers",
+        "chip/tl721x/link",
         "common",
         "demo/vendor/Debug_Demo",
-        "demo/vendor/common/TL721X/calibration",
         "demo/vendor/common/common",
-        "tools/secure_boot_tool/config/TL721X/secure_boot_tool_cfg.ini"
+        "demo/vendor/common/tl721x/calibration",
+        "tools/secure_boot_tool/config/tl721x/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -1155,8 +1155,8 @@
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
         "-fuse-ld=bfd",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL721X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl721x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common"
       ],
@@ -1164,8 +1164,8 @@
       "c_compile_options": [
         "-DMCU_STARTUP_FLASH=1",
         "-DMCU_CORE_TL721X=1",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL721X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl721x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common",
         "-mcpu=d25f",
@@ -1180,7 +1180,7 @@
       "linker_script": "",
       "linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/link/flash_boot.link",
         "-nostartfiles",
         "-mcpu=d25f",
         "-mext-dsp",
@@ -1193,7 +1193,7 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/drivers/lib"
       ],
       "linker_libraries": [
         "driver"
@@ -1201,7 +1201,7 @@
       "cpp_linker_script": "",
       "cpp_linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/link/flash_boot.link",
         "-mcpu=d25f",
         "-mext-dsp",
         "-fomit-frame-pointer",
@@ -1217,10 +1217,10 @@
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl721x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl721x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -1244,14 +1244,14 @@
       "toolchain": "RISC-V Cross GCC",
       "toolchainVersionName": "TL32 ELF MCULIB V5F GCC12.2",
       "directories": [
-        "chip/TL721X/boot",
-        "chip/TL721X/drivers",
-        "chip/TL721X/link",
+        "chip/tl721x/boot",
+        "chip/tl721x/drivers",
+        "chip/tl721x/link",
         "common",
         "demo/vendor/Dhrystone_Demo",
-        "demo/vendor/common/TL721X/calibration",
         "demo/vendor/common/common",
-        "tools/secure_boot_tool/config/TL721X/secure_boot_tool_cfg.ini"
+        "demo/vendor/common/tl721x/calibration",
+        "tools/secure_boot_tool/config/tl721x/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -1282,8 +1282,8 @@
         "-fpack-struct",
         "-fshort-enums",
         "-fno-jump-tables",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL721X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl721x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common"
       ],
@@ -1291,8 +1291,8 @@
       "c_compile_options": [
         "-DMCU_STARTUP_FLASH=1",
         "-DMCU_CORE_TL721X=1",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL721X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl721x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common",
         "-c",
@@ -1304,14 +1304,14 @@
       "linker_script": "",
       "linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/link/flash_boot_ramcode.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/link/flash_boot_ramcode.link",
         "-nostartfiles",
         "-mcpu=d25f",
         "-mext-dsp",
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/drivers/lib"
       ],
       "linker_libraries": [
         "driver"
@@ -1319,7 +1319,7 @@
       "cpp_linker_script": "",
       "cpp_linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/link/flash_boot.link",
         "-mcpu=d25f",
         "-mext-dsp",
         "-fomit-frame-pointer",
@@ -1335,10 +1335,10 @@
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl721x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl721x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -1362,14 +1362,14 @@
       "toolchain": "RISC-V Cross GCC",
       "toolchainVersionName": "TL32 ELF MCULIB V5F GCC12.2",
       "directories": [
-        "chip/TL721X/boot",
-        "chip/TL721X/drivers",
-        "chip/TL721X/link",
+        "chip/tl721x/boot",
+        "chip/tl721x/drivers",
+        "chip/tl721x/link",
         "common",
         "demo/vendor/DUT_Demo",
-        "demo/vendor/common/TL721X/calibration",
         "demo/vendor/common/common",
-        "tools/secure_boot_tool/config/TL721X/secure_boot_tool_cfg.ini"
+        "demo/vendor/common/tl721x/calibration",
+        "tools/secure_boot_tool/config/tl721x/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -1412,8 +1412,8 @@
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
         "-fuse-ld=bfd",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL721X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl721x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common"
       ],
@@ -1422,8 +1422,8 @@
         "-DMCU_STARTUP_RAM=1",
         "-DMCU_CORE_TL721X=1",
         "-DDP_THROUGH_SWIRE_DIS=0",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL721X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl721x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common",
         "-mcpu=d25f",
@@ -1438,7 +1438,7 @@
       "linker_script": "",
       "linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/link/ram_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/link/ram_boot.link",
         "-nostartfiles",
         "-mcpu=d25f",
         "-mext-dsp",
@@ -1451,7 +1451,7 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/drivers/lib"
       ],
       "linker_libraries": [
         "driver"
@@ -1459,7 +1459,7 @@
       "cpp_linker_script": "",
       "cpp_linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/link/flash_boot.link",
         "-mcpu=d25f",
         "-mext-dsp",
         "-fomit-frame-pointer",
@@ -1475,10 +1475,10 @@
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl721x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl721x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -1502,14 +1502,14 @@
       "toolchain": "RISC-V Cross GCC",
       "toolchainVersionName": "TL32 ELF MCULIB V5F GCC12.2",
       "directories": [
-        "chip/TL721X/boot",
-        "chip/TL721X/drivers",
-        "chip/TL721X/link",
+        "chip/tl721x/boot",
+        "chip/tl721x/drivers",
+        "chip/tl721x/link",
         "common",
         "demo/vendor/EMI_BQB_Demo",
-        "demo/vendor/common/TL721X/calibration",
         "demo/vendor/common/common",
-        "tools/secure_boot_tool/config/TL721X/secure_boot_tool_cfg.ini"
+        "demo/vendor/common/tl721x/calibration",
+        "tools/secure_boot_tool/config/tl721x/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -1552,8 +1552,8 @@
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
         "-fuse-ld=bfd",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL721X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl721x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common"
       ],
@@ -1562,8 +1562,8 @@
         "-DMCU_STARTUP_FLASH=1",
         "-DGREATER_TX_POWER_EN=1",
         "-DMCU_CORE_TL721X=1",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL721X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl721x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common",
         "-mcpu=d25f",
@@ -1578,7 +1578,7 @@
       "linker_script": "",
       "linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/link/flash_boot.link",
         "-nostartfiles",
         "-mcpu=d25f",
         "-mext-dsp",
@@ -1591,7 +1591,7 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/drivers/lib"
       ],
       "linker_libraries": [
         "driver"
@@ -1599,7 +1599,7 @@
       "cpp_linker_script": "",
       "cpp_linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/link/flash_boot.link",
         "-mcpu=d25f",
         "-mext-dsp",
         "-fomit-frame-pointer",
@@ -1615,10 +1615,10 @@
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl721x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl721x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -1642,15 +1642,15 @@
       "toolchain": "RISC-V Cross GCC",
       "toolchainVersionName": "TL32 ELF MCULIB V5F GCC12.2",
       "directories": [
-        "chip/TL721X/boot",
-        "chip/TL721X/drivers",
-        "chip/TL721X/link",
+        "chip/tl721x/boot",
+        "chip/tl721x/drivers",
+        "chip/tl721x/link",
         "common",
         "demo/vendor/RF_Certification/EMI_Demo",
         "demo/vendor/RF_Certification/common",
-        "demo/vendor/common/TL721X/calibration",
         "demo/vendor/common/common",
-        "tools/secure_boot_tool/config/TL721X/secure_boot_tool_cfg.ini"
+        "demo/vendor/common/tl721x/calibration",
+        "tools/secure_boot_tool/config/tl721x/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -1694,8 +1694,8 @@
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
         "-fuse-ld=bfd",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL721X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl721x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common"
       ],
@@ -1705,8 +1705,8 @@
         "-DGREATER_TX_POWER_EN=1",
         "-DRF_CERTIFICATION_CGF_EN=1",
         "-DMCU_CORE_TL721X=1",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL721X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl721x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common",
         "-mcpu=d25f",
@@ -1721,7 +1721,7 @@
       "linker_script": "",
       "linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/link/flash_boot.link",
         "-nostartfiles",
         "-mcpu=d25f",
         "-mext-dsp",
@@ -1734,7 +1734,7 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/drivers/lib"
       ],
       "linker_libraries": [
         "driver"
@@ -1742,7 +1742,7 @@
       "cpp_linker_script": "",
       "cpp_linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/link/flash_boot.link",
         "-mcpu=d25f",
         "-mext-dsp",
         "-fomit-frame-pointer",
@@ -1758,10 +1758,10 @@
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl721x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl721x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -1785,14 +1785,14 @@
       "toolchain": "RISC-V Cross GCC",
       "toolchainVersionName": "TL32 ELF MCULIB V5F GCC12.2",
       "directories": [
-        "chip/TL721X/boot",
-        "chip/TL721X/drivers",
-        "chip/TL721X/link",
+        "chip/tl721x/boot",
+        "chip/tl721x/drivers",
+        "chip/tl721x/link",
         "common",
         "demo/vendor/Flash_Demo",
-        "demo/vendor/common/TL721X/calibration",
         "demo/vendor/common/common",
-        "tools/secure_boot_tool/config/TL721X/secure_boot_tool_cfg.ini"
+        "demo/vendor/common/tl721x/calibration",
+        "tools/secure_boot_tool/config/tl721x/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -1834,8 +1834,8 @@
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
         "-fuse-ld=bfd",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL721X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl721x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common"
       ],
@@ -1843,8 +1843,8 @@
       "c_compile_options": [
         "-DMCU_STARTUP_FLASH=1",
         "-DMCU_CORE_TL721X=1",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL721X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl721x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common",
         "-mcpu=d25f",
@@ -1859,7 +1859,7 @@
       "linker_script": "",
       "linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/link/flash_boot.link",
         "-nostartfiles",
         "-mcpu=d25f",
         "-mext-dsp",
@@ -1872,7 +1872,7 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/drivers/lib"
       ],
       "linker_libraries": [
         "driver"
@@ -1880,7 +1880,7 @@
       "cpp_linker_script": "",
       "cpp_linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/link/flash_boot.link",
         "-mcpu=d25f",
         "-mext-dsp",
         "-fomit-frame-pointer",
@@ -1896,10 +1896,10 @@
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl721x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl721x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -1923,14 +1923,14 @@
       "toolchain": "RISC-V Cross GCC",
       "toolchainVersionName": "TL32 ELF MCULIB V5F GCC12.2",
       "directories": [
-        "chip/TL721X/boot",
-        "chip/TL721X/drivers",
-        "chip/TL721X/link",
+        "chip/tl721x/boot",
+        "chip/tl721x/drivers",
+        "chip/tl721x/link",
         "common",
         "demo/vendor/GPIO_Demo",
-        "demo/vendor/common/TL721X/calibration",
         "demo/vendor/common/common",
-        "tools/secure_boot_tool/config/TL721X/secure_boot_tool_cfg.ini"
+        "demo/vendor/common/tl721x/calibration",
+        "tools/secure_boot_tool/config/tl721x/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -1972,8 +1972,8 @@
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
         "-fuse-ld=bfd",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL721X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl721x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common"
       ],
@@ -1981,8 +1981,8 @@
       "c_compile_options": [
         "-DMCU_STARTUP_FLASH=1",
         "-DMCU_CORE_TL721X=1",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL721X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl721x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common",
         "-mcpu=d25f",
@@ -1997,7 +1997,7 @@
       "linker_script": "",
       "linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/link/flash_boot.link",
         "-nostartfiles",
         "-mcpu=d25f",
         "-mext-dsp",
@@ -2010,7 +2010,7 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/drivers/lib"
       ],
       "linker_libraries": [
         "driver"
@@ -2018,7 +2018,7 @@
       "cpp_linker_script": "",
       "cpp_linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/link/flash_boot.link",
         "-mcpu=d25f",
         "-mext-dsp",
         "-fomit-frame-pointer",
@@ -2034,10 +2034,10 @@
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl721x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl721x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -2061,14 +2061,14 @@
       "toolchain": "RISC-V Cross GCC",
       "toolchainVersionName": "TL32 ELF MCULIB V5F GCC12.2",
       "directories": [
-        "chip/TL721X/boot",
-        "chip/TL721X/drivers",
-        "chip/TL721X/link",
+        "chip/tl721x/boot",
+        "chip/tl721x/drivers",
+        "chip/tl721x/link",
         "common",
         "demo/vendor/HASH_Demo/HASH_Demo_v1.0.2/HASH_Demo",
-        "demo/vendor/common/TL721X/calibration",
         "demo/vendor/common/common",
-        "tools/secure_boot_tool/config/TL721X/secure_boot_tool_cfg.ini"
+        "demo/vendor/common/tl721x/calibration",
+        "tools/secure_boot_tool/config/tl721x/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -2110,8 +2110,8 @@
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
         "-fuse-ld=bfd",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL721X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl721x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common"
       ],
@@ -2119,8 +2119,8 @@
       "c_compile_options": [
         "-DMCU_STARTUP_FLASH=1",
         "-DMCU_CORE_TL721X=1",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL721X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl721x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common",
         "-mcpu=d25f",
@@ -2135,7 +2135,7 @@
       "linker_script": "",
       "linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/link/flash_boot.link",
         "-nostartfiles",
         "-mcpu=d25f",
         "-mext-dsp",
@@ -2148,7 +2148,7 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/drivers/lib"
       ],
       "linker_libraries": [
         "driver"
@@ -2156,7 +2156,7 @@
       "cpp_linker_script": "",
       "cpp_linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/link/flash_boot.link",
         "-mcpu=d25f",
         "-mext-dsp",
         "-fomit-frame-pointer",
@@ -2172,10 +2172,10 @@
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl721x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl721x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -2199,14 +2199,14 @@
       "toolchain": "RISC-V Cross GCC",
       "toolchainVersionName": "TL32 ELF MCULIB V5F GCC12.2",
       "directories": [
-        "chip/TL721X/boot",
-        "chip/TL721X/drivers",
-        "chip/TL721X/link",
+        "chip/tl721x/boot",
+        "chip/tl721x/drivers",
+        "chip/tl721x/link",
         "common",
         "demo/vendor/I2C_Demo/I2C_V1.0",
-        "demo/vendor/common/TL721X/calibration",
         "demo/vendor/common/common",
-        "tools/secure_boot_tool/config/TL721X/secure_boot_tool_cfg.ini"
+        "demo/vendor/common/tl721x/calibration",
+        "tools/secure_boot_tool/config/tl721x/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -2248,8 +2248,8 @@
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
         "-fuse-ld=bfd",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL721X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl721x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common"
       ],
@@ -2257,8 +2257,8 @@
       "c_compile_options": [
         "-DMCU_STARTUP_FLASH=1",
         "-DMCU_CORE_TL721X=1",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL721X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl721x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common",
         "-mcpu=d25f",
@@ -2273,7 +2273,7 @@
       "linker_script": "",
       "linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/link/flash_boot.link",
         "-nostartfiles",
         "-mcpu=d25f",
         "-mext-dsp",
@@ -2286,7 +2286,7 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/drivers/lib"
       ],
       "linker_libraries": [
         "driver"
@@ -2294,7 +2294,7 @@
       "cpp_linker_script": "",
       "cpp_linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/link/flash_boot.link",
         "-mcpu=d25f",
         "-mext-dsp",
         "-fomit-frame-pointer",
@@ -2310,10 +2310,10 @@
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl721x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl721x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -2337,14 +2337,14 @@
       "toolchain": "RISC-V Cross GCC",
       "toolchainVersionName": "TL32 ELF MCULIB V5F GCC12.2",
       "directories": [
-        "chip/TL721X/boot",
-        "chip/TL721X/drivers",
-        "chip/TL721X/link",
+        "chip/tl721x/boot",
+        "chip/tl721x/drivers",
+        "chip/tl721x/link",
         "common",
         "demo/vendor/IR_LEARN_Demo",
-        "demo/vendor/common/TL721X/calibration",
         "demo/vendor/common/common",
-        "tools/secure_boot_tool/config/TL721X/secure_boot_tool_cfg.ini"
+        "demo/vendor/common/tl721x/calibration",
+        "tools/secure_boot_tool/config/tl721x/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -2386,8 +2386,8 @@
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
         "-fuse-ld=bfd",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL721X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl721x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common"
       ],
@@ -2395,8 +2395,8 @@
       "c_compile_options": [
         "-DMCU_STARTUP_FLASH=1",
         "-DMCU_CORE_TL721X=1",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL721X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl721x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common",
         "-mcpu=d25f",
@@ -2411,7 +2411,7 @@
       "linker_script": "",
       "linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/link/flash_boot.link",
         "-nostartfiles",
         "-mcpu=d25f",
         "-mext-dsp",
@@ -2424,7 +2424,7 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/drivers/lib"
       ],
       "linker_libraries": [
         "driver"
@@ -2432,7 +2432,7 @@
       "cpp_linker_script": "",
       "cpp_linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/link/flash_boot.link",
         "-mcpu=d25f",
         "-mext-dsp",
         "-fomit-frame-pointer",
@@ -2448,10 +2448,10 @@
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl721x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl721x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -2475,14 +2475,14 @@
       "toolchain": "RISC-V Cross GCC",
       "toolchainVersionName": "TL32 ELF MCULIB V5F GCC12.2",
       "directories": [
-        "chip/TL721X/boot",
-        "chip/TL721X/drivers",
-        "chip/TL721X/link",
+        "chip/tl721x/boot",
+        "chip/tl721x/drivers",
+        "chip/tl721x/link",
         "common",
         "demo/vendor/LPC_Demo",
-        "demo/vendor/common/TL721X/calibration",
         "demo/vendor/common/common",
-        "tools/secure_boot_tool/config/TL721X/secure_boot_tool_cfg.ini"
+        "demo/vendor/common/tl721x/calibration",
+        "tools/secure_boot_tool/config/tl721x/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -2524,8 +2524,8 @@
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
         "-fuse-ld=bfd",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL721X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl721x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common"
       ],
@@ -2533,8 +2533,8 @@
       "c_compile_options": [
         "-DMCU_STARTUP_FLASH=1",
         "-DMCU_CORE_TL721X=1",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL721X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl721x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common",
         "-mcpu=d25f",
@@ -2549,7 +2549,7 @@
       "linker_script": "",
       "linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/link/flash_boot.link",
         "-nostartfiles",
         "-mcpu=d25f",
         "-mext-dsp",
@@ -2562,7 +2562,7 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/drivers/lib"
       ],
       "linker_libraries": [
         "driver"
@@ -2570,7 +2570,7 @@
       "cpp_linker_script": "",
       "cpp_linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/link/flash_boot.link",
         "-mcpu=d25f",
         "-mext-dsp",
         "-fomit-frame-pointer",
@@ -2586,10 +2586,10 @@
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl721x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl721x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -2613,14 +2613,14 @@
       "toolchain": "RISC-V Cross GCC",
       "toolchainVersionName": "TL32 ELF MCULIB V5F GCC12.2",
       "directories": [
-        "chip/TL721X/boot",
-        "chip/TL721X/drivers",
-        "chip/TL721X/link",
+        "chip/tl721x/boot",
+        "chip/tl721x/drivers",
+        "chip/tl721x/link",
         "common",
         "demo/vendor/PEM_Demo",
-        "demo/vendor/common/TL721X/calibration",
         "demo/vendor/common/common",
-        "tools/secure_boot_tool/config/TL721X/secure_boot_tool_cfg.ini"
+        "demo/vendor/common/tl721x/calibration",
+        "tools/secure_boot_tool/config/tl721x/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -2662,8 +2662,8 @@
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
         "-fuse-ld=bfd",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL721X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl721x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common"
       ],
@@ -2671,8 +2671,8 @@
       "c_compile_options": [
         "-DMCU_STARTUP_FLASH=1",
         "-DMCU_CORE_TL721X=1",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL721X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl721x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common",
         "-mcpu=d25f",
@@ -2687,7 +2687,7 @@
       "linker_script": "",
       "linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/link/flash_boot.link",
         "-nostartfiles",
         "-mcpu=d25f",
         "-mext-dsp",
@@ -2700,7 +2700,7 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/drivers/lib"
       ],
       "linker_libraries": [
         "driver"
@@ -2708,7 +2708,7 @@
       "cpp_linker_script": "",
       "cpp_linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/link/flash_boot.link",
         "-mcpu=d25f",
         "-mext-dsp",
         "-fomit-frame-pointer",
@@ -2724,10 +2724,10 @@
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl721x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl721x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -2751,14 +2751,14 @@
       "toolchain": "RISC-V Cross GCC",
       "toolchainVersionName": "TL32 ELF MCULIB V5F GCC12.2",
       "directories": [
-        "chip/TL721X/boot",
-        "chip/TL721X/drivers",
-        "chip/TL721X/link",
+        "chip/tl721x/boot",
+        "chip/tl721x/drivers",
+        "chip/tl721x/link",
         "common",
         "demo/vendor/PKE_Demo/PKE_Demo_v1.0.2/PKE_Demo",
-        "demo/vendor/common/TL721X/calibration",
         "demo/vendor/common/common",
-        "tools/secure_boot_tool/config/TL721X/secure_boot_tool_cfg.ini"
+        "demo/vendor/common/tl721x/calibration",
+        "tools/secure_boot_tool/config/tl721x/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -2800,8 +2800,8 @@
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
         "-fuse-ld=bfd",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL721X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl721x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common"
       ],
@@ -2809,8 +2809,8 @@
       "c_compile_options": [
         "-DMCU_STARTUP_FLASH=1",
         "-DMCU_CORE_TL721X=1",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL721X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl721x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common",
         "-mcpu=d25f",
@@ -2825,7 +2825,7 @@
       "linker_script": "",
       "linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/link/flash_boot.link",
         "-nostartfiles",
         "-mcpu=d25f",
         "-mext-dsp",
@@ -2838,7 +2838,7 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/drivers/lib"
       ],
       "linker_libraries": [
         "driver"
@@ -2846,7 +2846,7 @@
       "cpp_linker_script": "",
       "cpp_linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/link/flash_boot.link",
         "-mcpu=d25f",
         "-mext-dsp",
         "-fomit-frame-pointer",
@@ -2862,10 +2862,10 @@
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl721x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl721x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -2889,14 +2889,14 @@
       "toolchain": "RISC-V Cross GCC",
       "toolchainVersionName": "TL32 ELF MCULIB V5F GCC12.2",
       "directories": [
-        "chip/TL721X/boot",
-        "chip/TL721X/drivers",
-        "chip/TL721X/link",
+        "chip/tl721x/boot",
+        "chip/tl721x/drivers",
+        "chip/tl721x/link",
         "common",
         "demo/vendor/PM_DEMO",
-        "demo/vendor/common/TL721X/calibration",
         "demo/vendor/common/common",
-        "tools/secure_boot_tool/config/TL721X/secure_boot_tool_cfg.ini"
+        "demo/vendor/common/tl721x/calibration",
+        "tools/secure_boot_tool/config/tl721x/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -2938,8 +2938,8 @@
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
         "-fuse-ld=bfd",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL721X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl721x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common"
       ],
@@ -2947,8 +2947,8 @@
       "c_compile_options": [
         "-DMCU_STARTUP_FLASH=1",
         "-DMCU_CORE_TL721X=1",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL721X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl721x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common",
         "-mcpu=d25f",
@@ -2963,7 +2963,7 @@
       "linker_script": "",
       "linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/link/flash_boot.link",
         "-nostartfiles",
         "-mcpu=d25f",
         "-mext-dsp",
@@ -2976,7 +2976,7 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/drivers/lib"
       ],
       "linker_libraries": [
         "driver"
@@ -2984,7 +2984,7 @@
       "cpp_linker_script": "",
       "cpp_linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/link/flash_boot.link",
         "-mcpu=d25f",
         "-mext-dsp",
         "-fomit-frame-pointer",
@@ -3000,10 +3000,10 @@
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl721x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl721x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -3027,14 +3027,14 @@
       "toolchain": "RISC-V Cross GCC",
       "toolchainVersionName": "TL32 ELF MCULIB V5F GCC12.2",
       "directories": [
-        "chip/TL721X/boot",
-        "chip/TL721X/drivers",
-        "chip/TL721X/link",
+        "chip/tl721x/boot",
+        "chip/tl721x/drivers",
+        "chip/tl721x/link",
         "common",
         "demo/vendor/PMP_Demo",
-        "demo/vendor/common/TL721X/calibration",
         "demo/vendor/common/common",
-        "tools/secure_boot_tool/config/TL721X/secure_boot_tool_cfg.ini"
+        "demo/vendor/common/tl721x/calibration",
+        "tools/secure_boot_tool/config/tl721x/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -3076,8 +3076,8 @@
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
         "-fuse-ld=bfd",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL721X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl721x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common"
       ],
@@ -3085,8 +3085,8 @@
       "c_compile_options": [
         "-DMCU_STARTUP_FLASH=1",
         "-DMCU_CORE_TL721X=1",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL721X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl721x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common",
         "-mcpu=d25f",
@@ -3101,7 +3101,7 @@
       "linker_script": "",
       "linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/link/flash_boot.link",
         "-nostartfiles",
         "-mcpu=d25f",
         "-mext-dsp",
@@ -3114,7 +3114,7 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/drivers/lib"
       ],
       "linker_libraries": [
         "driver"
@@ -3122,7 +3122,7 @@
       "cpp_linker_script": "",
       "cpp_linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/link/flash_boot.link",
         "-mcpu=d25f",
         "-mext-dsp",
         "-fomit-frame-pointer",
@@ -3138,10 +3138,10 @@
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl721x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl721x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -3165,14 +3165,14 @@
       "toolchain": "RISC-V Cross GCC",
       "toolchainVersionName": "TL32 ELF MCULIB V5F GCC12.2",
       "directories": [
-        "chip/TL721X/boot",
-        "chip/TL721X/drivers",
-        "chip/TL721X/link",
+        "chip/tl721x/boot",
+        "chip/tl721x/drivers",
+        "chip/tl721x/link",
         "common",
         "demo/vendor/PWM_DEMO",
-        "demo/vendor/common/TL721X/calibration",
         "demo/vendor/common/common",
-        "tools/secure_boot_tool/config/TL721X/secure_boot_tool_cfg.ini"
+        "demo/vendor/common/tl721x/calibration",
+        "tools/secure_boot_tool/config/tl721x/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -3214,8 +3214,8 @@
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
         "-fuse-ld=bfd",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL721X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl721x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common"
       ],
@@ -3223,8 +3223,8 @@
       "c_compile_options": [
         "-DMCU_STARTUP_FLASH=1",
         "-DMCU_CORE_TL721X=1",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL721X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl721x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common",
         "-mcpu=d25f",
@@ -3239,7 +3239,7 @@
       "linker_script": "",
       "linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/link/flash_boot.link",
         "-nostartfiles",
         "-mcpu=d25f",
         "-mext-dsp",
@@ -3252,7 +3252,7 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/drivers/lib"
       ],
       "linker_libraries": [
         "driver"
@@ -3260,7 +3260,7 @@
       "cpp_linker_script": "",
       "cpp_linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/link/flash_boot.link",
         "-mcpu=d25f",
         "-mext-dsp",
         "-fomit-frame-pointer",
@@ -3276,10 +3276,10 @@
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl721x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl721x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -3303,14 +3303,14 @@
       "toolchain": "RISC-V Cross GCC",
       "toolchainVersionName": "TL32 ELF MCULIB V5F GCC12.2",
       "directories": [
-        "chip/TL721X/boot",
-        "chip/TL721X/drivers",
-        "chip/TL721X/link",
+        "chip/tl721x/boot",
+        "chip/tl721x/drivers",
+        "chip/tl721x/link",
         "common",
         "demo/vendor/QDEC_Demo",
-        "demo/vendor/common/TL721X/calibration",
         "demo/vendor/common/common",
-        "tools/secure_boot_tool/config/TL721X/secure_boot_tool_cfg.ini"
+        "demo/vendor/common/tl721x/calibration",
+        "tools/secure_boot_tool/config/tl721x/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -3352,8 +3352,8 @@
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
         "-fuse-ld=bfd",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL721X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl721x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common"
       ],
@@ -3361,8 +3361,8 @@
       "c_compile_options": [
         "-DMCU_STARTUP_FLASH=1",
         "-DMCU_CORE_TL721X=1",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL721X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl721x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common",
         "-mcpu=d25f",
@@ -3377,7 +3377,7 @@
       "linker_script": "",
       "linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/link/flash_boot.link",
         "-nostartfiles",
         "-mcpu=d25f",
         "-mext-dsp",
@@ -3390,7 +3390,7 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/drivers/lib"
       ],
       "linker_libraries": [
         "driver"
@@ -3398,7 +3398,7 @@
       "cpp_linker_script": "",
       "cpp_linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/link/flash_boot.link",
         "-mcpu=d25f",
         "-mext-dsp",
         "-fomit-frame-pointer",
@@ -3414,10 +3414,10 @@
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl721x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl721x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -3441,14 +3441,14 @@
       "toolchain": "RISC-V Cross GCC",
       "toolchainVersionName": "TL32 ELF MCULIB V5F GCC12.2",
       "directories": [
-        "chip/TL721X/boot",
-        "chip/TL721X/drivers",
-        "chip/TL721X/link",
+        "chip/tl721x/boot",
+        "chip/tl721x/drivers",
+        "chip/tl721x/link",
         "common",
         "demo/vendor/RF_DEMO",
-        "demo/vendor/common/TL721X/calibration",
         "demo/vendor/common/common",
-        "tools/secure_boot_tool/config/TL721X/secure_boot_tool_cfg.ini"
+        "demo/vendor/common/tl721x/calibration",
+        "tools/secure_boot_tool/config/tl721x/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -3490,8 +3490,8 @@
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
         "-fuse-ld=bfd",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL721X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl721x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common"
       ],
@@ -3499,8 +3499,8 @@
       "c_compile_options": [
         "-DMCU_STARTUP_FLASH=1",
         "-DMCU_CORE_TL721X=1",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL721X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl721x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common",
         "-mcpu=d25f",
@@ -3515,7 +3515,7 @@
       "linker_script": "",
       "linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/link/flash_boot.link",
         "-nostartfiles",
         "-mcpu=d25f",
         "-mext-dsp",
@@ -3528,7 +3528,7 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/drivers/lib"
       ],
       "linker_libraries": [
         "driver"
@@ -3536,7 +3536,7 @@
       "cpp_linker_script": "",
       "cpp_linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/link/flash_boot.link",
         "-mcpu=d25f",
         "-mext-dsp",
         "-fomit-frame-pointer",
@@ -3552,10 +3552,10 @@
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl721x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl721x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -3579,14 +3579,14 @@
       "toolchain": "RISC-V Cross GCC",
       "toolchainVersionName": "TL32 ELF MCULIB V5F GCC12.2",
       "directories": [
-        "chip/TL721X/boot",
-        "chip/TL721X/drivers",
-        "chip/TL721X/link",
+        "chip/tl721x/boot",
+        "chip/tl721x/drivers",
+        "chip/tl721x/link",
         "common",
         "demo/vendor/Debug_Demo",
-        "demo/vendor/common/TL721X/calibration",
         "demo/vendor/common/common",
-        "tools/secure_boot_tool/config/TL721X/secure_boot_tool_cfg.ini"
+        "demo/vendor/common/tl721x/calibration",
+        "tools/secure_boot_tool/config/tl721x/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -3628,8 +3628,8 @@
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
         "-fuse-ld=bfd",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL721X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl721x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common"
       ],
@@ -3637,8 +3637,8 @@
       "c_compile_options": [
         "-DMCU_STARTUP_FLASH=1",
         "-DMCU_CORE_TL721X=1",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL721X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl721x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common",
         "-mcpu=d25f",
@@ -3653,7 +3653,7 @@
       "linker_script": "",
       "linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/link/flash_boot.link",
         "-nostartfiles",
         "-mcpu=d25f",
         "-mext-dsp",
@@ -3666,7 +3666,7 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/drivers/lib"
       ],
       "linker_libraries": [
         "driver"
@@ -3674,7 +3674,7 @@
       "cpp_linker_script": "",
       "cpp_linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/link/flash_boot.link",
         "-mcpu=d25f",
         "-mext-dsp",
         "-fomit-frame-pointer",
@@ -3690,11 +3690,11 @@
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl721x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}",
-        "${CMAKE_CURRENT_SOURCE_DIR}/tools/secure_boot_tool/secure_boot_tool.sh ${CMAKE_CURRENT_SOURCE_DIR}/tools/secure_boot_tool ${CMAKE_CURRENT_SOURCE_DIR}/tools/secure_boot_tool/config/TL721X/secure_boot_tool_cfg.ini ./${TARGET_NAME}.bin ./${TARGET_NAME}_run_desc.bin"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl721x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}",
+        "${CMAKE_CURRENT_SOURCE_DIR}/tools/secure_boot_tool/secure_boot_tool.sh ${CMAKE_CURRENT_SOURCE_DIR}/tools/secure_boot_tool ${CMAKE_CURRENT_SOURCE_DIR}/tools/secure_boot_tool/config/tl721x/secure_boot_tool_cfg.ini ./${TARGET_NAME}.bin ./${TARGET_NAME}_run_desc.bin"
       ],
       "print_size": [
         "-t"
@@ -3718,14 +3718,14 @@
       "toolchain": "RISC-V Cross GCC",
       "toolchainVersionName": "TL32 ELF MCULIB V5F GCC12.2",
       "directories": [
-        "chip/TL721X/boot",
-        "chip/TL721X/drivers",
-        "chip/TL721X/link",
+        "chip/tl721x/boot",
+        "chip/tl721x/drivers",
+        "chip/tl721x/link",
         "common",
         "demo/aiot_dk1/Sensor_Lcd_Demo",
-        "demo/vendor/common/TL721X/calibration",
         "demo/vendor/common/common",
-        "tools/secure_boot_tool/config/TL721X/secure_boot_tool_cfg.ini"
+        "demo/vendor/common/tl721x/calibration",
+        "tools/secure_boot_tool/config/tl721x/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -3767,8 +3767,8 @@
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
         "-fuse-ld=bfd",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL721X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl721x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common"
       ],
@@ -3776,8 +3776,8 @@
       "c_compile_options": [
         "-DMCU_STARTUP_FLASH=1",
         "-DMCU_CORE_TL721X=1",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL721X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl721x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common",
         "-mcpu=d25f",
@@ -3792,7 +3792,7 @@
       "linker_script": "",
       "linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/link/flash_boot.link",
         "-nostartfiles",
         "-mcpu=d25f",
         "-mext-dsp",
@@ -3805,7 +3805,7 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/drivers/lib"
       ],
       "linker_libraries": [
         "driver"
@@ -3813,7 +3813,7 @@
       "cpp_linker_script": "",
       "cpp_linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/link/flash_boot.link",
         "-mcpu=d25f",
         "-mext-dsp",
         "-fomit-frame-pointer",
@@ -3829,10 +3829,10 @@
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl721x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl721x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -3856,14 +3856,14 @@
       "toolchain": "RISC-V Cross GCC",
       "toolchainVersionName": "TL32 ELF MCULIB V5F GCC12.2",
       "directories": [
-        "chip/TL721X/boot",
-        "chip/TL721X/drivers",
-        "chip/TL721X/link",
+        "chip/tl721x/boot",
+        "chip/tl721x/drivers",
+        "chip/tl721x/link",
         "common",
         "demo/vendor/SKE_Demo/SKE_Demo_v1.1.9/SKE_Demo",
-        "demo/vendor/common/TL721X/calibration",
         "demo/vendor/common/common",
-        "tools/secure_boot_tool/config/TL721X/secure_boot_tool_cfg.ini"
+        "demo/vendor/common/tl721x/calibration",
+        "tools/secure_boot_tool/config/tl721x/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -3905,8 +3905,8 @@
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
         "-fuse-ld=bfd",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL721X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl721x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common"
       ],
@@ -3914,8 +3914,8 @@
       "c_compile_options": [
         "-DMCU_STARTUP_FLASH=1",
         "-DMCU_CORE_TL721X=1",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL721X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl721x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common",
         "-mcpu=d25f",
@@ -3930,7 +3930,7 @@
       "linker_script": "",
       "linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/link/flash_boot.link",
         "-nostartfiles",
         "-mcpu=d25f",
         "-mext-dsp",
@@ -3943,7 +3943,7 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/drivers/lib"
       ],
       "linker_libraries": [
         "driver"
@@ -3951,7 +3951,7 @@
       "cpp_linker_script": "",
       "cpp_linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/link/flash_boot.link",
         "-mcpu=d25f",
         "-mext-dsp",
         "-fomit-frame-pointer",
@@ -3967,10 +3967,10 @@
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl721x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl721x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -3994,14 +3994,14 @@
       "toolchain": "RISC-V Cross GCC",
       "toolchainVersionName": "TL32 ELF MCULIB V5F GCC12.2",
       "directories": [
-        "chip/TL721X/boot",
-        "chip/TL721X/drivers",
-        "chip/TL721X/link",
+        "chip/tl721x/boot",
+        "chip/tl721x/drivers",
+        "chip/tl721x/link",
         "common",
         "demo/vendor/SPI_Demo/SPI_V1.1/SPI_Demo",
-        "demo/vendor/common/TL721X/calibration",
         "demo/vendor/common/common",
-        "tools/secure_boot_tool/config/TL721X/secure_boot_tool_cfg.ini"
+        "demo/vendor/common/tl721x/calibration",
+        "tools/secure_boot_tool/config/tl721x/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -4043,8 +4043,8 @@
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
         "-fuse-ld=bfd",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL721X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl721x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common"
       ],
@@ -4052,8 +4052,8 @@
       "c_compile_options": [
         "-DMCU_STARTUP_FLASH=1",
         "-DMCU_CORE_TL721X=1",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL721X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl721x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common",
         "-mcpu=d25f",
@@ -4068,7 +4068,7 @@
       "linker_script": "",
       "linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/link/flash_boot.link",
         "-nostartfiles",
         "-mcpu=d25f",
         "-mext-dsp",
@@ -4081,7 +4081,7 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/drivers/lib"
       ],
       "linker_libraries": [
         "driver"
@@ -4089,7 +4089,7 @@
       "cpp_linker_script": "",
       "cpp_linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/link/flash_boot.link",
         "-mcpu=d25f",
         "-mext-dsp",
         "-fomit-frame-pointer",
@@ -4105,10 +4105,10 @@
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl721x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl721x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -4132,14 +4132,14 @@
       "toolchain": "RISC-V Cross GCC",
       "toolchainVersionName": "TL32 ELF MCULIB V5F GCC12.2",
       "directories": [
-        "chip/TL721X/boot",
-        "chip/TL721X/drivers",
-        "chip/TL721X/link",
+        "chip/tl721x/boot",
+        "chip/tl721x/drivers",
+        "chip/tl721x/link",
         "common",
         "demo/vendor/STimer_Demo",
-        "demo/vendor/common/TL721X/calibration",
         "demo/vendor/common/common",
-        "tools/secure_boot_tool/config/TL721X/secure_boot_tool_cfg.ini"
+        "demo/vendor/common/tl721x/calibration",
+        "tools/secure_boot_tool/config/tl721x/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -4181,8 +4181,8 @@
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
         "-fuse-ld=bfd",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL721X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl721x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common"
       ],
@@ -4190,8 +4190,8 @@
       "c_compile_options": [
         "-DMCU_STARTUP_FLASH=1",
         "-DMCU_CORE_TL721X=1",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL721X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl721x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common",
         "-mcpu=d25f",
@@ -4206,7 +4206,7 @@
       "linker_script": "",
       "linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/link/flash_boot.link",
         "-nostartfiles",
         "-mcpu=d25f",
         "-mext-dsp",
@@ -4219,7 +4219,7 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/drivers/lib"
       ],
       "linker_libraries": [
         "driver"
@@ -4227,7 +4227,7 @@
       "cpp_linker_script": "",
       "cpp_linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/link/flash_boot.link",
         "-mcpu=d25f",
         "-mext-dsp",
         "-fomit-frame-pointer",
@@ -4243,10 +4243,10 @@
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl721x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl721x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -4270,14 +4270,14 @@
       "toolchain": "RISC-V Cross GCC",
       "toolchainVersionName": "TL32 ELF MCULIB V5F GCC12.2",
       "directories": [
-        "chip/TL721X/boot",
-        "chip/TL721X/drivers",
-        "chip/TL721X/link",
+        "chip/tl721x/boot",
+        "chip/tl721x/drivers",
+        "chip/tl721x/link",
         "common",
         "demo/vendor/Timer_Demo",
-        "demo/vendor/common/TL721X/calibration",
         "demo/vendor/common/common",
-        "tools/secure_boot_tool/config/TL721X/secure_boot_tool_cfg.ini"
+        "demo/vendor/common/tl721x/calibration",
+        "tools/secure_boot_tool/config/tl721x/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -4319,8 +4319,8 @@
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
         "-fuse-ld=bfd",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL721X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl721x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common"
       ],
@@ -4328,8 +4328,8 @@
       "c_compile_options": [
         "-DMCU_STARTUP_FLASH=1",
         "-DMCU_CORE_TL721X=1",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL721X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl721x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common",
         "-mcpu=d25f",
@@ -4344,7 +4344,7 @@
       "linker_script": "",
       "linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/link/flash_boot.link",
         "-nostartfiles",
         "-mcpu=d25f",
         "-mext-dsp",
@@ -4357,7 +4357,7 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/drivers/lib"
       ],
       "linker_libraries": [
         "driver"
@@ -4365,7 +4365,7 @@
       "cpp_linker_script": "",
       "cpp_linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/link/flash_boot.link",
         "-mcpu=d25f",
         "-mext-dsp",
         "-fomit-frame-pointer",
@@ -4381,10 +4381,10 @@
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl721x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl721x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -4408,14 +4408,14 @@
       "toolchain": "RISC-V Cross GCC",
       "toolchainVersionName": "TL32 ELF MCULIB V5F GCC12.2",
       "directories": [
-        "chip/TL721X/boot",
-        "chip/TL721X/drivers",
-        "chip/TL721X/link",
+        "chip/tl721x/boot",
+        "chip/tl721x/drivers",
+        "chip/tl721x/link",
         "common",
         "demo/vendor/TRAP_Demo",
-        "demo/vendor/common/TL721X/calibration",
         "demo/vendor/common/common",
-        "tools/secure_boot_tool/config/TL721X/secure_boot_tool_cfg.ini"
+        "demo/vendor/common/tl721x/calibration",
+        "tools/secure_boot_tool/config/tl721x/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -4457,8 +4457,8 @@
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
         "-fuse-ld=bfd",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL721X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl721x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common"
       ],
@@ -4466,8 +4466,8 @@
       "c_compile_options": [
         "-DMCU_STARTUP_FLASH=1",
         "-DMCU_CORE_TL721X=1",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL721X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl721x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common",
         "-mcpu=d25f",
@@ -4482,7 +4482,7 @@
       "linker_script": "",
       "linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/link/flash_boot.link",
         "-nostartfiles",
         "-mcpu=d25f",
         "-mext-dsp",
@@ -4495,7 +4495,7 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/drivers/lib"
       ],
       "linker_libraries": [
         "driver"
@@ -4503,7 +4503,7 @@
       "cpp_linker_script": "",
       "cpp_linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/link/flash_boot.link",
         "-mcpu=d25f",
         "-mext-dsp",
         "-fomit-frame-pointer",
@@ -4519,10 +4519,10 @@
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl721x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl721x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -4546,14 +4546,14 @@
       "toolchain": "RISC-V Cross GCC",
       "toolchainVersionName": "TL32 ELF MCULIB V5F GCC12.2",
       "directories": [
-        "chip/TL721X/boot",
-        "chip/TL721X/drivers",
-        "chip/TL721X/link",
+        "chip/tl721x/boot",
+        "chip/tl721x/drivers",
+        "chip/tl721x/link",
         "common",
         "demo/vendor/TRNG_Demo",
-        "demo/vendor/common/TL721X/calibration",
         "demo/vendor/common/common",
-        "tools/secure_boot_tool/config/TL721X/secure_boot_tool_cfg.ini"
+        "demo/vendor/common/tl721x/calibration",
+        "tools/secure_boot_tool/config/tl721x/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -4595,8 +4595,8 @@
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
         "-fuse-ld=bfd",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL721X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl721x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common"
       ],
@@ -4604,8 +4604,8 @@
       "c_compile_options": [
         "-DMCU_STARTUP_FLASH=1",
         "-DMCU_CORE_TL721X=1",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL721X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl721x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common",
         "-mcpu=d25f",
@@ -4620,7 +4620,7 @@
       "linker_script": "",
       "linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/link/flash_boot.link",
         "-nostartfiles",
         "-mcpu=d25f",
         "-mext-dsp",
@@ -4633,7 +4633,7 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/drivers/lib"
       ],
       "linker_libraries": [
         "driver"
@@ -4641,7 +4641,7 @@
       "cpp_linker_script": "",
       "cpp_linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/link/flash_boot.link",
         "-mcpu=d25f",
         "-mext-dsp",
         "-fomit-frame-pointer",
@@ -4657,10 +4657,10 @@
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl721x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl721x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -4684,14 +4684,14 @@
       "toolchain": "RISC-V Cross GCC",
       "toolchainVersionName": "TL32 ELF MCULIB V5F GCC12.2",
       "directories": [
-        "chip/TL721X/boot",
-        "chip/TL721X/drivers",
-        "chip/TL721X/link",
+        "chip/tl721x/boot",
+        "chip/tl721x/drivers",
+        "chip/tl721x/link",
         "common",
         "demo/vendor/UART_DEMO/UART_V1.0",
-        "demo/vendor/common/TL721X/calibration",
         "demo/vendor/common/common",
-        "tools/secure_boot_tool/config/TL721X/secure_boot_tool_cfg.ini"
+        "demo/vendor/common/tl721x/calibration",
+        "tools/secure_boot_tool/config/tl721x/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -4733,8 +4733,8 @@
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
         "-fuse-ld=bfd",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL721X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl721x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common"
       ],
@@ -4742,8 +4742,8 @@
       "c_compile_options": [
         "-DMCU_STARTUP_FLASH=1",
         "-DMCU_CORE_TL721X=1",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL721X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl721x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common",
         "-mcpu=d25f",
@@ -4758,7 +4758,7 @@
       "linker_script": "",
       "linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/link/flash_boot.link",
         "-nostartfiles",
         "-mcpu=d25f",
         "-mext-dsp",
@@ -4771,7 +4771,7 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/drivers/lib"
       ],
       "linker_libraries": [
         "driver"
@@ -4779,7 +4779,7 @@
       "cpp_linker_script": "",
       "cpp_linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/link/flash_boot.link",
         "-mcpu=d25f",
         "-mext-dsp",
         "-fomit-frame-pointer",
@@ -4795,10 +4795,10 @@
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl721x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl721x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -4822,14 +4822,14 @@
       "toolchain": "RISC-V Cross GCC",
       "toolchainVersionName": "TL32 ELF MCULIB V5F GCC12.2",
       "directories": [
-        "chip/TL721X/boot",
-        "chip/TL721X/drivers",
-        "chip/TL721X/link",
+        "chip/tl721x/boot",
+        "chip/tl721x/drivers",
+        "chip/tl721x/link",
         "common",
         "demo/vendor/USB_Demo",
-        "demo/vendor/common/TL721X/calibration",
         "demo/vendor/common/common",
-        "tools/secure_boot_tool/config/TL721X/secure_boot_tool_cfg.ini"
+        "demo/vendor/common/tl721x/calibration",
+        "tools/secure_boot_tool/config/tl721x/secure_boot_tool_cfg.ini"
       ],
       "global_options": [
         "-mcmodel=medium",
@@ -4871,8 +4871,8 @@
         "-fno-jump-tables",
         "-fno-fat-lto-objects",
         "-fuse-ld=bfd",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL721X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl721x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common"
       ],
@@ -4880,8 +4880,8 @@
       "c_compile_options": [
         "-DMCU_STARTUP_FLASH=1",
         "-DMCU_CORE_TL721X=1",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/TL721X/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/tl721x/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common",
         "-mcpu=d25f",
@@ -4896,7 +4896,7 @@
       "linker_script": "",
       "linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/link/flash_boot.link",
         "-nostartfiles",
         "-mcpu=d25f",
         "-mext-dsp",
@@ -4909,7 +4909,7 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/drivers/lib"
       ],
       "linker_libraries": [
         "driver"
@@ -4917,7 +4917,7 @@
       "cpp_linker_script": "",
       "cpp_linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/TL721X/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/tl721x/link/flash_boot.link",
         "-mcpu=d25f",
         "-mext-dsp",
         "-fomit-frame-pointer",
@@ -4933,10 +4933,10 @@
         "driver"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl721x/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/TL721X/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl721x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"

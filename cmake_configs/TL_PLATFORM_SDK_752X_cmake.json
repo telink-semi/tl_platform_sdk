@@ -727,7 +727,7 @@
       "post_build": [
         "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl752x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}",
         "${CMAKE_CURRENT_SOURCE_DIR}/tools/add_header/bin_pack.exe add_head ./${TARGET_NAME}.bin ./${TARGET_NAME}.bin  0x59485857 0x50060000 auto_len",
-        "cp ./${TARGET_NAME}.bin ${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl752x/../../../demo/vendor/0_demo_v2.0/bootloader_demo/bootloader/Bootloader.bin"
+        "${CMAKE_COMMAND} -E copy ./${TARGET_NAME}.bin ${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/tl752x/../../../demo/vendor/0_demo_v2.0/bootloader_demo/bootloader/Bootloader.bin"
       ],
       "print_size": [
         "-t"

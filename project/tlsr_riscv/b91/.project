@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <projectDescription>
-	<name>TL_PLATFORM_SDK_B92</name>
+	<name>TL_PLATFORM_SDK_B91</name>
 	<comment></comment>
 	<projects>
 	</projects>
@@ -25,9 +25,14 @@
 	</natures>
 	<linkedResources>
 		<link>
+			<name>3rd-party</name>
+			<type>2</type>
+			<locationURI>PARENT-3-PROJECT_LOC/3rd-party</locationURI>
+		</link>
+		<link>
 			<name>boot</name>
 			<type>2</type>
-			<locationURI>PARENT-3-PROJECT_LOC/chip/B92/boot</locationURI>
+			<locationURI>PARENT-3-PROJECT_LOC/chip/b91/boot</locationURI>
 		</link>
 		<link>
 			<name>common</name>
@@ -35,29 +40,19 @@
 			<locationURI>PARENT-3-PROJECT_LOC/common</locationURI>
 		</link>
 		<link>
-			<name>config</name>
-			<type>2</type>
-			<locationURI>virtual:/virtual</locationURI>
-		</link>
-		<link>
 			<name>drivers</name>
 			<type>2</type>
-			<locationURI>PARENT-3-PROJECT_LOC/chip/B92/drivers</locationURI>
+			<locationURI>PARENT-3-PROJECT_LOC/chip/b91/drivers</locationURI>
 		</link>
 		<link>
 			<name>link</name>
 			<type>2</type>
-			<locationURI>PARENT-3-PROJECT_LOC/chip/B92/link</locationURI>
+			<locationURI>PARENT-3-PROJECT_LOC/chip/b91/link</locationURI>
 		</link>
 		<link>
 			<name>vendor</name>
 			<type>2</type>
 			<locationURI>virtual:/virtual</locationURI>
-		</link>
-		<link>
-			<name>config/secure_boot_tool_cfg.ini</name>
-			<type>1</type>
-			<locationURI>PARENT-3-PROJECT_LOC/tools/secure_boot_tool/config/B92/secure_boot_tool_cfg.ini</locationURI>
 		</link>
 		<link>
 			<name>vendor/ADC_Demo</name>
@@ -77,7 +72,12 @@
 		<link>
 			<name>vendor/AUDIO_Demo</name>
 			<type>2</type>
-			<locationURI>PARENT-3-PROJECT_LOC/demo/vendor/AUDIO_Demo/AUDIO_V1.1/AUDIO_Demo</locationURI>
+			<locationURI>PARENT-3-PROJECT_LOC/demo/vendor/AUDIO_Demo/AUDIO_V1.0/AUDIO_Demo</locationURI>
+		</link>
+		<link>
+			<name>vendor/Coremark_demo</name>
+			<type>2</type>
+			<locationURI>PARENT-3-PROJECT_LOC/demo/vendor/Coremark_demo</locationURI>
 		</link>
 		<link>
 			<name>vendor/DUT_Demo</name>
@@ -90,9 +90,9 @@
 			<locationURI>PARENT-3-PROJECT_LOC/demo/vendor/Debug_Demo</locationURI>
 		</link>
 		<link>
-			<name>vendor/Display_Demo</name>
+			<name>vendor/Dhrystone_Demo</name>
 			<type>2</type>
-			<locationURI>PARENT-3-PROJECT_LOC/demo/vendor/Display_Demo</locationURI>
+			<locationURI>PARENT-3-PROJECT_LOC/demo/vendor/Dhrystone_Demo</locationURI>
 		</link>
 		<link>
 			<name>vendor/EMI_BQB_Demo</name>
@@ -103,6 +103,11 @@
 			<name>vendor/Flash_Demo</name>
 			<type>2</type>
 			<locationURI>PARENT-3-PROJECT_LOC/demo/vendor/Flash_Demo</locationURI>
+		</link>
+		<link>
+			<name>vendor/Freertos_Demo</name>
+			<type>2</type>
+			<locationURI>PARENT-3-PROJECT_LOC/demo/vendor/Freertos_Demo</locationURI>
 		</link>
 		<link>
 			<name>vendor/GPIO_Demo</name>
@@ -118,6 +123,11 @@
 			<name>vendor/LPC_Demo</name>
 			<type>2</type>
 			<locationURI>PARENT-3-PROJECT_LOC/demo/vendor/LPC_Demo</locationURI>
+		</link>
+		<link>
+			<name>vendor/MDEC_Demo</name>
+			<type>2</type>
+			<locationURI>PARENT-3-PROJECT_LOC/demo/vendor/MDEC_Demo</locationURI>
 		</link>
 		<link>
 			<name>vendor/PKE_Demo</name>
@@ -140,11 +150,6 @@
 			<locationURI>PARENT-3-PROJECT_LOC/demo/vendor/PWM_DEMO</locationURI>
 		</link>
 		<link>
-			<name>vendor/QDEC_Demo</name>
-			<type>2</type>
-			<locationURI>PARENT-3-PROJECT_LOC/demo/vendor/QDEC_Demo</locationURI>
-		</link>
-		<link>
 			<name>vendor/RF_DEMO</name>
 			<type>2</type>
 			<locationURI>PARENT-3-PROJECT_LOC/demo/vendor/RF_DEMO</locationURI>
@@ -152,7 +157,7 @@
 		<link>
 			<name>vendor/SPI_Demo</name>
 			<type>2</type>
-			<locationURI>PARENT-3-PROJECT_LOC/demo/vendor/SPI_Demo/SPI_V1.1/SPI_Demo</locationURI>
+			<locationURI>PARENT-3-PROJECT_LOC/demo/vendor/SPI_Demo/SPI_V1.0/SPI_Demo</locationURI>
 		</link>
 		<link>
 			<name>vendor/STimer_Demo</name>
@@ -197,7 +202,12 @@
 		<link>
 			<name>vendor/common/calibration</name>
 			<type>2</type>
-			<locationURI>PARENT-3-PROJECT_LOC/demo/vendor/common/B92/calibration</locationURI>
+			<locationURI>PARENT-3-PROJECT_LOC/demo/vendor/common/b91/calibration</locationURI>
+		</link>
+		<link>
+			<name>vendor/common/flash_internal_private_func</name>
+			<type>2</type>
+			<locationURI>PARENT-3-PROJECT_LOC/demo/vendor/common/b91/flash_internal_private_func</locationURI>
 		</link>
 	</linkedResources>
 </projectDescription>

@@ -11,13 +11,13 @@
       "toolchain": "RISC-V Cross GCC",
       "toolchainVersionName": "TL32 ELF MCULIB V5F GCC7.4",
       "directories": [
-        "chip/B91/boot",
-        "chip/B91/drivers",
-        "chip/B91/link",
+        "chip/b91/boot",
+        "chip/b91/drivers",
+        "chip/b91/link",
         "common",
         "demo/vendor/ADC_Demo/ADC_V1.0/ADC_Demo",
-        "demo/vendor/common/B91/calibration",
-        "demo/vendor/common/B91/flash_internal_private_func",
+        "demo/vendor/common/b91/calibration",
+        "demo/vendor/common/b91/flash_internal_private_func",
         "demo/vendor/common/common"
       ],
       "global_options": [
@@ -53,9 +53,9 @@
         "-fpack-struct",
         "-fshort-enums",
         "-fno-jump-tables",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/drivers",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common/flash",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/B91/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/b91/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common"
       ],
@@ -63,9 +63,9 @@
       "c_compile_options": [
         "-DMCU_STARTUP_FLASH=1",
         "-DMCU_CORE_B91=1",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/drivers",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common/flash",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/B91/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/b91/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common",
         "-mext-dsp",
@@ -89,7 +89,7 @@
       "linker_script": "",
       "linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/link/flash_boot.link",
         "-nostartfiles",
         "-fpack-struct",
         "-fshort-enums",
@@ -108,7 +108,7 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/drivers/lib"
       ],
       "linker_libraries": [
         "driver",
@@ -117,7 +117,7 @@
       "cpp_linker_script": "",
       "cpp_linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/link/flash_boot.link",
         "-fpack-struct",
         "-fshort-enums",
         "-g3",
@@ -135,17 +135,17 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/drivers/lib"
       ],
       "cpp_linker_libraries": [
         "driver",
         "axon_driver_lib"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/b91/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/b91/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -169,13 +169,13 @@
       "toolchain": "RISC-V Cross GCC",
       "toolchainVersionName": "TL32 ELF MCULIB V5F GCC7.4",
       "directories": [
-        "chip/B91/boot",
-        "chip/B91/drivers",
-        "chip/B91/link",
+        "chip/b91/boot",
+        "chip/b91/drivers",
+        "chip/b91/link",
         "common",
         "demo/vendor/AES_Demo",
-        "demo/vendor/common/B91/calibration",
-        "demo/vendor/common/B91/flash_internal_private_func",
+        "demo/vendor/common/b91/calibration",
+        "demo/vendor/common/b91/flash_internal_private_func",
         "demo/vendor/common/common"
       ],
       "global_options": [
@@ -211,9 +211,9 @@
         "-fpack-struct",
         "-fshort-enums",
         "-fno-jump-tables",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/drivers",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common/flash",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/B91/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/b91/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common"
       ],
@@ -221,9 +221,9 @@
       "c_compile_options": [
         "-DMCU_STARTUP_FLASH=1",
         "-DMCU_CORE_B91=1",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/drivers",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common/flash",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/B91/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/b91/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common",
         "-mext-dsp",
@@ -247,7 +247,7 @@
       "linker_script": "",
       "linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/link/flash_boot.link",
         "-nostartfiles",
         "-fpack-struct",
         "-fshort-enums",
@@ -266,7 +266,7 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/drivers/lib"
       ],
       "linker_libraries": [
         "driver",
@@ -275,7 +275,7 @@
       "cpp_linker_script": "",
       "cpp_linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/link/flash_boot.link",
         "-fpack-struct",
         "-fshort-enums",
         "-g3",
@@ -293,17 +293,17 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/drivers/lib"
       ],
       "cpp_linker_libraries": [
         "driver",
         "axon_driver_lib"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/b91/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/b91/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -327,13 +327,13 @@
       "toolchain": "RISC-V Cross GCC",
       "toolchainVersionName": "TL32 ELF MCULIB V5F GCC7.4",
       "directories": [
-        "chip/B91/boot",
-        "chip/B91/drivers",
-        "chip/B91/link",
+        "chip/b91/boot",
+        "chip/b91/drivers",
+        "chip/b91/link",
         "common",
         "demo/vendor/ALG_REG_Demo",
-        "demo/vendor/common/B91/calibration",
-        "demo/vendor/common/B91/flash_internal_private_func",
+        "demo/vendor/common/b91/calibration",
+        "demo/vendor/common/b91/flash_internal_private_func",
         "demo/vendor/common/common"
       ],
       "global_options": [
@@ -369,9 +369,9 @@
         "-fpack-struct",
         "-fshort-enums",
         "-fno-jump-tables",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/drivers",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common/flash",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/B91/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/b91/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common"
       ],
@@ -379,9 +379,9 @@
       "c_compile_options": [
         "-DMCU_STARTUP_FLASH=1",
         "-DMCU_CORE_B91=1",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/drivers",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common/flash",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/B91/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/b91/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common",
         "-mext-dsp",
@@ -405,7 +405,7 @@
       "linker_script": "",
       "linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/link/flash_boot.link",
         "-nostartfiles",
         "-fpack-struct",
         "-fshort-enums",
@@ -424,7 +424,7 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/drivers/lib"
       ],
       "linker_libraries": [
         "driver",
@@ -433,7 +433,7 @@
       "cpp_linker_script": "",
       "cpp_linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/link/flash_boot.link",
         "-fpack-struct",
         "-fshort-enums",
         "-g3",
@@ -451,17 +451,17 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/drivers/lib"
       ],
       "cpp_linker_libraries": [
         "driver",
         "axon_driver_lib"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/b91/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/b91/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -485,13 +485,13 @@
       "toolchain": "RISC-V Cross GCC",
       "toolchainVersionName": "TL32 ELF MCULIB V5F GCC7.4",
       "directories": [
-        "chip/B91/boot",
-        "chip/B91/drivers",
-        "chip/B91/link",
+        "chip/b91/boot",
+        "chip/b91/drivers",
+        "chip/b91/link",
         "common",
         "demo/vendor/AUDIO_Demo/AUDIO_V1.0/AUDIO_Demo",
-        "demo/vendor/common/B91/calibration",
-        "demo/vendor/common/B91/flash_internal_private_func",
+        "demo/vendor/common/b91/calibration",
+        "demo/vendor/common/b91/flash_internal_private_func",
         "demo/vendor/common/common"
       ],
       "global_options": [
@@ -527,9 +527,9 @@
         "-fpack-struct",
         "-fshort-enums",
         "-fno-jump-tables",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/drivers",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common/flash",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/B91/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/b91/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common"
       ],
@@ -537,9 +537,9 @@
       "c_compile_options": [
         "-DMCU_STARTUP_FLASH=1",
         "-DMCU_CORE_B91=1",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/drivers",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common/flash",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/B91/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/b91/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common",
         "-mext-dsp",
@@ -563,7 +563,7 @@
       "linker_script": "",
       "linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/link/flash_boot.link",
         "-nostartfiles",
         "-fpack-struct",
         "-fshort-enums",
@@ -582,7 +582,7 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/drivers/lib"
       ],
       "linker_libraries": [
         "driver",
@@ -591,7 +591,7 @@
       "cpp_linker_script": "",
       "cpp_linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/link/flash_boot.link",
         "-fpack-struct",
         "-fshort-enums",
         "-g3",
@@ -609,17 +609,17 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/drivers/lib"
       ],
       "cpp_linker_libraries": [
         "driver",
         "axon_driver_lib"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/b91/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/b91/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -643,13 +643,13 @@
       "toolchain": "RISC-V Cross GCC",
       "toolchainVersionName": "TL32 ELF MCULIB V5F GCC7.4",
       "directories": [
-        "chip/B91/boot",
-        "chip/B91/drivers",
-        "chip/B91/link",
+        "chip/b91/boot",
+        "chip/b91/drivers",
+        "chip/b91/link",
         "common",
         "demo/vendor/Coremark_demo",
-        "demo/vendor/common/B91/calibration",
-        "demo/vendor/common/B91/flash_internal_private_func",
+        "demo/vendor/common/b91/calibration",
+        "demo/vendor/common/b91/flash_internal_private_func",
         "demo/vendor/common/common"
       ],
       "global_options": [
@@ -686,9 +686,9 @@
         "-fpack-struct",
         "-fshort-enums",
         "-fno-jump-tables",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/drivers",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common/flash",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/B91/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/b91/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common"
       ],
@@ -696,9 +696,9 @@
       "c_compile_options": [
         "-DMCU_STARTUP_FLASH=1",
         "-DMCU_CORE_B91=1",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/drivers",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common/flash",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/B91/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/b91/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common",
         "-fmessage-length=0",
@@ -709,14 +709,14 @@
       "linker_script": "",
       "linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/link/flash_boot_ramcode.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/link/flash_boot_ramcode.link",
         "-nostartfiles",
         "-mcpu=d25f",
         "-mext-dsp",
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/drivers/lib"
       ],
       "linker_libraries": [
         "driver",
@@ -725,7 +725,7 @@
       "cpp_linker_script": "",
       "cpp_linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/link/flash_boot.link",
         "-fpack-struct",
         "-fshort-enums",
         "-g3",
@@ -743,17 +743,17 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/drivers/lib"
       ],
       "cpp_linker_libraries": [
         "driver",
         "axon_driver_lib"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/b91/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/b91/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -777,13 +777,13 @@
       "toolchain": "RISC-V Cross GCC",
       "toolchainVersionName": "TL32 ELF MCULIB V5F GCC7.4",
       "directories": [
-        "chip/B91/boot",
-        "chip/B91/drivers",
-        "chip/B91/link",
+        "chip/b91/boot",
+        "chip/b91/drivers",
+        "chip/b91/link",
         "common",
         "demo/vendor/Debug_Demo",
-        "demo/vendor/common/B91/calibration",
-        "demo/vendor/common/B91/flash_internal_private_func",
+        "demo/vendor/common/b91/calibration",
+        "demo/vendor/common/b91/flash_internal_private_func",
         "demo/vendor/common/common"
       ],
       "global_options": [
@@ -819,9 +819,9 @@
         "-fpack-struct",
         "-fshort-enums",
         "-fno-jump-tables",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/drivers",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common/flash",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/B91/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/b91/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common"
       ],
@@ -829,9 +829,9 @@
       "c_compile_options": [
         "-DMCU_STARTUP_FLASH=1",
         "-DMCU_CORE_B91=1",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/drivers",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common/flash",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/B91/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/b91/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common",
         "-mext-dsp",
@@ -855,7 +855,7 @@
       "linker_script": "",
       "linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/link/flash_boot.link",
         "-nostartfiles",
         "-fpack-struct",
         "-fshort-enums",
@@ -874,7 +874,7 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/drivers/lib"
       ],
       "linker_libraries": [
         "driver",
@@ -883,7 +883,7 @@
       "cpp_linker_script": "",
       "cpp_linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/link/flash_boot.link",
         "-fpack-struct",
         "-fshort-enums",
         "-g3",
@@ -901,17 +901,17 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/drivers/lib"
       ],
       "cpp_linker_libraries": [
         "driver",
         "axon_driver_lib"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/b91/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/b91/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -935,13 +935,13 @@
       "toolchain": "RISC-V Cross GCC",
       "toolchainVersionName": "TL32 ELF MCULIB V5F GCC7.4",
       "directories": [
-        "chip/B91/boot",
-        "chip/B91/drivers",
-        "chip/B91/link",
+        "chip/b91/boot",
+        "chip/b91/drivers",
+        "chip/b91/link",
         "common",
         "demo/vendor/Dhrystone_Demo",
-        "demo/vendor/common/B91/calibration",
-        "demo/vendor/common/B91/flash_internal_private_func",
+        "demo/vendor/common/b91/calibration",
+        "demo/vendor/common/b91/flash_internal_private_func",
         "demo/vendor/common/common"
       ],
       "global_options": [
@@ -972,9 +972,9 @@
         "-fpack-struct",
         "-fshort-enums",
         "-fno-jump-tables",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/drivers",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common/flash",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/B91/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/b91/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common"
       ],
@@ -982,9 +982,9 @@
       "c_compile_options": [
         "-DMCU_STARTUP_FLASH=1",
         "-DMCU_CORE_B91=1",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/drivers",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common/flash",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/B91/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/b91/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common",
         "-c",
@@ -996,14 +996,14 @@
       "linker_script": "",
       "linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/link/flash_boot_ramcode.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/link/flash_boot_ramcode.link",
         "-nostartfiles",
         "-mcpu=d25f",
         "-mext-dsp",
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/drivers/lib"
       ],
       "linker_libraries": [
         "driver",
@@ -1012,7 +1012,7 @@
       "cpp_linker_script": "",
       "cpp_linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/link/flash_boot.link",
         "-fpack-struct",
         "-fshort-enums",
         "-g3",
@@ -1030,17 +1030,17 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/drivers/lib"
       ],
       "cpp_linker_libraries": [
         "driver",
         "axon_driver_lib"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/b91/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/b91/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -1064,13 +1064,13 @@
       "toolchain": "RISC-V Cross GCC",
       "toolchainVersionName": "TL32 ELF MCULIB V5F GCC7.4",
       "directories": [
-        "chip/B91/boot",
-        "chip/B91/drivers",
-        "chip/B91/link",
+        "chip/b91/boot",
+        "chip/b91/drivers",
+        "chip/b91/link",
         "common",
         "demo/vendor/DUT_Demo",
-        "demo/vendor/common/B91/calibration",
-        "demo/vendor/common/B91/flash_internal_private_func",
+        "demo/vendor/common/b91/calibration",
+        "demo/vendor/common/b91/flash_internal_private_func",
         "demo/vendor/common/common"
       ],
       "global_options": [
@@ -1108,9 +1108,9 @@
         "-fpack-struct",
         "-fshort-enums",
         "-fno-jump-tables",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/drivers",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common/flash",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/B91/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/b91/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common"
       ],
@@ -1120,9 +1120,9 @@
         "-DMCU_CORE_B91=1",
         "-DDUT_TEST_B91",
         "-DDP_THROUGH_SWIRE_DIS=0",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/drivers",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common/flash",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/B91/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/b91/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common",
         "-mext-dsp",
@@ -1146,7 +1146,7 @@
       "linker_script": "",
       "linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/link/ram_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/link/ram_boot.link",
         "-nostartfiles",
         "-fpack-struct",
         "-fshort-enums",
@@ -1165,7 +1165,7 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/drivers/lib"
       ],
       "linker_libraries": [
         "driver",
@@ -1174,7 +1174,7 @@
       "cpp_linker_script": "",
       "cpp_linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/link/flash_boot.link",
         "-fpack-struct",
         "-fshort-enums",
         "-g3",
@@ -1192,17 +1192,17 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/drivers/lib"
       ],
       "cpp_linker_libraries": [
         "driver",
         "axon_driver_lib"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/b91/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/b91/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -1226,13 +1226,13 @@
       "toolchain": "RISC-V Cross GCC",
       "toolchainVersionName": "TL32 ELF MCULIB V5F GCC7.4",
       "directories": [
-        "chip/B91/boot",
-        "chip/B91/drivers",
-        "chip/B91/link",
+        "chip/b91/boot",
+        "chip/b91/drivers",
+        "chip/b91/link",
         "common",
         "demo/vendor/EMI_BQB_Demo",
-        "demo/vendor/common/B91/calibration",
-        "demo/vendor/common/B91/flash_internal_private_func",
+        "demo/vendor/common/b91/calibration",
+        "demo/vendor/common/b91/flash_internal_private_func",
         "demo/vendor/common/common"
       ],
       "global_options": [
@@ -1268,9 +1268,9 @@
         "-fpack-struct",
         "-fshort-enums",
         "-fno-jump-tables",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/drivers",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common/flash",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/B91/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/b91/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common"
       ],
@@ -1278,9 +1278,9 @@
       "c_compile_options": [
         "-DMCU_STARTUP_FLASH=1",
         "-DMCU_CORE_B91=1",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/drivers",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common/flash",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/B91/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/b91/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common",
         "-mext-dsp",
@@ -1304,7 +1304,7 @@
       "linker_script": "",
       "linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/link/flash_boot.link",
         "-nostartfiles",
         "-fpack-struct",
         "-fshort-enums",
@@ -1323,7 +1323,7 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/drivers/lib"
       ],
       "linker_libraries": [
         "axon_driver_lib",
@@ -1332,7 +1332,7 @@
       "cpp_linker_script": "",
       "cpp_linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/link/flash_boot.link",
         "-fpack-struct",
         "-fshort-enums",
         "-g3",
@@ -1350,17 +1350,17 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/drivers/lib"
       ],
       "cpp_linker_libraries": [
         "driver",
         "axon_driver_lib"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/b91/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/b91/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -1384,13 +1384,13 @@
       "toolchain": "RISC-V Cross GCC",
       "toolchainVersionName": "TL32 ELF MCULIB V5F GCC7.4",
       "directories": [
-        "chip/B91/boot",
-        "chip/B91/drivers",
-        "chip/B91/link",
+        "chip/b91/boot",
+        "chip/b91/drivers",
+        "chip/b91/link",
         "common",
         "demo/vendor/Flash_Demo",
-        "demo/vendor/common/B91/calibration",
-        "demo/vendor/common/B91/flash_internal_private_func",
+        "demo/vendor/common/b91/calibration",
+        "demo/vendor/common/b91/flash_internal_private_func",
         "demo/vendor/common/common"
       ],
       "global_options": [
@@ -1426,9 +1426,9 @@
         "-fpack-struct",
         "-fshort-enums",
         "-fno-jump-tables",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/drivers",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common/flash",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/B91/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/b91/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common"
       ],
@@ -1436,9 +1436,9 @@
       "c_compile_options": [
         "-DMCU_STARTUP_FLASH=1",
         "-DMCU_CORE_B91=1",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/drivers",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common/flash",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/B91/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/b91/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common",
         "-mext-dsp",
@@ -1462,7 +1462,7 @@
       "linker_script": "",
       "linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/link/flash_boot.link",
         "-nostartfiles",
         "-fpack-struct",
         "-fshort-enums",
@@ -1481,7 +1481,7 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/drivers/lib"
       ],
       "linker_libraries": [
         "driver",
@@ -1490,7 +1490,7 @@
       "cpp_linker_script": "",
       "cpp_linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/link/flash_boot.link",
         "-fpack-struct",
         "-fshort-enums",
         "-g3",
@@ -1508,17 +1508,17 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/drivers/lib"
       ],
       "cpp_linker_libraries": [
         "driver",
         "axon_driver_lib"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/b91/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/b91/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -1544,36 +1544,36 @@
       "directories": [
         "3rd-party/freertos-V5",
         "3rd-party/tiny_usb",
-        "chip/B91/boot",
-        "chip/B91/drivers/adc.c",
-        "chip/B91/drivers/aes.c",
-        "chip/B91/drivers/analog.c",
-        "chip/B91/drivers/audio.c",
-        "chip/B91/drivers/clock.c",
-        "chip/B91/drivers/compatibility_pack",
-        "chip/B91/drivers/core.c",
-        "chip/B91/drivers/error_handler",
-        "chip/B91/drivers/flash",
-        "chip/B91/drivers/flash.c",
-        "chip/B91/drivers/gpio.c",
-        "chip/B91/drivers/i2c.c",
-        "chip/B91/drivers/lib",
-        "chip/B91/drivers/lpc.c",
-        "chip/B91/drivers/mdec.c",
-        "chip/B91/drivers/plmt.c",
-        "chip/B91/drivers/pwm.c",
-        "chip/B91/drivers/reg_include",
-        "chip/B91/drivers/s7816.c",
-        "chip/B91/drivers/spi.c",
-        "chip/B91/drivers/stimer.c",
-        "chip/B91/drivers/timer.c",
-        "chip/B91/drivers/uart.c",
-        "chip/B91/drivers/usbhw.c",
-        "chip/B91/link",
+        "chip/b91/boot",
+        "chip/b91/drivers/adc.c",
+        "chip/b91/drivers/aes.c",
+        "chip/b91/drivers/analog.c",
+        "chip/b91/drivers/audio.c",
+        "chip/b91/drivers/clock.c",
+        "chip/b91/drivers/compatibility_pack",
+        "chip/b91/drivers/core.c",
+        "chip/b91/drivers/error_handler",
+        "chip/b91/drivers/flash",
+        "chip/b91/drivers/flash.c",
+        "chip/b91/drivers/gpio.c",
+        "chip/b91/drivers/i2c.c",
+        "chip/b91/drivers/lib",
+        "chip/b91/drivers/lpc.c",
+        "chip/b91/drivers/mdec.c",
+        "chip/b91/drivers/plmt.c",
+        "chip/b91/drivers/pwm.c",
+        "chip/b91/drivers/reg_include",
+        "chip/b91/drivers/s7816.c",
+        "chip/b91/drivers/spi.c",
+        "chip/b91/drivers/stimer.c",
+        "chip/b91/drivers/timer.c",
+        "chip/b91/drivers/uart.c",
+        "chip/b91/drivers/usbhw.c",
+        "chip/b91/link",
         "common",
         "demo/vendor/Freertos_Demo",
-        "demo/vendor/common/B91/calibration",
-        "demo/vendor/common/B91/flash_internal_private_func",
+        "demo/vendor/common/b91/calibration",
+        "demo/vendor/common/b91/flash_internal_private_func",
         "demo/vendor/common/common"
       ],
       "global_options": [
@@ -1609,10 +1609,10 @@
         "-fpack-struct",
         "-fshort-enums",
         "-fno-jump-tables",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/drivers",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/3rd-party/freertos-V5/include",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common/flash",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/B91/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/b91/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common"
       ],
@@ -1620,10 +1620,10 @@
       "c_compile_options": [
         "-DMCU_STARTUP_FLASH=1",
         "-DMCU_CORE_B91=1",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/drivers",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/3rd-party/freertos-V5/include",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common/flash",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/B91/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/b91/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common",
         "-mext-dsp",
@@ -1647,7 +1647,7 @@
       "linker_script": "",
       "linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/link/flash_boot.link",
         "-nostartfiles",
         "-fpack-struct",
         "-fshort-enums",
@@ -1666,7 +1666,7 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/drivers/lib"
       ],
       "linker_libraries": [
         "driver",
@@ -1675,7 +1675,7 @@
       "cpp_linker_script": "",
       "cpp_linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/link/flash_boot.link",
         "-fpack-struct",
         "-fshort-enums",
         "-g3",
@@ -1693,17 +1693,17 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/drivers/lib"
       ],
       "cpp_linker_libraries": [
         "driver",
         "axon_driver_lib"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/b91/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/b91/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -1727,13 +1727,13 @@
       "toolchain": "RISC-V Cross GCC",
       "toolchainVersionName": "TL32 ELF MCULIB V5F GCC7.4",
       "directories": [
-        "chip/B91/boot",
-        "chip/B91/drivers",
-        "chip/B91/link",
+        "chip/b91/boot",
+        "chip/b91/drivers",
+        "chip/b91/link",
         "common",
         "demo/vendor/GPIO_Demo",
-        "demo/vendor/common/B91/calibration",
-        "demo/vendor/common/B91/flash_internal_private_func",
+        "demo/vendor/common/b91/calibration",
+        "demo/vendor/common/b91/flash_internal_private_func",
         "demo/vendor/common/common"
       ],
       "global_options": [
@@ -1769,9 +1769,9 @@
         "-fpack-struct",
         "-fshort-enums",
         "-fno-jump-tables",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/drivers",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common/flash",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/B91/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/b91/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common"
       ],
@@ -1779,9 +1779,9 @@
       "c_compile_options": [
         "-DMCU_STARTUP_FLASH=1",
         "-DMCU_CORE_B91=1",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/drivers",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common/flash",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/B91/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/b91/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common",
         "-mext-dsp",
@@ -1805,7 +1805,7 @@
       "linker_script": "",
       "linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/link/flash_boot.link",
         "-nostartfiles",
         "-fpack-struct",
         "-fshort-enums",
@@ -1824,7 +1824,7 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/drivers/lib"
       ],
       "linker_libraries": [
         "driver",
@@ -1833,7 +1833,7 @@
       "cpp_linker_script": "",
       "cpp_linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/link/flash_boot.link",
         "-fpack-struct",
         "-fshort-enums",
         "-g3",
@@ -1851,17 +1851,17 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/drivers/lib"
       ],
       "cpp_linker_libraries": [
         "driver",
         "axon_driver_lib"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/b91/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/b91/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -1885,13 +1885,13 @@
       "toolchain": "RISC-V Cross GCC",
       "toolchainVersionName": "TL32 ELF MCULIB V5F GCC7.4",
       "directories": [
-        "chip/B91/boot",
-        "chip/B91/drivers",
-        "chip/B91/link",
+        "chip/b91/boot",
+        "chip/b91/drivers",
+        "chip/b91/link",
         "common",
         "demo/vendor/I2C_Demo/I2C_V1.0",
-        "demo/vendor/common/B91/calibration",
-        "demo/vendor/common/B91/flash_internal_private_func",
+        "demo/vendor/common/b91/calibration",
+        "demo/vendor/common/b91/flash_internal_private_func",
         "demo/vendor/common/common"
       ],
       "global_options": [
@@ -1927,9 +1927,9 @@
         "-fpack-struct",
         "-fshort-enums",
         "-fno-jump-tables",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/drivers",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common/flash",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/B91/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/b91/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common"
       ],
@@ -1937,9 +1937,9 @@
       "c_compile_options": [
         "-DMCU_STARTUP_FLASH=1",
         "-DMCU_CORE_B91=1",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/drivers",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common/flash",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/B91/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/b91/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common",
         "-mext-dsp",
@@ -1963,7 +1963,7 @@
       "linker_script": "",
       "linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/link/flash_boot.link",
         "-nostartfiles",
         "-fpack-struct",
         "-fshort-enums",
@@ -1982,7 +1982,7 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/drivers/lib"
       ],
       "linker_libraries": [
         "driver",
@@ -1991,7 +1991,7 @@
       "cpp_linker_script": "",
       "cpp_linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/link/flash_boot.link",
         "-fpack-struct",
         "-fshort-enums",
         "-g3",
@@ -2009,17 +2009,17 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/drivers/lib"
       ],
       "cpp_linker_libraries": [
         "driver",
         "axon_driver_lib"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/b91/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/b91/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -2043,13 +2043,13 @@
       "toolchain": "RISC-V Cross GCC",
       "toolchainVersionName": "TL32 ELF MCULIB V5F GCC7.4",
       "directories": [
-        "chip/B91/boot",
-        "chip/B91/drivers",
-        "chip/B91/link",
+        "chip/b91/boot",
+        "chip/b91/drivers",
+        "chip/b91/link",
         "common",
         "demo/vendor/LPC_Demo",
-        "demo/vendor/common/B91/calibration",
-        "demo/vendor/common/B91/flash_internal_private_func",
+        "demo/vendor/common/b91/calibration",
+        "demo/vendor/common/b91/flash_internal_private_func",
         "demo/vendor/common/common"
       ],
       "global_options": [
@@ -2085,9 +2085,9 @@
         "-fpack-struct",
         "-fshort-enums",
         "-fno-jump-tables",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/drivers",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common/flash",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/B91/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/b91/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common"
       ],
@@ -2095,9 +2095,9 @@
       "c_compile_options": [
         "-DMCU_STARTUP_FLASH=1",
         "-DMCU_CORE_B91=1",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/drivers",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common/flash",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/B91/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/b91/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common",
         "-mext-dsp",
@@ -2121,7 +2121,7 @@
       "linker_script": "",
       "linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/link/flash_boot.link",
         "-nostartfiles",
         "-fpack-struct",
         "-fshort-enums",
@@ -2140,7 +2140,7 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/drivers/lib"
       ],
       "linker_libraries": [
         "driver",
@@ -2149,7 +2149,7 @@
       "cpp_linker_script": "",
       "cpp_linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/link/flash_boot.link",
         "-fpack-struct",
         "-fshort-enums",
         "-g3",
@@ -2167,17 +2167,17 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/drivers/lib"
       ],
       "cpp_linker_libraries": [
         "driver",
         "axon_driver_lib"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/b91/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/b91/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -2201,13 +2201,13 @@
       "toolchain": "RISC-V Cross GCC",
       "toolchainVersionName": "TL32 ELF MCULIB V5F GCC7.4",
       "directories": [
-        "chip/B91/boot",
-        "chip/B91/drivers",
-        "chip/B91/link",
+        "chip/b91/boot",
+        "chip/b91/drivers",
+        "chip/b91/link",
         "common",
         "demo/vendor/MDEC_Demo",
-        "demo/vendor/common/B91/calibration",
-        "demo/vendor/common/B91/flash_internal_private_func",
+        "demo/vendor/common/b91/calibration",
+        "demo/vendor/common/b91/flash_internal_private_func",
         "demo/vendor/common/common"
       ],
       "global_options": [
@@ -2243,9 +2243,9 @@
         "-fpack-struct",
         "-fshort-enums",
         "-fno-jump-tables",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/drivers",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common/flash",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/B91/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/b91/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common"
       ],
@@ -2253,9 +2253,9 @@
       "c_compile_options": [
         "-DMCU_STARTUP_FLASH=1",
         "-DMCU_CORE_B91=1",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/drivers",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common/flash",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/B91/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/b91/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common",
         "-mext-dsp",
@@ -2279,7 +2279,7 @@
       "linker_script": "",
       "linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/link/flash_boot.link",
         "-nostartfiles",
         "-fpack-struct",
         "-fshort-enums",
@@ -2298,7 +2298,7 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/drivers/lib"
       ],
       "linker_libraries": [
         "driver",
@@ -2307,7 +2307,7 @@
       "cpp_linker_script": "",
       "cpp_linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/link/flash_boot.link",
         "-fpack-struct",
         "-fshort-enums",
         "-g3",
@@ -2325,17 +2325,17 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/drivers/lib"
       ],
       "cpp_linker_libraries": [
         "driver",
         "axon_driver_lib"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/b91/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/b91/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -2359,13 +2359,13 @@
       "toolchain": "RISC-V Cross GCC",
       "toolchainVersionName": "TL32 ELF MCULIB V5F GCC7.4",
       "directories": [
-        "chip/B91/boot",
-        "chip/B91/drivers",
-        "chip/B91/link",
+        "chip/b91/boot",
+        "chip/b91/drivers",
+        "chip/b91/link",
         "common",
         "demo/vendor/PKE_Demo/B91_B92_PKE_Demo_v1.0.1/PKE_Demo",
-        "demo/vendor/common/B91/calibration",
-        "demo/vendor/common/B91/flash_internal_private_func",
+        "demo/vendor/common/b91/calibration",
+        "demo/vendor/common/b91/flash_internal_private_func",
         "demo/vendor/common/common"
       ],
       "global_options": [
@@ -2401,9 +2401,9 @@
         "-fpack-struct",
         "-fshort-enums",
         "-fno-jump-tables",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/drivers",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common/flash",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/B91/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/b91/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common"
       ],
@@ -2411,9 +2411,9 @@
       "c_compile_options": [
         "-DMCU_STARTUP_FLASH=1",
         "-DMCU_CORE_B91=1",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/drivers",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common/flash",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/B91/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/b91/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common",
         "-mext-dsp",
@@ -2437,7 +2437,7 @@
       "linker_script": "",
       "linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/link/flash_boot.link",
         "-nostartfiles",
         "-fpack-struct",
         "-fshort-enums",
@@ -2456,7 +2456,7 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/drivers/lib"
       ],
       "linker_libraries": [
         "driver",
@@ -2465,7 +2465,7 @@
       "cpp_linker_script": "",
       "cpp_linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/link/flash_boot.link",
         "-fpack-struct",
         "-fshort-enums",
         "-g3",
@@ -2483,17 +2483,17 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/drivers/lib"
       ],
       "cpp_linker_libraries": [
         "driver",
         "axon_driver_lib"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/b91/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/b91/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -2517,13 +2517,13 @@
       "toolchain": "RISC-V Cross GCC",
       "toolchainVersionName": "TL32 ELF MCULIB V5F GCC7.4",
       "directories": [
-        "chip/B91/boot",
-        "chip/B91/drivers",
-        "chip/B91/link",
+        "chip/b91/boot",
+        "chip/b91/drivers",
+        "chip/b91/link",
         "common",
         "demo/vendor/PM_DEMO",
-        "demo/vendor/common/B91/calibration",
-        "demo/vendor/common/B91/flash_internal_private_func",
+        "demo/vendor/common/b91/calibration",
+        "demo/vendor/common/b91/flash_internal_private_func",
         "demo/vendor/common/common"
       ],
       "global_options": [
@@ -2559,9 +2559,9 @@
         "-fpack-struct",
         "-fshort-enums",
         "-fno-jump-tables",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/drivers",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common/flash",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/B91/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/b91/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common"
       ],
@@ -2569,9 +2569,9 @@
       "c_compile_options": [
         "-DMCU_STARTUP_FLASH=1",
         "-DMCU_CORE_B91=1",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/drivers",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common/flash",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/B91/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/b91/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common",
         "-mext-dsp",
@@ -2595,7 +2595,7 @@
       "linker_script": "",
       "linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/link/flash_boot.link",
         "-nostartfiles",
         "-fpack-struct",
         "-fshort-enums",
@@ -2614,7 +2614,7 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/drivers/lib"
       ],
       "linker_libraries": [
         "driver",
@@ -2623,7 +2623,7 @@
       "cpp_linker_script": "",
       "cpp_linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/link/flash_boot.link",
         "-fpack-struct",
         "-fshort-enums",
         "-g3",
@@ -2641,17 +2641,17 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/drivers/lib"
       ],
       "cpp_linker_libraries": [
         "driver",
         "axon_driver_lib"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/b91/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/b91/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -2675,13 +2675,13 @@
       "toolchain": "RISC-V Cross GCC",
       "toolchainVersionName": "TL32 ELF MCULIB V5F GCC7.4",
       "directories": [
-        "chip/B91/boot",
-        "chip/B91/drivers",
-        "chip/B91/link",
+        "chip/b91/boot",
+        "chip/b91/drivers",
+        "chip/b91/link",
         "common",
         "demo/vendor/PMP_Demo",
-        "demo/vendor/common/B91/calibration",
-        "demo/vendor/common/B91/flash_internal_private_func",
+        "demo/vendor/common/b91/calibration",
+        "demo/vendor/common/b91/flash_internal_private_func",
         "demo/vendor/common/common"
       ],
       "global_options": [
@@ -2717,9 +2717,9 @@
         "-fpack-struct",
         "-fshort-enums",
         "-fno-jump-tables",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/drivers",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common/flash",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/B91/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/b91/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common"
       ],
@@ -2727,9 +2727,9 @@
       "c_compile_options": [
         "-DMCU_STARTUP_FLASH=1",
         "-DMCU_CORE_B91=1",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/drivers",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common/flash",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/B91/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/b91/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common",
         "-mext-dsp",
@@ -2753,7 +2753,7 @@
       "linker_script": "",
       "linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/link/flash_boot.link",
         "-nostartfiles",
         "-fpack-struct",
         "-fshort-enums",
@@ -2772,7 +2772,7 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/drivers/lib"
       ],
       "linker_libraries": [
         "axon_driver_lib",
@@ -2781,7 +2781,7 @@
       "cpp_linker_script": "",
       "cpp_linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/link/flash_boot.link",
         "-fpack-struct",
         "-fshort-enums",
         "-g3",
@@ -2799,17 +2799,17 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/drivers/lib"
       ],
       "cpp_linker_libraries": [
         "driver",
         "axon_driver_lib"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/b91/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/b91/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -2833,13 +2833,13 @@
       "toolchain": "RISC-V Cross GCC",
       "toolchainVersionName": "TL32 ELF MCULIB V5F GCC7.4",
       "directories": [
-        "chip/B91/boot",
-        "chip/B91/drivers",
-        "chip/B91/link",
+        "chip/b91/boot",
+        "chip/b91/drivers",
+        "chip/b91/link",
         "common",
         "demo/vendor/PWM_DEMO",
-        "demo/vendor/common/B91/calibration",
-        "demo/vendor/common/B91/flash_internal_private_func",
+        "demo/vendor/common/b91/calibration",
+        "demo/vendor/common/b91/flash_internal_private_func",
         "demo/vendor/common/common"
       ],
       "global_options": [
@@ -2875,9 +2875,9 @@
         "-fpack-struct",
         "-fshort-enums",
         "-fno-jump-tables",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/drivers",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common/flash",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/B91/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/b91/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common"
       ],
@@ -2885,9 +2885,9 @@
       "c_compile_options": [
         "-DMCU_STARTUP_FLASH=1",
         "-DMCU_CORE_B91=1",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/drivers",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common/flash",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/B91/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/b91/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common",
         "-mext-dsp",
@@ -2911,7 +2911,7 @@
       "linker_script": "",
       "linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/link/flash_boot.link",
         "-nostartfiles",
         "-fpack-struct",
         "-fshort-enums",
@@ -2930,7 +2930,7 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/drivers/lib"
       ],
       "linker_libraries": [
         "driver",
@@ -2939,7 +2939,7 @@
       "cpp_linker_script": "",
       "cpp_linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/link/flash_boot.link",
         "-fpack-struct",
         "-fshort-enums",
         "-g3",
@@ -2957,17 +2957,17 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/drivers/lib"
       ],
       "cpp_linker_libraries": [
         "driver",
         "axon_driver_lib"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/b91/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/b91/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -2991,13 +2991,13 @@
       "toolchain": "RISC-V Cross GCC",
       "toolchainVersionName": "TL32 ELF MCULIB V5F GCC7.4",
       "directories": [
-        "chip/B91/boot",
-        "chip/B91/drivers",
-        "chip/B91/link",
+        "chip/b91/boot",
+        "chip/b91/drivers",
+        "chip/b91/link",
         "common",
         "demo/vendor/RF_DEMO",
-        "demo/vendor/common/B91/calibration",
-        "demo/vendor/common/B91/flash_internal_private_func",
+        "demo/vendor/common/b91/calibration",
+        "demo/vendor/common/b91/flash_internal_private_func",
         "demo/vendor/common/common"
       ],
       "global_options": [
@@ -3033,9 +3033,9 @@
         "-fpack-struct",
         "-fshort-enums",
         "-fno-jump-tables",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/drivers",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common/flash",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/B91/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/b91/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common"
       ],
@@ -3043,9 +3043,9 @@
       "c_compile_options": [
         "-DMCU_STARTUP_FLASH=1",
         "-DMCU_CORE_B91=1",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/drivers",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common/flash",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/B91/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/b91/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common",
         "-mext-dsp",
@@ -3069,7 +3069,7 @@
       "linker_script": "",
       "linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/link/flash_boot.link",
         "-nostartfiles",
         "-fpack-struct",
         "-fshort-enums",
@@ -3088,7 +3088,7 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/drivers/lib"
       ],
       "linker_libraries": [
         "driver",
@@ -3097,7 +3097,7 @@
       "cpp_linker_script": "",
       "cpp_linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/link/flash_boot.link",
         "-fpack-struct",
         "-fshort-enums",
         "-g3",
@@ -3115,17 +3115,17 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/drivers/lib"
       ],
       "cpp_linker_libraries": [
         "driver",
         "axon_driver_lib"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/b91/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/b91/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -3149,12 +3149,12 @@
       "toolchain": "RISC-V Cross GCC",
       "toolchainVersionName": "TL32 ELF MCULIB V5F GCC7.4",
       "directories": [
-        "chip/B91/boot",
-        "chip/B91/drivers",
-        "chip/B91/link",
+        "chip/b91/boot",
+        "chip/b91/drivers",
+        "chip/b91/link",
         "common",
-        "demo/vendor/common/B91/calibration",
-        "demo/vendor/common/B91/flash_internal_private_func",
+        "demo/vendor/common/b91/calibration",
+        "demo/vendor/common/b91/flash_internal_private_func",
         "demo/vendor/common/common",
         "demo/vendor/s7816_Demo/s7816_V1.0"
       ],
@@ -3191,9 +3191,9 @@
         "-fpack-struct",
         "-fshort-enums",
         "-fno-jump-tables",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/drivers",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common/flash",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/B91/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/b91/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common"
       ],
@@ -3201,9 +3201,9 @@
       "c_compile_options": [
         "-DMCU_STARTUP_FLASH=1",
         "-DMCU_CORE_B91=1",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/drivers",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common/flash",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/B91/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/b91/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common",
         "-mext-dsp",
@@ -3227,7 +3227,7 @@
       "linker_script": "",
       "linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/link/flash_boot.link",
         "-nostartfiles",
         "-fpack-struct",
         "-fshort-enums",
@@ -3246,7 +3246,7 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/drivers/lib"
       ],
       "linker_libraries": [
         "driver",
@@ -3255,7 +3255,7 @@
       "cpp_linker_script": "",
       "cpp_linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/link/flash_boot.link",
         "-fpack-struct",
         "-fshort-enums",
         "-g3",
@@ -3273,17 +3273,17 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/drivers/lib"
       ],
       "cpp_linker_libraries": [
         "driver",
         "axon_driver_lib"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/b91/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/b91/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -3307,13 +3307,13 @@
       "toolchain": "RISC-V Cross GCC",
       "toolchainVersionName": "TL32 ELF MCULIB V5F GCC7.4",
       "directories": [
-        "chip/B91/boot",
-        "chip/B91/drivers",
-        "chip/B91/link",
+        "chip/b91/boot",
+        "chip/b91/drivers",
+        "chip/b91/link",
         "common",
         "demo/vendor/SPI_Demo/SPI_V1.0/SPI_Demo",
-        "demo/vendor/common/B91/calibration",
-        "demo/vendor/common/B91/flash_internal_private_func",
+        "demo/vendor/common/b91/calibration",
+        "demo/vendor/common/b91/flash_internal_private_func",
         "demo/vendor/common/common"
       ],
       "global_options": [
@@ -3349,9 +3349,9 @@
         "-fpack-struct",
         "-fshort-enums",
         "-fno-jump-tables",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/drivers",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common/flash",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/B91/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/b91/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common"
       ],
@@ -3359,9 +3359,9 @@
       "c_compile_options": [
         "-DMCU_STARTUP_FLASH=1",
         "-DMCU_CORE_B91=1",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/drivers",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common/flash",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/B91/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/b91/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common",
         "-mext-dsp",
@@ -3385,7 +3385,7 @@
       "linker_script": "",
       "linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/link/flash_boot.link",
         "-nostartfiles",
         "-fpack-struct",
         "-fshort-enums",
@@ -3404,7 +3404,7 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/drivers/lib"
       ],
       "linker_libraries": [
         "driver",
@@ -3413,7 +3413,7 @@
       "cpp_linker_script": "",
       "cpp_linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/link/flash_boot.link",
         "-fpack-struct",
         "-fshort-enums",
         "-g3",
@@ -3431,17 +3431,17 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/drivers/lib"
       ],
       "cpp_linker_libraries": [
         "driver",
         "axon_driver_lib"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/b91/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/b91/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -3465,13 +3465,13 @@
       "toolchain": "RISC-V Cross GCC",
       "toolchainVersionName": "TL32 ELF MCULIB V5F GCC7.4",
       "directories": [
-        "chip/B91/boot",
-        "chip/B91/drivers",
-        "chip/B91/link",
+        "chip/b91/boot",
+        "chip/b91/drivers",
+        "chip/b91/link",
         "common",
         "demo/vendor/STimer_Demo",
-        "demo/vendor/common/B91/calibration",
-        "demo/vendor/common/B91/flash_internal_private_func",
+        "demo/vendor/common/b91/calibration",
+        "demo/vendor/common/b91/flash_internal_private_func",
         "demo/vendor/common/common"
       ],
       "global_options": [
@@ -3507,9 +3507,9 @@
         "-fpack-struct",
         "-fshort-enums",
         "-fno-jump-tables",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/drivers",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common/flash",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/B91/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/b91/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common"
       ],
@@ -3517,9 +3517,9 @@
       "c_compile_options": [
         "-DMCU_STARTUP_FLASH=1",
         "-DMCU_CORE_B91=1",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/drivers",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common/flash",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/B91/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/b91/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common",
         "-mext-dsp",
@@ -3543,7 +3543,7 @@
       "linker_script": "",
       "linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/link/flash_boot.link",
         "-nostartfiles",
         "-fpack-struct",
         "-fshort-enums",
@@ -3562,7 +3562,7 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/drivers/lib"
       ],
       "linker_libraries": [
         "driver",
@@ -3571,7 +3571,7 @@
       "cpp_linker_script": "",
       "cpp_linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/link/flash_boot.link",
         "-fpack-struct",
         "-fshort-enums",
         "-g3",
@@ -3589,17 +3589,17 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/drivers/lib"
       ],
       "cpp_linker_libraries": [
         "driver",
         "axon_driver_lib"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/b91/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/b91/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -3623,13 +3623,13 @@
       "toolchain": "RISC-V Cross GCC",
       "toolchainVersionName": "TL32 ELF MCULIB V5F GCC7.4",
       "directories": [
-        "chip/B91/boot",
-        "chip/B91/drivers",
-        "chip/B91/link",
+        "chip/b91/boot",
+        "chip/b91/drivers",
+        "chip/b91/link",
         "common",
         "demo/vendor/Timer_Demo",
-        "demo/vendor/common/B91/calibration",
-        "demo/vendor/common/B91/flash_internal_private_func",
+        "demo/vendor/common/b91/calibration",
+        "demo/vendor/common/b91/flash_internal_private_func",
         "demo/vendor/common/common"
       ],
       "global_options": [
@@ -3665,9 +3665,9 @@
         "-fpack-struct",
         "-fshort-enums",
         "-fno-jump-tables",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/drivers",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common/flash",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/B91/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/b91/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common"
       ],
@@ -3675,9 +3675,9 @@
       "c_compile_options": [
         "-DMCU_STARTUP_FLASH=1",
         "-DMCU_CORE_B91=1",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/drivers",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common/flash",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/B91/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/b91/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common",
         "-mext-dsp",
@@ -3701,7 +3701,7 @@
       "linker_script": "",
       "linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/link/flash_boot.link",
         "-nostartfiles",
         "-fpack-struct",
         "-fshort-enums",
@@ -3720,7 +3720,7 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/drivers/lib"
       ],
       "linker_libraries": [
         "driver",
@@ -3729,7 +3729,7 @@
       "cpp_linker_script": "",
       "cpp_linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/link/flash_boot.link",
         "-fpack-struct",
         "-fshort-enums",
         "-g3",
@@ -3747,17 +3747,17 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/drivers/lib"
       ],
       "cpp_linker_libraries": [
         "driver",
         "axon_driver_lib"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/b91/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/b91/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -3781,13 +3781,13 @@
       "toolchain": "RISC-V Cross GCC",
       "toolchainVersionName": "TL32 ELF MCULIB V5F GCC7.4",
       "directories": [
-        "chip/B91/boot",
-        "chip/B91/drivers",
-        "chip/B91/link",
+        "chip/b91/boot",
+        "chip/b91/drivers",
+        "chip/b91/link",
         "common",
         "demo/vendor/TRAP_Demo",
-        "demo/vendor/common/B91/calibration",
-        "demo/vendor/common/B91/flash_internal_private_func",
+        "demo/vendor/common/b91/calibration",
+        "demo/vendor/common/b91/flash_internal_private_func",
         "demo/vendor/common/common"
       ],
       "global_options": [
@@ -3823,9 +3823,9 @@
         "-fpack-struct",
         "-fshort-enums",
         "-fno-jump-tables",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/drivers",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common/flash",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/B91/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/b91/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common"
       ],
@@ -3833,9 +3833,9 @@
       "c_compile_options": [
         "-DMCU_STARTUP_FLASH=1",
         "-DMCU_CORE_B91=1",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/drivers",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common/flash",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/B91/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/b91/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common",
         "-mext-dsp",
@@ -3859,7 +3859,7 @@
       "linker_script": "",
       "linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/link/flash_boot.link",
         "-nostartfiles",
         "-fpack-struct",
         "-fshort-enums",
@@ -3878,7 +3878,7 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/drivers/lib"
       ],
       "linker_libraries": [
         "driver",
@@ -3887,7 +3887,7 @@
       "cpp_linker_script": "",
       "cpp_linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/link/flash_boot.link",
         "-fpack-struct",
         "-fshort-enums",
         "-g3",
@@ -3905,17 +3905,17 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/drivers/lib"
       ],
       "cpp_linker_libraries": [
         "driver",
         "axon_driver_lib"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/b91/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/b91/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -3939,13 +3939,13 @@
       "toolchain": "RISC-V Cross GCC",
       "toolchainVersionName": "TL32 ELF MCULIB V5F GCC7.4",
       "directories": [
-        "chip/B91/boot",
-        "chip/B91/drivers",
-        "chip/B91/link",
+        "chip/b91/boot",
+        "chip/b91/drivers",
+        "chip/b91/link",
         "common",
         "demo/vendor/TRNG_Demo",
-        "demo/vendor/common/B91/calibration",
-        "demo/vendor/common/B91/flash_internal_private_func",
+        "demo/vendor/common/b91/calibration",
+        "demo/vendor/common/b91/flash_internal_private_func",
         "demo/vendor/common/common"
       ],
       "global_options": [
@@ -3981,9 +3981,9 @@
         "-fpack-struct",
         "-fshort-enums",
         "-fno-jump-tables",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/drivers",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common/flash",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/B91/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/b91/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common"
       ],
@@ -3991,9 +3991,9 @@
       "c_compile_options": [
         "-DMCU_STARTUP_FLASH=1",
         "-DMCU_CORE_B91=1",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/drivers",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common/flash",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/B91/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/b91/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common",
         "-mext-dsp",
@@ -4017,7 +4017,7 @@
       "linker_script": "",
       "linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/link/flash_boot.link",
         "-nostartfiles",
         "-fpack-struct",
         "-fshort-enums",
@@ -4036,7 +4036,7 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/drivers/lib"
       ],
       "linker_libraries": [
         "driver",
@@ -4045,7 +4045,7 @@
       "cpp_linker_script": "",
       "cpp_linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/link/flash_boot.link",
         "-fpack-struct",
         "-fshort-enums",
         "-g3",
@@ -4063,17 +4063,17 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/drivers/lib"
       ],
       "cpp_linker_libraries": [
         "driver",
         "axon_driver_lib"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/b91/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/b91/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -4097,13 +4097,13 @@
       "toolchain": "RISC-V Cross GCC",
       "toolchainVersionName": "TL32 ELF MCULIB V5F GCC7.4",
       "directories": [
-        "chip/B91/boot",
-        "chip/B91/drivers",
-        "chip/B91/link",
+        "chip/b91/boot",
+        "chip/b91/drivers",
+        "chip/b91/link",
         "common",
         "demo/vendor/UART_DEMO/UART_V1.0",
-        "demo/vendor/common/B91/calibration",
-        "demo/vendor/common/B91/flash_internal_private_func",
+        "demo/vendor/common/b91/calibration",
+        "demo/vendor/common/b91/flash_internal_private_func",
         "demo/vendor/common/common"
       ],
       "global_options": [
@@ -4139,9 +4139,9 @@
         "-fpack-struct",
         "-fshort-enums",
         "-fno-jump-tables",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/drivers",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common/flash",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/B91/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/b91/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common"
       ],
@@ -4149,9 +4149,9 @@
       "c_compile_options": [
         "-DMCU_STARTUP_FLASH=1",
         "-DMCU_CORE_B91=1",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/drivers",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common/flash",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/B91/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/b91/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common",
         "-mext-dsp",
@@ -4175,7 +4175,7 @@
       "linker_script": "",
       "linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/link/flash_boot.link",
         "-nostartfiles",
         "-fpack-struct",
         "-fshort-enums",
@@ -4194,7 +4194,7 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/drivers/lib"
       ],
       "linker_libraries": [
         "axon_driver_lib",
@@ -4203,7 +4203,7 @@
       "cpp_linker_script": "",
       "cpp_linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/link/flash_boot.link",
         "-fpack-struct",
         "-fshort-enums",
         "-g3",
@@ -4221,17 +4221,17 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/drivers/lib"
       ],
       "cpp_linker_libraries": [
         "driver",
         "axon_driver_lib"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/b91/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/b91/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -4257,13 +4257,13 @@
       "directories": [
         "3rd-party/fatfs",
         "3rd-party/tiny_usb",
-        "chip/B91/boot",
-        "chip/B91/drivers",
-        "chip/B91/link",
+        "chip/b91/boot",
+        "chip/b91/drivers",
+        "chip/b91/link",
         "common",
         "demo/vendor/USB_Demo",
-        "demo/vendor/common/B91/calibration",
-        "demo/vendor/common/B91/flash_internal_private_func",
+        "demo/vendor/common/b91/calibration",
+        "demo/vendor/common/b91/flash_internal_private_func",
         "demo/vendor/common/common"
       ],
       "global_options": [
@@ -4299,9 +4299,9 @@
         "-fpack-struct",
         "-fshort-enums",
         "-fno-jump-tables",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/drivers",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common/flash",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/B91/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/b91/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common"
       ],
@@ -4309,9 +4309,9 @@
       "c_compile_options": [
         "-DMCU_STARTUP_FLASH=1",
         "-DMCU_CORE_B91=1",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/drivers",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common/flash",
-        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/B91/calibration",
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/b91/calibration",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/common",
         "-mext-dsp",
@@ -4335,7 +4335,7 @@
       "linker_script": "",
       "linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/link/flash_boot.link",
         "-nostartfiles",
         "-fpack-struct",
         "-fshort-enums",
@@ -4354,7 +4354,7 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/drivers/lib"
       ],
       "linker_libraries": [
         "driver",
@@ -4363,7 +4363,7 @@
       "cpp_linker_script": "",
       "cpp_linker_options": [
         "-Xlinker --gc-sections",
-        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/link/flash_boot.link",
+        "-T${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/link/flash_boot.link",
         "-fpack-struct",
         "-fshort-enums",
         "-g3",
@@ -4381,17 +4381,17 @@
         "-Wl,-Map=${TARGET_OUTPUT_DIR}/${TARGET_NAME}.map"
       ],
       "cpp_linker_directories": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/chip/B91/drivers/lib"
+        "${CMAKE_CURRENT_SOURCE_DIR}/chip/b91/drivers/lib"
       ],
       "cpp_linker_libraries": [
         "driver",
         "axon_driver_lib"
       ],
       "pre_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/b91/../../../tools/tl_gen_config_header_tool/tl_gen_config_header.sh   ${TARGET_NAME}"
       ],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/B91/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_riscv/b91/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
